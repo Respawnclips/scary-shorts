@@ -1,0 +1,130 @@
+{
+  "id": "059-wendigo-nl",
+  "legend": "The Wendigo (Algonquian winter-spirit folklore, Canada and the northern USA)",
+  "lang": "nl",
+  "lines": [
+    "In de bevroren bossen van Canada fluisteren mensen over de Wendigo.",
+    "Oude verhalen van de Algonquin-volken vertellen over een geest van de diepe winter.",
+    "Lang en uitgemergeld, met een gewei en ogen als koude sintels.",
+    "Hij werd geboren uit eindeloze honger, in winters waarin het eten op raakte.",
+    "Ze zeggen dat zijn gehuil met de wind meereist en dat hij je naam kent.",
+    "Een eenzame pelsjager hoorde hem roepen tussen de dennen, veel te dichtbij.",
+    "De oude waarschuwing is simpel: neem nooit meer dan je nodig hebt.",
+    "Deel je eten en houd je vuur brandend.",
+    "Sommigen zeggen dat de Wendigo een les over hebzucht is. Anderen weten het niet zeker.",
+    "Zou jij vanavond dat bos in lopen?"
+  ],
+  "scenes": [
+    {
+      "name": "forest",
+      "move": [
+        -12,
+        0,
+        1.08,
+        1.2
+      ],
+      "from": 0,
+      "focus": [
+        0.5,
+        0.75
+      ]
+    },
+    {
+      "name": "close",
+      "move": [
+        0,
+        12,
+        1.1,
+        1.28
+      ],
+      "from": 2,
+      "focus": [
+        0.5,
+        0.6
+      ],
+      "fog": false
+    },
+    {
+      "name": "hunger",
+      "move": [
+        10,
+        0,
+        1.08,
+        1.22
+      ],
+      "from": 3,
+      "focus": [
+        0.5,
+        0.8
+      ]
+    },
+    {
+      "name": "howl",
+      "move": [
+        -10,
+        -8,
+        1.1,
+        1.26
+      ],
+      "from": 4,
+      "focus": [
+        0.5,
+        0.65
+      ]
+    },
+    {
+      "name": "trapper",
+      "move": [
+        12,
+        0,
+        1.08,
+        1.24
+      ],
+      "from": 5,
+      "focus": [
+        0.45,
+        0.8
+      ]
+    },
+    {
+      "name": "fire",
+      "move": [
+        -8,
+        0,
+        1.1,
+        1.24
+      ],
+      "from": 6,
+      "focus": [
+        0.5,
+        0.8
+      ],
+      "fog": false
+    },
+    {
+      "name": "end",
+      "move": [
+        0,
+        -10,
+        1.08,
+        1.22
+      ],
+      "from": 8,
+      "focus": [
+        0.5,
+        0.75
+      ]
+    }
+  ],
+  "flash_lines": [],
+  "title": "De Wendigo: de wintergeest geboren uit eindeloze honger",
+  "description": "In de bevroren bossen van Canada waarschuwen oude verhalen voor de Wendigo, een lange geest met gewei. Zou jij dat bos in durven?\n\n#engeverhalen #wendigo #folklore #canada #legende #foryou #foryoupage",
+  "tags": [
+    "engeverhalen",
+    "wendigo",
+    "folklore",
+    "canada",
+    "legende",
+    "creepy"
+  ]
+}

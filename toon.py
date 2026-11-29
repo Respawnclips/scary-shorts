@@ -2859,3 +2859,150 @@ def curupira(x, y, s=1.0, t=0.0, mode="stand", flip=False, look=(1, 0), skin="#c
     o += f'<g transform="translate(48,-262)">{_limb2(0, 0, a_f, 70, a_f + e_f, 68, skin, 22)}</g>'
     o += head(sn(t * 1.7) * 2 + lx * 3, -346 + (4 if mode == "angry" else 0), sn(t * .9) * 4 + (lx * 4))
     return o + '</g></g>'
+
+
+# ---------------------------------------------------------------- 059-061 rigs: Wendigo, phantom drummer (+ small props)
+def _claws(x, y, ang, col="#e8e4d0", n=3, ln=34):
+    r = _m.radians
+    return "".join(f'<path d="M{x:.1f},{y:.1f} l{ln * _m.sin(r(ang + d)):.1f},{ln * _m.cos(r(ang + d)):.1f}" stroke="{col}" stroke-width="7" stroke-linecap="round"/>' for d in (-24, 0, 24)[:n])
+
+
+def wendigo(x, y, s=1.0, t=0.0, mode="stand", flip=False, look=(1, 0), bone="#a39f90", torso="#4e4a44", skull="#d9d5c4", eyec="#7ff0ff", howl=None):
+    """Wendigo: gaunt, very tall winter spirit with antlers, skull face and glowing eyes; faces +x, feet at (x, y), ~800 tall incl. antlers.
+    mode: stand (sways, head turns, breathes) | walk (long slow strides) | howl (head thrown back, mouth open, arms spread) | reach (front arm stretches out, head low)."""
+    sn = _m.sin
+    f = -1 if flip else 1
+    walk = mode == "walk"
+    ph = t * 2.8 if walk else 0
+    sw = sn(ph) * 24 if walk else 0
+    bob = -abs(sn(ph)) * 10 if walk else sn(t * 1.3) * 4
+    hl = (howl if howl is not None else (.5 + .5 * sn(t * 2.0))) if mode == "howl" else 0
+    blink = .15 if (t % 4.1) < .12 else 1.0
+    o = f'<g transform="translate({x},{y}) scale({f * s},{s})" {OUT}>'
+    o += f'<g transform="translate(0,{bob:.1f})">'
+    for sd, a in ((-1, sw), (1, -sw)):
+        k = max(0, sn(ph + (1.6 if sd > 0 else 1.6 + _m.pi))) * 30 if walk else 0
+        o += _limb2(sd * 28, -340, a * .8, 175, a * .3 - k * .3 + 8, 170, bone, 24, foot=False)
+        fx = sd * 28 + _m.sin(_m.radians(a * .8)) * 175 + _m.sin(_m.radians(a * .3 - k * .3 + 8)) * 170
+        fy = -340 + _m.cos(_m.radians(a * .8)) * 175 + _m.cos(_m.radians(a * .3 - k * .3 + 8)) * 170
+        o += f'<path d="M{fx - 22:.1f},{fy - 8:.1f} L{fx + 64:.1f},{fy + 2:.1f} L{fx + 52:.1f},{fy + 14:.1f} L{fx - 26:.1f},{fy + 14:.1f}Z" fill="{bone}" stroke-width="5"/>'
+    lean = 6 + (hl * -4) if mode != "reach" else 14
+    o += f'<g transform="translate(0,-340) rotate({lean:.1f})">'
+    o += f'<path d="M-44,0 Q-62,-110 -50,-225 L50,-225 Q62,-110 44,0Z" fill="{torso}"/>'
+    o += ''.join(f'<path d="M-44,{-60 - i * 38} Q0,{-40 - i * 38} 44,{-60 - i * 38}" fill="none" stroke="#2a2824" stroke-width="5" opacity=".8"/>' for i in range(4))
+    o += '<path d="M0,-225 V-8" stroke="#2a2824" stroke-width="4" opacity=".7" fill="none"/>'
+    # arms
+    for sd in (-1, 1):
+        if mode == "walk":
+            a = sd * -sw * .9
+            a2 = a - 12
+        elif mode == "howl":
+            a = sd * (62 + hl * 22); a2 = a * 1.05
+        elif mode == "reach":
+            a = (88 + sn(t * 2) * 5) if sd > 0 else -14; a2 = (96 + sn(t * 3) * 4) if sd > 0 else -22
+        else:
+            a = sd * (9 + sn(t * 1.3) * 3); a2 = a * 1.5
+        sx, sy = sd * 56, -212
+        o += _limb2(sx, sy, a, 150, a2, 165, bone, 17, foot=False)
+        ex = sx + _m.sin(_m.radians(a)) * 150 + _m.sin(_m.radians(a2)) * 165
+        ey = sy + _m.cos(_m.radians(a)) * 150 + _m.cos(_m.radians(a2)) * 165
+        o += _claws(ex, ey, a2, n=3)
+    # head
+    hx = sn(t * .8) * 3 + look[0] * 4
+    tilt = -hl * 30 if mode == "howl" else (14 if mode == "reach" else sn(t * .7) * 5)
+    o += f'<rect x="-14" y="-262" width="28" height="44" fill="{bone}" stroke-width="5"/>'
+    o += f'<g transform="translate({hx:.1f},-282) rotate({tilt:.1f})">'
+    ant = ''
+    for sd in (-1, 1):
+        ant += (f'<path d="M{sd * 22},-48 Q{sd * 70},-100 {sd * 54},-190 M{sd * 56},-120 Q{sd * 110},-140 {sd * 120},-210 M{sd * 60},-160 Q{sd * 20},-190 {sd * 30},-250 M{sd * 54},-190 Q{sd * 84},-250 {sd * 70},-290" '
+                f'fill="none" stroke="#0d0f15" stroke-width="22" stroke-linecap="round"/>'
+                f'<path d="M{sd * 22},-48 Q{sd * 70},-100 {sd * 54},-190 M{sd * 56},-120 Q{sd * 110},-140 {sd * 120},-210 M{sd * 60},-160 Q{sd * 20},-190 {sd * 30},-250 M{sd * 54},-190 Q{sd * 84},-250 {sd * 70},-290" '
+                f'fill="none" stroke="#5a4632" stroke-width="12" stroke-linecap="round"/>')
+    o += ant
+    o += f'<path d="M-48,-4 Q-56,-70 -26,-96 Q0,-108 30,-96 Q54,-70 48,-4 Q70,6 74,30 Q60,48 30,46 L-30,46 Q-50,30 -48,-4Z" fill="{skull}"/>'
+    jaw = hl * 34
+    o += f'<path d="M-30,44 L30,44 L26,{70 + jaw:.0f} Q0,{84 + jaw:.0f} -26,{70 + jaw:.0f}Z" fill="{skull}" stroke-width="5"/>'
+    if hl > .05 or mode == "howl":
+        o += f'<path d="M-24,46 L24,46 L20,{66 + jaw:.0f} Q0,{74 + jaw:.0f} -20,{66 + jaw:.0f}Z" fill="#150a0e" stroke="none"/>'
+    o += '<path d="M-22,46 l4,14 l5,-14 M-6,46 l4,16 l5,-16 M10,46 l4,14 l5,-14" fill="#f4f0e0" stroke-width="3"/>'
+    for ex in (-22, 22):
+        o += (f'<ellipse cx="{ex}" cy="-44" rx="18" ry="{22 * blink:.1f}" fill="#0b0b10" stroke-width="4"/>'
+              f'<circle cx="{ex + look[0] * 4:.1f}" cy="{-44 + look[1] * 4:.1f}" r="{7 if blink > .5 else 1}" fill="{eyec}" stroke="none"/>')
+    o += '<path d="M-6,-14 l-8,18 h16Z" fill="#2a2824" stroke-width="3"/>'
+    o += '</g></g></g></g>'
+    return o
+
+
+def _arm3(sx, sy, hx, hy, col, w=15, l1=88, l2=88, bend=1):
+    ex, ey = _ik(sx, sy, hx, hy, l1, l2, bend)
+    d = f"M{sx:.1f},{sy:.1f} L{ex:.1f},{ey:.1f} L{hx:.1f},{hy:.1f}"
+    return (f'<path d="{d}" fill="none" stroke="#0d0f15" stroke-width="{w + 8}" stroke-linecap="round" stroke-linejoin="round"/>'
+            f'<path d="{d}" fill="none" stroke="{col}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round"/>')
+
+
+def phantom_drummer(x, y, s=1.0, t=0.0, mode="drum", flip=False, look=(1, 0), alpha=.88, coat="#8a3030", pale="#dfe4d0", drum_c="#c8a050", beat=None):
+    """Ghostly drummer (17th-century coat, feathered hat, side drum on his belly); no legs, a wavy wisp tail. Faces +x, base of the wisp at (x, y), ~600 tall.
+    mode: stand (sways, sticks resting) | drum (sticks hammer the drum, drum jolts) | march (floats forward, slow beat) | face (head only, centred at x, y).
+    alpha: ghost opacity."""
+    sn = _m.sin
+    f = -1 if flip else 1
+    fl = alpha * (.9 + .1 * sn(t * 13))
+    rate = {"drum": 11.0, "march": 5.0}.get(mode, 0)
+    hov = sn(t * 1.6) * 9 - 24
+    sway = sn(t * 1.3) * 10
+    blink = .15 if (t % 3.9) < .12 else 1.0
+    if mode == "face":
+        o = f'<g transform="translate({x},{y}) scale({f * s},{s}) translate(0,490)" {OUT} opacity="{fl:.2f}">'
+        hov = 0
+    else:
+        o = f'<g transform="translate({x},{y}) scale({f * s},{s})" {OUT} opacity="{fl:.2f}"><g transform="translate({sway * .5:.1f},{hov:.1f})">'
+    if mode != "face":
+        o += (f'<path d="M-62,-250 Q-76,-130 -34,-84 Q-10,-44 {sway * 2:.0f},-4 Q16,-48 40,-84 Q76,-130 62,-250Z" fill="{coat}"/>'
+              f'<path d="M-62,-250 Q-70,-380 -48,-440 L48,-440 Q70,-380 62,-250Z" fill="{coat}"/>'
+              f'<path d="M-52,-420 L52,-420 M-56,-380 L56,-380" stroke="#e8c860" stroke-width="5" fill="none"/>')
+        # arms and drum
+        hit = [max(0, sn(t * rate + k * _m.pi)) for k in (0, 1)] if rate else [0, 0]
+        jolt = (sn(t * rate * 2) * 3 if rate else 0)
+        dy = -300 + jolt
+        for k, sx in enumerate((-26, 34)):
+            hx = 40 + k * 44
+            hy = -352 + jolt - hit[k] * 70 if rate else -318 - k * 6
+            o += _arm3(sx, -415, hx, hy, coat, 17, 96, 96, 1)
+            o += f'<circle cx="{hx:.1f}" cy="{hy:.1f}" r="11" fill="{pale}" stroke-width="4"/>'
+            o += f'<path d="M{hx:.1f},{hy:.1f} l{44 if rate else 30},{-24 if rate else 50}" stroke="#0d0f15" stroke-width="14" stroke-linecap="round"/><path d="M{hx:.1f},{hy:.1f} l{44 if rate else 30},{-24 if rate else 50}" stroke="#e8dcc0" stroke-width="7" stroke-linecap="round"/>'
+        o_arm = ''
+        o += (f'<g transform="translate(70,{dy:.1f}) rotate(-8)"><rect x="-70" y="0" width="140" height="92" rx="8" fill="{drum_c}"/>'
+              f'<path d="M-70,16 L-40,70 L-10,16 L20,70 L50,16 L70,40" fill="none" stroke="#a82a2a" stroke-width="6"/>'
+              f'<ellipse cx="0" cy="0" rx="70" ry="20" fill="#efe8d0"/><ellipse cx="0" cy="92" rx="70" ry="14" fill="{drum_c}"/></g>')
+        # front arms drawn over drum? keep sticks on top
+        o += f'<g transform="translate(0,-492)">'
+    else:
+        o += '<g transform="translate(0,-492)">'
+    hr = sn(t * .9) * 4 + look[0] * 4
+    o += f'<g transform="rotate({hr:.1f})"><rect x="-12" y="30" width="24" height="26" fill="{pale}" stroke-width="4"/>'
+    o += f'<circle cx="0" cy="0" r="48" fill="{pale}"/>'
+    for ex in (-17, 17):
+        o += (f'<ellipse cx="{ex}" cy="-2" rx="11" ry="{15 * blink:.1f}" fill="#0b0b10" stroke-width="3"/>'
+              f'<circle cx="{ex + look[0] * 3:.1f}" cy="{-2 + look[1] * 3:.1f}" r="{4 if blink > .5 else 1}" fill="#9ff0d8" stroke="none"/>')
+    o += f'<path d="M-16,26 q16,10 32,0" fill="none" stroke-width="4"/><path d="M-4,12 l-4,10 h8Z" fill="#8a8e7c" stroke-width="2"/>'
+    o += ('<path d="M-82,-22 Q0,-8 82,-22 Q60,-36 0,-34 Q-60,-36 -82,-22Z" fill="#2a2430"/><path d="M-46,-26 Q-44,-96 0,-100 Q44,-96 46,-26Z" fill="#2a2430"/>'
+          f'<path d="M30,-80 Q96,-100 110,-30 Q80,-70 36,-66Z" fill="#e8dcc0" stroke-width="4"/></g></g>')
+    o += '</g>' if mode == "face" else '</g></g>'
+    return o
+
+
+def cipher_page(x, y, s=1.0, rot=0.0, seed=1, glowc=None, curl=0.0):
+    """Old paper covered in rows of numbers."""
+    r = random.Random(seed)
+    g = f'<g transform="translate({x},{y}) rotate({rot}) scale({s})" {OUT} stroke-width="5"><rect x="-150" y="-200" width="300" height="400" fill="#e4d8b4"/>'
+    for row in range(11):
+        txt = " ".join(str(r.choice([73, 95, 26, 811, 14, 8, 218, 5, 37, 114, 301, 12])) for _ in range(3))
+        g += f'<text x="-132" y="{-160 + row * 33}" font-size="22" fill="#3a2a1a" stroke="none" font-family="DejaVu Sans Mono">{txt}</text>'
+    return g + '</g>'
+
+
+def iron_box(x, y, s=1.0, open_=0.0):
+    lid = -open_ * 70
+    return (f'<g transform="translate({x},{y}) scale({s})" {OUT}><rect x="-130" y="-110" width="260" height="110" fill="#4a4e5a"/>'
+            f'<path d="M-130,-60 H130 M-60,-110 V0 M60,-110 V0" stroke-width="5" fill="none"/>'
+            f'<g transform="translate(-130,-110) rotate({lid})"><path d="M0,0 L260,0 L240,-50 L20,-50Z" fill="#5a5e6c"/><rect x="118" y="-8" width="24" height="26" fill="#c9a24a" stroke-width="4"/></g></g>')

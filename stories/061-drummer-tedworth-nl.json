@@ -1,0 +1,132 @@
+{
+  "id": "061-drummer-tedworth-nl",
+  "legend": "The Drummer of Tedworth (Wiltshire, England, 1662 poltergeist legend)",
+  "lang": "nl",
+  "lines": [
+    "In zestienhonderd tweeënzestig begon in het Engelse dorp Tedworth 's nachts een trom te slaan.",
+    "Het begon toen rechter John Mompesson een trom afpakte van een rondtrekkende trommelaar.",
+    "Kort daarna dreunde het huis van trommelslagen die uit het niets kwamen.",
+    "Bedden schudden, deuren knalden, en niemand kon de trommelaar vinden.",
+    "Soms klonk het als een militair signaal, en dan verdween het in gekras in de muren.",
+    "Bezoekers zouden het ook gehoord hebben, en sommigen vluchtten de nacht in.",
+    "De schrijver Joseph Glanvill onderzocht het en schreef alles op.",
+    "Het lawaai zou ongeveer twee jaar hebben geduurd.",
+    "Was het een spook, een vloek of een slimme truc?",
+    "Luister goed vanavond. Hoor jij een trom?"
+  ],
+  "scenes": [
+    {
+      "name": "village",
+      "move": [
+        -12,
+        0,
+        1.08,
+        1.2
+      ],
+      "from": 0,
+      "focus": [
+        0.5,
+        0.78
+      ]
+    },
+    {
+      "name": "magistrate",
+      "move": [
+        10,
+        0,
+        1.1,
+        1.26
+      ],
+      "from": 1,
+      "focus": [
+        0.5,
+        0.78
+      ]
+    },
+    {
+      "name": "house",
+      "move": [
+        0,
+        -8,
+        1.08,
+        1.24
+      ],
+      "from": 2,
+      "focus": [
+        0.5,
+        0.7
+      ]
+    },
+    {
+      "name": "bedroom",
+      "move": [
+        -10,
+        0,
+        1.1,
+        1.28
+      ],
+      "from": 3,
+      "focus": [
+        0.5,
+        0.7
+      ],
+      "fog": false
+    },
+    {
+      "name": "flee",
+      "move": [
+        10,
+        0,
+        1.08,
+        1.24
+      ],
+      "from": 5,
+      "focus": [
+        0.5,
+        0.8
+      ]
+    },
+    {
+      "name": "writer",
+      "move": [
+        -8,
+        0,
+        1.1,
+        1.26
+      ],
+      "from": 6,
+      "focus": [
+        0.5,
+        0.7
+      ],
+      "fog": false
+    },
+    {
+      "name": "end",
+      "move": [
+        0,
+        -10,
+        1.1,
+        1.3
+      ],
+      "from": 8,
+      "focus": [
+        0.5,
+        0.65
+      ]
+    }
+  ],
+  "flash_lines": [
+    2
+  ],
+  "title": "De Trommelaar van Tedworth: de spooktrom die niet stopte",
+  "description": "In 1662 begon in een stil Engels dorp een spooktrom te slaan. De schrijver Joseph Glanvill tekende de legende op. Hoor jij hem ook?\n\n#engeverhalen #spook #tedworth #engeland #spookhuis #foryou #foryoupage",
+  "tags": [
+    "engeverhalen",
+    "spook",
+    "tedworth",
+    "engeland",
+    "spookhuis",
+    "legende"
+  ]
+}

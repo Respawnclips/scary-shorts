@@ -62,3 +62,6 @@ Each legend gets an English version (YouTube) and a Dutch version (TikTok, id en
 | 056 | 056-loch-ness (+ -nl) | The Loch Ness Monster (Scotland, May 1933 sighting, Saint Columba legend) | 2026-11-28 |
 | 057 | 057-rougarou (+ -nl) | The Rougarou (Louisiana bayou, Cajun swamp werewolf legend) | 2026-11-28 |
 | 058 | 058-curupira (+ -nl) | The Curupira (Amazon rainforest, Brazilian forest-spirit folklore) | 2026-11-28 |
+| 059 | 059-wendigo (+ -nl) | The Wendigo (Algonquian winter-spirit folklore, Canada and northern USA) | 2026-11-29 |
+| 060 | 060-beale-ciphers (+ -nl) | The Beale Ciphers (Lynchburg, Virginia, USA, 1820 treasure-code legend) | 2026-11-29 |
+| 061 | 061-drummer-tedworth (+ -nl) | The Drummer of Tedworth (Wiltshire, England, 1662 poltergeist legend) | 2026-11-29 |

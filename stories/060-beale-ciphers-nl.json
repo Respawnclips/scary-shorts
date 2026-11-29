@@ -1,0 +1,131 @@
+{
+  "id": "060-beale-ciphers-nl",
+  "legend": "The Beale Ciphers (Lynchburg, Virginia, USA, 1820 treasure-code legend)",
+  "lang": "nl",
+  "lines": [
+    "In achttienhonderd twintig nam een vreemdeling, Thomas Beale, zijn intrek in een herberg in Lynchburg, Virginia.",
+    "Hij liet een afgesloten ijzeren kist achter bij de herbergier en reed weg.",
+    "Hij kwam nooit meer terug.",
+    "Jaren later opende de herbergier de kist en vond drie vellen vol vreemde getallen.",
+    "Volgens de legende wijzen ze naar een begraven schat van goud en zilver in Virginia.",
+    "Eén vel werd gekraakt, met de Onafhankelijkheidsverklaring als sleutel.",
+    "Het beschrijft een kluis vol schatten, maar niet waar die ligt.",
+    "De andere twee vellen zijn na tweehonderd jaar nog steeds onopgelost.",
+    "Sommige experts denken dat het allemaal oplichterij is.",
+    "Zou jij de code kunnen kraken?"
+  ],
+  "scenes": [
+    {
+      "name": "inn",
+      "move": [
+        -12,
+        0,
+        1.08,
+        1.22
+      ],
+      "from": 0,
+      "focus": [
+        0.5,
+        0.78
+      ]
+    },
+    {
+      "name": "road",
+      "move": [
+        0,
+        10,
+        1.1,
+        1.26
+      ],
+      "from": 2,
+      "focus": [
+        0.5,
+        0.8
+      ]
+    },
+    {
+      "name": "pages",
+      "move": [
+        8,
+        0,
+        1.1,
+        1.28
+      ],
+      "from": 3,
+      "focus": [
+        0.5,
+        0.62
+      ],
+      "fog": false
+    },
+    {
+      "name": "hill",
+      "move": [
+        -10,
+        0,
+        1.08,
+        1.22
+      ],
+      "from": 4,
+      "focus": [
+        0.5,
+        0.75
+      ]
+    },
+    {
+      "name": "desk",
+      "move": [
+        10,
+        -6,
+        1.1,
+        1.26
+      ],
+      "from": 5,
+      "focus": [
+        0.5,
+        0.7
+      ],
+      "fog": false
+    },
+    {
+      "name": "unsolved",
+      "move": [
+        -8,
+        0,
+        1.08,
+        1.24
+      ],
+      "from": 7,
+      "focus": [
+        0.5,
+        0.72
+      ],
+      "fog": false
+    },
+    {
+      "name": "end",
+      "move": [
+        0,
+        -10,
+        1.1,
+        1.26
+      ],
+      "from": 9,
+      "focus": [
+        0.5,
+        0.72
+      ]
+    }
+  ],
+  "flash_lines": [],
+  "title": "De Beale-codes: het onopgeloste raadsel van het verborgen goud",
+  "description": "In 1820 liet een vreemdeling een kist achter in een herberg in Virginia, met drie vellen vol getallen die naar een schat zouden wijzen. Slechts één is ooit gekraakt.\n\n#engeverhalen #bealecodes #mysterie #virginia #onopgelost #foryou #foryoupage",
+  "tags": [
+    "engeverhalen",
+    "bealecodes",
+    "mysterie",
+    "virginia",
+    "onopgelost",
+    "schat"
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "id": "060-beale-ciphers",
+  "legend": "The Beale Ciphers (Lynchburg, Virginia, USA, 1820 treasure-code legend)",
+  "lines": [
+    "In 1820, a stranger named Thomas Beale checked into an inn in Lynchburg, Virginia.",
+    "He left a locked iron box with the innkeeper, then rode away.",
+    "He never came back.",
+    "Years later, the innkeeper opened it and found three pages of strange numbers.",
+    "Legend says they reveal a buried treasure of gold and silver in Virginia.",
+    "One page was cracked, using the Declaration of Independence as the key.",
+    "It describes a vault full of treasure, but not where it is.",
+    "The other two pages are still unsolved after two hundred years.",
+    "Some experts think the whole thing is a hoax.",
+    "Could you crack the code?"
+  ],
+  "scenes": [
+    {
+      "name": "inn",
+      "move": [
+        -12,
+        0,
+        1.08,
+        1.22
+      ],
+      "from": 0,
+      "focus": [
+        0.5,
+        0.78
+      ]
+    },
+    {
+      "name": "road",
+      "move": [
+        0,
+        10,
+        1.1,
+        1.26
+      ],
+      "from": 2,
+      "focus": [
+        0.5,
+        0.8
+      ]
+    },
+    {
+      "name": "pages",
+      "move": [
+        8,
+        0,
+        1.1,
+        1.28
+      ],
+      "from": 3,
+      "focus": [
+        0.5,
+        0.62
+      ],
+      "fog": false
+    },
+    {
+      "name": "hill",
+      "move": [
+        -10,
+        0,
+        1.08,
+        1.22
+      ],
+      "from": 4,
+      "focus": [
+        0.5,
+        0.75
+      ]
+    },
+    {
+      "name": "desk",
+      "move": [
+        10,
+        -6,
+        1.1,
+        1.26
+      ],
+      "from": 5,
+      "focus": [
+        0.5,
+        0.7
+      ],
+      "fog": false
+    },
+    {
+      "name": "unsolved",
+      "move": [
+        -8,
+        0,
+        1.08,
+        1.24
+      ],
+      "from": 7,
+      "focus": [
+        0.5,
+        0.72
+      ],
+      "fog": false
+    },
+    {
+      "name": "end",
+      "move": [
+        0,
+        -10,
+        1.1,
+        1.26
+      ],
+      "from": 9,
+      "focus": [
+        0.5,
+        0.72
+      ]
+    }
+  ],
+  "flash_lines": [],
+  "title": "The Beale Ciphers: The Unsolved Code Hiding Virginia Gold #shorts",
+  "description": "In 1820 a stranger left a locked box at a Virginia inn. Inside were three pages of numbers that supposedly point to buried treasure. Only one has ever been cracked.\n\n#scarystories #bealeciphers #mystery #virginia #unsolved #shorts",
+  "tags": [
+    "bealeciphers",
+    "mystery",
+    "unsolved",
+    "virginia",
+    "treasure",
+    "legend",
+    "shorts"
+  ]
+}
