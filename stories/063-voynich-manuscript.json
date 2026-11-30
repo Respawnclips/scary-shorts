@@ -1,0 +1,134 @@
+{
+  "id": "063-voynich-manuscript",
+  "legend": "The Voynich Manuscript (undeciphered 15th-century book, found 1912 near Rome, Italy)",
+  "lines": [
+    "Nobody on Earth can read this book.",
+    "It is called the Voynich Manuscript, and it is more than six hundred years old.",
+    "Its pages show strange plants that match nothing in any garden.",
+    "There are star charts, circles, and symbols nobody recognizes.",
+    "The writing looks real, with flowing words in a lost alphabet.",
+    "They say an emperor in Prague once paid a fortune for it.",
+    "In 1912, a dealer named Wilfrid Voynich found it in an Italian villa.",
+    "Codebreakers tried for a century and failed.",
+    "Is it a lost language, or a perfect hoax?",
+    "What do you think it says?"
+  ],
+  "scenes": [
+    {
+      "name": "library",
+      "move": [
+        -10,
+        0,
+        1.1,
+        1.26
+      ],
+      "from": 0,
+      "focus": [
+        0.5,
+        0.72
+      ],
+      "fog": false
+    },
+    {
+      "name": "plants",
+      "move": [
+        10,
+        0,
+        1.08,
+        1.24
+      ],
+      "from": 1,
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "fog": false
+    },
+    {
+      "name": "stars",
+      "move": [
+        -8,
+        0,
+        1.1,
+        1.26
+      ],
+      "from": 3,
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "fog": false
+    },
+    {
+      "name": "prague",
+      "move": [
+        10,
+        0,
+        1.08,
+        1.24
+      ],
+      "from": 5,
+      "focus": [
+        0.5,
+        0.75
+      ]
+    },
+    {
+      "name": "villa",
+      "move": [
+        -10,
+        0,
+        1.1,
+        1.26
+      ],
+      "from": 6,
+      "focus": [
+        0.5,
+        0.75
+      ],
+      "fog": false
+    },
+    {
+      "name": "codebreakers",
+      "move": [
+        0,
+        -8,
+        1.1,
+        1.28
+      ],
+      "from": 7,
+      "focus": [
+        0.5,
+        0.72
+      ],
+      "fog": false
+    },
+    {
+      "name": "end",
+      "move": [
+        0,
+        -10,
+        1.1,
+        1.3
+      ],
+      "from": 8,
+      "focus": [
+        0.5,
+        0.55
+      ],
+      "fog": false
+    }
+  ],
+  "flash_lines": [],
+  "title": "The Book Nobody Can Read: The Voynich Manuscript #shorts",
+  "description": "For over 600 years no one has been able to read the Voynich Manuscript. Strange plants, star charts and a lost alphabet. Lost language or perfect hoax?\n\n#mystery #voynich #unsolved #history #scarystories #shorts",
+  "tags": [
+    "mystery",
+    "voynich",
+    "unsolved",
+    "history",
+    "manuscript",
+    "codebreaking",
+    "shorts"
+  ]
+}

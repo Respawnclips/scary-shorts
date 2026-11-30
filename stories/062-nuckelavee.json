@@ -1,0 +1,132 @@
+{
+  "id": "062-nuckelavee",
+  "legend": "The Nuckelavee (Orkney Islands, Scotland, sea-demon folklore)",
+  "lines": [
+    "On Scotland's Orkney islands, they say a sea monster crawls ashore.",
+    "It is the Nuckelavee, and fishermen feared it most.",
+    "It looks like a huge horse with a rider growing from its back.",
+    "One glowing eye burns above the dark water.",
+    "Legend says its breath withers crops and sickens cattle.",
+    "Villagers locked their doors whenever fog rolled in.",
+    "But it hates fresh water, so a stream could save you.",
+    "Each summer, a gentle sea spirit supposedly held it back.",
+    "Now the autumn gales are returning.",
+    "Would you walk the cliffs tonight?"
+  ],
+  "scenes": [
+    {
+      "name": "shore",
+      "move": [
+        -12,
+        0,
+        1.08,
+        1.2
+      ],
+      "from": 0,
+      "focus": [
+        0.5,
+        0.7
+      ]
+    },
+    {
+      "name": "harbour",
+      "move": [
+        10,
+        0,
+        1.1,
+        1.26
+      ],
+      "from": 1,
+      "focus": [
+        0.5,
+        0.78
+      ]
+    },
+    {
+      "name": "monster",
+      "move": [
+        0,
+        -8,
+        1.1,
+        1.28
+      ],
+      "from": 2,
+      "focus": [
+        0.5,
+        0.62
+      ]
+    },
+    {
+      "name": "fields",
+      "move": [
+        -10,
+        0,
+        1.08,
+        1.24
+      ],
+      "from": 4,
+      "focus": [
+        0.5,
+        0.75
+      ]
+    },
+    {
+      "name": "village",
+      "move": [
+        10,
+        0,
+        1.1,
+        1.26
+      ],
+      "from": 5,
+      "focus": [
+        0.5,
+        0.78
+      ]
+    },
+    {
+      "name": "stream",
+      "move": [
+        -8,
+        0,
+        1.08,
+        1.24
+      ],
+      "from": 6,
+      "focus": [
+        0.5,
+        0.78
+      ]
+    },
+    {
+      "name": "end",
+      "move": [
+        0,
+        -10,
+        1.1,
+        1.3
+      ],
+      "from": 7,
+      "focus": [
+        0.5,
+        0.65
+      ]
+    }
+  ],
+  "flash_lines": [
+    3,
+    8
+  ],
+  "title": "The Nuckelavee: Orkney's Horse Monster From the Sea #shorts",
+  "description": "Fishermen on Scotland's Orkney islands feared the Nuckelavee, a one-eyed sea demon that crawled ashore. A legend for dark autumn nights. Would you walk the cliffs?\n\n#scarystories #nuckelavee #orkney #scotland #folklore #shorts",
+  "tags": [
+    "scarystories",
+    "nuckelavee",
+    "orkney",
+    "scotland",
+    "folklore",
+    "seamonster",
+    "legend",
+    "shorts"
+  ]
+}

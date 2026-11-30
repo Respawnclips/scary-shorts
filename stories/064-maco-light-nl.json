@@ -1,0 +1,116 @@
+{
+  "id": "064-maco-light-nl",
+  "legend": "The Maco Light (Maco Station, North Carolina, USA, 1867 railroad ghost-lantern legend)",
+  "lines": [
+    "Langs een oud spoor in North Carolina zwaait nog steeds een lantaarn in het donker.",
+    "Het zou van Joe Baldwin zijn, een seinwachter van de spoorwegen.",
+    "In achttienhonderdzevenenzestig raakte zijn wagon los en bleef 's nachts stilstaan.",
+    "Een andere trein raasde over de rails op hem af.",
+    "Joe greep zijn lantaarn en zwaaide met al zijn kracht.",
+    "Hij kwam nooit meer thuis, maar volgens de legende bleef het licht.",
+    "Reizigers bij Maco Station zworen dat ze het zagen, gloeiend en zwaaiend.",
+    "Soms was het rood, soms wit, en altijd op zoek.",
+    "Het spoor is nu weg, maar mensen blijven kijken.",
+    "Zou jij daar vanavond durven wachten?"
+  ],
+  "scenes": [
+    {
+      "name": "tracks",
+      "move": [
+        -12,
+        0,
+        1.08,
+        1.2
+      ],
+      "from": 0,
+      "focus": [
+        0.5,
+        0.72
+      ]
+    },
+    {
+      "name": "depot",
+      "move": [
+        10,
+        0,
+        1.1,
+        1.26
+      ],
+      "from": 1,
+      "focus": [
+        0.5,
+        0.78
+      ]
+    },
+    {
+      "name": "train",
+      "move": [
+        0,
+        -8,
+        1.08,
+        1.26
+      ],
+      "from": 3,
+      "focus": [
+        0.5,
+        0.7
+      ]
+    },
+    {
+      "name": "glow",
+      "move": [
+        -10,
+        0,
+        1.1,
+        1.26
+      ],
+      "from": 5,
+      "focus": [
+        0.5,
+        0.75
+      ]
+    },
+    {
+      "name": "travelers",
+      "move": [
+        10,
+        0,
+        1.08,
+        1.24
+      ],
+      "from": 6,
+      "focus": [
+        0.5,
+        0.78
+      ]
+    },
+    {
+      "name": "end",
+      "move": [
+        0,
+        -10,
+        1.1,
+        1.3
+      ],
+      "from": 8,
+      "focus": [
+        0.5,
+        0.65
+      ]
+    }
+  ],
+  "flash_lines": [
+    3
+  ],
+  "title": "Het Maco Light: de spooklantaarn van het spoor",
+  "description": "Bij Maco Station in North Carolina zagen reizigers een spookachtige lantaarn langs het spoor zwaaien. De legende van Joe Baldwin. Durf jij te wachten?\n\n#engeverhalen #macolight #northcarolina #spook #legende #foryou #foryoupage",
+  "tags": [
+    "engeverhalen",
+    "macolight",
+    "northcarolina",
+    "spook",
+    "spoorweg",
+    "legende"
+  ],
+  "lang": "nl"
+}

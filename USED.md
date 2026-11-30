@@ -65,3 +65,6 @@ Each legend gets an English version (YouTube) and a Dutch version (TikTok, id en
 | 059 | 059-wendigo (+ -nl) | The Wendigo (Algonquian winter-spirit folklore, Canada and northern USA) | 2026-11-29 |
 | 060 | 060-beale-ciphers (+ -nl) | The Beale Ciphers (Lynchburg, Virginia, USA, 1820 treasure-code legend) | 2026-11-29 |
 | 061 | 061-drummer-tedworth (+ -nl) | The Drummer of Tedworth (Wiltshire, England, 1662 poltergeist legend) | 2026-11-29 |
+| 062 | 062-nuckelavee (+ -nl) | The Nuckelavee (Orkney Islands, Scotland, sea-demon folklore) | 2026-11-30 |
+| 063 | 063-voynich-manuscript (+ -nl) | The Voynich Manuscript (undeciphered 15th-century book, found 1912 near Rome, Italy) | 2026-11-30 |
+| 064 | 064-maco-light (+ -nl) | The Maco Light (Maco Station, North Carolina, USA, 1867 railroad ghost-lantern legend) | 2026-11-30 |

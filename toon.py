@@ -3006,3 +3006,92 @@ def iron_box(x, y, s=1.0, open_=0.0):
     return (f'<g transform="translate({x},{y}) scale({s})" {OUT}><rect x="-130" y="-110" width="260" height="110" fill="#4a4e5a"/>'
             f'<path d="M-130,-60 H130 M-60,-110 V0 M60,-110 V0" stroke-width="5" fill="none"/>'
             f'<g transform="translate(-130,-110) rotate({lid})"><path d="M0,0 L260,0 L240,-50 L20,-50Z" fill="#5a5e6c"/><rect x="118" y="-8" width="24" height="26" fill="#c9a24a" stroke-width="4"/></g></g>')
+
+
+# ---------------------------------------------------------------- Nuckelavee rig (sea horse with a rider torso growing from its back)
+def nuckelavee(x, y, s=1.0, t=0.0, mode="stand", flip=False, look=(1, 0), coat="#3a2430", mane="#5a1a2a", eyec="#ff5a2a", steam=0.0):
+    """Nuckelavee (Orkney sea demon): dark horse (kelpie body) with a long-armed rider torso on its back, one huge glowing eye. Faces RIGHT, hooves at (x, y).
+    mode: stand | walk | gallop | rear. steam 0-1 draws breath clouds from the nostrils."""
+    sn = _m.sin
+    f = -1 if flip else 1
+    base = kelpie(0, 0, 1.0, t, mode, False, look, coat=coat, mane=mane, eyec=eyec)
+    ph = t * (4.2 if mode == "walk" else 10.5 if mode == "gallop" else 0)
+    bob = sn(t * 1.7) * 3 if mode in ("stand",) else -abs(sn(ph)) * (8 if mode == "walk" else 22) if mode in ("walk", "gallop") else 0
+    rot = 0.0 if mode in ("stand",) else (sn(ph) * (1 if mode == "walk" else 3) if mode in ("walk", "gallop") else 38 + sn(t * 3) * 3)
+    sw = sn(t * 1.3); sw2 = sn(t * 1.9 + 1.2)
+    blink = 0.2 if (t % 4.8) < .14 else 1.0
+    lean = sn(t * .9) * 5 + (8 if mode in ("walk", "gallop") else 0)
+    arm = lambda a, b, ph_: (f'<g transform="rotate({a + sn(t * 1.6 + ph_) * 6:.1f})"><path d="M-14,0 Q-22,90 -12,190 L12,190 Q22,90 14,0Z" fill="{coat}"/>'
+                              f'<g transform="translate(0,186) rotate({b + sn(t * 2 + ph_) * 8:.1f})"><path d="M-12,0 Q-18,100 -8,210 L12,210 Q20,100 12,0Z" fill="{coat}"/>'
+                              f'<path d="M-10,206 l-8,40 M0,208 l0,46 M10,206 l8,40" stroke="#d8c8c0" stroke-width="6" stroke-linecap="round" fill="none"/></g></g>')
+    torso = (f'<g transform="translate(40,-392) rotate({lean:.1f})">'
+             f'<g transform="translate(-40,-90)">{arm(24 + sw * 10, -10, 0)}</g><g transform="translate(40,-90)">{arm(-16 - sw2 * 12, 8, 2)}</g>'
+             f'<path d="M-52,10 Q-64,-80 -40,-150 Q0,-176 44,-150 Q66,-80 52,10Z" fill="{coat}"/>'
+             f'<path d="M-24,-130 q24,30 0,70 M18,-120 q-18,30 6,64" stroke="#7a2a3a" stroke-width="5" fill="none" opacity=".7"/>'
+             f'<g transform="translate({sn(t * 1.1) * 6:.1f},-190) rotate({sn(t * .8) * 8 + look[0] * 5:.1f})"><path d="M-62,-6 Q-70,-80 0,-92 Q70,-80 62,-6 Q40,44 0,48 Q-40,44 -62,-6Z" fill="#cfc4b8"/>'
+             f'<ellipse cx="6" cy="-30" rx="26" ry="{26 * blink:.1f}" fill="#1a0a0c" stroke-width="5"/><circle cx="{6 + look[0] * 4:.1f}" cy="-30" r="{13 * (1 if blink > .5 else .1):.1f}" fill="{eyec}" stroke="none"/>'
+             f'<path d="M-40,18 Q0,40 40,16 L30,30 Q0,50 -30,32Z" fill="#2a0e14" stroke-width="4"/></g></g>')
+    st = ""
+    if steam:
+        for k in range(5):
+            st += f'<circle cx="{300 + k * 36 + sn(t * 2 + k) * 8:.0f}" cy="{-560 - k * 20 + sn(t * 3 + k) * 6:.0f}" r="{14 + k * 8}" fill="#c8d4e0" opacity="{(.5 - k * .08) * steam:.2f}" stroke="none"/>'
+    out = f'<g transform="translate({x},{y}) scale({f * s},{s})" {OUT}>'
+    out += f'<g transform="translate(0,{bob:.1f}) rotate({-rot:.1f} -120 0)">'
+    out += base.replace(f'<g transform="translate(0,0) scale(1.0,1.0)" {OUT}>', '<g>', 1) if False else ''
+    out += '</g></g>'
+    # draw the horse via kelpie at the same spot, then the torso on top (shares the bob)
+    horse = kelpie(x, y, s, t, mode, flip, look, coat=coat, mane=mane, eyec=eyec)
+    tor = f'<g transform="translate({x},{y}) scale({f * s},{s})" {OUT}><g transform="translate(0,{bob:.1f}) rotate({-rot:.1f} -120 0)">{torso}{st}</g></g>'
+    return horse + tor
+
+
+# ---------------------------------------------------------------- Voynich / railway helpers
+def voynich_page(x, y, w=520, h=700, seed=1, glowc=None, rot=0.0):
+    """One page of the mystery manuscript: cream parchment with odd plants, text lines in an unknown script, a star circle."""
+    r = random.Random(seed)
+    g = f'<g transform="translate({x},{y}) rotate({rot})" {OUT}>'
+    if glowc:
+        g += glow(0, 0, h * .75, glowc, .45)
+    g += f'<rect x="{-w / 2}" y="{-h / 2}" width="{w}" height="{h}" rx="10" fill="#d9c79a"/>'
+    for k in range(7):
+        yy = -h / 2 + h * .62 + k * 34
+        g += f'<path d="M{-w / 2 + 40},{yy} q{r.randint(20, 60)},-14 {r.randint(80, 140)},0 t{r.randint(60, 100)},0 t{r.randint(40, 90)},0" fill="none" stroke="#5a3a22" stroke-width="5" stroke-dasharray="{r.randint(6, 12)} {r.randint(5, 9)}" stroke-linecap="round"/>'
+    px = 0
+    g += f'<path d="M0,{h * .22} Q-8,{-h * .05} 4,{-h * .2}" stroke="#2f6a3a" stroke-width="14" fill="none"/>'
+    for k in range(5):
+        a = -50 + k * 25
+        g += (f'<g transform="translate(2,{-h * .12 + k * 20}) rotate({a})"><path d="M0,0 Q40,-30 90,-10 Q60,30 0,0Z" fill="#4a9a58"/></g>'
+              f'<g transform="translate(2,{-h * .12 + k * 20}) rotate({180 - a})"><path d="M0,0 Q40,-30 70,-6 Q50,24 0,0Z" fill="#6ab070"/></g>')
+    g += f'<circle cx="2" cy="{-h * .24}" r="30" fill="#b84a6a"/><circle cx="2" cy="{-h * .24}" r="12" fill="#e8c860"/>'
+    return g + '</g>'
+
+
+def star_wheel(x, y, r=240, t=0.0, col="#2a3a7a"):
+    g = f'<g transform="translate({x},{y}) rotate({t * 6:.1f})" {OUT}><circle r="{r}" fill="#d9c79a"/><circle r="{r * .78}" fill="none" stroke="{col}" stroke-width="8"/><circle r="{r * .45}" fill="{col}" opacity=".5"/>'
+    for k in range(12):
+        a = k * 30
+        g += f'<g transform="rotate({a})"><path d="M0,{-r * .5} L-14,{-r * .78} L14,{-r * .78}Z" fill="#e8c860"/><circle cy="{-r * .92}" r="10" fill="#b84a6a"/></g>'
+    return g + '</g>'
+
+
+def rails(y_far=1500, y_near=2400, cx=675, far=70, near=620, col="#4a4036", tie="#3a2c22"):
+    """Railroad in perspective, vanishing point at (cx, y_far)."""
+    g = f'<g {OUT}>'
+    for k in range(14):
+        f_ = (k / 13) ** 1.9
+        yy = y_far + (y_near - y_far) * f_
+        w = far + (near - far) * f_
+        g += f'<rect x="{cx - w * 1.15}" y="{yy:.0f}" width="{w * 2.3}" height="{8 + 38 * f_:.0f}" fill="{tie}"/>'
+    g += (f'<path d="M{cx - far},{y_far} L{cx - near},{y_near}" stroke="#8a8f9a" stroke-width="14" fill="none"/>'
+          f'<path d="M{cx + far},{y_far} L{cx + near},{y_near}" stroke="#8a8f9a" stroke-width="14" fill="none"/>')
+    return g + '</g>'
+
+
+def engine_front(x, y, s=1.0, t=0.0, lit=1.0):
+    """Old steam locomotive seen head-on (bottom centre at (x, y)), big headlight."""
+    g = (glow(x, y - 330 * s, 900 * s, "#fff2b0", .55 * lit)
+         + f'<g transform="translate({x},{y}) scale({s})" {OUT}><rect x="-230" y="-560" width="460" height="540" rx="40" fill="#2c3040"/>'
+           f'<path d="M-250,-540 H250 L200,-640 H-200Z" fill="#1e2230"/><rect x="-60" y="-780" width="120" height="180" fill="#1e2230"/><path d="M-110,-780 H110 L70,-840 H-70Z" fill="#1e2230"/>'
+           f'<circle cx="0" cy="-360" r="110" fill="#fff6c0"/><circle cx="0" cy="-360" r="70" fill="#ffffff" stroke="none"/>'
+           f'<path d="M-230,-20 L0,-150 L230,-20Z" fill="#555a68"/><rect x="-280" y="-60" width="560" height="50" fill="#3a3f50"/></g>')
+    return g
