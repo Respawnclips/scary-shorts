@@ -1,0 +1,129 @@
+{
+  "id": "067-ankou-nl",
+  "legend": "The Ankou (Brittany, France, death-cart folklore)",
+  "lines": [
+    "In Bretagne, in West-Frankrijk, vreesden dorpelingen ooit een geluid in de nacht.",
+    "Het trage gepiep van een houten kar op de eenzame weg.",
+    "Ze zeggen dat het van de Ankou is, de dienaar van de dood.",
+    "Een lang skelet met een brede hoed en een lange zeis.",
+    "Volgens de legende neemt de laatste die elk jaar sterft zijn plaats in.",
+    "Dus de kar blijft altijd rollen.",
+    "Hij zweeft door de mist en stopt waar een leven zal eindigen.",
+    "Oude mensen zeiden: hoor je het gepiep, kijk dan niet naar buiten.",
+    "Heb jij ooit een wiel horen piepen in het donker?"
+  ],
+  "scenes": [
+    {
+      "name": "lane",
+      "from": 0,
+      "move": [
+        -20,
+        -10,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.65,
+        0.88
+      ]
+    },
+    {
+      "name": "cart",
+      "from": 1,
+      "move": [
+        20,
+        0,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.5,
+        0.88
+      ]
+    },
+    {
+      "name": "skull",
+      "from": 2,
+      "move": [
+        0,
+        0,
+        1.0,
+        1.1
+      ],
+      "fog": false,
+      "focus": [
+        0.5,
+        0.65
+      ]
+    },
+    {
+      "name": "grave",
+      "from": 4,
+      "move": [
+        15,
+        -10,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.5,
+        0.88
+      ]
+    },
+    {
+      "name": "halt",
+      "from": 6,
+      "move": [
+        -20,
+        0,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.4,
+        0.88
+      ]
+    },
+    {
+      "name": "window",
+      "from": 7,
+      "move": [
+        10,
+        -10,
+        1.08,
+        1.2
+      ],
+      "fog": false,
+      "focus": [
+        0.55,
+        0.6
+      ]
+    },
+    {
+      "name": "end",
+      "from": 8,
+      "move": [
+        0,
+        0,
+        1.0,
+        1.1
+      ],
+      "fog": false,
+      "focus": [
+        0.65,
+        0.5
+      ]
+    }
+  ],
+  "flash_lines": [],
+  "title": "De skeletkoetsier waar Bretagne nog steeds over fluistert 💀",
+  "description": "In Bretagne vertelt de folklore over de Ankou, de dienaar van de dood, en zijn piepende kar in de nacht. Hoor je het wiel, kijk dan niet naar buiten.\n\n#engeverhalen #ankou #bretagne #folklore #legende #foryou #foryoupage",
+  "tags": [
+    "engeverhalen",
+    "ankou",
+    "bretagne",
+    "folklore",
+    "legende"
+  ],
+  "lang": "nl"
+}

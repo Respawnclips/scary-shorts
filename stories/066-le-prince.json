@@ -1,0 +1,117 @@
+{
+  "id": "066-le-prince",
+  "legend": "Louis Le Prince (Dijon, France, 16 September 1890, vanished from a train)",
+  "lines": [
+    "In 1890, a man boarded a train in France and was never seen again.",
+    "Louis Le Prince had just invented something incredible.",
+    "In Leeds, he had filmed the world's first moving pictures.",
+    "He was about to show his camera in America.",
+    "On September sixteenth, he boarded a train at Dijon.",
+    "A friend waved goodbye on the platform.",
+    "But in Paris, his seat was empty.",
+    "His luggage was gone too, and no trace was ever found.",
+    "Some say a rival silenced him. Others say he chose to vanish.",
+    "Where did the man with the first movie camera go?"
+  ],
+  "scenes": [
+    {
+      "name": "station",
+      "from": 0,
+      "move": [
+        20,
+        -10,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.35,
+        0.88
+      ]
+    },
+    {
+      "name": "workshop",
+      "from": 1,
+      "move": [
+        -15,
+        0,
+        1.08,
+        1.22
+      ],
+      "fog": false,
+      "focus": [
+        0.5,
+        0.82
+      ]
+    },
+    {
+      "name": "platform",
+      "from": 4,
+      "move": [
+        15,
+        0,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.5,
+        0.88
+      ]
+    },
+    {
+      "name": "seat",
+      "from": 6,
+      "move": [
+        0,
+        -10,
+        1.08,
+        1.2
+      ],
+      "fog": false,
+      "focus": [
+        0.3,
+        0.85
+      ]
+    },
+    {
+      "name": "street",
+      "from": 8,
+      "move": [
+        -20,
+        0,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.55,
+        0.88
+      ]
+    },
+    {
+      "name": "screen",
+      "from": 9,
+      "move": [
+        0,
+        0,
+        1.0,
+        1.1
+      ],
+      "fog": false,
+      "focus": [
+        0.5,
+        0.5
+      ]
+    }
+  ],
+  "flash_lines": [],
+  "title": "The Man Who Filmed the First Movie... Then Vanished From a Train 🚂 #shorts",
+  "description": "In 1890, inventor Louis Le Prince boarded a train at Dijon, France. He never arrived in Paris. No trace was ever found. One of history's strangest vanishings.\n\n#scarystories #mystery #history #unsolved #legend #shorts",
+  "tags": [
+    "scarystories",
+    "louisleprince",
+    "mystery",
+    "unsolved",
+    "history",
+    "vanished",
+    "shorts"
+  ]
+}

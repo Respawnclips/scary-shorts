@@ -1,0 +1,116 @@
+{
+  "id": "066-le-prince-nl",
+  "legend": "Louis Le Prince (Dijon, France, 16 September 1890, vanished from a train)",
+  "lines": [
+    "In achttienhonderdnegentig stapte een man in Frankrijk op een trein en werd nooit meer gezien.",
+    "Louis Le Prince had net iets ongelooflijks uitgevonden.",
+    "In Leeds had hij de eerste bewegende beelden ter wereld gefilmd.",
+    "Hij stond op het punt zijn camera in Amerika te laten zien.",
+    "Op zestien september stapte hij in Dijon op de trein.",
+    "Een vriend zwaaide hem uit op het perron.",
+    "Maar in Parijs was zijn stoel leeg.",
+    "Zijn bagage was ook weg, en er werd nooit een spoor gevonden.",
+    "Sommigen zeggen dat een rivaal hem het zwijgen oplegde. Anderen zeggen dat hij koos om te verdwijnen.",
+    "Waar ging de man met de eerste filmcamera heen?"
+  ],
+  "scenes": [
+    {
+      "name": "station",
+      "from": 0,
+      "move": [
+        20,
+        -10,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.35,
+        0.88
+      ]
+    },
+    {
+      "name": "workshop",
+      "from": 1,
+      "move": [
+        -15,
+        0,
+        1.08,
+        1.22
+      ],
+      "fog": false,
+      "focus": [
+        0.5,
+        0.82
+      ]
+    },
+    {
+      "name": "platform",
+      "from": 4,
+      "move": [
+        15,
+        0,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.5,
+        0.88
+      ]
+    },
+    {
+      "name": "seat",
+      "from": 6,
+      "move": [
+        0,
+        -10,
+        1.08,
+        1.2
+      ],
+      "fog": false,
+      "focus": [
+        0.3,
+        0.85
+      ]
+    },
+    {
+      "name": "street",
+      "from": 8,
+      "move": [
+        -20,
+        0,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.55,
+        0.88
+      ]
+    },
+    {
+      "name": "screen",
+      "from": 9,
+      "move": [
+        0,
+        0,
+        1.0,
+        1.1
+      ],
+      "fog": false,
+      "focus": [
+        0.5,
+        0.5
+      ]
+    }
+  ],
+  "flash_lines": [],
+  "title": "De man die de eerste film maakte... en spoorloos verdween uit een trein 🚂",
+  "description": "In 1890 stapte uitvinder Louis Le Prince in Dijon op de trein naar Parijs. Hij kwam nooit aan. Er werd nooit een spoor gevonden. Een van de vreemdste verdwijningen ooit.\n\n#engeverhalen #mysterie #geschiedenis #onopgelost #legende #foryou #foryoupage",
+  "tags": [
+    "engeverhalen",
+    "louisleprince",
+    "mysterie",
+    "onopgelost",
+    "geschiedenis"
+  ],
+  "lang": "nl"
+}

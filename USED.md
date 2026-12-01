@@ -68,3 +68,6 @@ Each legend gets an English version (YouTube) and a Dutch version (TikTok, id en
 | 062 | 062-nuckelavee (+ -nl) | The Nuckelavee (Orkney Islands, Scotland, sea-demon folklore) | 2026-11-30 |
 | 063 | 063-voynich-manuscript (+ -nl) | The Voynich Manuscript (undeciphered 15th-century book, found 1912 near Rome, Italy) | 2026-11-30 |
 | 064 | 064-maco-light (+ -nl) | The Maco Light (Maco Station, North Carolina, USA, 1867 railroad ghost-lantern legend) | 2026-11-30 |
+| 065 | 065-chupacabra (+ -nl) | The Chupacabra (Puerto Rico, 1995 goat-sucker legend) | 2026-12-01 |
+| 066 | 066-le-prince (+ -nl) | Louis Le Prince (Dijon, France, 16 September 1890, vanished from a train) | 2026-12-01 |
+| 067 | 067-ankou (+ -nl) | The Ankou (Brittany, France, death-cart folklore) | 2026-12-01 |

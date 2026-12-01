@@ -1,0 +1,130 @@
+{
+  "id": "065-chupacabra-nl",
+  "legend": "The Chupacabra (Puerto Rico, 1995 goat-sucker legend)",
+  "lines": [
+    "Puerto Rico, negentienhonderdvijfennegentig. Boeren vinden hun geiten dood in de wei.",
+    "Kleine, ronde wondjes, en bijna geen bloed.",
+    "Een luisteraar van de radio gaf de dader een naam: de Chupacabra, de geitenzuiger.",
+    "Toen kwamen de meldingen: een wezen zo groot als een hond, met stekels langs zijn rug.",
+    "Ze zeggen dat het rechtop loopt, zich dan laat zakken en wegrent.",
+    "Getuigen beschreven gloeiende rode ogen.",
+    "Al snel verspreidden de meldingen zich door Mexico en Texas.",
+    "Wetenschappers zeggen dat het coyotes waren met schurft.",
+    "Maar de boeren weten wat ze in het maanlicht zagen.",
+    "Zou jij vanavond in de schuur durven kijken?"
+  ],
+  "scenes": [
+    {
+      "name": "farm",
+      "from": 0,
+      "move": [
+        20,
+        -10,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.35,
+        0.88
+      ]
+    },
+    {
+      "name": "radio",
+      "from": 2,
+      "move": [
+        -20,
+        0,
+        1.08,
+        1.2
+      ],
+      "fog": false,
+      "focus": [
+        0.5,
+        0.55
+      ]
+    },
+    {
+      "name": "creature",
+      "from": 3,
+      "move": [
+        25,
+        -10,
+        1.08,
+        1.22
+      ],
+      "focus": [
+        0.5,
+        0.88
+      ]
+    },
+    {
+      "name": "eyes",
+      "from": 5,
+      "move": [
+        0,
+        10,
+        1.1,
+        1.28
+      ],
+      "fog": false,
+      "focus": [
+        0.5,
+        0.52
+      ]
+    },
+    {
+      "name": "desert",
+      "from": 6,
+      "move": [
+        -25,
+        0,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.4,
+        0.82
+      ]
+    },
+    {
+      "name": "lab",
+      "from": 7,
+      "move": [
+        10,
+        0,
+        1.08,
+        1.2
+      ],
+      "fog": false,
+      "focus": [
+        0.65,
+        0.85
+      ]
+    },
+    {
+      "name": "barn",
+      "from": 8,
+      "move": [
+        0,
+        -15,
+        1.08,
+        1.26
+      ],
+      "focus": [
+        0.5,
+        0.7
+      ]
+    }
+  ],
+  "flash_lines": [],
+  "title": "De Chupacabra: het wezen dat de boerderijen van Puerto Rico terroriseerde 👀",
+  "description": "In 1995 vonden boeren in Puerto Rico hun dieren dood met vreemde wondjes. Een radioluisteraar noemde de dader de Chupacabra. Legende of zieke coyotes?\n\n#engeverhalen #chupacabra #puertorico #legende #cryptid #foryou #foryoupage",
+  "tags": [
+    "engeverhalen",
+    "chupacabra",
+    "puertorico",
+    "cryptid",
+    "legende"
+  ],
+  "lang": "nl"
+}

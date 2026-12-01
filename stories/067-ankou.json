@@ -1,0 +1,130 @@
+{
+  "id": "067-ankou",
+  "legend": "The Ankou (Brittany, France, death-cart folklore)",
+  "lines": [
+    "In Brittany, in western France, villagers once feared a sound at night.",
+    "The slow creak of a wooden cart on the lonely road.",
+    "They say it belongs to the Ankou, the servant of death.",
+    "A tall skeleton in a wide hat, carrying a long scythe.",
+    "Legend says the last person to die each year takes his place.",
+    "So the cart never stops rolling.",
+    "He drifts through the fog and halts where a life will end.",
+    "Old folk said if you hear the creaking, do not look outside.",
+    "Have you ever heard a wheel creak in the dark?"
+  ],
+  "scenes": [
+    {
+      "name": "lane",
+      "from": 0,
+      "move": [
+        -20,
+        -10,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.65,
+        0.88
+      ]
+    },
+    {
+      "name": "cart",
+      "from": 1,
+      "move": [
+        20,
+        0,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.5,
+        0.88
+      ]
+    },
+    {
+      "name": "skull",
+      "from": 2,
+      "move": [
+        0,
+        0,
+        1.0,
+        1.1
+      ],
+      "fog": false,
+      "focus": [
+        0.5,
+        0.65
+      ]
+    },
+    {
+      "name": "grave",
+      "from": 4,
+      "move": [
+        15,
+        -10,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.5,
+        0.88
+      ]
+    },
+    {
+      "name": "halt",
+      "from": 6,
+      "move": [
+        -20,
+        0,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.4,
+        0.88
+      ]
+    },
+    {
+      "name": "window",
+      "from": 7,
+      "move": [
+        10,
+        -10,
+        1.08,
+        1.2
+      ],
+      "fog": false,
+      "focus": [
+        0.55,
+        0.6
+      ]
+    },
+    {
+      "name": "end",
+      "from": 8,
+      "move": [
+        0,
+        0,
+        1.0,
+        1.1
+      ],
+      "fog": false,
+      "focus": [
+        0.65,
+        0.5
+      ]
+    }
+  ],
+  "flash_lines": [],
+  "title": "The Skeleton Cart Driver Brittany Still Whispers About 💀 #shorts",
+  "description": "In Brittany, France, folklore speaks of the Ankou, the servant of death, and his creaking cart in the night. If you hear the wheel, do not look outside.\n\n#scarystories #ankou #brittany #folklore #legend #shorts",
+  "tags": [
+    "scarystories",
+    "ankou",
+    "brittany",
+    "france",
+    "folklore",
+    "legend",
+    "shorts"
+  ]
+}

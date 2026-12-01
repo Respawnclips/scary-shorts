@@ -327,7 +327,7 @@ def human(x, y, s=1.0, t=0.0, mode="stand", coat="#7c2f2b", pants="#22252d", ski
           hat=False, flip=False, expr="calm", look=(0.0, 0.0), back=False, hold=None, num=None, socks=None, longhair=False, horns=False):
     """Rigged, animated person (feet at (x, y), ~430 units tall), drawn for time t. Use inside an "actor" scene
     (SCENES[name]["actor"] = dict(box=(x0, y0, x1, y1), fn=lambda ts, t: human(...))) so the main character really moves.
-    mode: stand (breathing, looking around) | walk | dance (wild jerky dancing) | run | cheer (jumping, arms up) | wash (scrubbing at a sink) | scared (trembling, hands up) | reach (arm out) | point | back (stand, seen from behind).
+    mode: stand (breathing, looking around) | walk | wave (one arm waving) | dance (wild jerky dancing) | run | cheer (jumping, arms up) | wash (scrubbing at a sink) | scared (trembling, hands up) | reach (arm out) | point | back (stand, seen from behind).
     expr: calm | scared | shocked | grin.   hold: None | lantern (hand holds a lantern that swings).   back=True hides the face."""
     sn = _m.sin
     ph = t * (5.0 if mode == "walk" else 9.0 if mode == "run" else 0)
@@ -363,6 +363,8 @@ def human(x, y, s=1.0, t=0.0, mode="stand", coat="#7c2f2b", pants="#22252d", ski
         ar, er = -92 + sn(t * 3) * 3, -6; bob = sn(t * 1.6) * 2
     elif mode == "point":
         ar, er = -88, 0; lean = 2; bob = sn(t * 1.6) * 2
+    elif mode == "wave":
+        ar, er = -150 + sn(t * 4) * 8, -25 + sn(t * 9) * 22; bob = sn(t * 1.6) * 2
     else:
         bob = sn(t * 1.8) * 3
     if hold == "lantern" and mode in ("stand", "walk", "back"):
@@ -3095,3 +3097,153 @@ def engine_front(x, y, s=1.0, t=0.0, lit=1.0):
            f'<circle cx="0" cy="-360" r="110" fill="#fff6c0"/><circle cx="0" cy="-360" r="70" fill="#ffffff" stroke="none"/>'
            f'<path d="M-230,-20 L0,-150 L230,-20Z" fill="#555a68"/><rect x="-280" y="-60" width="560" height="50" fill="#3a3f50"/></g>')
     return g
+
+
+# ---------------------------------------------------------------- 2026-12-01 rigs: Chupacabra, Ankou + cart, carriage
+def _chupa_side(t, look, mouth, blink, col, col2, eyec, rot=0.0):
+    """Side view head facing right, origin at the neck joint. mouth 0..1."""
+    jaw = mouth * 26
+    return (f'<g transform="rotate({rot:.1f})"><path d="M-14,-50 L-46,-124 L24,-66Z M22,-58 L6,-132 L56,-70Z" fill="{col2}"/>'
+            f'<g transform="translate(24,26) rotate({jaw:.1f})"><path d="M-30,-4 Q50,6 116,-8 L122,2 Q60,40 -30,26Z" fill="{col2}"/>'
+            f'<path d="M70,-8 l6,18 l8,-17 M100,-9 l5,16 l7,-15" fill="#f4f4ea" stroke-width="3"/></g>'
+            f'<path d="M-34,-44 Q20,-82 80,-46 Q130,-30 150,4 Q146,26 70,22 Q20,34 -22,28 Q-52,-6 -34,-44Z" fill="{col}"/>'
+            f'<path d="M96,-8 l30,-4" stroke="#0d0f15" stroke-width="4" fill="none"/><circle cx="130" cy="-8" r="5" fill="#0d0f15" stroke="none"/>'
+            f'<path d="M26,-20 Q50,-40 78,-20 Q52,0 26,-20Z" fill="{eyec}" stroke-width="4"/>'
+            f'<rect x="{50 + look[0] * 6 - 2:.1f}" y="{-34 + 9 * (1 - blink) + look[1] * 3:.1f}" width="5" height="{22 * blink:.1f}" rx="2" fill="#0d0f15" stroke="none"/></g>')
+
+
+def _chupa_front(t, look, mouth, blink, col, col2, eyec, rot=0.0):
+    """Front view head centred at (0,0), ~150 wide."""
+    ex = "".join(
+        f'<path d="M{sx * 14},-10 Q{sx * 44},{-44 * blink - 2:.1f} {sx * 74},-18 Q{sx * 44},{14 * blink:.1f} {sx * 14},-10Z" fill="{eyec}" stroke-width="4"/>'
+        f'<rect x="{sx * 44 + look[0] * 7 - 3:.1f}" y="{-30 * blink - 4 + look[1] * 3:.1f}" width="6" height="{26 * blink + 4:.1f}" rx="3" fill="#0d0f15" stroke="none"/>' for sx in (-1, 1))
+    m = 10 + mouth * 46
+    return (f'<g transform="rotate({rot:.1f})"><path d="M-60,-60 L-98,-150 L-20,-86Z M60,-60 L98,-150 L20,-86Z M0,-92 L-18,-170 L18,-170Z" fill="{col2}"/>'
+            f'<path d="M-78,-50 Q0,-120 78,-50 Q92,20 50,80 Q0,110 -50,80 Q-92,20 -78,-50Z" fill="{col}"/>'
+            f'<path d="M-4,-80 v38 M-30,-84 l8,28 M30,-84 l-8,28" stroke="{col2}" stroke-width="7" fill="none"/>'
+            + ex + '<path d="M-12,22 l-4,10 M12,22 l4,10" stroke="#0d0f15" stroke-width="5"/>'
+            f'<path d="M-44,50 Q0,{50 + m * .6:.0f} 44,50 Q0,{54 + m:.0f} -44,50Z" fill="#2a0a10" stroke-width="4"/>'
+            + (f'<path d="M-34,52 l6,{14 + mouth * 12:.0f} l6,-12 M34,52 l-6,{14 + mouth * 12:.0f} l-6,-12" fill="#f4f4ea" stroke-width="3"/>' if mouth > .1 else '') + '</g>')
+
+
+def chupa(x, y, s=1.0, t=0.0, mode="prowl", flip=False, look=(1, 0), col="#7a8a62", col2="#4a5a3e", eyec="#ff2a2a", mouth=0.0):
+    """Chupacabra: dog-sized spiky reptile-dog with glowing red eyes, ~340 tall upright. Feet at (x, y).
+    mode: prowl (four-legged walk, faces RIGHT) | stalk (low creep) | run | upright (hind legs, arms hanging, sways) | hiss (upright, arms out, mouth open) | face (front head only, centred at (x, y), s ~ 3-6).
+    mouth 0..1 opens the jaw."""
+    sn = _m.sin
+    f = -1 if flip else 1
+    blink = 0.15 if (t % 4.1) < .12 else 1.0
+    if mode == "face":
+        return f'<g transform="translate({x},{y}) scale({f * s},{s})">{glow(0, 0, 150, eyec, .25)}<g {OUT}>{_chupa_front(t, look, mouth, blink, col, col2, eyec, sn(t * 1.3) * 4)}</g></g>'
+    if mode in ("upright", "hiss"):
+        hs = mode == "hiss"
+        mo = max(mouth, .8 + sn(t * 9) * .2) if hs else mouth
+        bob = sn(t * 1.9) * 4; sw = sn(t * 2.2)
+        aa = (-70 + sn(t * 3) * 6) if hs else (12 + sw * 6)
+        spikes = "".join(f'<path d="M{-6 - k * 10},{-340 + k * 38} l-34,{-14 - k} l8,34Z" fill="{col2}" stroke-width="4"/>' for k in range(7))
+        def leg(a, k):
+            return (f'<g transform="rotate({a:.1f})"><path d="M-30,-6 L30,-6 L20,96 L-22,96Z" fill="{col}"/>'
+                    f'<g transform="translate(0,92) rotate({k:.1f})"><path d="M-18,0 L22,0 L14,90 L-14,90Z" fill="{col}"/><path d="M-14,86 Q-18,104 6,104 Q40,104 44,96 Q40,86 14,86Z" fill="{col2}"/></g></g>')
+        def arm(a, e):
+            return (f'<g transform="rotate({a:.1f})"><path d="M-14,0 L14,0 L10,86 L-10,86Z" fill="{col}"/><g transform="translate(0,84) rotate({e:.1f})">'
+                    f'<path d="M-10,0 L10,0 L7,80 L-7,80Z" fill="{col}"/><path d="M-9,78 l-6,26 M0,80 l0,30 M9,78 l6,26" stroke="#f4f4ea" stroke-width="5" stroke-linecap="round" fill="none"/></g></g>')
+        tail = f'<path d="M-30,-190 Q-170,-170 {-190 + sw * 16:.0f},-70 Q-150,-110 -20,-140Z" fill="{col}"/>'
+        return (f'<g transform="translate({x},{y}) scale({f * s},{s})" {OUT}><g transform="translate(0,{bob:.1f})">{tail}'
+                f'<g transform="translate(-26,-190)">{leg(sn(t * 1.5) * 4, 14)}</g><g transform="translate(34,-190)">{leg(-sn(t * 1.5) * 4 + 6, 20)}</g>'
+                f'<path d="M-52,-170 Q-64,-300 -20,-350 Q40,-370 76,-330 Q80,-240 62,-170Z" fill="{col}"/>{spikes}'
+                f'<path d="M-20,-190 Q10,-120 50,-180Z" fill="#a8b88a" stroke="none" opacity=".5"/>'
+                f'<g transform="translate(40,-318)">{arm(aa + 8, -14)}</g>'
+                f'<g transform="translate(62,-382) scale(.86) rotate({-8 + sn(t * 1.2) * 4:.1f})">{_chupa_side(t, look, mo, blink, col, col2, eyec)}</g>'
+                f'<g transform="translate(22,-318)">{arm(aa - 6, -10)}</g></g></g>')
+    ph = t * (5.5 if mode == "prowl" else 12.0 if mode == "run" else 3.0 if mode == "stalk" else 0)
+    low = 60 if mode == "stalk" else 0
+    amp = 26 if mode == "prowl" else 54 if mode == "run" else 14 if mode == "stalk" else 0
+    kn = 30 if mode == "prowl" else 62 if mode == "run" else 18
+    bob = (-abs(sn(ph)) * (6 if mode == "prowl" else 24)) if amp else sn(t * 1.6) * 3
+    hy = -190 + low
+    def leg(hx, a, k, near):
+        c = col if near else col2
+        return (f'<g transform="translate({hx},{hy}) rotate({a:.1f})"><path d="M-22,-6 L22,-6 L14,86 L-12,86Z" fill="{c}"/>'
+                f'<g transform="translate(0,82) rotate({-k:.1f})"><path d="M-12,0 L14,0 L9,{80 - low * .5:.0f} L-9,{80 - low * .5:.0f}Z" fill="{c}"/>'
+                f'<path d="M-6,{78 - low * .5:.0f} Q-6,{96 - low * .5:.0f} 18,{96 - low * .5:.0f} Q40,{94 - low * .5:.0f} 38,{86 - low * .5:.0f}Z" fill="{c}"/></g></g>')
+    far = leg(-110, sn(ph + .6) * amp, max(0, sn(ph + 2)) * kn, False) + leg(110, -sn(ph + .6) * amp, max(0, sn(ph + 3.4)) * kn, False)
+    near = leg(-86, -sn(ph) * amp, max(0, sn(ph + 1.4)) * kn, True) + leg(130, sn(ph) * amp, max(0, sn(ph + 2.8)) * kn, True)
+    wig = sn(t * 2.6) * 16
+    tail = f'<path d="M-170,{hy - 20} Q{-260 + wig:.0f},{hy - 10} {-300 + wig:.0f},{hy - 90} Q{-250 + wig:.0f},{hy - 60} -150,{hy + 20}Z" fill="{col}"/>'
+    spikes = "".join(f'<path d="M{-150 + k * 52},{hy - 100 + abs(k - 3) * 4} l-14,-44 l34,38Z" fill="{col2}" stroke-width="4"/>' for k in range(7))
+    body = (f'<path d="M-190,{hy - 6} Q-196,{hy - 96} -70,{hy - 104} Q50,{hy - 112} 140,{hy - 96} Q200,{hy - 76} 194,{hy - 6} Q170,{hy + 44} 50,{hy + 40} Q-100,{hy + 48} -190,{hy - 6}Z" fill="{col}"/>')
+    neck = f'<path d="M110,{hy - 90} Q180,{hy - 120} 214,{hy - 100} L220,{hy - 10} Q170,{hy + 10} 130,{hy + 30}Z" fill="{col}"/>'
+    head = f'<g transform="translate(206,{hy - 70 + sn(t * 1.3) * 3:.1f}) scale(.8)">{_chupa_side(t, look, mouth, blink, col, col2, eyec, 6 + sn(t * 1.2) * 3 + (14 if mode == "stalk" else 0))}</g>'
+    return f'<g transform="translate({x},{y}) scale({f * s},{s})" {OUT}><g transform="translate(0,{bob:.1f})">{tail}{far}{body}{spikes}{neck}{near}{head}</g></g>'
+
+
+def ankou(x, y, s=1.0, t=0.0, mode="stand", flip=False, look=(1, 0), alpha=1.0, cloak="#15171f", edge="#3a4262", bone="#d9d5c4", eyec="#9fe8c8", scythe=True, face_only=False, turn=0.0):
+    """The Ankou: tall skeleton in a long dark cloak and wide-brimmed hat, carrying a scythe. Feet at (x, y), ~600 tall. Faces RIGHT.
+    mode: stand (sways, head turns slowly) | walk (glides forward) | point (free arm out) | raise (scythe lifted) | turn (head swings to face you, eyes flare).
+    face_only=True: only the head+hat, centred at (x, y) (use s ~ 3-5 for close-ups). turn 0..1 pushes the head to face the viewer."""
+    sn = _m.sin
+    f = -1 if flip else 1
+    blink = 0.2 if (t % 5.0) < .1 else 1.0
+    hr = sn(t * .6) * 6 + look[0] * 5
+    fr = turn if mode != "turn" else .5 + .5 * sn(t * .9)
+    def head():
+        gl = 1.0 if mode == "turn" else .75
+        eyes = "".join(f'<ellipse cx="{ex + look[0] * 3 * (1 - fr):.1f}" cy="-6" rx="10" ry="{12 * blink:.1f}" fill="#0b0d12" stroke-width="3"/>'
+                       f'<circle cx="{ex + look[0] * 4:.1f}" cy="-6" r="{4.5 * blink:.1f}" fill="{eyec}" stroke="none"/>' for ex in (-17, 17))
+        return (f'<g transform="rotate({hr:.1f})"><g stroke="none">{glow(0, -6, 80, eyec, .22 * gl)}</g><path d="M-34,-12 Q-38,-62 0,-66 Q38,-62 34,-12 Q34,14 22,30 L-22,30 Q-34,14 -34,-12Z" fill="{bone}"/>'
+                + eyes + '<path d="M0,6 l-6,14 h12Z" fill="#0b0d12" stroke-width="3"/><path d="M-20,28 v16 h40 v-16" fill="#c9c4b0"/><path d="M-12,30 v14 M0,30 v14 M12,30 v14" stroke-width="3" fill="none"/>'
+                '<ellipse cx="0" cy="-56" rx="96" ry="18" fill="#12141b"/><path d="M-46,-56 Q-44,-132 0,-136 Q44,-132 46,-56Z" fill="#12141b"/><path d="M-46,-72 H46" stroke="#4a3a2a" stroke-width="8" fill="none"/></g>')
+    if face_only:
+        return f'<g opacity="{alpha:.2f}" transform="translate({x},{y}) scale({f * s},{s})" stroke="{edge}" stroke-width="4">{head()}</g>'
+    sw = sn(t * 1.1) * 5
+    bob = 0.0; la = ra = 0.0
+    al, ar = 6 + sn(t * 1.3) * 3, -6 - sn(t * 1.3) * 3
+    sa = -8 + sn(t * 1.0) * 3          # scythe-arm angle
+    if mode == "walk":
+        ph = t * 3.0; la, ra = sn(ph) * 22, -sn(ph) * 22; bob = -abs(sn(ph)) * 6; al = -sn(ph) * 12; sa = -8 + sn(ph) * 8; sw = sn(ph) * 8
+    elif mode == "point":
+        sa = -28 + sn(t * 1.5) * 4
+    elif mode == "raise":
+        sa = -40 + sn(t * 1.5) * 4
+    leg = lambda a: f'<g transform="translate(0,-170) rotate({a:.1f})"><path d="M-10,0 L-8,160 L10,160 L12,0Z" fill="{bone}"/><path d="M-12,156 Q-14,170 10,170 Q30,170 32,162 Q20,152 12,156Z" fill="{bone}"/></g>'
+    arm = lambda a: (f'<g transform="rotate({a:.1f})"><path d="M-12,0 Q-22,70 -12,128 L12,128 Q22,70 12,0Z" fill="{cloak}"/>'
+                     f'<circle cx="0" cy="136" r="12" fill="{bone}"/><path d="M-8,142 l-4,22 M0,144 v24 M8,142 l4,22" stroke="{bone}" stroke-width="6" stroke-linecap="round" fill="none"/></g>')
+    blade = ('<g><rect x="-6" y="-520" width="12" height="720" fill="#4a3a2a"/><path d="M0,-520 Q-130,-560 -200,-470 Q-110,-500 0,-480Z" fill="#aab4c0"/></g>')
+    scy = f'<g transform="translate(0,136)">{blade}</g>' if scythe else ''
+    return (f'<g opacity="{alpha:.2f}" transform="translate({x},{y + bob:.1f}) scale({f * s},{s})" stroke="{edge}" stroke-width="5">'
+            f'{leg(la)}{leg(ra)}'
+            f'<path d="M-60,-440 Q-96,-220 {-116 + sw:.0f},-24 L{-70 + sw:.0f},-8 L{-40 + sw:.0f},-30 L{0 + sw:.0f},-6 L{40 + sw:.0f},-30 L{70 + sw:.0f},-8 L{116 + sw:.0f},-24 Q96,-220 60,-440Z" fill="{cloak}"/>'
+            f'<g transform="translate(-48,-420)">{arm(al)}</g>'
+            f'<g transform="translate(0,-492)">{head()}</g>'
+            f'<g transform="translate(48,-420)"><g transform="rotate({sa:.1f})">{scy}{arm(0)}</g></g>'
+            + (f'<g transform="translate(-48,-420)"></g>' if False else '') + '</g>')
+
+
+def wcart(x, y, s=1.0, t=0.0, speed=1.0, flip=False, lantern=True):
+    """Old wooden hand cart (the Ankou's cart), side view facing right, ~560 wide, ~420 tall, wheel bottom at (x, y). Wheel turns and creaks (wobble)."""
+    sn = _m.sin
+    f = -1 if flip else 1
+    ang = t * 60 * speed
+    wob = sn(t * 9 * speed) * 1.6
+    spokes = "".join(f'<path d="M0,0 L{110 * _m.cos(_m.radians(ang + k * 45)):.1f},{110 * _m.sin(_m.radians(ang + k * 45)):.1f}" stroke="#5a4028" stroke-width="10"/>' for k in range(8))
+    sw = sn(t * 2.2) * 10
+    lan = (f'<g transform="translate(300,-300) rotate({sw:.1f})"><path d="M0,0 V40" stroke-width="5"/><rect x="-18" y="40" width="36" height="52" rx="6" fill="#9fe8c8" stroke-width="5"/>'
+           f'{glow(0, 66, 90, "#9fe8c8", .5)}</g>') if lantern else ''
+    return (f'<g transform="translate({x},{y}) scale({f * s},{s})" {OUT}><g transform="translate(0,{wob:.1f})">'
+            f'<path d="M-240,-250 H260 L300,-300 H400" fill="none" stroke-width="12" stroke="#3a2a1c"/>'
+            f'<path d="M-250,-260 L-210,-170 H220 L260,-260Z" fill="#6a4a30"/><path d="M-250,-260 H260" stroke-width="10"/>'
+            f'<path d="M-200,-260 v90 M-100,-260 v90 M0,-260 v90 M100,-260 v90 M200,-260 v90" stroke-width="4" opacity=".6"/>'
+            f'<g transform="translate(0,-120) rotate({wob:.1f})"><circle r="124" fill="#3a2a1c"/><circle r="104" fill="#6a4a30"/>{spokes}<circle r="22" fill="#2a1c12"/></g>'
+            f'{lan}</g></g>')
+
+
+def carriage(x, y, s=1.0, lit="#f3c555", wall="#6a2e2e", roof="#2a2224"):
+    """Old railway carriage, side view, ~900 wide, ~400 tall, wheel bottoms at (x, y)."""
+    g = f'<g transform="translate({x},{y}) scale({s})" {OUT}><rect x="-450" y="-370" width="900" height="300" rx="14" fill="{wall}"/><rect x="-460" y="-390" width="920" height="34" rx="10" fill="{roof}"/>'
+    g += '<rect x="-440" y="-80" width="880" height="30" fill="#1c1a1e"/>'
+    for k in range(5):
+        wx = -400 + k * 170
+        g += f'<rect x="{wx}" y="-310" width="110" height="130" rx="8" fill="{lit}"/><path d="M{wx + 55},-310 v130" stroke-width="4"/>'
+    for wx in (-300, -180, 180, 300):
+        g += f'<circle cx="{wx}" cy="-40" r="40" fill="#2a2a34"/><circle cx="{wx}" cy="-40" r="12" fill="#8a8f9a" stroke-width="3"/>'
+    return g + '</g>'
