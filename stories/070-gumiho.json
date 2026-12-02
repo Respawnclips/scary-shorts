@@ -1,0 +1,129 @@
+{
+  "id": "070-gumiho",
+  "legend": "The Gumiho (Korean nine-tailed fox folklore)",
+  "lines": [
+    "In the mountains of Korea, travelers feared a lone lantern on the road at night.",
+    "A beautiful woman would step from the mist and ask them to walk with her.",
+    "Old stories say she was a gumiho, a fox that had lived a thousand years.",
+    "Nine tails swayed behind her, hidden under a long silk dress.",
+    "She smiled, she listened, and she never left a footprint.",
+    "Legend says a glowing bead held all her magic.",
+    "Wise villagers watched her shadow, because it always showed the tails.",
+    "Those who spotted it ran and never looked back.",
+    "Some say the fox still waits on a misty mountain road.",
+    "Would you follow a stranger's lantern?"
+  ],
+  "scenes": [
+    {
+      "name": "road",
+      "from": 0,
+      "move": [
+        -20,
+        -10,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.5,
+        0.88
+      ]
+    },
+    {
+      "name": "mist",
+      "from": 1,
+      "move": [
+        15,
+        0,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.5,
+        0.88
+      ]
+    },
+    {
+      "name": "fox",
+      "from": 2,
+      "move": [
+        0,
+        -10,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.6,
+        0.7
+      ]
+    },
+    {
+      "name": "bead",
+      "from": 5,
+      "move": [
+        0,
+        0,
+        1.0,
+        1.1
+      ],
+      "fog": false,
+      "focus": [
+        0.45,
+        0.8
+      ]
+    },
+    {
+      "name": "shadow",
+      "from": 6,
+      "move": [
+        -15,
+        0,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.65,
+        0.85
+      ]
+    },
+    {
+      "name": "run",
+      "from": 7,
+      "move": [
+        20,
+        0,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.4,
+        0.9
+      ]
+    },
+    {
+      "name": "end",
+      "from": 8,
+      "move": [
+        0,
+        -10,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.45,
+        0.9
+      ]
+    }
+  ],
+  "flash_lines": [],
+  "title": "The Woman With a Lantern on Korea's Mountain Road 🦊 #shorts",
+  "description": "Korean folklore warns of the gumiho, a nine-tailed fox that wanders misty mountain roads as a beautiful woman. Watch her shadow. Would you follow her lantern?\n\n#scarystories #gumiho #korea #folklore #legend #shorts",
+  "tags": [
+    "scarystories",
+    "gumiho",
+    "korea",
+    "ninetailedfox",
+    "folklore",
+    "legend",
+    "shorts"
+  ]
+}

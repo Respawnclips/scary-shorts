@@ -1,0 +1,129 @@
+{
+  "id": "070-gumiho-nl",
+  "legend": "The Gumiho (Korean nine-tailed fox folklore)",
+  "lines": [
+    "In de bergen van Korea vreesden reizigers 's nachts een eenzame lantaarn op de weg.",
+    "Een mooie vrouw stapte uit de mist en vroeg of ze met haar meeliepen.",
+    "Oude verhalen zeggen dat ze een gumiho was, een vos die duizend jaar had geleefd.",
+    "Negen staarten zwaaiden achter haar, verborgen onder een lange zijden jurk.",
+    "Ze glimlachte, luisterde en liet nooit een voetafdruk achter.",
+    "Volgens de legende hield een gloeiend kraaltje al haar magie vast.",
+    "Slimme dorpelingen letten op haar schaduw, want die liet altijd de staarten zien.",
+    "Wie dat zag, rende weg en keek nooit meer om.",
+    "Sommigen zeggen dat de vos nog steeds wacht op een mistige bergweg.",
+    "Zou jij de lantaarn van een vreemde volgen?"
+  ],
+  "scenes": [
+    {
+      "name": "road",
+      "from": 0,
+      "move": [
+        -20,
+        -10,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.5,
+        0.88
+      ]
+    },
+    {
+      "name": "mist",
+      "from": 1,
+      "move": [
+        15,
+        0,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.5,
+        0.88
+      ]
+    },
+    {
+      "name": "fox",
+      "from": 2,
+      "move": [
+        0,
+        -10,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.6,
+        0.7
+      ]
+    },
+    {
+      "name": "bead",
+      "from": 5,
+      "move": [
+        0,
+        0,
+        1.0,
+        1.1
+      ],
+      "fog": false,
+      "focus": [
+        0.45,
+        0.8
+      ]
+    },
+    {
+      "name": "shadow",
+      "from": 6,
+      "move": [
+        -15,
+        0,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.65,
+        0.85
+      ]
+    },
+    {
+      "name": "run",
+      "from": 7,
+      "move": [
+        20,
+        0,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.4,
+        0.9
+      ]
+    },
+    {
+      "name": "end",
+      "from": 8,
+      "move": [
+        0,
+        -10,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.45,
+        0.9
+      ]
+    }
+  ],
+  "flash_lines": [],
+  "title": "De vrouw met de lantaarn op Koreaanse bergwegen 🦊",
+  "description": "Koreaanse folklore waarschuwt voor de gumiho, een vos met negen staarten die als mooie vrouw over mistige bergwegen dwaalt. Let op haar schaduw. Zou jij haar lantaarn volgen?\n\n#engeverhalen #gumiho #korea #folklore #legende #foryou #foryoupage",
+  "tags": [
+    "engeverhalen",
+    "gumiho",
+    "korea",
+    "folklore",
+    "legende",
+    "horror"
+  ],
+  "lang": "nl"
+}

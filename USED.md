@@ -71,3 +71,6 @@ Each legend gets an English version (YouTube) and a Dutch version (TikTok, id en
 | 065 | 065-chupacabra (+ -nl) | The Chupacabra (Puerto Rico, 1995 goat-sucker legend) | 2026-12-01 |
 | 066 | 066-le-prince (+ -nl) | Louis Le Prince (Dijon, France, 16 September 1890, vanished from a train) | 2026-12-01 |
 | 067 | 067-ankou (+ -nl) | The Ankou (Brittany, France, death-cart folklore) | 2026-12-01 |
+| 068 | 068-kelly-goblins (+ -nl) | The Kelly-Hopkinsville goblins (Kentucky, USA, 21 August 1955) | 2026-12-02 |
+| 069 | 069-alux (+ -nl) | The Alux (Yucatan, Mexico, Maya guardian-spirit folklore) | 2026-12-02 |
+| 070 | 070-gumiho (+ -nl) | The Gumiho (Korean nine-tailed fox folklore) | 2026-12-02 |

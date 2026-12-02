@@ -3247,3 +3247,186 @@ def carriage(x, y, s=1.0, lit="#f3c555", wall="#6a2e2e", roof="#2a2224"):
     for wx in (-300, -180, 180, 300):
         g += f'<circle cx="{wx}" cy="-40" r="40" fill="#2a2a34"/><circle cx="{wx}" cy="-40" r="12" fill="#8a8f9a" stroke-width="3"/>'
     return g + '</g>'
+
+
+# ---------------------------------------------------------------- Kelly goblin ("visitor"): silvery little man, huge ears, glowing eyes, long arms
+def visitor(x, y, s=1.0, t=0.0, mode="stand", flip=False, look=(1, 0), skin="#aab6bf", skin2="#7f8c97", eyec="#ffe04a", peek=1.0, tilt=0.0):
+    """Rigged, animated Kentucky 'little man', ~330 units tall, faces RIGHT (flip=True: left), feet at (x, y).
+    mode: stand (arms up, swaying) | hover (floats above ground, legs dangling, arms up) | walk (shuffling) | wave (one arm reaches) | peek (only head and ears; peek 0..1 = how much is up)."""
+    sn = _m.sin
+    f = -1 if flip else 1
+    ph = t * 6 if mode == "walk" else 0
+    lift = 0.0; sway = sn(t * 1.7) * 3 + tilt; la = ra = 4.0; lk = rk = 0.0
+    a1, e1 = -140 - sn(t * 3.1) * 8, -30 - sn(t * 4.3) * 10
+    a2, e2 = 140 + sn(t * 2.7) * 8, 30 + sn(t * 3.9) * 10
+    if mode == "hover":
+        lift = 70 + sn(t * 1.9) * 20; la = sn(t * 2.3) * 12 + 8; ra = -sn(t * 2.1) * 12 + 4; lk = 20 + sn(t * 2.6) * 10; rk = 20 + sn(t * 3.0) * 10
+        sway = sn(t * 1.2) * 6 + tilt
+    elif mode == "walk":
+        la, ra = sn(ph) * 26, -sn(ph) * 26; lk, rk = max(0, sn(ph + 1.3)) * 28, max(0, sn(ph + 4.4)) * 28
+        lift = -abs(sn(ph)) * 8
+        a1, e1, a2, e2 = -120 - sn(ph) * 12, -30, 120 + sn(ph) * 12, 30
+    elif mode == "wave":
+        a2, e2 = 20, 10; a1, e1 = -160 - sn(t * 6) * 16, -20 - sn(t * 6) * 20
+    blink = 0.15 if (t % 3.4) < .12 else 1.0
+    hr = sn(t * 1.1) * 5 + look[0] * 6
+
+    def leg(a, k):
+        return (f'<g transform="rotate({a:.1f})"><path d="M-8,0 L-9,46 L9,46 L8,0Z" fill="{skin2}"/><g transform="translate(0,44) rotate({k:.1f})">'
+                f'<path d="M-8,0 L-8,42 L8,42 L8,0Z" fill="{skin2}"/><path d="M-10,38 Q-12,52 4,52 Q26,52 28,44 Q18,38 8,38Z" fill="{skin}"/></g></g>')
+
+    def arm(a, e):
+        return (f'<g transform="rotate({a:.1f})"><path d="M-7,0 L-8,74 L8,74 L7,0Z" fill="{skin}"/><g transform="translate(0,72) rotate({e:.1f})">'
+                f'<path d="M-6,0 L-7,70 L7,70 L6,0Z" fill="{skin}"/><circle cx="0" cy="72" r="9" fill="{skin2}"/>'
+                f'<path d="M-6,78 l-6,26 M0,80 l0,28 M6,78 l6,26" stroke-width="4" stroke-linecap="round" fill="none"/></g></g>')
+
+    eyes = "".join(f'<ellipse cx="{ex}" cy="-4" rx="19" ry="{22 * blink:.1f}" fill="{eyec}"/><ellipse cx="{ex + look[0] * 4:.1f}" cy="{-4 + look[1] * 3:.1f}" rx="5" ry="{12 * blink:.1f}" fill="#0d0f15" stroke="none"/>' for ex in (-26, 26))
+    head = (f'<g transform="rotate({hr:.1f})"><path d="M-48,-20 L-120,-96 L-60,10Z M48,-20 L120,-96 L60,10Z" fill="{skin}"/>'
+            f'<path d="M-100,-80 L-62,-4 M100,-80 L62,-4" stroke="{skin2}" stroke-width="4" fill="none"/>'
+            f'<ellipse cx="0" cy="0" rx="64" ry="54" fill="{skin}"/><path d="M-30,-44 Q0,-60 30,-44" stroke="#fff" stroke-width="5" opacity=".5" fill="none"/>'
+            + eyes + '<path d="M-14,34 Q0,42 14,34" stroke-width="4" fill="none"/></g>')
+    body = lambda: (f'<path d="M-30,-6 Q-38,-60 -24,-112 Q0,-122 24,-112 Q38,-60 30,-6Z" fill="{skin}"/><path d="M-18,-86 Q0,-72 18,-86" stroke="{skin2}" stroke-width="4" fill="none"/>')
+    if mode == "peek":
+        dy = (1 - peek) * 150 + sn(t * 1.4) * 4
+        return (f'<g transform="translate({x},{y + dy:.1f}) scale({f * s},{s})" {OUT}><g transform="translate(0,-210)">{head}</g></g>'
+                + glow(x, y - 210 * s + dy * s, 150 * s, eyec, .22))
+    o = (f'<g transform="translate({x},{y - lift:.1f}) scale({f * s},{s})" {OUT}><g transform="rotate({sway:.1f}) translate(0,0)">'
+         f'<g transform="translate(-14,-98)">{leg(ra, rk)}</g><g transform="translate(-26,-208)">{arm(a2, e2)}</g>'
+         f'<g transform="translate(0,-92)">{body()}</g><g transform="translate(14,-98)">{leg(la, lk)}</g>'
+         f'<g transform="translate(0,-262)">{head}</g><g transform="translate(26,-208)">{arm(a1, e1)}</g></g></g>')
+    return o + glow(x, y - 230 * s - lift * s, 190 * s, eyec, .13 * (1 if mode != "walk" else .6))
+
+
+# ---------------------------------------------------------------- Alux: knee-high Maya guardian sprite with straw hat
+def alux(x, y, s=1.0, t=0.0, mode="stand", flip=False, look=(1, 0), skin="#a8714a", tunic="#ece4cf", hat="#d0b070", glowc="#9fffd0", peek=1.0, stone=0.0):
+    """Rigged, animated Alux, ~250 units tall, faces RIGHT (flip=True: left), feet at (x, y).
+    mode: stand (breathing, looks around) | walk | throw (winds up and flings a pebble; stone 0..1 is the pebble's flight) | whistle (cheeks puffed, head back) | wave | peek (head and hat only; peek 0..1).
+    The pebble flies right (or left with flip)."""
+    sn = _m.sin
+    f = -1 if flip else 1
+    ph = t * 6.5 if mode == "walk" else 0
+    bob = sn(t * 2.1) * 2; la = ra = 0.0; lk = rk = 0.0
+    a1, e1, a2, e2 = 8 + sn(t * 1.6) * 3, -10, -8 - sn(t * 1.5) * 3, -10
+    hr = sn(t * 1.2) * 4 + look[0] * 5; whist = 0.0; held = False
+    if mode == "walk":
+        la, ra = sn(ph) * 28, -sn(ph) * 28; lk, rk = max(0, sn(ph + 1.3)) * 30, max(0, sn(ph + 4.4)) * 30
+        bob = -abs(sn(ph)) * 7; a1, a2 = -sn(ph) * 26, sn(ph) * 26
+    elif mode == "throw":
+        c = (t * 1.4) % 1.0
+        wind = max(0, 1 - abs(c - .35) / .35)
+        a1 = -150 + wind * 70 + (max(0, c - .5) * 2) * 150; e1 = -40 - wind * 40; held = c < .55; hr = -6; bob = -wind * 4
+    elif mode == "whistle":
+        whist = 1.0; a1, e1, a2, e2 = 130, 120, -130, -120; hr = -8 + sn(t * 5) * 3
+    elif mode == "wave":
+        a1, e1 = -150 + sn(t * 7) * 14, 16 + sn(t * 7) * 18
+    blink = 0.15 if (t % 3.3) < .12 else 1.0
+
+    def leg(a, k):
+        return (f'<g transform="rotate({a:.1f})"><path d="M-11,0 L-12,36 L11,36 L11,0Z" fill="{skin}"/><g transform="translate(0,34) rotate({k:.1f})">'
+                f'<path d="M-11,0 L-12,34 L10,34 L11,0Z" fill="{skin}"/><path d="M-13,30 Q-14,46 0,46 Q22,46 24,38 Q20,30 10,30Z" fill="#5a3a22"/></g></g>')
+
+    def arm(a, e, st):
+        g = (f'<g transform="rotate({a:.1f})"><path d="M-10,0 L-11,42 L11,42 L10,0Z" fill="{skin}"/><g transform="translate(0,40) rotate({e:.1f})">'
+             f'<path d="M-9,0 L-10,38 L10,38 L9,0Z" fill="{skin}"/><circle cx="0" cy="42" r="11" fill="{skin}"/>')
+        if st:
+            g += '<circle cx="0" cy="52" r="8" fill="#8a8a92"/>'
+        return g + '</g></g>'
+
+    mouth = ('<ellipse cx="6" cy="22" rx="7" ry="9" fill="#2a1014" stroke-width="3"/><circle cx="-22" cy="16" r="10" fill="#b8825a" stroke="none"/><circle cx="34" cy="16" r="10" fill="#b8825a" stroke="none"/>'
+             if whist else '<path d="M-8,22 q10,8 20,0" fill="none" stroke-width="4"/>')
+    eyes = "".join(f'<ellipse cx="{ex}" cy="-6" rx="11" ry="{12 * blink:.1f}" fill="#fff" stroke-width="3"/><circle cx="{ex + look[0] * 4:.1f}" cy="{-6 + look[1] * 3:.1f}" r="{4.5 * (1 if blink > .5 else .1):.1f}" fill="#0d0f15" stroke="none"/>' for ex in (-16, 20))
+    head = (f'<g transform="rotate({hr:.1f})"><ellipse cx="0" cy="0" rx="42" ry="40" fill="{skin}"/><path d="M4,-8 Q30,-2 34,14 Q22,16 12,6Z" fill="{skin}" stroke-width="4"/>'
+            + eyes + mouth +
+            f'<ellipse cx="0" cy="-34" rx="84" ry="16" fill="{hat}"/><path d="M-40,-36 Q-38,-92 0,-96 Q38,-92 40,-36Z" fill="{hat}"/>'
+            f'<path d="M-40,-40 Q0,-30 40,-40" stroke="#8a2f2f" stroke-width="9" fill="none"/><path d="M-60,-34 q60,14 120,0" stroke-width="3" fill="none" opacity=".5"/></g>')
+    if mode == "peek":
+        dy = (1 - peek) * 130 + sn(t * 1.4) * 4
+        return (f'<g transform="translate({x},{y + dy:.1f}) scale({f * s},{s})" {OUT}><g transform="translate(0,-120)">{head}</g></g>'
+                + glow(x, y - 120 * s + dy * s, 130 * s, glowc, .22))
+    o = (f'<g transform="translate({x},{y + bob:.1f}) scale({f * s},{s})" {OUT}>'
+         f'<g transform="translate(-12,-76)">{leg(ra, rk)}</g><g transform="translate(-26,-120)">{arm(a2, e2, False)}</g>'
+         f'<path d="M-34,-70 Q-40,-120 -22,-148 Q0,-158 22,-148 Q40,-120 34,-70Z" fill="{tunic}"/><path d="M-36,-96 H36" stroke="#8a2f2f" stroke-width="12"/>'
+         f'<g transform="translate(10,-76)">{leg(la, lk)}</g><g transform="translate(0,-160)">{head}</g><g transform="translate(26,-120)">{arm(a1, e1, held)}</g></g>')
+    if mode == "throw" and not held:
+        c = (t * 1.4) % 1.0; u = (c - .55) / .45
+        sx = (70 + u * 700) * f; sy = -150 - u * 60 + u * u * 160
+        o += f'<g transform="translate({x},{y})"><circle cx="{sx * s:.1f}" cy="{sy * s:.1f}" r="{9 * s:.1f}" fill="#8a8a92" stroke="#0d0f15" stroke-width="4"/></g>'
+    return o + glow(x, y - 160 * s, 120 * s, glowc, .16)
+
+
+# ---------------------------------------------------------------- Gumiho: Korean nine-tailed fox; as a fox or as a woman whose tails give her away
+def _tails(n, t, col, tip, reveal, ox=0, oy=0, spread=100, L=300):
+    g = ""
+    for k in range(n):
+        a = -spread / 2 + spread * k / (n - 1) - 90 - 20 + _m.sin(t * 1.5 + k * .8) * 7
+        ln = L * (0.85 + 0.15 * _m.sin(k * 1.7))
+        c = _m.cos(_m.radians(a)); sv = _m.sin(_m.radians(a))
+        ex, ey = ox + c * ln, oy + sv * ln
+        mx, my = ox + c * ln * .5 - sv * 50, oy + sv * ln * .5 + c * 50
+        g += (f'<g opacity="{reveal:.2f}"><path d="M{ox},{oy - 14} Q{mx:.0f},{my - 30:.0f} {ex:.0f},{ey:.0f} Q{mx + 40:.0f},{my + 30:.0f} {ox},{oy + 14}Z" fill="{col}"/>'
+              f'<path d="M{ex - (ex - mx) * .35:.0f},{ey - (ey - my) * .35:.0f} Q{ex + 14:.0f},{ey + 12:.0f} {ex:.0f},{ey:.0f} Q{ex - 22:.0f},{ey + 22:.0f} {ex - (ex - mx) * .35 - 16:.0f},{ey - (ey - my) * .35 + 10:.0f}Z" fill="{tip}" stroke-width="3"/></g>')
+    return g
+
+
+def gumiho(x, y, s=1.0, t=0.0, mode="woman", flip=False, look=(1, 0), reveal=1.0, fur="#d9a05a", tip="#f4efe4", robe="#b8d4e2", skirt="#d7a8b8", hold=None, face_only=False, eyec="#7ff0ff"):
+    """Rigged, animated Gumiho, feet at (x, y), faces RIGHT (flip=True: left).
+    mode: woman (~430 tall beautiful woman in a long silk dress; reveal 0..1 fades in her nine fox tails and ears) | walk (the woman glides along) | fox (a four-legged fox, ~230 tall, nine tails swaying) | foxwalk (the fox trots).
+    hold='lantern' gives the woman a swinging lantern. face_only (woman): just the head, centred at (x, y), for close-ups."""
+    sn = _m.sin
+    f = -1 if flip else 1
+    blink = 0.15 if (t % 3.6) < .12 else 1.0
+    hr = sn(t * .9) * 3 + look[0] * 4
+    glowing = reveal > .5
+    # ---- fox
+    if mode in ("fox", "foxwalk"):
+        ph = t * 7 if mode == "foxwalk" else 0
+        bob = -abs(sn(ph)) * 8 if mode == "foxwalk" else sn(t * 2) * 2
+
+        def leg(px, a, k):
+            return (f'<g transform="translate({px},-96) rotate({a:.1f})"><path d="M-12,0 L-10,50 L10,50 L12,0Z" fill="{fur}"/><g transform="translate(0,48) rotate({k:.1f})">'
+                    f'<path d="M-9,0 L-8,48 L9,48 L10,0Z" fill="{fur}"/><path d="M-12,44 Q-12,58 2,58 Q22,58 22,48Z" fill="#2a1c14"/></g></g>')
+        sw = 24 if mode == "foxwalk" else 0
+        legs = (leg(-70, -sn(ph) * sw, max(0, sn(ph + 1.3)) * 30) + leg(70, sn(ph) * sw, max(0, sn(ph + 3.6)) * 30))
+        legs2 = (leg(-48, sn(ph) * sw, max(0, sn(ph + 3.6)) * 30) + leg(92, -sn(ph) * sw, max(0, sn(ph + 1.3)) * 30))
+        eyes = f'<ellipse cx="22" cy="-16" rx="9" ry="{7 * blink:.1f}" fill="{eyec if glowing else "#ffd36a"}"/><circle cx="{24 + look[0] * 2:.1f}" cy="-16" r="3" fill="#0d0f15" stroke="none"/>'
+        head = (f'<g transform="rotate({hr:.1f})"><path d="M-20,-34 L-14,-92 L14,-44Z M6,-40 L26,-90 L40,-34Z" fill="{fur}"/><path d="M-14,-78 L-8,-50 L2,-52Z M24,-74 L28,-46 L34,-48Z" fill="#3a2418" stroke="none"/>'
+                f'<path d="M-36,0 Q-40,-50 0,-52 Q40,-50 48,-14 L96,6 Q100,22 80,26 Q40,30 20,34 Q-26,36 -36,0Z" fill="{fur}"/>'
+                f'<path d="M20,34 Q50,28 80,26 Q60,40 20,42Z" fill="{tip}" stroke-width="4"/><circle cx="96" cy="6" r="7" fill="#0d0f15" stroke="none"/>' + eyes + '</g>')
+        o = (f'<g transform="translate({x},{y + bob:.1f}) scale({f * s},{s})" {OUT}>{legs2}'
+             + _tails(9, t, fur, tip, reveal, -92, -150, 110, 280) +
+             f'<path d="M-110,-120 Q-90,-190 0,-190 Q96,-190 112,-130 Q108,-90 0,-86 Q-100,-86 -110,-120Z" fill="{fur}"/><path d="M-60,-100 Q0,-84 70,-100" stroke="{tip}" stroke-width="12" fill="none"/>'
+             + legs + f'<g transform="translate(112,-146)">{head}</g></g>')
+        return o + glow(x + 90 * f * s, y - 160 * s, 160 * s, eyec, .12 * reveal)
+    # ---- woman
+    walk = mode == "walk"
+    ph = t * 3.2 if walk else 0
+    bob = -abs(sn(ph)) * 6 if walk else sn(t * 1.6) * 2
+    sk = sn(ph) * 8 if walk else sn(t * 1.1) * 2
+    la = 6 + sn(t * 1.3) * 3; ra = -6 - sn(t * 1.4) * 3
+    if walk:
+        la, ra = sn(ph) * 14, -sn(ph) * 14
+    if hold == "lantern":
+        ra = -34 + sn(t * 1.2) * 3
+    eyes = ""
+    for ex in (-15, 15):
+        eyes += (f'<path d="M{ex - 11},-34 Q{ex},{-44 * blink + 4:.0f} {ex + 11},-34 Q{ex},{-28:.0f} {ex - 11},-34Z" fill="{eyec if glowing else "#fff"}" stroke-width="3"/>'
+                 f'<circle cx="{ex + look[0] * 3:.1f}" cy="-35" r="{3 * (1 if blink > .5 else .1):.1f}" fill="#0d0f15" stroke="none"/>')
+    ears = (f'<g opacity="{reveal:.2f}"><path d="M-40,-60 L-52,-120 L-12,-84Z M40,-60 L52,-120 L12,-84Z" fill="{fur}"/><path d="M-42,-70 L-48,-106 L-24,-84Z M42,-70 L48,-106 L24,-84Z" fill="#3a2418" stroke="none"/></g>')
+    head = (f'<g transform="rotate({hr:.1f})"><path d="M-46,-46 Q-52,30 -30,70 L34,70 Q54,30 46,-46Z" fill="#0b0b12"/>' + ears +
+            f'<circle cx="0" cy="-34" r="42" fill="#f1e2cf"/><path d="M-44,-42 A44,44 0 0 1 44,-42 Q22,-70 0,-60 Q-24,-70 -44,-42Z" fill="#0b0b12"/>'
+            + eyes + '<path d="M-7,-12 q7,5 14,0" fill="#b0404a" stroke-width="3"/><circle cx="-30" cy="-22" r="7" fill="#e8a0a0" stroke="none" opacity=".5"/><circle cx="30" cy="-22" r="7" fill="#e8a0a0" stroke="none" opacity=".5"/></g>')
+    if face_only:
+        return f'<g transform="translate({x},{y}) scale({f * s},{s})" {OUT}>{head}</g>' + glow(x, y - 20 * s, 220 * s, eyec, .14 * reveal)
+    arm_l = f'<g transform="rotate({la:.1f})"><path d="M-9,0 Q-14,40 -8,92 L10,92 Q14,40 9,0Z" fill="{robe}"/><circle cx="0" cy="98" r="10" fill="#f1e2cf"/></g>'
+    lant = ''
+    if hold == "lantern":
+        lant = (f'<g transform="translate(0,98) rotate({-ra * .5 + sn(t * 2.1) * 5:.1f})"><path d="M0,0 V26" stroke="#0d0f15" stroke-width="4"/><rect x="-18" y="26" width="36" height="50" rx="6" fill="#f3c555"/>'
+                f'<rect x="-22" y="22" width="44" height="9" fill="#3a3d49"/><rect x="-22" y="72" width="44" height="9" fill="#3a3d49"/></g>')
+    arm_r = f'<g transform="rotate({ra:.1f})"><path d="M-9,0 Q-14,40 -8,92 L10,92 Q14,40 9,0Z" fill="{robe}"/><circle cx="0" cy="98" r="10" fill="#f1e2cf"/>{lant}</g>'
+    o = (f'<g transform="translate({x},{y + bob:.1f}) scale({f * s},{s})" {OUT}>' + _tails(9, t, fur, tip, reveal, -34, -230, 120, 330) +
+         f'<g transform="translate({sk * .3:.1f},0)"><path d="M-30,-232 Q-120,-120 -134,-6 Q0,14 134,-6 Q120,-120 30,-232Z" fill="{skirt}"/>'
+         f'<path d="M-60,-120 Q0,-100 60,-120 M-90,-60 Q0,-40 90,-60" stroke-width="3" fill="none" opacity=".4"/></g>'
+         f'<g transform="translate(0,-232)"><g transform="translate(-34,-96)">{arm_l}</g><path d="M-36,0 Q-44,-60 -30,-110 L30,-110 Q44,-60 36,0Z" fill="{robe}"/>'
+         f'<path d="M-12,-110 L0,-70 L12,-110" fill="none" stroke-width="4"/><rect x="-38" y="-30" width="76" height="14" fill="#a8445a" stroke-width="4"/>'
+         f'<g transform="translate(34,-96)">{arm_r}</g><g transform="translate(0,-132)">{head}</g></g></g>')
+    return o + glow(x, y - 300 * s, 230 * s, eyec, .12 * reveal)

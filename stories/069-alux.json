@@ -1,0 +1,129 @@
+{
+  "id": "069-alux",
+  "legend": "The Alux (Yucatan, Mexico, Maya guardian-spirit folklore)",
+  "lines": [
+    "In the Yucatán jungle, farmers never walk a field at night without respect.",
+    "They say tiny spirits called aluxes guard every Maya cornfield.",
+    "Knee-high and invisible by day, they wake when the sun goes down.",
+    "A wise farmer builds them a small stone house and leaves food and drink.",
+    "Then the aluxes protect the crops and call the rain.",
+    "But forget them, and the tricks begin.",
+    "Tools vanish, pebbles fly from the dark, and a thin whistle follows you through the corn.",
+    "Legend says it is a warning, not a curse: show respect and the whistling stops.",
+    "Would you leave a gift in the dark?"
+  ],
+  "scenes": [
+    {
+      "name": "field",
+      "from": 0,
+      "move": [
+        -20,
+        -10,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.3,
+        0.85
+      ]
+    },
+    {
+      "name": "hut",
+      "from": 2,
+      "move": [
+        10,
+        -10,
+        1.08,
+        1.22
+      ],
+      "focus": [
+        0.75,
+        0.85
+      ]
+    },
+    {
+      "name": "gift",
+      "from": 3,
+      "move": [
+        -15,
+        0,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.5,
+        0.88
+      ]
+    },
+    {
+      "name": "rain",
+      "from": 4,
+      "move": [
+        0,
+        -10,
+        1.1,
+        1.25
+      ],
+      "rain": true,
+      "focus": [
+        0.5,
+        0.85
+      ]
+    },
+    {
+      "name": "trick",
+      "from": 5,
+      "move": [
+        15,
+        0,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.5,
+        0.88
+      ]
+    },
+    {
+      "name": "whistle",
+      "from": 7,
+      "move": [
+        -15,
+        0,
+        1.08,
+        1.22
+      ],
+      "focus": [
+        0.65,
+        0.85
+      ]
+    },
+    {
+      "name": "end",
+      "from": 8,
+      "move": [
+        0,
+        0,
+        1.0,
+        1.12
+      ],
+      "fog": false,
+      "focus": [
+        0.5,
+        0.6
+      ]
+    }
+  ],
+  "flash_lines": [],
+  "title": "The Tiny Spirits Who Guard Mexican Cornfields at Night 🌽 #shorts",
+  "description": "In Yucatán, Maya farmers tell of the aluxes, knee-high guardians who protect the fields and play tricks on anyone who forgets them. Would you leave a gift?\n\n#scarystories #alux #maya #mexico #folklore #shorts",
+  "tags": [
+    "scarystories",
+    "alux",
+    "maya",
+    "yucatan",
+    "mexico",
+    "folklore",
+    "shorts"
+  ]
+}

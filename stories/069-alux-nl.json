@@ -1,0 +1,129 @@
+{
+  "id": "069-alux-nl",
+  "legend": "The Alux (Yucatan, Mexico, Maya guardian-spirit folklore)",
+  "lines": [
+    "In de jungle van Yucatán loopt een boer 's nachts nooit zonder respect over zijn akker.",
+    "Ze zeggen dat kleine geesten, de aluxes, elk maya-maisveld bewaken.",
+    "Ze zijn zo groot als een knie, overdag onzichtbaar, en worden wakker als de zon ondergaat.",
+    "Een wijze boer bouwt een klein stenen huisje voor hen en laat eten en drinken achter.",
+    "Dan beschermen de aluxes de oogst en roepen ze de regen.",
+    "Maar vergeet je ze, dan beginnen de grappen.",
+    "Gereedschap verdwijnt, kiezels vliegen uit het donker, en een dun gefluit volgt je door de maïs.",
+    "Volgens de legende is dat een waarschuwing, geen vloek: toon respect en het gefluit stopt.",
+    "Zou jij in het donker een cadeautje neerleggen?"
+  ],
+  "scenes": [
+    {
+      "name": "field",
+      "from": 0,
+      "move": [
+        -20,
+        -10,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.3,
+        0.85
+      ]
+    },
+    {
+      "name": "hut",
+      "from": 2,
+      "move": [
+        10,
+        -10,
+        1.08,
+        1.22
+      ],
+      "focus": [
+        0.75,
+        0.85
+      ]
+    },
+    {
+      "name": "gift",
+      "from": 3,
+      "move": [
+        -15,
+        0,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.5,
+        0.88
+      ]
+    },
+    {
+      "name": "rain",
+      "from": 4,
+      "move": [
+        0,
+        -10,
+        1.1,
+        1.25
+      ],
+      "rain": true,
+      "focus": [
+        0.5,
+        0.85
+      ]
+    },
+    {
+      "name": "trick",
+      "from": 5,
+      "move": [
+        15,
+        0,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.5,
+        0.88
+      ]
+    },
+    {
+      "name": "whistle",
+      "from": 7,
+      "move": [
+        -15,
+        0,
+        1.08,
+        1.22
+      ],
+      "focus": [
+        0.65,
+        0.85
+      ]
+    },
+    {
+      "name": "end",
+      "from": 8,
+      "move": [
+        0,
+        0,
+        1.0,
+        1.12
+      ],
+      "fog": false,
+      "focus": [
+        0.5,
+        0.6
+      ]
+    }
+  ],
+  "flash_lines": [],
+  "title": "De kleine geesten die Mexicaanse maisvelden bewaken 🌽",
+  "description": "In Yucatán vertellen maya-boeren over de aluxes, kniehoge bewakers van de velden die grappen uithalen met wie ze vergeet. Zou jij een cadeautje neerleggen?\n\n#engeverhalen #alux #maya #mexico #folklore #foryou #foryoupage",
+  "tags": [
+    "engeverhalen",
+    "alux",
+    "maya",
+    "mexico",
+    "folklore",
+    "horror"
+  ],
+  "lang": "nl"
+}

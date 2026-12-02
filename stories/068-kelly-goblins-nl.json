@@ -1,0 +1,130 @@
+{
+  "id": "068-kelly-goblins-nl",
+  "legend": "The Kelly-Hopkinsville goblins (Kentucky, USA, 21 August 1955)",
+  "lines": [
+    "Op een warme nacht in negentienhonderdvijfenvijftig zag een boerengezin in Kentucky iets uit de lucht vallen.",
+    "Een gloeiend voorwerp zakte neer achter hun huis.",
+    "Even later kropen kleine zilveren figuren uit het donker.",
+    "Ze waren een meter groot, met enorme puntoren en gloeiende gele ogen.",
+    "Volgens de legende zweefden ze naar de boerderij, met hun lange armen omhoog.",
+    "Het gezin deed de deuren op slot en schoot, maar de wezens tuimelden alleen om en zweefden terug.",
+    "Er doken steeds gezichten op bij de ramen, en iets landde op het dak.",
+    "Na uren van angst vluchtte iedereen naar de politie.",
+    "De agenten vonden geen spoor van de bezoekers.",
+    "Wat denk jij dat er die nacht op bezoek kwam?"
+  ],
+  "scenes": [
+    {
+      "name": "farm",
+      "from": 0,
+      "move": [
+        -20,
+        -10,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.5,
+        0.6
+      ]
+    },
+    {
+      "name": "gully",
+      "from": 2,
+      "move": [
+        25,
+        0,
+        1.08,
+        1.22
+      ],
+      "focus": [
+        0.6,
+        0.88
+      ]
+    },
+    {
+      "name": "hover",
+      "from": 4,
+      "move": [
+        -20,
+        5,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.5,
+        0.85
+      ]
+    },
+    {
+      "name": "window",
+      "from": 5,
+      "move": [
+        10,
+        -10,
+        1.1,
+        1.25
+      ],
+      "fog": false,
+      "focus": [
+        0.6,
+        0.5
+      ]
+    },
+    {
+      "name": "roof",
+      "from": 6,
+      "move": [
+        0,
+        -15,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.35,
+        0.55
+      ]
+    },
+    {
+      "name": "flee",
+      "from": 7,
+      "move": [
+        20,
+        0,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.45,
+        0.9
+      ]
+    },
+    {
+      "name": "end",
+      "from": 9,
+      "move": [
+        0,
+        0,
+        1.0,
+        1.12
+      ],
+      "fog": false,
+      "focus": [
+        0.45,
+        0.75
+      ]
+    }
+  ],
+  "flash_lines": [],
+  "title": "De kleine zilveren mannetjes die een boerderij in Kentucky belaagden 👽",
+  "description": "In 1955 zei een boerengezin in Kentucky dat kleine gloeiende bezoekers de hele nacht rond hun huis zweefden. Aliens, kobolden of toch uilen?\n\n#engeverhalen #kentucky #ufo #legende #mysterie #foryou #foryoupage",
+  "tags": [
+    "engeverhalen",
+    "kentucky",
+    "ufo",
+    "legende",
+    "mysterie",
+    "horror"
+  ],
+  "lang": "nl"
+}

@@ -1,0 +1,130 @@
+{
+  "id": "068-kelly-goblins",
+  "legend": "The Kelly-Hopkinsville goblins (Kentucky, USA, 21 August 1955)",
+  "lines": [
+    "One warm night in 1955, a Kentucky farm family saw something fall from the sky.",
+    "A glowing object drifted down behind their house.",
+    "Soon, small silver figures crept out of the dark.",
+    "They were one meter tall, with huge pointed ears and glowing yellow eyes.",
+    "Legend says they floated toward the farmhouse, long arms stretched up.",
+    "The family bolted the doors and fired, but the creatures only tumbled and floated back.",
+    "Faces kept appearing at the windows, and something landed on the roof.",
+    "After hours of terror, everyone fled to the police.",
+    "The officers found no sign of the visitors.",
+    "What do you think came calling that night?"
+  ],
+  "scenes": [
+    {
+      "name": "farm",
+      "from": 0,
+      "move": [
+        -20,
+        -10,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.5,
+        0.6
+      ]
+    },
+    {
+      "name": "gully",
+      "from": 2,
+      "move": [
+        25,
+        0,
+        1.08,
+        1.22
+      ],
+      "focus": [
+        0.6,
+        0.88
+      ]
+    },
+    {
+      "name": "hover",
+      "from": 4,
+      "move": [
+        -20,
+        5,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.5,
+        0.85
+      ]
+    },
+    {
+      "name": "window",
+      "from": 5,
+      "move": [
+        10,
+        -10,
+        1.1,
+        1.25
+      ],
+      "fog": false,
+      "focus": [
+        0.6,
+        0.5
+      ]
+    },
+    {
+      "name": "roof",
+      "from": 6,
+      "move": [
+        0,
+        -15,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.35,
+        0.55
+      ]
+    },
+    {
+      "name": "flee",
+      "from": 7,
+      "move": [
+        20,
+        0,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.45,
+        0.9
+      ]
+    },
+    {
+      "name": "end",
+      "from": 9,
+      "move": [
+        0,
+        0,
+        1.0,
+        1.12
+      ],
+      "fog": false,
+      "focus": [
+        0.45,
+        0.75
+      ]
+    }
+  ],
+  "flash_lines": [],
+  "title": "The Little Silver Men Who Besieged a Kentucky Farmhouse 👽 #shorts",
+  "description": "In 1955, a Kentucky farm family said small glowing visitors floated around their house all night. Goblins, aliens, or owls?\n\n#scarystories #kentucky #ufo #legend #mystery #shorts",
+  "tags": [
+    "scarystories",
+    "kentucky",
+    "kellyhopkinsville",
+    "ufo",
+    "goblins",
+    "legend",
+    "shorts"
+  ]
+}
