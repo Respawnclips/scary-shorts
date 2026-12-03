@@ -324,7 +324,7 @@ def clown(x, y, s=1.0, t=0.0, mode="walk", flip=False, look=(0.0, 0.0), mouth=No
 
 
 def human(x, y, s=1.0, t=0.0, mode="stand", coat="#7c2f2b", pants="#22252d", skin="#e2c29a", hair="#17181d",
-          hat=False, flip=False, expr="calm", look=(0.0, 0.0), back=False, hold=None, num=None, socks=None, longhair=False, horns=False):
+          hat=False, flip=False, expr="calm", look=(0.0, 0.0), back=False, hold=None, num=None, socks=None, longhair=False, horns=False, beard=None, skirt=None):
     """Rigged, animated person (feet at (x, y), ~430 units tall), drawn for time t. Use inside an "actor" scene
     (SCENES[name]["actor"] = dict(box=(x0, y0, x1, y1), fn=lambda ts, t: human(...))) so the main character really moves.
     mode: stand (breathing, looking around) | walk | wave (one arm waving) | dance (wild jerky dancing) | run | cheer (jumping, arms up) | wash (scrubbing at a sink) | scared (trembling, hands up) | reach (arm out) | point | back (stand, seen from behind).
@@ -383,6 +383,9 @@ def human(x, y, s=1.0, t=0.0, mode="stand", coat="#7c2f2b", pants="#22252d", ski
         if item == "musket":
             g += ('<g transform="translate(0,92)"><rect x="-9" y="-70" width="18" height="120" rx="6" fill="#5a3a22"/>'
                   '<rect x="-5" y="40" width="10" height="170" fill="#2b2f3a"/></g>')
+        if item == "case":
+            g += (f'<g transform="translate(0,94) rotate({-(a + e + lean):.1f})"><path d="M-18,22 v-22 h36 v22" fill="none"/>'
+                  f'<rect x="-52" y="22" width="104" height="72" rx="8" fill="#3a2a1e"/></g>')
         if item == "lantern":
             sw = sn(t * 2.1) * 6
             g += (f'<g transform="translate(0,92) rotate({-(a + e + lean) * .9 + sw:.1f})"><path d="M0,0 V30" stroke="#0d0f15" stroke-width="5"/>'
@@ -396,6 +399,9 @@ def human(x, y, s=1.0, t=0.0, mode="stand", coat="#7c2f2b", pants="#22252d", ski
                 f'<path d="M-24,84 Q-26,106 -4,106 Q40,106 46,96 Q44,86 22,84Z" fill="#14161b"/></g></g>')
 
     o += f'<g transform="translate(-24,-170)">{leg(la, lk)}</g><g transform="translate(24,-170)">{leg(ra, rk)}</g>'
+    if skirt:
+        sw = sn(ph) * 10
+        o += f'<path d="M-52,-185 L52,-185 L{88 + sw:.0f},-30 Q0,-10 {-88 + sw:.0f},-30Z" fill="{skirt}"/>'
     o += f'<g transform="translate(0,-170) rotate({lean:.1f})">'
     o += f'<g transform="translate(-52,-150)">{arm(al, el, None)}</g>'
     o += f'<path d="M-58,0 Q-70,-80 -54,-160 Q0,-186 54,-160 Q70,-80 58,0Z" fill="{coat}"/><path d="M0,-170 V-6" stroke="#0d0f15" stroke-width="3" opacity=".5" fill="none"/>' + (f'<text x="0" y="-70" font-size="64" font-weight="bold" fill="#fff" stroke="none" text-anchor="middle" font-family="DejaVu Sans">{num}</text>' if num else "")
@@ -419,6 +425,8 @@ def human(x, y, s=1.0, t=0.0, mode="stand", coat="#7c2f2b", pants="#22252d", ski
             o += '<path d="M-14,-14 q14,14 28,0Z" fill="#fff" stroke-width="3"/>'
         else:
             o += '<path d="M-9,-12 q9,5 18,0" fill="none" stroke-width="4"/>'
+    if beard:
+        o += f'<path d="M-36,-20 Q-40,30 0,62 Q40,30 36,-20 Q16,-2 0,-8 Q-16,-2 -36,-20Z" fill="{beard}" stroke-width="5"/><path d="M-12,-8 q12,7 24,0" fill="none" stroke-width="4"/>'
     if hat:
         o += '<ellipse cx="0" cy="-66" rx="62" ry="13" fill="#2a2622"/><path d="M-34,-68 Q-32,-118 0,-120 Q32,-118 34,-68Z" fill="#2a2622"/>'
     if horns:
@@ -3430,3 +3438,136 @@ def gumiho(x, y, s=1.0, t=0.0, mode="woman", flip=False, look=(1, 0), reveal=1.0
          f'<path d="M-12,-110 L0,-70 L12,-110" fill="none" stroke-width="4"/><rect x="-38" y="-30" width="76" height="14" fill="#a8445a" stroke-width="4"/>'
          f'<g transform="translate(34,-96)">{arm_r}</g><g transform="translate(0,-132)">{head}</g></g></g>')
     return o + glow(x, y - 300 * s, 230 * s, eyec, .12 * reveal)
+
+
+# ---------------------------------------------------------------- Golem rig (clay giant, glowing eyes, cracks)
+def golem(x, y, s=1.0, t=0.0, mode="stand", flip=False, look=(0, 0), eyes=1.0, clay="#9a6a4a", clay2="#7c5238", word=True):
+    """Clay giant, ~660 units tall, feet at (x, y). mode: stand | walk | rage (arms flailing, shaking) | lie (on its back) | still (frozen, head bowed).
+    eyes: 0 (closed) .. 1 (glowing)."""
+    sn = _m.sin
+    bob = lean = la = ra = lk = rk = 0.0
+    al, ar, el, er = 12, -12, -10, 10
+    hr = sn(t * .8) * 3 + look[0] * 5
+    if mode == "walk":
+        ph = t * 3.4; la, ra = sn(ph) * 20, -sn(ph) * 20
+        lk, rk = max(0, sn(ph + 1.3)) * 24, max(0, sn(ph + 1.3 + _m.pi)) * 24
+        bob = -abs(sn(ph)) * 16; lean = sn(ph) * 3; al, ar = 12 - sn(ph) * 20, -12 + sn(ph) * 20
+    elif mode == "rage":
+        al, ar = 130 + sn(t * 8) * 40, -130 - sn(t * 8 + 2) * 40; el, er = 30 + sn(t * 11) * 20, -30 - sn(t * 11) * 20
+        lean = sn(t * 6) * 7; bob = -abs(sn(t * 7)) * 22; la, ra = 8 + sn(t * 7) * 12, -8 + sn(t * 7) * 12; hr = sn(t * 9) * 12
+    elif mode == "still":
+        hr = 14; al, ar, el, er = 5, -5, 0, 0
+    elif mode == "stand":
+        bob = sn(t * 1.5) * 4; al, ar = 12 + sn(t * 1.5) * 3, -12 - sn(t * 1.5) * 3
+    blink = 0.1 if (t % 4.1) < .14 else 1.0
+    f = -1 if flip else 1
+    o = f'<g transform="translate({x},{y}) scale({f * s},{s})" {OUT}>'
+    if mode == "lie":
+        o += '<g transform="rotate(-90) translate(0,0)">'; bob = sn(t * 1.2) * 2; al, ar, el, er = 4, -4, 0, 0
+    o += f'<g transform="translate(0,{bob:.1f})">'
+    def leg(hx, a, k):
+        return (f'<g transform="translate({hx},-250) rotate({a:.1f})"><path d="M-52,-10 L52,-10 L44,130 L-44,130Z" fill="{clay2}"/>'
+                f'<g transform="translate(0,122) rotate({k:.1f})"><path d="M-44,0 L44,0 L50,100 L-50,100Z" fill="{clay2}"/>'
+                f'<path d="M-62,96 Q-64,130 -40,130 L66,130 Q78,100 46,94Z" fill="{clay}"/></g></g>')
+    def arm(hx, a, e):
+        return (f'<g transform="translate({hx},-480) rotate({a:.1f})"><path d="M-38,-20 Q-50,60 -32,140 L32,140 Q50,60 38,-20Z" fill="{clay}"/>'
+                f'<g transform="translate(0,134) rotate({e:.1f})"><path d="M-32,0 L32,0 L44,120 L-44,120Z" fill="{clay}"/>'
+                f'<path d="M-50,112 Q-60,180 0,182 Q60,180 50,112Z" fill="{clay2}"/><path d="M-18,150 v28 M14,150 v28" fill="none" stroke-width="4"/></g></g>')
+    o += leg(-66, la, lk) + leg(66, ra, rk)
+    o += f'<g transform="rotate({lean:.1f},0,-250)">'
+    o += f'<path d="M-110,-250 Q-170,-420 -140,-510 Q-70,-560 0,-550 Q70,-560 140,-510 Q170,-420 110,-250 Q0,-220 -110,-250Z" fill="{clay}"/>'
+    o += '<path d="M-100,-470 l40,50 -16,40 30,44 M90,-330 l-34,-22 10,-34 M40,-520 l10,40" fill="none" stroke="#4a2e1e" stroke-width="6"/>'
+    o += f'<g transform="translate(0,-540) rotate({hr:.1f})"><path d="M-78,10 Q-92,-110 0,-122 Q92,-110 78,10 Q40,40 0,38 Q-40,40 -78,10Z" fill="{clay}"/>'
+    o += '<path d="M-72,-58 Q-36,-76 -8,-52 M8,-52 Q36,-76 72,-58" fill="none" stroke="#4a2e1e" stroke-width="14"/>'
+    for ex in (-34, 34):
+        if eyes > .05:
+            o += (f'<circle cx="{ex}" cy="-38" r="{30 * eyes:.0f}" fill="#ffb23a" opacity="{.35 * eyes:.2f}" stroke="none"/>'
+                  f'<ellipse cx="{ex + look[0] * 4:.1f}" cy="-38" rx="15" ry="{12 * eyes * blink:.1f}" fill="#ffd25a" stroke-width="4"/>')
+        else:
+            o += f'<path d="M{ex - 16},-38 h32" fill="none" stroke-width="6"/>'
+    o += '<path d="M-6,-34 L-14,-8 L14,-8 L6,-34" fill="none" stroke-width="5"/>'
+    o += f'<path d="M-30,14 Q0,{26 if mode == "rage" else 10} 30,14 {"Q0,44 -30,14" if mode == "rage" else ""}" fill="#2a140c" stroke-width="6"/>'
+    if word:
+        o += '<g transform="translate(14,16) rotate(14)"><rect x="-8" y="-4" width="42" height="18" fill="#efe6c8" stroke-width="4"/><path d="M0,5 h26" stroke="#8a6a2a" stroke-width="3"/></g>'
+    o += '</g>' + arm(-140, al, el) + arm(140, ar, er) + '</g></g>'
+    if mode == "lie":
+        o += '</g>'
+    return o + '</g>'
+
+
+# ---------------------------------------------------------------- Deacon of Myrká: grey horse with ghost rider (and optional passenger)
+def deacon_ride(x, y, s=1.0, t=0.0, mode="ride", flip=False, rider=True, passenger=False, hat_off=0.0, pale="#cfd8d0"):
+    """Grey horse, hooves at (x, y), ~760 units tall, faces RIGHT. mode: ride (gallop) | walk | stand.
+    rider: the deacon in the saddle. hat_off 0..1: hat blows away and the back of the head turns to bare bone. passenger: Gudrun behind him."""
+    sn = _m.sin
+    ph = t * (9.0 if mode == "ride" else 4.0 if mode == "walk" else 0)
+    amp = 36 if mode == "ride" else 20 if mode == "walk" else 0
+    bob = -abs(sn(ph)) * (22 if mode == "ride" else 6) + (sn(t * 1.7) * 3 if mode == "stand" else 0)
+    head = sn(ph if ph else t * 1.2) * 5
+    tail = (-40 if mode == "ride" else -12) + sn(t * 3) * 8
+    horse, dark = "#8d97a6", "#636d7d"
+    f = -1 if flip else 1
+    o = f'<g transform="translate({x},{y}) scale({f * s},{s})" {OUT}><g transform="translate(0,{bob:.1f})">'
+    def leg(hx, off, col):
+        a = sn(ph + off) * amp; k = max(0, sn(ph + off + 1.5)) * amp * 1.5
+        return (f'<g transform="translate({hx},-250) rotate({a:.1f})"><path d="M-30,-14 L30,-14 L18,130 L-18,130Z" fill="{col}"/>'
+                f'<g transform="translate(0,124) rotate({k:.1f})"><path d="M-17,0 L17,0 L13,102 L-13,102Z" fill="{col}"/><path d="M-22,94 L22,94 L26,128 L-20,128Z" fill="#242833"/></g></g>')
+    o += leg(135, 1.0, dark) + leg(-140, 3.4, dark)
+    o += f'<g transform="translate(-195,-360) rotate({tail:.1f})"><path d="M0,-10 Q-120,10 -110,170 Q-60,80 20,40Z" fill="#dfe4ea"/></g>'
+    o += f'<ellipse cx="0" cy="-320" rx="215" ry="105" fill="{horse}"/>'
+    o += f'<path d="M110,-370 Q190,-500 215,-575 L295,-540 Q240,-420 190,-290Z" fill="{horse}"/>'
+    o += (f'<g transform="translate(250,-565) rotate({head:.1f})"><path d="M-26,-30 L-20,-100 L14,-50Z" fill="{horse}"/>'
+          f'<path d="M-40,-30 Q20,-70 60,-30 L150,70 Q140,110 100,100 Q20,50 -20,50Z" fill="{horse}"/><circle cx="28" cy="-6" r="11" fill="#101218"/><circle cx="31" cy="-9" r="3" fill="#fff" stroke="none"/>'
+          f'<ellipse cx="124" cy="80" rx="8" ry="11" fill="#101218" stroke="none"/><path d="M-28,-44 Q-90,0 -84,90 Q-50,40 -10,10Z" fill="#dfe4ea"/></g>')
+    o += '<path d="M-70,-420 Q0,-396 70,-420 L60,-360 Q0,-340 -60,-360Z" fill="#6a2e2e"/>'
+    if passenger:
+        fl = sn(t * 7) * 10
+        o += (f'<g transform="translate(-95,-415)"><path d="M-40,-150 Q-130,{-110 + fl:.0f} -170,{-60 + fl:.0f} Q-100,-60 -40,-80Z" fill="#c98a3a"/>'
+              f'<path d="M-52,20 Q-60,-110 -10,-130 Q40,-110 50,0Z" fill="#3a6a5a"/><circle cx="-4" cy="-170" r="40" fill="#e2c29a"/>'
+              f'<path d="M-46,-170 Q-40,-226 4,-214 Q42,-204 36,-182 Q0,-200 -14,-170 Q-20,-140 -46,-150Z" fill="#c98a3a"/>'
+              f'<ellipse cx="12" cy="-170" rx="8" ry="10" fill="#fff" stroke-width="3"/><circle cx="15" cy="-170" r="3.5" fill="#0d0f15"/><path d="M10,-146 q10,-4 18,0" fill="none" stroke-width="4"/>'
+              f'<path d="M0,-90 Q60,-70 100,-70" fill="none" stroke="#3a6a5a" stroke-width="30"/></g>')
+    if rider:
+        sw = sn(t * 6) * 8
+        o += (f'<g transform="translate(5,-405) rotate({6 + sn(ph) * 2:.1f})"><path d="M-30,-180 Q-130,{-120 + sw:.0f} -160,{-20 + sw:.0f} Q-80,-40 -30,-30Z" fill="#14171f"/>'
+              f'<path d="M-52,10 Q-62,-130 -30,-190 Q10,-210 46,-186 Q66,-110 52,10Z" fill="#242a3a"/>'
+              f'<path d="M-6,-6 Q60,10 62,110" fill="none" stroke="#14171f" stroke-width="44"/><path d="M44,110 h46" fill="none" stroke="#0b0c10" stroke-width="26"/>'
+              f'<g transform="translate(8,-236) rotate({sn(t * 1.4) * 3:.1f})"><circle cx="0" cy="0" r="46" fill="{pale}"/>')
+        if hat_off > .02:
+            o += (f'<path d="M-46,4 A46,46 0 0 1 4,-46 L10,-20 L-6,-8 L2,14 L-14,26 L-10,44 Q-40,34 -46,4Z" fill="#f4efdc" opacity="{min(1, hat_off * 1.6):.2f}"/>'
+                  f'<path d="M-30,-22 l12,10 -8,12 M-16,-38 l4,16" fill="none" stroke-width="4" opacity="{min(1, hat_off * 1.6):.2f}"/>')
+        o += ('<ellipse cx="18" cy="-4" rx="9" ry="11" fill="#10141c" stroke-width="3"/><circle cx="20" cy="-4" r="3.5" fill="#bff4ff" stroke="none"/>'
+              '<path d="M12,22 q14,3 26,-3" fill="none" stroke-width="4"/>')
+        hx, hy, hrot = -hat_off * 190, -hat_off * 190 - 34, -hat_off * 200
+        o += (f'<g transform="translate({hx:.0f},{hy:.0f}) rotate({hrot:.0f})"><ellipse cx="0" cy="0" rx="70" ry="14" fill="#14171f"/><path d="M-38,-2 Q-36,-62 0,-64 Q36,-62 38,-2Z" fill="#14171f"/></g></g>')
+        o += f'<path d="M0,-150 Q60,-90 130,-90" fill="none" stroke="#242a3a" stroke-width="36"/><circle cx="136" cy="-90" r="15" fill="{pale}"/><path d="M142,-92 Q220,-130 330,-120" fill="none" stroke="#3a2a22" stroke-width="7"/></g>'
+    o += leg(150, 0.0, horse) + leg(-125, 2.4, horse)
+    return o + '</g></g>'
+
+
+# ---------------------------------------------------------------- Parachute jumper rig (man in suit, falling, then under a canopy)
+def jumper(x, y, s=1.0, t=0.0, chute=0.0, suit="#2a2f3c", tie="#14141a"):
+    """Man in a suit with a pack, centred on (x, y). chute 0: free fall, limbs flailing; 1: parachute open above, swinging."""
+    sn = _m.sin
+    fall = chute < .5
+    rot = sn(t * 2.6) * 16 if fall else sn(t * 1.5) * 8
+    o = f'<g transform="translate({x},{y}) scale({s})" {OUT}>'
+    if not fall:
+        o += f'<g transform="rotate({sn(t * 1.5) * 6:.1f},0,-420)">'
+        o += '<path d="M-270,-380 Q-250,-640 0,-650 Q250,-640 270,-380 Q200,-430 135,-385 Q68,-440 0,-390 Q-68,-440 -135,-385 Q-200,-430 -270,-380Z" fill="#d8d2bc"/>'
+        o += '<path d="M-135,-385 Q-110,-600 0,-650 M135,-385 Q110,-600 0,-650 M0,-390 V-650" fill="none" stroke-width="4"/>'
+        o += '<path d="M-270,-380 L-34,-90 M-135,-385 L-24,-90 M135,-385 L24,-90 M270,-380 L34,-90" fill="none" stroke="#c8ccd8" stroke-width="5"/>'
+    else:
+        o += '<g>'
+    o += f'<g transform="rotate({rot:.1f})">'
+    def limb(px, py, a, e, col, end):
+        return (f'<g transform="translate({px},{py}) rotate({a:.1f})"><path d="M-20,-8 L20,-8 L17,80 L-17,80Z" fill="{col}"/>'
+                f'<g transform="translate(0,76) rotate({e:.1f})"><path d="M-17,0 L17,0 L14,76 L-14,76Z" fill="{col}"/><circle cx="0" cy="82" r="17" fill="{end}"/></g></g>')
+    w = sn(t * 7) * (16 if fall else 4)
+    o += limb(-24, 56, (38 if fall else 8) + w, -20, suit, "#111318") + limb(24, 56, (-38 if fall else -8) + w, 20, suit, "#111318")
+    o += limb(-46, -70, (112 if fall else 160) + w, 25, suit, "#e2c29a") + limb(46, -70, (-112 if fall else -160) - w, -25, suit, "#e2c29a")
+    o += '<rect x="-70" y="-76" width="140" height="120" rx="26" fill="#6a6a3a"/>'
+    o += f'<path d="M-52,-90 Q0,-106 52,-90 L44,70 L-44,70Z" fill="{suit}"/><path d="M-18,-96 L0,-40 L18,-96Z" fill="#e8e8e0" stroke-width="4"/><path d="M-6,-84 L6,-84 L9,-20 L0,-6 L-9,-20Z" fill="{tie}" stroke-width="3"/>'
+    o += ('<g transform="translate(0,-142)"><circle r="44" fill="#e2c29a"/><path d="M-44,-4 A44,44 0 0 1 44,-4 Q10,-30 -44,-4Z" fill="#2a1e16"/>'
+          '<path d="M-36,-2 H-6 V16 H-36Z M6,-2 H36 V16 H6Z M-6,4 H6" fill="#101218" stroke-width="5"/><path d="M-10,28 h20" fill="none" stroke-width="4"/></g>')
+    return o + '</g></g></g>'

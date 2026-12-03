@@ -1,0 +1,133 @@
+{
+  "id": "071-db-cooper-nl",
+  "legend": "D.B. Cooper (Portland to Seattle, USA, 24 November 1971 hijacking, never identified)",
+  "lines": [
+    "In 1971 stapte een rustige man in pak in een vliegtuig. Niemand weet wie hij was.",
+    "Hij noemde zich Dan Cooper, en de wereld kent hem als D.B. Cooper.",
+    "Heel kalm liet hij een stewardess iets zien dat op een bom leek.",
+    "In Seattle liet hij de passagiers gaan, in ruil voor tweehonderdduizend dollar en vier parachutes.",
+    "Daarna moest het vliegtuig weer de stormachtige nacht in.",
+    "Ergens boven de donkere bossen opende hij de achtertrap en sprong.",
+    "Zoekteams kamden de bossen uit, maar vonden geen spoor van hem.",
+    "Negen jaar later vond een gezin een deel van het geld, begraven bij een rivier.",
+    "Overleefde hij de sprong, of loopt hij nog ergens rond?"
+  ],
+  "scenes": [
+    {
+      "name": "board",
+      "from": 0,
+      "move": [
+        -15,
+        -10,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.5,
+        0.8
+      ]
+    },
+    {
+      "name": "seat",
+      "from": 2,
+      "move": [
+        15,
+        0,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.5,
+        0.72
+      ],
+      "fog": false
+    },
+    {
+      "name": "tarmac",
+      "from": 3,
+      "move": [
+        -20,
+        0,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.5,
+        0.82
+      ]
+    },
+    {
+      "name": "stairs",
+      "from": 4,
+      "move": [
+        0,
+        -10,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.55,
+        0.7
+      ],
+      "rain": true,
+      "fog": false
+    },
+    {
+      "name": "search",
+      "from": 6,
+      "move": [
+        20,
+        0,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.45,
+        0.85
+      ]
+    },
+    {
+      "name": "money",
+      "from": 7,
+      "move": [
+        0,
+        -10,
+        1.08,
+        1.18
+      ],
+      "focus": [
+        0.5,
+        0.82
+      ],
+      "fog": false
+    },
+    {
+      "name": "chute",
+      "from": 8,
+      "move": [
+        0,
+        10,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.5,
+        0.4
+      ]
+    }
+  ],
+  "flash_lines": [
+    4,
+    5
+  ],
+  "title": "Hij sprong uit een vliegtuig en verdween voorgoed ✈️",
+  "description": "In 1971 sprong een man die we D.B. Cooper noemen met een fortuin de nacht in. Heeft hij het overleefd?\n\n#engeverhalen #dbcooper #mysterie #onopgelost #foryou #foryoupage",
+  "tags": [
+    "engeverhalen",
+    "dbcooper",
+    "mysterie",
+    "onopgelost",
+    "geschiedenis"
+  ],
+  "lang": "nl"
+}

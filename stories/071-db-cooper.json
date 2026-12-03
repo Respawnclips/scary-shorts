@@ -1,0 +1,133 @@
+{
+  "id": "071-db-cooper",
+  "legend": "D.B. Cooper (Portland to Seattle, USA, 24 November 1971 hijacking, never identified)",
+  "lines": [
+    "In 1971, a quiet man in a suit boarded a plane and was never identified.",
+    "He called himself Dan Cooper, and the world remembers him as D.B. Cooper.",
+    "Calmly, he showed a flight attendant what looked like a bomb.",
+    "In Seattle, he let the passengers go for two hundred thousand dollars and four parachutes.",
+    "Then he ordered the plane back into the stormy night.",
+    "Somewhere over the dark forests, he opened the rear stairs and jumped.",
+    "Searchers combed the woods, but they found no trace of him.",
+    "Nine years later, a boy's family dug up some of the money by a river.",
+    "Did he survive the jump, or is he still out there?"
+  ],
+  "scenes": [
+    {
+      "name": "board",
+      "from": 0,
+      "move": [
+        -15,
+        -10,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.5,
+        0.8
+      ]
+    },
+    {
+      "name": "seat",
+      "from": 2,
+      "move": [
+        15,
+        0,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.5,
+        0.72
+      ],
+      "fog": false
+    },
+    {
+      "name": "tarmac",
+      "from": 3,
+      "move": [
+        -20,
+        0,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.5,
+        0.82
+      ]
+    },
+    {
+      "name": "stairs",
+      "from": 4,
+      "move": [
+        0,
+        -10,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.55,
+        0.7
+      ],
+      "rain": true,
+      "fog": false
+    },
+    {
+      "name": "search",
+      "from": 6,
+      "move": [
+        20,
+        0,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.45,
+        0.85
+      ]
+    },
+    {
+      "name": "money",
+      "from": 7,
+      "move": [
+        0,
+        -10,
+        1.08,
+        1.18
+      ],
+      "focus": [
+        0.5,
+        0.82
+      ],
+      "fog": false
+    },
+    {
+      "name": "chute",
+      "from": 8,
+      "move": [
+        0,
+        10,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.5,
+        0.4
+      ]
+    }
+  ],
+  "flash_lines": [
+    4,
+    5
+  ],
+  "title": "He Jumped From a Plane With a Fortune and Vanished ✈️ #shorts",
+  "description": "In 1971, a man known as D.B. Cooper parachuted into the night and was never identified. Did he survive the jump?\n\n#scarystories #dbcooper #mystery #unsolved #truestory #shorts",
+  "tags": [
+    "scarystories",
+    "dbcooper",
+    "unsolved",
+    "mystery",
+    "americanhistory",
+    "shorts"
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "id": "072-deacon-myrka-nl",
+  "legend": "The Deacon of Myrká (northern Iceland, Christmas ghost-rider folktale)",
+  "lines": [
+    "In IJsland vertellen ze over een diaken die na zijn dood zijn afspraak nakwam.",
+    "Hij beloofde zijn geliefde Gudrun op te halen voor het kerstfeest.",
+    "Maar op weg naar huis brak het ijs en nam de rivier hem mee.",
+    "Gudrun had het nieuws nooit gehoord.",
+    "Op kerstavond werd er geklopt, en daar stond hij te wachten met zijn grijze paard.",
+    "Zwijgend reden ze door de sneeuw, onder een koude maan.",
+    "Toen tilde de wind zijn hoed op, en ze zag kaal wit bot.",
+    "Op het kerkhof zag ze een open graf, en ze klampte zich vast aan het hek.",
+    "Bij zonsopgang was de ruiter verdwenen.",
+    "Zou jij op dat paard zijn geklommen?"
+  ],
+  "scenes": [
+    {
+      "name": "promise",
+      "from": 0,
+      "move": [
+        -15,
+        0,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.5,
+        0.82
+      ]
+    },
+    {
+      "name": "river",
+      "from": 2,
+      "move": [
+        15,
+        0,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.5,
+        0.82
+      ]
+    },
+    {
+      "name": "door",
+      "from": 3,
+      "move": [
+        0,
+        -10,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.55,
+        0.78
+      ]
+    },
+    {
+      "name": "ride",
+      "from": 5,
+      "move": [
+        -25,
+        0,
+        1.08,
+        1.18
+      ],
+      "focus": [
+        0.5,
+        0.72
+      ]
+    },
+    {
+      "name": "skull",
+      "from": 6,
+      "move": [
+        0,
+        0,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.55,
+        0.35
+      ],
+      "fog": false
+    },
+    {
+      "name": "grave",
+      "from": 7,
+      "move": [
+        15,
+        -10,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.5,
+        0.82
+      ]
+    },
+    {
+      "name": "dawn",
+      "from": 8,
+      "move": [
+        0,
+        -10,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.45,
+        0.8
+      ]
+    }
+  ],
+  "flash_lines": [
+    6
+  ],
+  "title": "Zijn kerstafspraak kwam terug uit de dood 🐎",
+  "description": "Een oud IJslands verhaal over de diaken van Myrká, die op kerstavond zijn belofte nakwam, zelfs na zijn dood. Zou jij zijn meegereden?\n\n#engeverhalen #ijsland #spookverhaal #folklore #foryou #foryoupage",
+  "tags": [
+    "engeverhalen",
+    "ijsland",
+    "spookverhaal",
+    "folklore",
+    "kerst"
+  ],
+  "lang": "nl"
+}

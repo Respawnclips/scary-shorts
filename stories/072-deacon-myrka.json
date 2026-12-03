@@ -1,0 +1,130 @@
+{
+  "id": "072-deacon-myrka",
+  "legend": "The Deacon of Myrká (northern Iceland, Christmas ghost-rider folktale)",
+  "lines": [
+    "In Iceland, they tell of a deacon who kept his date after death.",
+    "He promised to fetch his sweetheart Gudrun for the Christmas feast.",
+    "But on his way home, the ice broke and the river took him.",
+    "Gudrun never heard the news.",
+    "On Christmas Eve, there was a knock, and he stood waiting with his grey horse.",
+    "They rode silently through the snow, under a cold moon.",
+    "Then the wind lifted his hat, and she saw bare white bone.",
+    "At the churchyard she saw an open grave, and clung to the gate.",
+    "At dawn, the rider was gone.",
+    "Would you have climbed onto that horse?"
+  ],
+  "scenes": [
+    {
+      "name": "promise",
+      "from": 0,
+      "move": [
+        -15,
+        0,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.5,
+        0.82
+      ]
+    },
+    {
+      "name": "river",
+      "from": 2,
+      "move": [
+        15,
+        0,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.5,
+        0.82
+      ]
+    },
+    {
+      "name": "door",
+      "from": 3,
+      "move": [
+        0,
+        -10,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.55,
+        0.78
+      ]
+    },
+    {
+      "name": "ride",
+      "from": 5,
+      "move": [
+        -25,
+        0,
+        1.08,
+        1.18
+      ],
+      "focus": [
+        0.5,
+        0.72
+      ]
+    },
+    {
+      "name": "skull",
+      "from": 6,
+      "move": [
+        0,
+        0,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.55,
+        0.35
+      ],
+      "fog": false
+    },
+    {
+      "name": "grave",
+      "from": 7,
+      "move": [
+        15,
+        -10,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.5,
+        0.82
+      ]
+    },
+    {
+      "name": "dawn",
+      "from": 8,
+      "move": [
+        0,
+        -10,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.45,
+        0.8
+      ]
+    }
+  ],
+  "flash_lines": [
+    6
+  ],
+  "title": "Her Christmas Date Came Back From the River 🐎 #shorts",
+  "description": "An old Icelandic tale tells of the Deacon of Myrká, who kept his promise on Christmas Eve, even after death. Would you have joined the ride?\n\n#scarystories #iceland #ghoststory #folklore #christmas #shorts",
+  "tags": [
+    "scarystories",
+    "iceland",
+    "ghoststory",
+    "folklore",
+    "christmas",
+    "shorts"
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "id": "073-golem-prague",
+  "legend": "The Golem of Prague (Jewish legend of Rabbi Loew's clay guardian, 16th-century Prague)",
+  "lines": [
+    "Legend says a giant of clay once walked the streets of Prague.",
+    "A wise rabbi shaped him from river mud to protect his people.",
+    "With a holy word placed in his mouth, the golem opened his eyes.",
+    "He could not speak, but he never tired and never disobeyed.",
+    "Every night, he stood guard in the narrow lanes.",
+    "Each Friday, the rabbi removed the word so the giant could rest.",
+    "One week he forgot, and the golem went wild.",
+    "The rabbi pulled out the word, and the giant fell still.",
+    "Some say he still sleeps in the synagogue attic.",
+    "Would you dare to climb up there?"
+  ],
+  "scenes": [
+    {
+      "name": "street",
+      "from": 0,
+      "move": [
+        -15,
+        0,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.5,
+        0.7
+      ]
+    },
+    {
+      "name": "shape",
+      "from": 1,
+      "move": [
+        15,
+        0,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.55,
+        0.8
+      ]
+    },
+    {
+      "name": "wake",
+      "from": 2,
+      "move": [
+        0,
+        -10,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.5,
+        0.4
+      ],
+      "fog": false
+    },
+    {
+      "name": "guard",
+      "from": 3,
+      "move": [
+        20,
+        0,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.5,
+        0.7
+      ]
+    },
+    {
+      "name": "rest",
+      "from": 5,
+      "move": [
+        0,
+        0,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.5,
+        0.75
+      ],
+      "fog": false
+    },
+    {
+      "name": "rage",
+      "from": 6,
+      "move": [
+        -20,
+        0,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.5,
+        0.65
+      ]
+    },
+    {
+      "name": "attic",
+      "from": 7,
+      "move": [
+        0,
+        -10,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.5,
+        0.8
+      ],
+      "fog": false
+    }
+  ],
+  "flash_lines": [
+    6
+  ],
+  "title": "The Clay Giant Said to Sleep in a Prague Attic 🗿 #shorts",
+  "description": "Legend says Rabbi Loew's golem guarded Prague until the night he lost control. Some say the clay giant still waits in the attic.\n\n#scarystories #golem #prague #legend #folklore #shorts",
+  "tags": [
+    "scarystories",
+    "golem",
+    "prague",
+    "legend",
+    "folklore",
+    "shorts"
+  ]
+}

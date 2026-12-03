@@ -1,0 +1,132 @@
+{
+  "id": "073-golem-prague-nl",
+  "legend": "The Golem of Prague (Jewish legend of Rabbi Loew's clay guardian, 16th-century Prague)",
+  "lines": [
+    "Volgens de legende liep er ooit een reus van klei door de straten van Praag.",
+    "Een wijze rabbijn vormde hem uit rivierklei om zijn mensen te beschermen.",
+    "Met een heilig woord in zijn mond opende de golem zijn ogen.",
+    "Hij kon niet praten, maar werd nooit moe en was nooit ongehoorzaam.",
+    "Elke nacht hield hij de wacht in de smalle steegjes.",
+    "Elke vrijdag haalde de rabbijn het woord weg, zodat de reus kon rusten.",
+    "Op een week vergat hij dat, en de golem sloeg op hol.",
+    "De rabbijn trok het woord eruit, en de reus viel stil.",
+    "Sommigen zeggen dat hij nog altijd op de zolder van de synagoge slaapt.",
+    "Zou jij daar naar boven durven klimmen?"
+  ],
+  "scenes": [
+    {
+      "name": "street",
+      "from": 0,
+      "move": [
+        -15,
+        0,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.5,
+        0.7
+      ]
+    },
+    {
+      "name": "shape",
+      "from": 1,
+      "move": [
+        15,
+        0,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.55,
+        0.8
+      ]
+    },
+    {
+      "name": "wake",
+      "from": 2,
+      "move": [
+        0,
+        -10,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.5,
+        0.4
+      ],
+      "fog": false
+    },
+    {
+      "name": "guard",
+      "from": 3,
+      "move": [
+        20,
+        0,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.5,
+        0.7
+      ]
+    },
+    {
+      "name": "rest",
+      "from": 5,
+      "move": [
+        0,
+        0,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.5,
+        0.75
+      ],
+      "fog": false
+    },
+    {
+      "name": "rage",
+      "from": 6,
+      "move": [
+        -20,
+        0,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.5,
+        0.65
+      ]
+    },
+    {
+      "name": "attic",
+      "from": 7,
+      "move": [
+        0,
+        -10,
+        1.08,
+        1.2
+      ],
+      "focus": [
+        0.5,
+        0.8
+      ],
+      "fog": false
+    }
+  ],
+  "flash_lines": [
+    6
+  ],
+  "title": "De kleireus die op een zolder in Praag slaapt 🗿",
+  "description": "Volgens de legende bewaakte de golem van Praag de stad, tot hij op hol sloeg. Sommigen zeggen dat de reus nog altijd op zolder wacht.\n\n#engeverhalen #golem #praag #legende #foryou #foryoupage",
+  "tags": [
+    "engeverhalen",
+    "golem",
+    "praag",
+    "legende",
+    "folklore"
+  ],
+  "lang": "nl"
+}

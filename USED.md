@@ -74,3 +74,6 @@ Each legend gets an English version (YouTube) and a Dutch version (TikTok, id en
 | 068 | 068-kelly-goblins (+ -nl) | The Kelly-Hopkinsville goblins (Kentucky, USA, 21 August 1955) | 2026-12-02 |
 | 069 | 069-alux (+ -nl) | The Alux (Yucatan, Mexico, Maya guardian-spirit folklore) | 2026-12-02 |
 | 070 | 070-gumiho (+ -nl) | The Gumiho (Korean nine-tailed fox folklore) | 2026-12-02 |
+| 071 | 071-db-cooper (+ -nl) | D.B. Cooper (Portland to Seattle, USA, 24 November 1971, never identified) | 2026-12-03 |
+| 072 | 072-deacon-myrka (+ -nl) | The Deacon of Myrká (northern Iceland, Christmas ghost-rider folktale) | 2026-12-03 |
+| 073 | 073-golem-prague (+ -nl) | The Golem of Prague (Czech Jewish legend, 16th century) | 2026-12-03 |
