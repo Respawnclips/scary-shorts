@@ -1,0 +1,134 @@
+{
+ "id": "076-iron-mask-nl",
+ "legend": "The Man in the Iron Mask (France, prisoner of Louis XIV, 1669-1703)",
+ "lines": [
+  "Meer dan dertig jaar lang moest een Franse gevangene zijn gezicht verbergen.",
+  "Hij werd in zestien negenenzestig opgepakt, en de reden bleef geheim.",
+  "Eén cipier bewaakte hem en nam hem mee van vesting naar vesting.",
+  "Volgens de legende was zijn masker van ijzer. Documenten spreken van zwart fluweel.",
+  "Hij mocht naar verluidt met niemand praten over wie hij was.",
+  "In zestien achtennegentig kwam hij aan in de Bastille in Parijs.",
+  "Daar stierf hij in zeventienhonderddrie, nog altijd een raadsel.",
+  "Ze zeggen dat zijn spullen werden verbrand en zijn muren schoongeschraapt.",
+  "Een knecht? Een diplomaat? Of de broer van de koning zelf?",
+  "Wie zat er volgens jou achter het masker?"
+ ],
+ "scenes": [
+  {
+   "name": "cell",
+   "from": 0,
+   "move": [
+    0,
+    -10,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.7
+   ],
+   "fog": false
+  },
+  {
+   "name": "arrest",
+   "from": 1,
+   "move": [
+    -15,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ]
+  },
+  {
+   "name": "fortress",
+   "from": 2,
+   "move": [
+    20,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ]
+  },
+  {
+   "name": "mask",
+   "from": 3,
+   "move": [
+    0,
+    10,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.38
+   ],
+   "fog": false
+  },
+  {
+   "name": "bastille",
+   "from": 5,
+   "move": [
+    -10,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ]
+  },
+  {
+   "name": "burn",
+   "from": 6,
+   "move": [
+    10,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ],
+   "fog": false
+  },
+  {
+   "name": "suspects",
+   "from": 8,
+   "move": [
+    0,
+    -10,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.7
+   ],
+   "fog": false
+  }
+ ],
+ "flash_lines": [
+  1,
+  6
+ ],
+ "title": "De gevangene wiens gezicht niemand mocht zien 🎭",
+ "description": "Een gevangene van Lodewijk de Veertiende leefde tientallen jaren achter een masker. Wie hij was, is nog altijd een raadsel.\n\n#geschiedenis #mysterie #ijzerenmasker #frankrijk #foryou #foryoupage",
+ "tags": [
+  "geschiedenis",
+  "mysterie",
+  "ijzerenmasker",
+  "frankrijk",
+  "onopgelost"
+ ],
+ "lang": "nl"
+}

@@ -324,7 +324,7 @@ def clown(x, y, s=1.0, t=0.0, mode="walk", flip=False, look=(0.0, 0.0), mouth=No
 
 
 def human(x, y, s=1.0, t=0.0, mode="stand", coat="#7c2f2b", pants="#22252d", skin="#e2c29a", hair="#17181d",
-          hat=False, flip=False, expr="calm", look=(0.0, 0.0), back=False, hold=None, num=None, socks=None, longhair=False, horns=False, beard=None, skirt=None):
+          hat=False, flip=False, expr="calm", look=(0.0, 0.0), back=False, hold=None, num=None, socks=None, longhair=False, horns=False, beard=None, skirt=None, mask=None, nursecap=False):
     """Rigged, animated person (feet at (x, y), ~430 units tall), drawn for time t. Use inside an "actor" scene
     (SCENES[name]["actor"] = dict(box=(x0, y0, x1, y1), fn=lambda ts, t: human(...))) so the main character really moves.
     mode: stand (breathing, looking around) | walk | wave (one arm waving) | dance (wild jerky dancing) | run | cheer (jumping, arms up) | wash (scrubbing at a sink) | scared (trembling, hands up) | reach (arm out) | point | back (stand, seen from behind).
@@ -425,6 +425,15 @@ def human(x, y, s=1.0, t=0.0, mode="stand", coat="#7c2f2b", pants="#22252d", ski
             o += '<path d="M-14,-14 q14,14 28,0Z" fill="#fff" stroke-width="3"/>'
         else:
             o += '<path d="M-9,-12 q9,5 18,0" fill="none" stroke-width="4"/>'
+    if mask and not back:
+        o += f'<path d="M-44,-48 Q0,-70 44,-48 Q46,-6 24,8 Q0,18 -24,8 Q-46,-6 -44,-48Z" fill="{mask}"/>'
+        for ex in (-15, 15):
+            o += (f'<ellipse cx="{ex}" cy="-34" rx="9" ry="{7 * blink:.1f}" fill="#e8e2d4" stroke-width="3"/>'
+                  f'<circle cx="{ex + lx * 4:.1f}" cy="{-34 + ly * 3:.1f}" r="{3.4 * (1 if blink > .5 else .1):.1f}" fill="#0d0f15" stroke="none"/>')
+        o += '<path d="M-12,-4 h24" fill="none" stroke="#7a7e8c" stroke-width="4"/>'
+    if nursecap:
+        o += ('<path d="M-38,-66 L-46,-108 Q0,-124 46,-108 L38,-66 Q0,-80 -38,-66Z" fill="#f4f6f8" stroke-width="5"/>'
+              '<path d="M0,-108 v24 M-12,-96 h24" fill="none" stroke="#b0303a" stroke-width="7"/>')
     if beard:
         o += f'<path d="M-36,-20 Q-40,30 0,62 Q40,30 36,-20 Q16,-2 0,-8 Q-16,-2 -36,-20Z" fill="{beard}" stroke-width="5"/><path d="M-12,-8 q12,7 24,0" fill="none" stroke-width="4"/>'
     if hat:
@@ -3571,3 +3580,57 @@ def jumper(x, y, s=1.0, t=0.0, chute=0.0, suit="#2a2f3c", tie="#14141a"):
     o += ('<g transform="translate(0,-142)"><circle r="44" fill="#e2c29a"/><path d="M-44,-4 A44,44 0 0 1 44,-4 Q10,-30 -44,-4Z" fill="#2a1e16"/>'
           '<path d="M-36,-2 H-6 V16 H-36Z M6,-2 H36 V16 H6Z M-6,4 H6" fill="#101218" stroke-width="5"/><path d="M-10,28 h20" fill="none" stroke-width="4"/></g>')
     return o + '</g></g></g>'
+
+
+# ---------------------------------------------------------------- Hodag rig (Wisconsin lumber-camp beast: horns, back spikes, fangs)
+def hodag(x, y, s=1.0, t=0.0, mode="stand", flip=False, look=(0.0, 0.0)):
+    """Rigged, animated Hodag, feet at (x, y), ~700 wide, ~430 tall, faces LEFT (flip=True faces right).
+    mode: stand (breathing, tail swaying) | walk | roar (head up, jaws open, shaking) | jerk (stiff puppet twitches)."""
+    sn = _m.sin
+    BODY, DARK, BELLY, BONE = "#4f7a45", "#33552f", "#a8b06a", "#e8e0c4"
+    walk = mode == "walk"
+    ph = t * 5
+    if mode == "jerk":
+        k = _m.floor(t * 3.2); t = k * .9 + min(.15, (t * 3.2 - k)) * 1.5
+    br = sn(t * 2) * 5
+    bob = -abs(sn(ph)) * 12 if walk else 0
+    shake = sn(t * 40) * 4 if mode == "roar" else 0
+    mo = 0.85 + sn(t * 18) * .15 if mode == "roar" else max(0, sn(t * 1.7)) * .35
+    tail = sn(t * 2.4) * 14
+    hr = (16 + sn(t * 9) * 3 if mode == "roar" else sn(t * 1.1) * 6 + (sn(t * 14) * 8 if mode == "jerk" else 0))
+    blink = 0.12 if (t % 3.3) < 0.12 else 1.0
+
+    def leg(px, off, col):
+        a = sn(ph + off) * 24 if walk else sn(t * 1.5 + off) * 2
+        return (f'<g transform="translate({px},-130) rotate({a:.1f})"><path d="M-38,-20 Q-56,50 -30,110 L28,110 Q50,40 40,-20Z" fill="{col}"/>'
+                f'<path d="M-42,102 Q-72,106 -76,132 L34,132 L30,102Z" fill="{col}"/>'
+                + "".join(f'<path d="M{c},130 l-20,6 14,-22Z" fill="{BONE}" stroke-width="4"/>' for c in (-62, -36, -10)) + '</g>')
+
+    def spike(px, py, h, a=0):
+        return f'<path d="M{px - 24},{py} L{px + a},{py - h} L{px + 26},{py + 4}Z" fill="{BONE}" stroke-width="5"/>'
+
+    o = f'<g transform="translate({x + shake:.1f},{y}) scale({-s if flip else s},{s})" {OUT}>'
+    o += leg(-90, 3.1, DARK) + leg(190, 0, DARK)
+    o += f'<g transform="translate(0,{bob:.1f})">'
+    o += (f'<g transform="translate(220,-200) rotate({tail:.1f})"><path d="M-20,-60 Q130,-60 220,-150 Q190,10 -20,40Z" fill="{BODY}"/>'
+          + spike(60, -56, 56, 14) + spike(130, -80, 48, 18) + '<path d="M214,-146 l52,-62 -6,66 40,-14 -56,40Z" fill="#e8e0c4" stroke-width="5"/></g>')
+    for i, px in enumerate((-70, 0, 70, 140, 205)):
+        o += spike(px, -295 - br + abs(i - 2) * 12, 90 - abs(i - 2) * 12, 18)
+    o += (f'<path d="M-170,-210 Q-120,{-320 - br} 60,{-315 - br} Q250,-300 255,-180 Q250,-80 60,-82 Q-130,-80 -170,-210Z" fill="{BODY}"/>'
+          f'<path d="M-130,-140 Q40,{-60 + br} 200,-120 Q60,-95 -130,-140Z" fill="{BELLY}" stroke-width="4"/>')
+    for px, py in ((20, -240), (90, -200), (160, -250), (-50, -190)):
+        o += f'<circle cx="{px}" cy="{py}" r="14" fill="{DARK}" stroke="none"/>'
+    o += f'<g transform="translate(-150,-230) rotate({hr:.1f})">'
+    o += f'<g transform="rotate({-mo * 26:.1f})"><path d="M20,50 Q-100,60 -205,52 Q-190,100 -80,108 Q10,110 40,70Z" fill="{DARK}"/>'
+    o += f'<path d="M-180,60 L-165,22 L-150,60 M-130,62 L-116,30 L-100,62" fill="{BONE}" stroke-width="4"/></g>'
+    for hx, hy, dx in ((-60, -92, -50), (20, -96, 40)):
+        o += f'<path d="M{hx - 24},{hy + 10} Q{hx - 20},{hy - 80} {hx + dx},{hy - 115} Q{hx + 14},{hy - 60} {hx + 28},{hy + 4}Z" fill="{BONE}"/>'
+    o += f'<path d="M50,60 Q70,-100 -40,-105 Q-130,-100 -150,-40 Q-225,-34 -228,20 Q-220,48 -150,42 L30,56Z" fill="{BODY}"/>'
+    o += f'<circle cx="-198" cy="0" r="9" fill="#14161b" stroke="none"/>'
+    o += "".join(f'<path d="M{c},42 l12,{h} 14,{-h}Z" fill="{BONE}" stroke-width="4"/>' for c, h in ((-195, 56), (-152, 32), (-108, 30), (-66, 52)))
+    for ex, ey in ((-100, -50), (-22, -58)):
+        o += (f'<ellipse cx="{ex}" cy="{ey}" rx="27" ry="{25 * blink:.1f}" fill="#ffd23a" stroke-width="5"/>'
+              f'<ellipse cx="{ex - 4 + look[0] * 8:.1f}" cy="{ey + look[1] * 6:.1f}" rx="6" ry="{16 * blink:.1f}" fill="#14161b" stroke="none"/>')
+    o += '<path d="M-132,-86 L-68,-68 M10,-94 L-52,-76" fill="none" stroke-width="11"/></g></g>'
+    o += leg(-40, 0, BODY) + leg(150, 3.1, BODY)
+    return o + '</g>'

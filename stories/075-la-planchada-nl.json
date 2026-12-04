@@ -1,0 +1,135 @@
+{
+ "id": "075-la-planchada-nl",
+ "legend": "La Planchada, the ghost nurse in the starched uniform (Mexico City hospital legend)",
+ "lines": [
+  "Patiënten in een ziekenhuis in Mexico-Stad vertellen over een heel vreemde verpleegster.",
+  "Haar witte uniform is perfect gestreken, daarom noemen ze haar La Planchada.",
+  "Diep in de nacht verschijnt ze naast de ziekste bedden.",
+  "Ze geeft medicijnen, strijkt de lakens glad en vertrekt in stilte.",
+  "'s Ochtends voelen patiënten zich beter, maar geen enkele zuster was daar geweest.",
+  "Volgens de legende heette ze Eulalia, een trotse en zorgvuldige verpleegster.",
+  "Ze viel voor een jonge dokter, die vertrok om met een ander te trouwen.",
+  "Met een gebroken hart werd ze ziek en stierf ze in datzelfde ziekenhuis.",
+  "Ze zeggen dat ze nog steeds terugkomt om voor de vergetenen te zorgen.",
+  "Zou jij een medicijn uit haar hand aannemen?"
+ ],
+ "scenes": [
+  {
+   "name": "corridor",
+   "from": 0,
+   "move": [
+    0,
+    -10,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.55
+   ],
+   "fog": false
+  },
+  {
+   "name": "bedside",
+   "from": 2,
+   "move": [
+    -15,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.7
+   ],
+   "fog": false
+  },
+  {
+   "name": "morning",
+   "from": 4,
+   "move": [
+    15,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ],
+   "fog": false
+  },
+  {
+   "name": "eulalia",
+   "from": 5,
+   "move": [
+    10,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.4,
+    0.75
+   ],
+   "fog": false
+  },
+  {
+   "name": "leaving",
+   "from": 6,
+   "move": [
+    -15,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ]
+  },
+  {
+   "name": "garden",
+   "from": 7,
+   "move": [
+    0,
+    10,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ],
+   "rain": true
+  },
+  {
+   "name": "returns",
+   "from": 8,
+   "move": [
+    0,
+    -10,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.4
+   ],
+   "fog": false
+  }
+ ],
+ "flash_lines": [
+  2
+ ],
+ "title": "De spookzuster met het perfect gestreken uniform 🕯️",
+ "description": "In een ziekenhuis in Mexico-Stad zou 's nachts een verpleegster verschijnen die niemand kent. Dit is de legende van La Planchada.\n\n#engeverhalen #spookverhaal #mexico #legende #foryou #foryoupage",
+ "tags": [
+  "engeverhalen",
+  "spookverhaal",
+  "mexico",
+  "laplanchada",
+  "legende"
+ ],
+ "lang": "nl"
+}

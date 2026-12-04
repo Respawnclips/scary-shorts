@@ -77,3 +77,6 @@ Each legend gets an English version (YouTube) and a Dutch version (TikTok, id en
 | 071 | 071-db-cooper (+ -nl) | D.B. Cooper (Portland to Seattle, USA, 24 November 1971, never identified) | 2026-12-03 |
 | 072 | 072-deacon-myrka (+ -nl) | The Deacon of Myrká (northern Iceland, Christmas ghost-rider folktale) | 2026-12-03 |
 | 073 | 073-golem-prague (+ -nl) | The Golem of Prague (Czech Jewish legend, 16th century) | 2026-12-03 |
+| 074 | 074-hodag (+ -nl) | The Hodag (Rhinelander, Wisconsin, USA, 1893 lumber-camp monster and county fair hoax) | 2026-12-04 |
+| 075 | 075-la-planchada (+ -nl) | La Planchada, the ghost nurse (Mexico City hospital legend) | 2026-12-04 |
+| 076 | 076-iron-mask (+ -nl) | The Man in the Iron Mask (France, 1669-1703) | 2026-12-04 |

@@ -1,0 +1,134 @@
+{
+ "id": "076-iron-mask",
+ "legend": "The Man in the Iron Mask (France, prisoner of Louis XIV, 1669-1703)",
+ "lines": [
+  "For over thirty years, a French prisoner had to hide his face.",
+  "He was arrested in sixteen sixty-nine, and the reason was kept secret.",
+  "One jailer guarded him, moving him from fortress to fortress.",
+  "Legend says his mask was iron. Records mention black velvet.",
+  "He was reportedly forbidden to talk about who he was.",
+  "In sixteen ninety-eight, he arrived at the Bastille in Paris.",
+  "He died there in seventeen oh three, still a mystery.",
+  "They say his things were burned and his walls scraped clean.",
+  "A valet? A diplomat? Or the king's own brother?",
+  "Who do you think was behind the mask?"
+ ],
+ "scenes": [
+  {
+   "name": "cell",
+   "from": 0,
+   "move": [
+    0,
+    -10,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.7
+   ],
+   "fog": false
+  },
+  {
+   "name": "arrest",
+   "from": 1,
+   "move": [
+    -15,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ]
+  },
+  {
+   "name": "fortress",
+   "from": 2,
+   "move": [
+    20,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ]
+  },
+  {
+   "name": "mask",
+   "from": 3,
+   "move": [
+    0,
+    10,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.38
+   ],
+   "fog": false
+  },
+  {
+   "name": "bastille",
+   "from": 5,
+   "move": [
+    -10,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ]
+  },
+  {
+   "name": "burn",
+   "from": 6,
+   "move": [
+    10,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ],
+   "fog": false
+  },
+  {
+   "name": "suspects",
+   "from": 8,
+   "move": [
+    0,
+    -10,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.7
+   ],
+   "fog": false
+  }
+ ],
+ "flash_lines": [
+  1,
+  6
+ ],
+ "title": "The Prisoner Whose Face Nobody Was Allowed to See 🎭 #shorts",
+ "description": "A prisoner of Louis XIV spent decades hidden behind a mask. More than three hundred years later, his identity is still debated.\n\n#history #mystery #ironmask #france #unsolved #shorts",
+ "tags": [
+  "history",
+  "mystery",
+  "ironmask",
+  "france",
+  "unsolved",
+  "shorts"
+ ]
+}

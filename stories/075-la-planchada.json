@@ -1,0 +1,135 @@
+{
+ "id": "075-la-planchada",
+ "legend": "La Planchada, the ghost nurse in the starched uniform (Mexico City hospital legend)",
+ "lines": [
+  "Patients in a Mexico City hospital tell of a very strange nurse.",
+  "Her white uniform is perfectly ironed, so they call her La Planchada.",
+  "Late at night, she appears beside the sickest beds.",
+  "She gives medicine, straightens the sheets and quietly leaves.",
+  "By morning, patients feel better, but no nurse was on that round.",
+  "Legend says her name was Eulalia, a proud and careful nurse.",
+  "She fell for a young doctor who left to marry someone else.",
+  "Heartbroken, she grew ill and died in that same hospital.",
+  "They say she still returns to care for the forgotten.",
+  "Would you take medicine from her hand?"
+ ],
+ "scenes": [
+  {
+   "name": "corridor",
+   "from": 0,
+   "move": [
+    0,
+    -10,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.55
+   ],
+   "fog": false
+  },
+  {
+   "name": "bedside",
+   "from": 2,
+   "move": [
+    -15,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.7
+   ],
+   "fog": false
+  },
+  {
+   "name": "morning",
+   "from": 4,
+   "move": [
+    15,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ],
+   "fog": false
+  },
+  {
+   "name": "eulalia",
+   "from": 5,
+   "move": [
+    10,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.4,
+    0.75
+   ],
+   "fog": false
+  },
+  {
+   "name": "leaving",
+   "from": 6,
+   "move": [
+    -15,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ]
+  },
+  {
+   "name": "garden",
+   "from": 7,
+   "move": [
+    0,
+    10,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ],
+   "rain": true
+  },
+  {
+   "name": "returns",
+   "from": 8,
+   "move": [
+    0,
+    -10,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.4
+   ],
+   "fog": false
+  }
+ ],
+ "flash_lines": [
+  2
+ ],
+ "title": "The Ghost Nurse Whose Uniform Is Always Perfect 🕯️ #shorts",
+ "description": "They say a nurse in a spotless, pressed uniform visits the sickest patients in a Mexico City hospital. Nobody on the night shift knows her.\n\n#scarystories #laplanchada #mexico #ghoststory #legend #shorts",
+ "tags": [
+  "scarystories",
+  "laplanchada",
+  "mexico",
+  "ghoststory",
+  "legend",
+  "shorts"
+ ]
+}
