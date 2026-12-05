@@ -324,7 +324,7 @@ def clown(x, y, s=1.0, t=0.0, mode="walk", flip=False, look=(0.0, 0.0), mouth=No
 
 
 def human(x, y, s=1.0, t=0.0, mode="stand", coat="#7c2f2b", pants="#22252d", skin="#e2c29a", hair="#17181d",
-          hat=False, flip=False, expr="calm", look=(0.0, 0.0), back=False, hold=None, num=None, socks=None, longhair=False, horns=False, beard=None, skirt=None, mask=None, nursecap=False):
+          hat=False, flip=False, expr="calm", look=(0.0, 0.0), back=False, hold=None, num=None, socks=None, longhair=False, horns=False, beard=None, skirt=None, mask=None, nursecap=False, hold_l=None):
     """Rigged, animated person (feet at (x, y), ~430 units tall), drawn for time t. Use inside an "actor" scene
     (SCENES[name]["actor"] = dict(box=(x0, y0, x1, y1), fn=lambda ts, t: human(...))) so the main character really moves.
     mode: stand (breathing, looking around) | walk | wave (one arm waving) | dance (wild jerky dancing) | run | cheer (jumping, arms up) | wash (scrubbing at a sink) | scared (trembling, hands up) | reach (arm out) | point | back (stand, seen from behind).
@@ -380,6 +380,17 @@ def human(x, y, s=1.0, t=0.0, mode="stand", coat="#7c2f2b", pants="#22252d", ski
              f'<circle cx="0" cy="92" r="17" fill="{skin}"/>')
         if item == "hook":
             g += ('<g transform="translate(0,96)"><path d="M0,0 V34 Q0,96 -46,78 L-38,62 Q-20,72 -14,36 V0Z" fill="#b8c0cc" stroke-width="5"/></g>')
+        if item == "jewels":
+            g += (f'<g transform="translate(0,96) rotate({-(a + e + lean):.1f})"><path d="M0,-44 L12,-14 L44,0 L12,14 L0,44 L-12,14 L-44,0 L-12,-14Z" fill="#e8eef8" stroke-width="4"/>'
+                  '<circle r="19" fill="#2c6ac4"/><circle r="8" fill="#c8303a"/></g>')
+        if item == "pot":
+            g += (f'<g transform="translate(0,96) rotate({-(a + e + lean):.1f})"><path d="M-48,-6 H48 L38,58 Q0,74 -38,58Z" fill="#8a8f9c"/>'
+                  '<ellipse cx="0" cy="-6" rx="48" ry="12" fill="#b8bec9"/><path d="M48,8 h40" fill="none" stroke-width="12"/></g>')
+        if item == "stick":
+            g += ('<g transform="translate(0,92)"><rect x="-7" y="-10" width="14" height="96" rx="6" fill="#a8743c"/><circle cx="0" cy="92" r="17" fill="#c9965a"/></g>')
+        if item == "keys":
+            g += (f'<g transform="translate(0,96) rotate({-(a + e + lean) + sn(t * 5) * 14:.1f})"><circle cy="16" r="17" fill="none" stroke="#e8c04a" stroke-width="7"/>'
+                  '<path d="M-8,30 L-24,92 l16,5 M-18,70 l14,4 M8,30 L22,92 l-16,5 M18,70 l-14,4" fill="none" stroke="#e8c04a" stroke-width="8"/></g>')
         if item == "musket":
             g += ('<g transform="translate(0,92)"><rect x="-9" y="-70" width="18" height="120" rx="6" fill="#5a3a22"/>'
                   '<rect x="-5" y="40" width="10" height="170" fill="#2b2f3a"/></g>')
@@ -403,7 +414,7 @@ def human(x, y, s=1.0, t=0.0, mode="stand", coat="#7c2f2b", pants="#22252d", ski
         sw = sn(ph) * 10
         o += f'<path d="M-52,-185 L52,-185 L{88 + sw:.0f},-30 Q0,-10 {-88 + sw:.0f},-30Z" fill="{skirt}"/>'
     o += f'<g transform="translate(0,-170) rotate({lean:.1f})">'
-    o += f'<g transform="translate(-52,-150)">{arm(al, el, None)}</g>'
+    o += f'<g transform="translate(-52,-150)">{arm(al, el, hold_l)}</g>'
     o += f'<path d="M-58,0 Q-70,-80 -54,-160 Q0,-186 54,-160 Q70,-80 58,0Z" fill="{coat}"/><path d="M0,-170 V-6" stroke="#0d0f15" stroke-width="3" opacity=".5" fill="none"/>' + (f'<text x="0" y="-70" font-size="64" font-weight="bold" fill="#fff" stroke="none" text-anchor="middle" font-family="DejaVu Sans">{num}</text>' if num else "")
     o += f'<rect x="-11" y="-190" width="22" height="26" fill="{skin}"/>'
     # head
@@ -3634,3 +3645,97 @@ def hodag(x, y, s=1.0, t=0.0, mode="stand", flip=False, look=(0.0, 0.0)):
     o += '<path d="M-132,-86 L-68,-68 M10,-94 L-52,-76" fill="none" stroke-width="11"/></g></g>'
     o += leg(-40, 0, BODY) + leg(150, 3.1, BODY)
     return o + '</g>'
+
+
+# ---------------------------------------------------------------- Bakunawa rig (giant moon-eating sea serpent)
+def bakunawa(x, y, s=1.0, t=0.0, mouth=0.2, flip=False, look=(0.0, 0.0), base=(350, 900), moon_in=0.0):
+    """Animated sea serpent. (x, y) = head centre, faces LEFT (flip=True faces right); the body undulates from the head
+    down to `base` (offset from the head, in rig units, behind the head). mouth 0-1 = how far the jaws gape.
+    moon_in 0-1 draws a glowing lump travelling down the throat."""
+    sn = _m.sin
+    f = -1 if flip else 1
+    bx, by = base
+    n = 30
+    pts = []
+    for i in range(n):
+        u = i / (n - 1)
+        wob = sn(u * 7.5 - t * 2.6) * 130 * min(1, u * 3)
+        pts.append((60 + bx * u + wob, 40 + by * u + sn(t * 1.7 + u * 3) * 14, 105 - 45 * u * u))
+    o = f'<g transform="translate({x},{y + sn(t * 1.7) * 14:.1f}) scale({f * s},{s})">'
+    fins = "".join(f'<path d="M{px + r * .6:.0f},{py - r * .5:.0f} q{70},{-50 + sn(t * 4 + i):.0f} {100},{10} q-50,0 -80,45Z" fill="#c8563c" {OUT}/>'
+                   for i, (px, py, r) in enumerate(pts) if i % 4 == 2)
+    o += fins
+    o += "".join(f'<circle cx="{px:.0f}" cy="{py:.0f}" r="{r:.0f}" fill="#0d0f15" stroke="#0d0f15" stroke-width="14"/>' for px, py, r in pts)
+    for i, (px, py, r) in reversed(list(enumerate(pts))):
+        o += f'<circle cx="{px:.0f}" cy="{py:.0f}" r="{r:.0f}" fill="#2f7a72"/>'
+        if i % 2 == 0:
+            o += f'<path d="M{px - r * .5:.0f},{py:.0f} q{r * .25:.0f},{r * .4:.0f} {r * .5:.0f},0 q{r * .25:.0f},{r * .4:.0f} {r * .5:.0f},0" fill="none" stroke="#1c4f4c" stroke-width="6"/>'
+    if moon_in > 0:
+        px, py, r = pts[int(min(.99, moon_in) * (n - 1))]
+        o += glow(px, py, r * 2.6, "#fff4c0", .8) + f'<circle cx="{px:.0f}" cy="{py:.0f}" r="{r * .6:.0f}" fill="#fff4c0" opacity=".85"/>'
+    tx, ty, _ = pts[-1]
+    o += f'<path d="M{tx - 40},{ty} q90,20 170,-80 q-10,80 -60,110 q60,10 90,70 q-130,20 -220,-50Z" fill="#c8563c" {OUT}/>'
+    o += f'<g {OUT}><g transform="rotate({mouth * 26 + sn(t * 1.3) * 3:.1f})">'
+    # upper head
+    o += '<path d="M100,-50 Q40,-150 -90,-130 Q-210,-110 -300,-55 Q-320,-20 -286,-6 L-60,2 L40,40 Q130,20 100,-50Z" fill="#37897f"/>'
+    o += '<path d="M-262,-62 Q-300,-150 -250,-190 Q-248,-120 -216,-86Z" fill="#e8dcb4"/>'
+    o += '<path d="M-20,-126 q40,-120 150,-130 q-70,50 -60,140Z M50,-100 q90,-70 170,-40 q-80,10 -110,80Z" fill="#c8563c"/>'
+    o += "".join(f'<path d="M{k},-8 l16,50 l20,-48Z" fill="#f4efe2" stroke-width="4"/>' for k in (-278, -226, -174, -122))
+    blink = 0.15 if (t % 3.1) < .13 else 1
+    o += (f'<ellipse cx="-80" cy="-72" rx="38" ry="{32 * blink:.1f}" fill="#ffd23c"/>'
+          f'<ellipse cx="{-84 + look[0] * 14:.1f}" cy="{-72 + look[1] * 9:.1f}" rx="8" ry="{24 * blink:.1f}" fill="#0d0f15" stroke="none"/>'
+          '<path d="M-132,-122 L-36,-96" fill="none" stroke-width="12"/><circle cx="-258" cy="-42" r="10" fill="#0d0f15"/></g>')
+    # lower jaw
+    o += (f'<g transform="rotate({-mouth * 20:.1f})"><path d="M30,20 L-270,16 Q-280,60 -210,84 Q-60,140 60,90Z" fill="#2f7a72"/>'
+          '<path d="M-250,22 Q-120,70 10,28Z" fill="#7a2a34"/>'
+          + "".join(f'<path d="M{k},20 l17,-42 l18,42Z" fill="#f4efe2" stroke-width="4"/>' for k in (-250, -200, -150))
+          + f'<path d="M-200,84 q-10,60 -50,{80 + sn(t * 3) * 14:.0f} M-150,104 q0,60 -20,{90 + sn(t * 3 + 1) * 14:.0f}" fill="none" stroke-width="10"/></g></g>')
+    return o + '</g>'
+
+
+# ---------------------------------------------------------------- calf rig and 1897 airship
+def calf(x, y, s=1.0, t=0.0, mode="stand", flip=False, look=(0.0, 0.0), tilt=0.0):
+    """Animated calf, feet at (x, y), ~260 units tall, faces LEFT (flip=True faces right).
+    mode: stand (chewing, tail swishing) | struggle (kicking, head tossing) | dangle (legs paddling in the air)."""
+    sn = _m.sin
+    f = -1 if flip else 1
+    sp = {"stand": 1.5, "struggle": 11, "dangle": 7}[mode]
+    amp = {"stand": 2, "struggle": 24, "dangle": 30}[mode]
+    o = f'<g transform="translate({x},{y}) scale({f * s},{s}) rotate({tilt:.1f} 0 -150)" {OUT}>'
+    for i, lx in enumerate((-80, -40, 60, 100)):
+        o += (f'<g transform="translate({lx},-110) rotate({sn(t * sp + i * 1.9) * amp:.1f})"><path d="M-17,0 H17 L12,100 H-12Z" fill="#8a5434"/>'
+              '<rect x="-15" y="92" width="30" height="20" fill="#1c1410"/></g>')
+    o += f'<path d="M122,-180 q{50 + sn(t * sp) * 20:.0f},20 {38 + sn(t * sp) * 30:.0f},100" fill="none" stroke-width="9"/>'
+    o += '<ellipse cx="14" cy="-150" rx="132" ry="74" fill="#9a603a"/><ellipse cx="44" cy="-168" rx="46" ry="32" fill="#eee2cc" stroke="none"/>'
+    hr = sn(t * sp * .7) * (4 if mode == "stand" else 18)
+    blink = .12 if (t % 3.4) < .12 else 1
+    o += (f'<g transform="translate(-108,-196) rotate({hr:.1f})"><path d="M-40,-52 l-52,-18 q8,38 48,40Z M30,-52 l52,-18 q-8,38 -48,40Z" fill="#9a603a"/>'
+          '<ellipse cx="-6" cy="-24" rx="54" ry="60" fill="#9a603a"/><ellipse cx="-8" cy="10" rx="46" ry="32" fill="#e8c4a8"/>'
+          '<circle cx="-24" cy="10" r="6" fill="#0d0f15"/><circle cx="8" cy="10" r="6" fill="#0d0f15"/>')
+    r = 11 if mode == "stand" else 16
+    for ex in (-28, 14):
+        o += (f'<ellipse cx="{ex}" cy="-38" rx="{r}" ry="{r * blink:.1f}" fill="#fff" stroke-width="3"/>'
+              f'<circle cx="{ex + look[0] * 5:.1f}" cy="{-38 + look[1] * 4:.1f}" r="{5 * blink:.1f}" fill="#0d0f15" stroke="none"/>')
+    return o + '</g></g>'
+
+
+def airship(x, y, s=1.0, t=0.0, beings=False, beam=0.0):
+    """1897-style cigar airship centred at (x, y), ~900 wide, with spinning propeller, gondola and searchlight (beam 0-1)."""
+    sn = _m.sin
+    o = f'<g transform="translate({x},{y + sn(t * 1.6) * 16:.1f}) scale({s}) rotate({sn(t * 1.1) * 2:.1f})" {OUT}>'
+    if beam:
+        sw = sn(t * 1.3) * 90
+        o += f'<path d="M-170,250 L{-330 + sw:.0f},1000 L{90 + sw:.0f},1000Z" fill="#fff2b0" opacity="{.26 * beam:.2f}" stroke="none"/>'
+    o += '<path d="M-250,90 L-170,200 M250,90 L170,200 M0,125 V190" fill="none" stroke="#b8a878" stroke-width="7"/>'
+    o += '<ellipse rx="450" ry="135" fill="#7a8296"/><path d="M-430,-30 Q0,-80 430,-30 M-430,40 Q0,100 430,40 M-200,-120 Q-250,0 -200,120 M0,-135 V135 M200,-120 Q250,0 200,120" fill="none" stroke-width="4" opacity=".7"/>'
+    o += '<path d="M370,-60 l150,-90 l-20,140Z M370,60 l150,90 l-20,-140Z" fill="#8a4a3a"/>'
+    o += f'<g transform="translate(-462,0)"><ellipse rx="16" ry="{100 * abs(sn(t * 17)) + 14:.0f}" fill="#caa96a"/><circle r="20" fill="#3a3d49"/></g>'
+    o += '<path d="M-210,190 H210 L170,280 H-170Z" fill="#6a4a2e"/>'
+    for i, wx in enumerate((-110, 0, 110)):
+        o += f'<rect x="{wx - 36}" y="202" width="72" height="56" rx="10" fill="#f3d570"/>'
+        if beings:
+            hx = wx + sn(t * 1.4 + i * 2) * 8
+            o += (f'<path d="M{hx - 20:.0f},258 Q{hx - 30:.0f},206 {hx:.0f},208 Q{hx + 30:.0f},206 {hx + 20:.0f},258Z" fill="#23262f" stroke="none"/>'
+                  f'<circle cx="{hx - 8:.0f}" cy="228" r="5" fill="#8affc0" stroke="none"/><circle cx="{hx + 9:.0f}" cy="228" r="5" fill="#8affc0" stroke="none"/>')
+    o += '<circle cx="-170" cy="262" r="24" fill="#fff8d0"/>'
+    return o + '</g>' + glow(x - 170 * s, y + 262 * s, 170 * s, "#fff2b0", .6)

@@ -1,0 +1,133 @@
+{
+ "id": "078-crown-jewels-nl",
+ "legend": "The theft of the Irish Crown Jewels (Dublin Castle, 1907, unsolved)",
+ "lines": [
+  "Iemand stal de Ierse kroonjuwelen, en niemand is ooit gepakt.",
+  "In negentienhonderdzeven lagen ze in een kluis in Dublin Castle.",
+  "De man die ervoor zorgde, Arthur Vicars, had beide sleutels van die kluis.",
+  "Op zes juli bleek de kluis leeg te zijn.",
+  "Het slot was niet geforceerd. Iemand had een sleutel gebruikt.",
+  "Het moment was vreselijk. De koning kwam bijna op bezoek.",
+  "Vicars verloor zijn baan, maar hield vol dat hij onterecht de schuld kreeg.",
+  "Verdachten kwamen en gingen, maar er werd nooit iets bewezen.",
+  "De juwelen zijn nooit teruggevonden.",
+  "Dus wie had volgens jou de sleutel?"
+ ],
+ "scenes": [
+  {
+   "name": "heist",
+   "from": 0,
+   "move": [
+    0,
+    -10,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.72
+   ],
+   "fog": false
+  },
+  {
+   "name": "castle",
+   "from": 1,
+   "move": [
+    -15,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.7
+   ]
+  },
+  {
+   "name": "vicars",
+   "from": 2,
+   "move": [
+    15,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.72
+   ],
+   "fog": false
+  },
+  {
+   "name": "empty",
+   "from": 3,
+   "move": [
+    0,
+    10,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.72
+   ],
+   "fog": false
+  },
+  {
+   "name": "king",
+   "from": 5,
+   "move": [
+    0,
+    -10,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.72
+   ]
+  },
+  {
+   "name": "fired",
+   "from": 6,
+   "move": [
+    -15,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.72
+   ]
+  },
+  {
+   "name": "suspects",
+   "from": 7,
+   "move": [
+    15,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.55
+   ],
+   "fog": false
+  }
+ ],
+ "flash_lines": [
+  3
+ ],
+ "title": "De juwelenroof die nooit is opgelost 💎",
+ "description": "In 1907 verdwenen de Ierse kroonjuwelen uit een kluis in Dublin Castle. Het slot was niet geforceerd en ze zijn nooit gevonden.\n\n#geschiedenis #mysterie #juwelenroof #ierland #foryou #foryoupage",
+ "tags": [
+  "geschiedenis",
+  "mysterie",
+  "juwelenroof",
+  "ierland",
+  "onopgelost"
+ ],
+ "lang": "nl"
+}

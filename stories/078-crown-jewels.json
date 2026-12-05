@@ -1,0 +1,134 @@
+{
+ "id": "078-crown-jewels",
+ "legend": "The theft of the Irish Crown Jewels (Dublin Castle, 1907, unsolved)",
+ "lines": [
+  "Someone stole the Irish Crown Jewels, and nobody was ever caught.",
+  "In nineteen oh seven, they were kept in a safe in Dublin Castle.",
+  "The man in charge, Arthur Vicars, held both keys to that safe.",
+  "On the sixth of July, the safe was found empty.",
+  "The lock had not been forced. Someone had used a key.",
+  "The timing was awful. The king was about to visit.",
+  "Vicars lost his job, but insisted he was unfairly blamed.",
+  "Suspects came and went, yet nothing was ever proven.",
+  "The jewels have never been found.",
+  "So who do you think had the key?"
+ ],
+ "scenes": [
+  {
+   "name": "heist",
+   "from": 0,
+   "move": [
+    0,
+    -10,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.72
+   ],
+   "fog": false
+  },
+  {
+   "name": "castle",
+   "from": 1,
+   "move": [
+    -15,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.7
+   ]
+  },
+  {
+   "name": "vicars",
+   "from": 2,
+   "move": [
+    15,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.72
+   ],
+   "fog": false
+  },
+  {
+   "name": "empty",
+   "from": 3,
+   "move": [
+    0,
+    10,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.72
+   ],
+   "fog": false
+  },
+  {
+   "name": "king",
+   "from": 5,
+   "move": [
+    0,
+    -10,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.72
+   ]
+  },
+  {
+   "name": "fired",
+   "from": 6,
+   "move": [
+    -15,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.72
+   ]
+  },
+  {
+   "name": "suspects",
+   "from": 7,
+   "move": [
+    15,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.55
+   ],
+   "fog": false
+  }
+ ],
+ "flash_lines": [
+  3
+ ],
+ "title": "The Jewel Heist That Was Never Solved 💎 #shorts",
+ "description": "In 1907 the Irish Crown Jewels vanished from a safe inside Dublin Castle. The lock was not forced, and they have never been found.\n\n#history #mystery #heist #ireland #unsolved #shorts",
+ "tags": [
+  "history",
+  "mystery",
+  "heist",
+  "ireland",
+  "dublin",
+  "unsolved",
+  "shorts"
+ ]
+}

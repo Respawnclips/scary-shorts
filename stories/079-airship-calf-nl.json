@@ -1,0 +1,132 @@
+{
+ "id": "079-airship-calf-nl",
+ "legend": "The 1897 airship that stole a calf (Kansas, USA, Alexander Hamilton's tall tale)",
+ "lines": [
+  "In achttienzevenennegentig zei een boer dat een luchtschip zijn kalf had gestolen.",
+  "Dat voorjaar meldden Amerikanen steeds weer vreemde lichten aan de hemel.",
+  "In Kansas vertelde Alexander Hamilton dat zijn vee onrustig lawaai maakte.",
+  "Boven de veekraal hing een reusachtig schip als een sigaar, met een fel licht.",
+  "Hij beweerde dat vreemde wezens van binnenuit naar beneden keken.",
+  "Een touw uit het schip had bij het hek een kalf gevangen.",
+  "Hij sneed het hek los, en het schip vloog weg, met kalf en al.",
+  "Gerespecteerde buren tekenden zelfs een verklaring dat hij te vertrouwen was.",
+  "Tientallen jaren later zei een vrouw dat ze hem had horen toegeven dat hij het verzon.",
+  "Zijn clubje schijnt een leugenaarsclub te zijn geweest. Zou jij hem geloofd hebben?"
+ ],
+ "scenes": [
+  {
+   "name": "calfup",
+   "from": 0,
+   "move": [
+    0,
+    -10,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.68
+   ]
+  },
+  {
+   "name": "lights",
+   "from": 1,
+   "move": [
+    -15,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ]
+  },
+  {
+   "name": "ship",
+   "from": 2,
+   "move": [
+    15,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "name": "rope",
+   "from": 5,
+   "move": [
+    0,
+    10,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.72
+   ]
+  },
+  {
+   "name": "away",
+   "from": 6,
+   "move": [
+    0,
+    -10,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.4
+   ]
+  },
+  {
+   "name": "sign",
+   "from": 7,
+   "move": [
+    -15,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.72
+   ],
+   "fog": false
+  },
+  {
+   "name": "club",
+   "from": 8,
+   "move": [
+    15,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.7
+   ],
+   "fog": false
+  }
+ ],
+ "flash_lines": [
+  3,
+  6
+ ],
+ "title": "Stal een luchtschip echt een koe in 1897? 🐄",
+ "description": "Een boer uit Kansas zwoer in 1897 dat een geheimzinnig luchtschip zijn kalf meenam. Jaren later kwam er een heel andere uitleg.\n\n#geschiedenis #mysterie #luchtschip #verhalen #foryou #foryoupage",
+ "tags": [
+  "geschiedenis",
+  "mysterie",
+  "luchtschip",
+  "kansas",
+  "verhalen"
+ ],
+ "lang": "nl"
+}

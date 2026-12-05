@@ -80,3 +80,6 @@ Each legend gets an English version (YouTube) and a Dutch version (TikTok, id en
 | 074 | 074-hodag (+ -nl) | The Hodag (Rhinelander, Wisconsin, USA, 1893 lumber-camp monster and county fair hoax) | 2026-12-04 |
 | 075 | 075-la-planchada (+ -nl) | La Planchada, the ghost nurse (Mexico City hospital legend) | 2026-12-04 |
 | 076 | 076-iron-mask (+ -nl) | The Man in the Iron Mask (France, 1669-1703) | 2026-12-04 |
+| 077 | 077-bakunawa (+ -nl) | The Bakunawa (Philippines, moon-eating sea serpent folklore) | 2026-12-05 |
+| 078 | 078-crown-jewels (+ -nl) | The theft of the Irish Crown Jewels (Dublin Castle, 1907, unsolved) | 2026-12-05 |
+| 079 | 079-airship-calf (+ -nl) | The 1897 airship that stole a calf (Kansas, USA, Alexander Hamilton's tall tale) | 2026-12-05 |

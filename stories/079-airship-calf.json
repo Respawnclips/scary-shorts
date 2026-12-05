@@ -1,0 +1,133 @@
+{
+ "id": "079-airship-calf",
+ "legend": "The 1897 airship that stole a calf (Kansas, USA, Alexander Hamilton's tall tale)",
+ "lines": [
+  "In eighteen ninety-seven, a farmer said an airship stole his calf.",
+  "That spring, Americans kept reporting strange lights in the sky.",
+  "In Kansas, Alexander Hamilton said a noise woke his cattle.",
+  "Above the corral hung a giant cigar-shaped ship with a bright light.",
+  "He claimed strange beings looked down from inside.",
+  "A rope from the ship had caught a calf at the fence.",
+  "He cut the fence, and the ship flew off, calf and all.",
+  "Respected neighbours even signed a statement vouching for him.",
+  "Decades later, a woman said she had heard him admit inventing it.",
+  "His club was reportedly for liars. Would you have believed him?"
+ ],
+ "scenes": [
+  {
+   "name": "calfup",
+   "from": 0,
+   "move": [
+    0,
+    -10,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.68
+   ]
+  },
+  {
+   "name": "lights",
+   "from": 1,
+   "move": [
+    -15,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ]
+  },
+  {
+   "name": "ship",
+   "from": 2,
+   "move": [
+    15,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "name": "rope",
+   "from": 5,
+   "move": [
+    0,
+    10,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.72
+   ]
+  },
+  {
+   "name": "away",
+   "from": 6,
+   "move": [
+    0,
+    -10,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.4
+   ]
+  },
+  {
+   "name": "sign",
+   "from": 7,
+   "move": [
+    -15,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.72
+   ],
+   "fog": false
+  },
+  {
+   "name": "club",
+   "from": 8,
+   "move": [
+    15,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.7
+   ],
+   "fog": false
+  }
+ ],
+ "flash_lines": [
+  3,
+  6
+ ],
+ "title": "Did an Airship Really Steal a Cow in 1897? 🐄 #shorts",
+ "description": "A Kansas farmer swore a mysterious airship flew off with his calf in 1897. Decades later, a very different explanation came out.\n\n#history #mystery #airship #kansas #oldlegend #shorts",
+ "tags": [
+  "history",
+  "mystery",
+  "airship",
+  "kansas",
+  "hoax",
+  "1897",
+  "shorts"
+ ]
+}

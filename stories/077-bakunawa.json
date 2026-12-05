@@ -1,0 +1,135 @@
+{
+ "id": "077-bakunawa",
+ "legend": "The Bakunawa (Philippines, moon-eating sea serpent, Visayan and Bicolano folklore)",
+ "lines": [
+  "Long ago, they say, the night sky had seven moons.",
+  "Then something huge began watching them from the sea.",
+  "Filipino legend calls it the Bakunawa, a giant serpent.",
+  "One by one, it rose up and swallowed the moons.",
+  "Six were gone. Only one was left.",
+  "As it opened its jaws again, the villagers ran outside.",
+  "They banged pots and drums, shouting as loud as they could.",
+  "Startled, the serpent spat the last moon back out.",
+  "So during eclipses, people once made all the noise they could.",
+  "Would you grab a pan and join them?"
+ ],
+ "scenes": [
+  {
+   "name": "sevenmoons",
+   "from": 0,
+   "move": [
+    0,
+    -10,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.65
+   ]
+  },
+  {
+   "name": "rise",
+   "from": 1,
+   "move": [
+    -15,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.4
+   ]
+  },
+  {
+   "name": "swallow",
+   "from": 3,
+   "move": [
+    15,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.4
+   ],
+   "fog": false
+  },
+  {
+   "name": "run",
+   "from": 5,
+   "move": [
+    0,
+    10,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ],
+   "fog": false
+  },
+  {
+   "name": "bang",
+   "from": 6,
+   "move": [
+    0,
+    -10,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ],
+   "fog": false
+  },
+  {
+   "name": "spit",
+   "from": 7,
+   "move": [
+    -15,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.35
+   ],
+   "fog": false
+  },
+  {
+   "name": "eclipse",
+   "from": 8,
+   "move": [
+    15,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.7
+   ]
+  }
+ ],
+ "flash_lines": [
+  3,
+  7
+ ],
+ "title": "The Sea Serpent That Ate Six Moons 🌙 #shorts",
+ "description": "Filipino legend says a giant serpent called the Bakunawa swallowed the moons one by one. Only a very noisy village could save the last one.\n\n#folklore #bakunawa #philippines #mythology #legend #shorts",
+ "tags": [
+  "bakunawa",
+  "philippines",
+  "mythology",
+  "folklore",
+  "legend",
+  "eclipse",
+  "shorts"
+ ]
+}

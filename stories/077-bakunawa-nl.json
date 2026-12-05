@@ -1,0 +1,134 @@
+{
+ "id": "077-bakunawa-nl",
+ "legend": "The Bakunawa (Philippines, moon-eating sea serpent, Visayan and Bicolano folklore)",
+ "lines": [
+  "Heel lang geleden, zegt men, stonden er zeven manen aan de nachthemel.",
+  "Toen begon iets reusachtigs vanuit de zee naar ze te loeren.",
+  "De Filipijnse legende noemt het de Bakunawa, een enorme slang.",
+  "Eén voor één kwam hij omhoog en slokte de manen op.",
+  "Zes waren er al weg. Er was er nog maar één.",
+  "Toen hij zijn kaken weer opensperde, renden de dorpelingen naar buiten.",
+  "Ze sloegen op pannen en trommels en schreeuwden zo hard als ze konden.",
+  "Van schrik spuugde de slang de laatste maan weer uit.",
+  "Daarom maakten mensen vroeger bij een verduistering zoveel mogelijk lawaai.",
+  "Zou jij een pan pakken en meedoen?"
+ ],
+ "scenes": [
+  {
+   "name": "sevenmoons",
+   "from": 0,
+   "move": [
+    0,
+    -10,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.65
+   ]
+  },
+  {
+   "name": "rise",
+   "from": 1,
+   "move": [
+    -15,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.4
+   ]
+  },
+  {
+   "name": "swallow",
+   "from": 3,
+   "move": [
+    15,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.4
+   ],
+   "fog": false
+  },
+  {
+   "name": "run",
+   "from": 5,
+   "move": [
+    0,
+    10,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ],
+   "fog": false
+  },
+  {
+   "name": "bang",
+   "from": 6,
+   "move": [
+    0,
+    -10,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ],
+   "fog": false
+  },
+  {
+   "name": "spit",
+   "from": 7,
+   "move": [
+    -15,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.35
+   ],
+   "fog": false
+  },
+  {
+   "name": "eclipse",
+   "from": 8,
+   "move": [
+    15,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.7
+   ]
+  }
+ ],
+ "flash_lines": [
+  3,
+  7
+ ],
+ "title": "De zeeslang die zes manen opat 🌙",
+ "description": "Volgens een Filipijnse legende slokte de reuzenslang Bakunawa de manen één voor één op. Alleen een luidruchtig dorp kon de laatste redden.\n\n#legende #bakunawa #mythologie #engeverhalen #foryou #foryoupage",
+ "tags": [
+  "bakunawa",
+  "filipijnen",
+  "mythologie",
+  "legende",
+  "engeverhalen"
+ ],
+ "lang": "nl"
+}
