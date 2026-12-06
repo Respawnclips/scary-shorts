@@ -1,0 +1,115 @@
+{
+ "id": "082-octavius-nl",
+ "legend": "The Ghost Ship Octavius (Arctic, Northwest Passage, 1775 maritime legend)",
+ "lines": [
+  "In zeventienhonderdvijfenzeventig zagen walvisvaarders een schip door het Arctische ijs drijven.",
+  "Haar zeilen hingen in flarden en niemand antwoordde op hun geroep.",
+  "Twee matrozen staken het ijs over en klommen aan boord.",
+  "Volgens de legende was het de Octavius, verdwenen in de Noordwestelijke Doorvaart.",
+  "Onder dek was het stil en alles lag onder de rijp.",
+  "Op het bureau van de kapitein lag een logboek, nog open.",
+  "De laatste aantekening was van november zeventienhonderdtweeënzestig.",
+  "Dertien jaar. Het schip dreef helemaal alleen.",
+  "Historici betwijfelen het verhaal, maar zeelieden bleven het vertellen.",
+  "Zou jij aan boord stappen?"
+ ],
+ "flash_lines": [],
+ "title": "Het spookschip dat in het ijs dreef, met een open logboek ⛵",
+ "description": "In 1775 vonden walvisvaarders naar verluidt de Octavius, drijvend door het Arctische ijs, met een logboek dat dertien jaar eerder eindigde. Een klassieke zeemanslegende.\n\n#spookschip #arctisch #zeemansverhalen #legende #engeverhalen #foryou #foryoupage",
+ "tags": [
+  "spookschip",
+  "octavius",
+  "arctisch",
+  "legende",
+  "enge verhalen"
+ ],
+ "scenes": [
+  {
+   "name": "far",
+   "from": 0,
+   "move": [
+    -25,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.6
+   ]
+  },
+  {
+   "name": "cross",
+   "from": 2,
+   "move": [
+    20,
+    0,
+    1.1,
+    1.24
+   ],
+   "focus": [
+    0.45,
+    0.78
+   ]
+  },
+  {
+   "name": "hull",
+   "from": 3,
+   "move": [
+    0,
+    -15,
+    1.1,
+    1.26
+   ],
+   "focus": [
+    0.5,
+    0.7
+   ]
+  },
+  {
+   "name": "below",
+   "from": 4,
+   "move": [
+    15,
+    0,
+    1.1,
+    1.25
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ],
+   "fog": false
+  },
+  {
+   "name": "log",
+   "from": 5,
+   "move": [
+    0,
+    -20,
+    1.12,
+    1.3
+   ],
+   "focus": [
+    0.5,
+    0.72
+   ],
+   "fog": false
+  },
+  {
+   "name": "end",
+   "from": 8,
+   "move": [
+    -20,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.6
+   ]
+  }
+ ],
+ "lang": "nl"
+}

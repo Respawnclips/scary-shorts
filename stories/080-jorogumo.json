@@ -1,0 +1,131 @@
+{
+ "id": "080-jorogumo",
+ "legend": "The Jorogumo (Japan, Izu peninsula, Joren Falls spider-woman yokai legend)",
+ "lines": [
+  "A woodcutter felt a thread tug at his foot beside a waterfall.",
+  "In Izu, Japan, Joren Falls hide an old yokai legend.",
+  "They say a woodcutter sat there to rest at dusk.",
+  "A silk thread wrapped his ankle, soft and sticky.",
+  "He tied it to a stump, just to be safe.",
+  "The thread snapped tight, and the stump slid into the water!",
+  "Out of the mist stepped a beautiful woman, smiling.",
+  "Legend says she was a jorogumo, a spider in human shape.",
+  "He ran home and never went near the falls at dusk again.",
+  "Would you have cut the thread?"
+ ],
+ "flash_lines": [
+  5,
+  7
+ ],
+ "title": "A Woodcutter Tied a Silk Thread to a Stump… Then It Moved 🕷️ #shorts",
+ "description": "An old Japanese legend from the Izu peninsula says a spider can wear the shape of a beautiful woman. One waterfall, one thread, and one very bad idea.\n\n#yokai #japan #folklore #spider #scarystories #shorts",
+ "tags": [
+  "yokai",
+  "jorogumo",
+  "japan",
+  "folklore",
+  "spider",
+  "legend",
+  "shorts"
+ ],
+ "scenes": [
+  {
+   "name": "falls",
+   "from": 0,
+   "move": [
+    -20,
+    10,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.4,
+    0.7
+   ]
+  },
+  {
+   "name": "gorge",
+   "from": 1,
+   "move": [
+    25,
+    -10,
+    1.1,
+    1.22
+   ],
+   "focus": [
+    0.35,
+    0.78
+   ]
+  },
+  {
+   "name": "thread",
+   "from": 3,
+   "move": [
+    0,
+    -20,
+    1.12,
+    1.3
+   ],
+   "focus": [
+    0.45,
+    0.8
+   ]
+  },
+  {
+   "name": "stump",
+   "from": 5,
+   "move": [
+    30,
+    0,
+    1.1,
+    1.25
+   ],
+   "focus": [
+    0.4,
+    0.75
+   ]
+  },
+  {
+   "name": "woman",
+   "from": 6,
+   "move": [
+    -15,
+    -10,
+    1.1,
+    1.26
+   ],
+   "focus": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "name": "spider",
+   "from": 7,
+   "move": [
+    0,
+    15,
+    1.12,
+    1.3
+   ],
+   "focus": [
+    0.5,
+    0.55
+   ]
+  },
+  {
+   "name": "run",
+   "from": 8,
+   "move": [
+    -30,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.4,
+    0.78
+   ]
+  }
+ ]
+}

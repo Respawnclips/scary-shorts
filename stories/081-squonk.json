@@ -1,0 +1,115 @@
+{
+ "id": "081-squonk",
+ "legend": "The Squonk (Pennsylvania hemlock forests, USA, lumberjack folklore recorded 1910)",
+ "lines": [
+  "A hunter in Pennsylvania followed a trail of tears through the forest.",
+  "Lumberjacks said the hemlock woods hid a creature called the squonk.",
+  "Its skin hung loose and warty, and it hated how it looked.",
+  "So it hid all day, sobbing so hard it left a wet trail.",
+  "One hunter tricked it into a sack and carried it off.",
+  "Halfway home, the sack felt lighter, and the sobbing stopped.",
+  "He opened it and found only a puddle and a few bubbles.",
+  "The squonk had melted into tears. It was written down in nineteen ten.",
+  "Would you follow the trail of tears?"
+ ],
+ "flash_lines": [
+  6
+ ],
+ "title": "Hunters Followed a Trail of Tears… and Found a Puddle 💧 #shorts",
+ "description": "Pennsylvania lumberjacks told of the squonk, a shy creature so ashamed of its looks that it dissolves into tears when caught. A weird old American tall tale.\n\n#cryptid #pennsylvania #folklore #scarystories #americanlegends #shorts",
+ "tags": [
+  "squonk",
+  "cryptid",
+  "pennsylvania",
+  "folklore",
+  "lumberjack",
+  "legend",
+  "shorts"
+ ],
+ "scenes": [
+  {
+   "name": "trail",
+   "from": 0,
+   "move": [
+    -20,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "name": "woods",
+   "from": 1,
+   "move": [
+    20,
+    -10,
+    1.1,
+    1.22
+   ],
+   "focus": [
+    0.55,
+    0.75
+   ]
+  },
+  {
+   "name": "sob",
+   "from": 2,
+   "move": [
+    0,
+    -15,
+    1.12,
+    1.3
+   ],
+   "focus": [
+    0.45,
+    0.7
+   ]
+  },
+  {
+   "name": "sack",
+   "from": 4,
+   "move": [
+    25,
+    0,
+    1.1,
+    1.26
+   ],
+   "focus": [
+    0.5,
+    0.78
+   ]
+  },
+  {
+   "name": "puddle",
+   "from": 6,
+   "move": [
+    0,
+    10,
+    1.1,
+    1.28
+   ],
+   "focus": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "name": "end",
+   "from": 7,
+   "move": [
+    -25,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ]
+  }
+ ]
+}

@@ -1,0 +1,114 @@
+{
+ "id": "081-squonk-nl",
+ "legend": "The Squonk (Pennsylvania hemlock forests, USA, lumberjack folklore recorded 1910)",
+ "lines": [
+  "Een jager in Pennsylvania volgde een spoor van tranen door het bos.",
+  "Houthakkers zeiden dat de hemlockbossen een wezen verborgen: de squonk.",
+  "Zijn losse, wratige huid hing slap, en hij schaamde zich daarvoor.",
+  "Daarom verstopte hij zich de hele dag en snikte zo hard dat hij een nat spoor achterliet.",
+  "Een jager lokte hem in een zak en nam hem mee.",
+  "Halverwege naar huis voelde de zak lichter, en het snikken stopte.",
+  "Hij maakte de zak open en vond alleen een plas en wat belletjes.",
+  "De squonk was in tranen opgelost. Het verhaal werd in negentien tien opgeschreven.",
+  "Zou jij het spoor van tranen volgen?"
+ ],
+ "flash_lines": [
+  6
+ ],
+ "title": "Jagers volgden een spoor van tranen… en vonden een plas 💧",
+ "description": "Houthakkers in Pennsylvania vertelden over de squonk, een wezen dat zich zo schaamt voor zijn uiterlijk dat het in tranen oplost als je het vangt. Een rare oude Amerikaanse legende.\n\n#cryptid #pennsylvania #engeverhalen #legende #amerika #foryou #foryoupage",
+ "tags": [
+  "squonk",
+  "cryptid",
+  "pennsylvania",
+  "legende",
+  "enge verhalen"
+ ],
+ "scenes": [
+  {
+   "name": "trail",
+   "from": 0,
+   "move": [
+    -20,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "name": "woods",
+   "from": 1,
+   "move": [
+    20,
+    -10,
+    1.1,
+    1.22
+   ],
+   "focus": [
+    0.55,
+    0.75
+   ]
+  },
+  {
+   "name": "sob",
+   "from": 2,
+   "move": [
+    0,
+    -15,
+    1.12,
+    1.3
+   ],
+   "focus": [
+    0.45,
+    0.7
+   ]
+  },
+  {
+   "name": "sack",
+   "from": 4,
+   "move": [
+    25,
+    0,
+    1.1,
+    1.26
+   ],
+   "focus": [
+    0.5,
+    0.78
+   ]
+  },
+  {
+   "name": "puddle",
+   "from": 6,
+   "move": [
+    0,
+    10,
+    1.1,
+    1.28
+   ],
+   "focus": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "name": "end",
+   "from": 7,
+   "move": [
+    -25,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ]
+  }
+ ],
+ "lang": "nl"
+}

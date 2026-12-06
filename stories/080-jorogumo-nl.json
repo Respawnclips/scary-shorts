@@ -1,0 +1,131 @@
+{
+ "id": "080-jorogumo-nl",
+ "legend": "The Jorogumo (Japan, Izu peninsula, Joren Falls spider-woman yokai legend)",
+ "lines": [
+  "Een houthakker voelde bij een waterval een draad aan zijn voet trekken.",
+  "In Izu, in Japan, verbergen de Joren-watervallen een oude yokai-legende.",
+  "Ze zeggen dat een houthakker daar bij het vallen van de avond uitrustte.",
+  "Een zijden draad kronkelde om zijn enkel, zacht en plakkerig.",
+  "Hij bond hem voor de zekerheid vast aan een boomstronk.",
+  "De draad schoot strak, en de stronk gleed het water in!",
+  "Uit de mist stapte een prachtige vrouw, met een glimlach.",
+  "Volgens de legende was ze een jorogumo, een spin in mensengedaante.",
+  "Hij rende naar huis en kwam 's avonds nooit meer bij de waterval.",
+  "Zou jij de draad hebben doorgesneden?"
+ ],
+ "flash_lines": [
+  5,
+  7
+ ],
+ "title": "Hij bond een zijden draad vast aan een stronk… en toen bewoog het 🕷️",
+ "description": "Een oude Japanse legende van het schiereiland Izu vertelt over een spin die de gedaante van een mooie vrouw aanneemt. Eén waterval, één draad, één slecht idee.\n\n#yokai #japan #engeverhalen #legende #spin #foryou #foryoupage",
+ "tags": [
+  "yokai",
+  "jorogumo",
+  "japan",
+  "legende",
+  "spin",
+  "enge verhalen"
+ ],
+ "scenes": [
+  {
+   "name": "falls",
+   "from": 0,
+   "move": [
+    -20,
+    10,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.4,
+    0.7
+   ]
+  },
+  {
+   "name": "gorge",
+   "from": 1,
+   "move": [
+    25,
+    -10,
+    1.1,
+    1.22
+   ],
+   "focus": [
+    0.35,
+    0.78
+   ]
+  },
+  {
+   "name": "thread",
+   "from": 3,
+   "move": [
+    0,
+    -20,
+    1.12,
+    1.3
+   ],
+   "focus": [
+    0.45,
+    0.8
+   ]
+  },
+  {
+   "name": "stump",
+   "from": 5,
+   "move": [
+    30,
+    0,
+    1.1,
+    1.25
+   ],
+   "focus": [
+    0.4,
+    0.75
+   ]
+  },
+  {
+   "name": "woman",
+   "from": 6,
+   "move": [
+    -15,
+    -10,
+    1.1,
+    1.26
+   ],
+   "focus": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "name": "spider",
+   "from": 7,
+   "move": [
+    0,
+    15,
+    1.12,
+    1.3
+   ],
+   "focus": [
+    0.5,
+    0.55
+   ]
+  },
+  {
+   "name": "run",
+   "from": 8,
+   "move": [
+    -30,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.4,
+    0.78
+   ]
+  }
+ ],
+ "lang": "nl"
+}

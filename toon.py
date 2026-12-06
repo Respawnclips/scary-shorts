@@ -3739,3 +3739,96 @@ def airship(x, y, s=1.0, t=0.0, beings=False, beam=0.0):
                   f'<circle cx="{hx - 8:.0f}" cy="228" r="5" fill="#8affc0" stroke="none"/><circle cx="{hx + 9:.0f}" cy="228" r="5" fill="#8affc0" stroke="none"/>')
     o += '<circle cx="-170" cy="262" r="24" fill="#fff8d0"/>'
     return o + '</g>' + glow(x - 170 * s, y + 262 * s, 170 * s, "#fff2b0", .6)
+
+
+def jorogumo(x, y, s=1.0, t=0.0, mode="woman", flip=False, look=(0.0, 0.0), reveal=0.0):
+    """Rigged jorogumo, feet at (x, y), ~430 tall. mode: woman (swaying kimono woman; reveal 0-1 grows spider legs out of her
+    back and turns her eyes red) | spider (full giant spider, ~500 wide, pulsing body, stepping legs, glowing eyes, silk thread)."""
+    sn = _m.sin
+    f = -1 if flip else 1
+    sp = mode == "spider"
+    L = 1.0 if sp else max(0.0, min(1.0, reveal))
+    cy = -230 if sp else -260
+    o = f'<g transform="translate({x},{y}) scale({f * s},{s})">'
+    if L > 0.02:
+        for side in (-1, 1):
+            for i in range(4):
+                a = sn(t * (4 if sp else 2.2) + i * 1.7 + side) * (16 if sp else 10) * L
+                kx = side * (130 + i * 45) * L
+                ky = cy - (150 - i * 18) * L - a * .4
+                fx = side * (190 + i * 85) * L + a
+                fy = -(0 if sp else 0) - max(0, -sn(t * 4 + i * 1.7 + side)) * 24 * (1 if sp else 0)
+                d = f'M{side * 30 * L:.0f},{cy:.0f} L{kx:.0f},{ky:.0f} L{fx:.0f},{fy:.0f}'
+                o += f'<path d="{d}" fill="none" stroke="#0d0f15" stroke-width="26" stroke-linejoin="round" stroke-linecap="round"/>'
+                o += f'<path d="{d}" fill="none" stroke="#3a2c48" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>'
+    if sp:
+        br = sn(t * 2.2) * 6
+        o += f'<path d="M0,-130 q4,60 {sn(t * 1.6) * 20:.0f},130" fill="none" stroke="#e8e8f0" stroke-width="6"/>'
+        o += f'<ellipse cx="0" cy="-200" rx="{150 + br}" ry="{120 + br * .6}" fill="#2c2038" {OUT}/>'
+        for k, yy in enumerate((-260, -215, -170, -125)):
+            o += f'<path d="M-{110 - abs(k - 1.5) * 18:.0f},{yy} Q0,{yy + 28} {110 - abs(k - 1.5) * 18:.0f},{yy}" fill="none" stroke="#e0b030" stroke-width="12"/>'
+        o += f'<ellipse cx="0" cy="-340" rx="92" ry="74" fill="#3a2c48" {OUT}/>'
+        o += glow(0, -345, 120, "#ff3a4a", .35)
+        for ex, ey, r in ((-46, -352, 15), (46, -352, 15), (-18, -372, 11), (18, -372, 11), (-62, -322, 8), (62, -322, 8), (-28, -330, 9), (28, -330, 9)):
+            o += f'<circle cx="{ex + look[0] * 3}" cy="{ey + look[1] * 2}" r="{r}" fill="#ff4a58" stroke="#0d0f15" stroke-width="3"/>'
+        mo = 6 + max(0, sn(t * 3)) * 14
+        o += f'<path d="M-30,-300 l-8,{mo + 24:.0f} l20,-{mo + 6:.0f}Z M30,-300 l8,{mo + 24:.0f} l-20,-{mo + 6:.0f}Z" fill="#f4efe4" stroke="#0d0f15" stroke-width="4"/>'
+        return o + '</g>'
+    sw = sn(t * 1.3) * 3
+    blink = .12 if (t % 3.6) < .12 else 1.0
+    o += f'<g transform="rotate({sw:.1f} 0 0)">'
+    o += '<path d="M-50,-380 q-70,160 -40,360 h60 l10,-300Z M50,-380 q70,160 40,360 h-60 l-10,-300Z" fill="#14101c" ' + OUT + '/>'
+    o += f'<path d="M-62,-330 L62,-330 L112,-14 H-112Z" fill="#6a2a52" {OUT}/>'
+    o += f'<path d="M-92,-150 H92 V-100 H-92Z" fill="#e0b030" {OUT}/>'
+    o += f'<path d="M-75,-60 q75,34 150,0" fill="none" stroke="#d9a0c0" stroke-width="7"/>'
+    for sd in (-1, 1):
+        ar = sd * (14 + sn(t * 1.8 + sd) * 6 + L * 22)
+        o += f'<g transform="translate({sd * 60},-320) rotate({ar:.1f})"><path d="M{-sd * 20},0 L{sd * 28},170 L{sd * 78},150 L{sd * 52},-4Z" fill="#8a3a68" {OUT}/><circle cx="{sd * 52}" cy="170" r="20" fill="#efd8c0" {OUT}/></g>'
+    hr = sn(t * .9) * 3 + look[0] * 5
+    o += f'<g transform="translate(0,-385) rotate({hr:.1f})"><path d="M-54,-10 q0,-62 54,-62 q54,0 54,62 q0,30 -20,50 h-68 q-20,-20 -20,-50Z" fill="#14101c" {OUT}/>'
+    o += f'<ellipse cx="0" cy="2" rx="44" ry="52" fill="#efd8c0" {OUT}/><path d="M-48,-14 q48,-52 96,0 q-48,-24 -96,0Z" fill="#14101c" stroke="none"/>'
+    ec = "#ff3a4a" if L > .5 else "#14101c"
+    for ex in (-18, 18):
+        o += f'<ellipse cx="{ex + look[0] * 3}" cy="0" rx="8" ry="{9 * blink:.1f}" fill="{ec}" stroke="#0d0f15" stroke-width="3"/>'
+    o += f'<path d="M-14,26 q14,{10 + L * 14:.0f} 28,0" fill="none" stroke="#a0303a" stroke-width="5"/></g></g>'
+    return o + '</g>'
+
+
+def squonk(x, y, s=1.0, t=0.0, mode="stand", flip=False, look=(0.0, 0.0), k=0.0):
+    """Rigged, animated squonk (sad warty creature with loose skin), feet at (x, y), ~320 wide, ~260 tall, faces LEFT.
+    mode: stand (sobbing, shaking, tears) | walk (shuffling, crying) | dissolve (k 0-1: melts into tears and bubbles)."""
+    sn = _m.sin
+    f = -1 if flip else 1
+    walk = mode == "walk"
+    ph = t * 5
+    sob = sn(t * 11) * (3 if mode == "stand" else 1.5)
+    bob = -abs(sn(ph)) * 8 if walk else sob
+    sq = 1 - k * .88
+    o = f'<g opacity="{max(0.0, 1 - k * 1.1):.2f}" transform="translate({x},{y}) scale({f * s},{s * sq:.3f})" {OUT}>'
+    SK, DK = "#9a8672", "#6e5c4c"
+    for i, lx in enumerate((-95, -50, 60, 105)):
+        sw = sn(ph + i * 1.6) * 20 if walk else 0
+        o += f'<g transform="translate({lx},-90) rotate({sw:.1f})"><path d="M-18,0 H18 L14,92 H-14Z" fill="{DK}"/><ellipse cx="0" cy="92" rx="22" ry="10" fill="{DK}"/></g>'
+    o += f'<path d="M130,-150 q{50 + sn(t * 3) * 12:.0f},-10 {44 + sn(t * 3) * 10:.0f},50" fill="none" stroke-width="9"/>'
+    o += f'<g transform="translate(0,{bob:.1f})">'
+    o += f'<path d="M-140,-130 Q-130,-250 0,-250 Q140,-250 150,-130 Q150,-70 90,-60 Q60,-30 20,-62 Q-30,-30 -70,-60 Q-140,-60 -140,-130Z" fill="{SK}"/>'
+    o += f'<path d="M-100,-170 q60,30 120,-6 M-70,-110 q50,24 110,-4 M40,-200 q40,10 70,40" fill="none" stroke="{DK}" stroke-width="5"/>'
+    for wx, wy, r in ((-30, -220, 9), (30, -230, 11), (80, -190, 8), (-80, -200, 8), (10, -150, 7), (100, -130, 9), (-40, -120, 7), (60, -100, 6)):
+        o += f'<circle cx="{wx}" cy="{wy}" r="{r}" fill="#7a9a6a" stroke-width="3"/>'
+    hr = sn(t * 11) * 3 + look[0] * 4 + (8 if mode == "stand" else 0)
+    o += (f'<g transform="translate(-135,-150) rotate({hr:.1f})"><path d="M-30,-60 q-40,40 -30,80 q10,30 50,30 q40,0 60,-30 q10,-50 -10,-80 q-30,-20 -70,0Z" fill="{SK}"/>'
+          f'<ellipse cx="-52" cy="30" rx="30" ry="22" fill="#b0948a"/><circle cx="-62" cy="30" r="5" fill="#0d0f15"/>'
+          f'<path d="M-10,-52 q20,-30 50,-10 q-20,0 -50,10Z" fill="{DK}" stroke-width="3"/>')
+    blink = .15 if (t % 3.2) < .12 else 1.0
+    o += (f'<ellipse cx="0" cy="-12" rx="17" ry="{19 * blink:.1f}" fill="#fff" stroke-width="3"/>'
+          f'<circle cx="{look[0] * 4 - 3:.1f}" cy="{-6 + look[1] * 3:.1f}" r="7" fill="#0d0f15" stroke="none"/>'
+          f'<path d="M-18,-34 q18,-8 36,10" fill="none" stroke-width="5"/>')
+    for j in range(3):
+        u = (t * 1.1 + j / 3) % 1
+        o += f'<ellipse cx="{-2 - u * 10:.1f}" cy="{6 + u * 120:.1f}" rx="6" ry="9" fill="#9fd4ff" opacity="{1 - u:.2f}" stroke="none"/>'
+    o += '</g></g>'
+    if k > 0:
+        for j in range(7):
+            u = (t * .8 + j * .17) % 1
+            o += f'<circle cx="{-110 + j * 38 + sn(t * 2 + j) * 8:.0f}" cy="{-30 - u * 80 * k:.0f}" r="{10 + (j % 3) * 6}" fill="#bfe4ff" opacity="{.7 * k * (1 - u):.2f}" stroke="#4a7aa0" stroke-width="3"/>'
+    return o + '</g>'

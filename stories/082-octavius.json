@@ -1,0 +1,116 @@
+{
+ "id": "082-octavius",
+ "legend": "The Ghost Ship Octavius (Arctic, Northwest Passage, 1775 maritime legend)",
+ "lines": [
+  "In seventeen seventy-five, whalers saw a ship drifting through Arctic ice.",
+  "Her sails hung in rags, and nobody answered their shouts.",
+  "Two sailors crossed the ice and climbed aboard.",
+  "Legend says she was the Octavius, lost in the Northwest Passage.",
+  "Below deck, everything lay silent and covered in frost.",
+  "On the captain's desk lay a logbook, still open.",
+  "The last entry was dated November, seventeen sixty-two.",
+  "Thirteen years. The ship had drifted alone.",
+  "Historians doubt the tale, but sailors kept telling it.",
+  "Would you step aboard?"
+ ],
+ "flash_lines": [],
+ "title": "The Ghost Ship Found Drifting in the Arctic With Its Log Still Open ⛵ #shorts",
+ "description": "In 1775, whalers supposedly found the Octavius drifting through Arctic ice, her logbook ending thirteen years earlier. A classic sailors' legend.\n\n#ghostship #arctic #maritime #legend #scarystories #shorts",
+ "tags": [
+  "ghost ship",
+  "octavius",
+  "arctic",
+  "maritime",
+  "legend",
+  "history",
+  "shorts"
+ ],
+ "scenes": [
+  {
+   "name": "far",
+   "from": 0,
+   "move": [
+    -25,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.6
+   ]
+  },
+  {
+   "name": "cross",
+   "from": 2,
+   "move": [
+    20,
+    0,
+    1.1,
+    1.24
+   ],
+   "focus": [
+    0.45,
+    0.78
+   ]
+  },
+  {
+   "name": "hull",
+   "from": 3,
+   "move": [
+    0,
+    -15,
+    1.1,
+    1.26
+   ],
+   "focus": [
+    0.5,
+    0.7
+   ]
+  },
+  {
+   "name": "below",
+   "from": 4,
+   "move": [
+    15,
+    0,
+    1.1,
+    1.25
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ],
+   "fog": false
+  },
+  {
+   "name": "log",
+   "from": 5,
+   "move": [
+    0,
+    -20,
+    1.12,
+    1.3
+   ],
+   "focus": [
+    0.5,
+    0.72
+   ],
+   "fog": false
+  },
+  {
+   "name": "end",
+   "from": 8,
+   "move": [
+    -20,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.6
+   ]
+  }
+ ]
+}

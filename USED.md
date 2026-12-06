@@ -83,3 +83,6 @@ Each legend gets an English version (YouTube) and a Dutch version (TikTok, id en
 | 077 | 077-bakunawa (+ -nl) | The Bakunawa (Philippines, moon-eating sea serpent folklore) | 2026-12-05 |
 | 078 | 078-crown-jewels (+ -nl) | The theft of the Irish Crown Jewels (Dublin Castle, 1907, unsolved) | 2026-12-05 |
 | 079 | 079-airship-calf (+ -nl) | The 1897 airship that stole a calf (Kansas, USA, Alexander Hamilton's tall tale) | 2026-12-05 |
+| 080 | 080-jorogumo (+ -nl) | The Jorogumo (Japan, Izu peninsula, Joren Falls spider-woman yokai legend) | 2026-12-06 |
+| 081 | 081-squonk (+ -nl) | The Squonk (Pennsylvania hemlock forests, USA, lumberjack folklore recorded 1910) | 2026-12-06 |
+| 082 | 082-octavius (+ -nl) | The Ghost Ship Octavius (Arctic, Northwest Passage, 1775 maritime legend) | 2026-12-06 |
