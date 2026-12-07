@@ -1,0 +1,117 @@
+{
+ "id": "083-gef-mongoose-nl",
+ "legend": "Gef the Talking Mongoose (Cashen's Gap, Isle of Man, 1931 farmhouse legend)",
+ "lines": [
+  "In negentien eenendertig begon een boerderij op het eiland Man ineens te praten.",
+  "Een stem kwam van achter de houten wanden van het huis.",
+  "De familie zei dat het een wezentje was, genaamd Gef.",
+  "Hij beweerde een pratende mangoeste te zijn, lang geleden geboren in India.",
+  "Hij zong liedjes, vertelde grappen en herhaalde de roddels uit het dorp.",
+  "Bezoekers hoorden de piepstem, maar niemand kreeg hem ooit goed te zien.",
+  "In negentien vijfendertig kwam een beroemde spokenjager het onderzoeken.",
+  "Hij vertrok met een paar haartjes, en deskundigen zeiden dat ze van een hond waren.",
+  "Een grap, of een stem die nooit wegging? Zou jij durven luisteren?"
+ ],
+ "flash_lines": [],
+ "title": "De stem in de muur die beweerde een pratende mangoeste te zijn 🐾",
+ "description": "In 1931 zei een gezin op het eiland Man dat een pratende mangoeste, Gef, in hun muren woonde. Grap of spookverhaal? Een vreemde oude legende.\n\n#gef #eilandman #pratendemangoeste #engeverhalen #legende #foryou #foryoupage",
+ "tags": [
+  "gef",
+  "pratende mangoeste",
+  "eiland man",
+  "legende",
+  "spookverhaal",
+  "enge verhalen"
+ ],
+ "scenes": [
+  {
+   "name": "farm",
+   "from": 0,
+   "move": [
+    -25,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.85
+   ]
+  },
+  {
+   "name": "wall",
+   "from": 1,
+   "move": [
+    20,
+    0,
+    1.1,
+    1.24
+   ],
+   "focus": [
+    0.62,
+    0.6
+   ],
+   "fog": false
+  },
+  {
+   "name": "sing",
+   "from": 3,
+   "move": [
+    0,
+    -15,
+    1.1,
+    1.26
+   ],
+   "focus": [
+    0.5,
+    0.82
+   ],
+   "fog": false
+  },
+  {
+   "name": "visit",
+   "from": 5,
+   "move": [
+    -20,
+    0,
+    1.1,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.8
+   ],
+   "fog": false
+  },
+  {
+   "name": "hunter",
+   "from": 6,
+   "move": [
+    15,
+    0,
+    1.1,
+    1.25
+   ],
+   "focus": [
+    0.6,
+    0.8
+   ]
+  },
+  {
+   "name": "end",
+   "from": 8,
+   "move": [
+    0,
+    -20,
+    1.12,
+    1.3
+   ],
+   "focus": [
+    0.5,
+    0.52
+   ],
+   "fog": false
+  }
+ ],
+ "lang": "nl"
+}

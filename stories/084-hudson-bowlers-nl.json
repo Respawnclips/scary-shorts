@@ -1,0 +1,121 @@
+{
+ "id": "084-hudson-bowlers-nl",
+ "legend": "Henry Hudson's ghostly crew bowling in the Catskills (New York, USA, Dutch colonial thunder legend, Rip Van Winkle 1819)",
+ "lines": [
+  "Hoor je onweer in de Catskills, dan hadden de oude Nederlandse kolonisten een verklaring.",
+  "Ze zeiden dat de spookachtige bemanning van Henry Hudson in de bergen sliep.",
+  "Elke twintig jaar werden de zeelieden wakker om te kegelen.",
+  "Het rollen van hun zware ballen was de donder daarbeneden.",
+  "In het verhaal klom een boer, Rip Van Winkle, naar boven om te kijken.",
+  "Hij vond vreemde kleine mannen in oude Nederlandse kleren. Niemand sprak.",
+  "Ze kegelden in stilte, met koude ogen strak op hem gericht.",
+  "Hij dronk van hun kruik en sliep twintig jaar lang.",
+  "Washington Irving schreef het op in achttienhonderdnegentien.",
+  "Hoor jij bij de volgende storm het kegelen?"
+ ],
+ "flash_lines": [
+  0,
+  3,
+  9
+ ],
+ "title": "Het onweer in de Catskills is een spookbemanning die kegelt ⚡",
+ "description": "Nederlandse kolonisten zeiden dat onweer in de Catskills de spookbemanning van Henry Hudson was die aan het kegelen was, de legende achter Rip Van Winkle.\n\n#catskills #ripvanwinkle #henryhudson #engeverhalen #legende #foryou #foryoupage",
+ "tags": [
+  "catskills",
+  "rip van winkle",
+  "henry hudson",
+  "spookbemanning",
+  "legende",
+  "enge verhalen"
+ ],
+ "scenes": [
+  {
+   "name": "ship",
+   "from": 0,
+   "move": [
+    -25,
+    0,
+    1.08,
+    1.2
+   ],
+   "rain": true,
+   "focus": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "name": "bowl",
+   "from": 2,
+   "move": [
+    20,
+    0,
+    1.1,
+    1.24
+   ],
+   "focus": [
+    0.4,
+    0.8
+   ]
+  },
+  {
+   "name": "climb",
+   "from": 4,
+   "move": [
+    -15,
+    0,
+    1.1,
+    1.25
+   ],
+   "rain": true,
+   "focus": [
+    0.5,
+    0.85
+   ]
+  },
+  {
+   "name": "watch",
+   "from": 5,
+   "move": [
+    0,
+    -15,
+    1.1,
+    1.28
+   ],
+   "focus": [
+    0.55,
+    0.75
+   ]
+  },
+  {
+   "name": "sleep",
+   "from": 7,
+   "move": [
+    20,
+    0,
+    1.1,
+    1.22
+   ],
+   "focus": [
+    0.4,
+    0.85
+   ]
+  },
+  {
+   "name": "end",
+   "from": 8,
+   "move": [
+    -20,
+    0,
+    1.08,
+    1.2
+   ],
+   "rain": true,
+   "focus": [
+    0.5,
+    0.8
+   ]
+  }
+ ],
+ "lang": "nl"
+}

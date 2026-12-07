@@ -86,3 +86,6 @@ Each legend gets an English version (YouTube) and a Dutch version (TikTok, id en
 | 080 | 080-jorogumo (+ -nl) | The Jorogumo (Japan, Izu peninsula, Joren Falls spider-woman yokai legend) | 2026-12-06 |
 | 081 | 081-squonk (+ -nl) | The Squonk (Pennsylvania hemlock forests, USA, lumberjack folklore recorded 1910) | 2026-12-06 |
 | 082 | 082-octavius (+ -nl) | The Ghost Ship Octavius (Arctic, Northwest Passage, 1775 maritime legend) | 2026-12-06 |
+| 083 | 083-gef-mongoose (+ -nl) | Gef the Talking Mongoose (Cashen's Gap, Isle of Man, 1931 farmhouse legend) | 2026-12-07 |
+| 084 | 084-hudson-bowlers (+ -nl) | Henry Hudson's ghostly crew bowling in the Catskills (New York, USA, Rip Van Winkle thunder legend) | 2026-12-07 |
+| 085 | 085-black-bart (+ -nl) | Black Bart, the poet stagecoach bandit (California, USA, 1875-1883, vanished 1888) | 2026-12-07 |

@@ -1,0 +1,28 @@
+{
+ "id": "084-hudson-bowlers",
+ "legend": "Henry Hudson's ghostly crew bowling in the Catskills (New York, USA, Dutch colonial thunder legend, Rip Van Winkle 1819)",
+ "lines": [
+  "Hear thunder in the Catskills, and old Dutch settlers had an explanation.",
+  "They said Henry Hudson's ghostly crew slept up in the mountains.",
+  "Every twenty years, the sailors woke to play ninepins.",
+  "The rumble of their heavy balls was the thunder below.",
+  "In the tale, a farmer named Rip Van Winkle climbed up to see.",
+  "He found strange little men in old Dutch clothes. Nobody spoke.",
+  "They bowled in silence, their cold eyes fixed on him.",
+  "He sipped from their flagon, and slept for twenty years.",
+  "Washington Irving wrote it down in eighteen nineteen.",
+  "Next storm, will you hear the bowling?"
+ ],
+ "flash_lines": [0, 3, 9],
+ "title": "The Thunder in the Catskills Is a Ghost Crew Bowling ⚡ #shorts",
+ "description": "Dutch settlers said thunder in the Catskills was Henry Hudson's ghostly crew playing ninepins, the legend behind Rip Van Winkle. A classic American tale.\n\n#catskills #ripvanwinkle #henryhudson #americanlegends #scarystories #shorts",
+ "tags": ["catskills", "rip van winkle", "henry hudson", "ghost crew", "american legend", "folklore", "shorts"],
+ "scenes": [
+  {"name": "ship", "from": 0, "move": [-25, 0, 1.08, 1.2], "rain": true, "focus": [0.5, 0.5]},
+  {"name": "bowl", "from": 2, "move": [20, 0, 1.1, 1.24], "focus": [0.4, 0.8]},
+  {"name": "climb", "from": 4, "move": [-15, 0, 1.1, 1.25], "rain": true, "focus": [0.5, 0.85]},
+  {"name": "watch", "from": 5, "move": [0, -15, 1.1, 1.28], "focus": [0.55, 0.75]},
+  {"name": "sleep", "from": 7, "move": [20, 0, 1.1, 1.22], "focus": [0.4, 0.85]},
+  {"name": "end", "from": 8, "move": [-20, 0, 1.08, 1.2], "rain": true, "focus": [0.5, 0.8]}
+ ]
+}

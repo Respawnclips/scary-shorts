@@ -1,0 +1,28 @@
+{
+ "id": "085-black-bart",
+ "legend": "Black Bart, the poet bandit (California, USA, stagecoach robberies 1875-1883, vanished 1888)",
+ "lines": [
+  "Between eighteen seventy-five and eighteen eighty-three, a lone bandit haunted California's stagecoach roads.",
+  "He wore a long duster and a flour sack over his head.",
+  "He called himself Black Bart, and he never fired a shot.",
+  "At the scene, he left a little poem for the lawmen.",
+  "For eight years, detectives chased a ghost on the mountain roads.",
+  "Then one night in eighteen eighty-three, he fled and dropped a handkerchief.",
+  "Its laundry mark led them to a polite gentleman in San Francisco.",
+  "He served four years in prison and walked out in eighteen eighty-eight.",
+  "Then he vanished, and nobody knows where he went.",
+  "Would you have caught him?"
+ ],
+ "flash_lines": [],
+ "title": "The Stagecoach Robber Who Left Poems... Then Vanished Forever 🤠 #shorts",
+ "description": "From 1875 to 1883, Black Bart robbed California stagecoaches, left poems behind, and was finally caught through a laundry mark. After prison, he disappeared. A true old-west mystery.\n\n#blackbart #oldwest #truecrime #americanhistory #scarystories #shorts",
+ "tags": ["black bart", "old west", "stagecoach", "california", "true crime", "legend", "shorts"],
+ "scenes": [
+  {"name": "road", "from": 0, "move": [-25, 0, 1.08, 1.2], "focus": [0.5, 0.78]},
+  {"name": "stop", "from": 1, "move": [20, 0, 1.1, 1.26], "focus": [0.35, 0.78]},
+  {"name": "poem", "from": 3, "move": [0, -15, 1.1, 1.26], "focus": [0.4, 0.8], "fog": false},
+  {"name": "chase", "from": 4, "move": [-15, 0, 1.1, 1.24], "focus": [0.5, 0.82]},
+  {"name": "clue", "from": 5, "move": [15, 0, 1.12, 1.3], "focus": [0.5, 0.82], "fog": false},
+  {"name": "gate", "from": 7, "move": [-20, 0, 1.08, 1.22], "focus": [0.45, 0.82]}
+ ]
+}

@@ -3832,3 +3832,262 @@ def squonk(x, y, s=1.0, t=0.0, mode="stand", flip=False, look=(0.0, 0.0), k=0.0)
             u = (t * .8 + j * .17) % 1
             o += f'<circle cx="{-110 + j * 38 + sn(t * 2 + j) * 8:.0f}" cy="{-30 - u * 80 * k:.0f}" r="{10 + (j % 3) * 6}" fill="#bfe4ff" opacity="{.7 * k * (1 - u):.2f}" stroke="#4a7aa0" stroke-width="3"/>'
     return o + '</g>'
+
+
+# ================================================================ 083-085 rigs: Gef, Hudson's ghost bowlers, Black Bart, stagecoach
+def _cap(pts, w, col):
+    d = "M" + " L".join(f"{px:.1f},{py:.1f}" for px, py in pts)
+    return (f'<path d="{d}" fill="none" stroke="#0d0f15" stroke-width="{w + 12}" stroke-linecap="round" stroke-linejoin="round"/>'
+            f'<path d="{d}" fill="none" stroke="{col}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round"/>')
+
+
+def _gefhead(t, look, talk, blink, fur, fur2):
+    """Front view mongoose head centred at (0,0), ~150 wide."""
+    o = (f'<circle cx="-62" cy="-58" r="26" fill="{fur}"/><circle cx="62" cy="-58" r="26" fill="{fur}"/>'
+         '<circle cx="-62" cy="-58" r="12" fill="#c98a7a" stroke="none"/><circle cx="62" cy="-58" r="12" fill="#c98a7a" stroke="none"/>'
+         f'<path d="M-72,-20 Q-74,-74 0,-80 Q74,-74 72,-20 Q68,36 26,58 Q0,68 -26,58 Q-68,36 -72,-20Z" fill="{fur}"/>'
+         f'<path d="M-32,8 Q0,-8 32,8 Q36,46 0,62 Q-36,46 -32,8Z" fill="{fur2}"/>'
+         '<path d="M-60,-40 q20,-14 40,-4 M20,-44 q20,-10 40,4" fill="none" stroke-width="4" opacity=".5"/>')
+    mo = 3 + talk * 26
+    o += (f'<path d="M-20,34 Q0,{34 + mo:.1f} 20,34 Q0,{30 + mo * .3:.1f} -20,34Z" fill="#4a1018" stroke-width="4"/>'
+          f'<path d="M-10,34 v{min(10, mo * .4):.1f} M10,34 v{min(10, mo * .4):.1f}" stroke="#fff" stroke-width="5"/>'
+          '<ellipse cx="0" cy="12" rx="13" ry="10" fill="#1a1216" stroke-width="4"/>')
+    for sx in (-1, 1):
+        o += (f'<ellipse cx="{sx * 31}" cy="-18" rx="12" ry="{14 * blink:.1f}" fill="#fff" stroke-width="4"/>'
+              f'<circle cx="{sx * 31 + look[0] * 5:.1f}" cy="{-18 + look[1] * 4:.1f}" r="{7 * blink:.1f}" fill="#0d0f15" stroke="none"/>')
+        for k in (-1, 1):
+            o += f'<path d="M{sx * 30},{22 + k * 6} l{sx * 60},{k * 14}" stroke-width="2.5" fill="none" opacity=".7"/>'
+    return o
+
+
+def gef(x, y, s=1.0, t=0.0, mode="sit", flip=False, look=(0.0, 0.0), peek=1.0, talk=None, fur="#8a7054", fur2="#b09a78", alpha=1.0):
+    """Rigged Gef the mongoose, feet at (x, y). mode: sit (upright on haunches, ~340 tall, talking, swaying) | peek (head + paws over a ledge,
+    head centre at (x, y), peek 0-1 how far it has popped up; draw a ledge in fg) | run (side view scurry facing RIGHT, ~330 long).
+    talk: 0-1 mouth opening (None = automatic chatter in sit/peek)."""
+    sn = _m.sin
+    f = -1 if flip else 1
+    blink = .12 if (t % 3.3) < .13 else 1.0
+    if talk is None:
+        talk = (abs(sn(t * 13)) * (.55 + .35 * sn(t * 2.1))) if mode in ("sit", "peek") else 0.0
+    o = f'<g opacity="{alpha:.2f}" transform="translate({x},{y}) scale({f * s},{s})" {OUT}>'
+    if mode == "run":
+        ph = t * 15
+        o += _cap([(-95, -80), (-190 - sn(t * 6) * 10, -92 + sn(t * 9) * 12), (-300, -70 + sn(t * 7) * 26)], 30, fur)
+        for lx, p0 in ((-85, 0), (-55, 1.6), (70, 3.1), (95, 4.6)):
+            a = sn(ph + p0) * 32
+            o += _cap([(lx, -70), (lx + a, -34), (lx + a * 1.5, 0)], 20, fur2)
+        o += f'<ellipse cx="0" cy="{-78 + sn(ph) * 4:.1f}" rx="118" ry="44" fill="{fur}"/><path d="M-70,-100 q60,-14 130,0" fill="none" stroke="{fur2}" stroke-width="8"/>'
+        o += (f'<g transform="translate(118,{-92 + sn(ph) * 4:.1f}) rotate({sn(ph) * 4:.1f})"><path d="M-30,-34 Q30,-50 80,-6 Q86,8 60,16 Q10,34 -30,22Z" fill="{fur}"/>'
+              f'<circle cx="82" cy="-2" r="9" fill="#1a1216" stroke-width="3"/><circle cx="26" cy="-14" r="9" fill="#0d0f15" stroke="none"/>'
+              f'<circle cx="-14" cy="-34" r="16" fill="{fur}"/></g></g>')
+        return o
+    if mode == "peek":
+        e = (1 - peek) * 190
+        bob = sn(t * 3.1) * 4
+        o += f'<g transform="translate(0,{e + bob:.1f}) rotate({sn(t * 1.7) * 4 + look[0] * 5:.1f})">{_gefhead(t, look, talk, blink, fur, fur2)}</g>'
+        for sx in (-1, 1):
+            o += _cap([(sx * 40, 130 + e), (sx * 56, 86 + e + bob), (sx * 44, 70 + e + bob)], 22, fur2) if peek > .6 else ''
+        return o + '</g>'
+    # sit: upright on haunches
+    br = sn(t * 2.2) * 5
+    sway = sn(t * 1.3) * 3 + look[0] * 3
+    o += _cap([(70, -12), (150, -20), (190, -70 + sn(t * 2) * 12), (170, -120)], 26, fur)
+    o += f'<g transform="rotate({sway:.1f},0,-10)">'
+    o += f'<ellipse cx="-58" cy="-22" rx="56" ry="28" fill="{fur2}"/><ellipse cx="58" cy="-22" rx="56" ry="28" fill="{fur2}"/>'
+    o += f'<path d="M-82,-30 Q-96,-150 -50,-220 Q0,-250 50,-220 Q96,-150 82,-30 Q0,-6 -82,-30Z" fill="{fur}"/>'
+    o += f'<path d="M-40,-150 Q0,-120 40,-150 Q30,-60 0,-50 Q-30,-60 -40,-150Z" fill="{fur2}" opacity=".8"/>'
+    o += f'<g transform="translate(0,{-282 + br:.1f}) rotate({sn(t * .9) * 4 + look[0] * 6:.1f})">{_gefhead(t, look, talk, blink, fur, fur2)}</g>'
+    arm = 14 + (sn(t * 7) * 12 if talk > .2 else 0)
+    for sx in (-1, 1):
+        o += _cap([(sx * 56, -208 + br), (sx * (80 + arm), -160), (sx * 22, -138)], 22, fur)
+        o += f'<circle cx="{sx * 22}" cy="-138" r="14" fill="{fur2}" stroke-width="4"/>'
+    return o + '</g></g>'
+
+
+def _ninepin(x, y, fall=0.0, s=1.0, k=0):
+    ang = fall * (70 + (k % 3) * 25) * (1 if k % 2 else -1)
+    return (f'<g transform="translate({x + fall * (30 + k * 6) * (1 if k % 2 else -1):.0f},{y}) rotate({ang:.0f},0,0) scale({s})"><path d="M-10,0 Q-18,-34 -8,-62 Q-20,-82 -4,-100 Q0,-104 4,-100 Q20,-82 8,-62 Q18,-34 10,0Z" fill="#e8dcc0" stroke="#0d0f15" stroke-width="4"/>'
+            '<path d="M-8,-58 h16" stroke="#8a2a2a" stroke-width="4"/></g>')
+
+
+def bowler(x, y, s=1.0, t=0.0, mode="bowl", flip=False, look=(1.0, 0.0), alpha=.88, period=4.5, off=0.0, pins=False, ball=True,
+           coat="#4a6a7a", pants="#8a7a50", skin="#a9c8bc", hat="#3a4a5a", beard="#d8e0dc"):
+    """Ghostly little Dutch sailor, ~330 tall, feet at (x, y), faces RIGHT. mode: bowl (rolls a ball down the lane every `period` s, lane runs
+    ~800 units to the right; pins=True draws 9 pins that get knocked down) | stare (faces you, glowing eyes, swaying) | stand | drink (raises a flagon)."""
+    sn = _m.sin
+    f = -1 if flip else 1
+    u = ((t + off) / period) % 1
+    bob = sn(t * 1.6) * 3
+    a = 8 + sn(t * 1.6) * 3          # throwing arm angle (positive swings backward)
+    lean = 0.0
+    if mode == "bowl":
+        if u < .35:
+            k = u / .35; a = 8 + 72 * k; lean = -6 * k
+        elif u < .5:
+            k = (u - .35) / .15; a = 80 - 160 * k * k; lean = -6 + 22 * k
+        else:
+            k = min(1, (u - .5) / .3); a = -80 + 70 * k; lean = 16 - 14 * k
+    elif mode == "drink":
+        a = -150 + sn(t * 2) * 6
+    o = f'<g opacity="{alpha:.2f}" transform="translate({x},{y}) scale({f * s},{s})" {OUT}>'
+    if pins:
+        for k, (px, py) in enumerate(((820, 0), (870, -22), (870, 22), (920, -44), (920, 0), (920, 44), (970, -22), (970, 22), (1020, 0))):
+            fall = 0.0
+            if u > .88:
+                fall = min(1, (u - .88) / .08)
+            elif u < .35:
+                fall = 1.0 - min(1, u / .3)
+            o += _ninepin(px, py * .35 - 4, fall, 1.0, k)
+        if ball and u > .5:
+            bx = 100 + min(1, (u - .5) / .38) * 700
+            o += f'<ellipse cx="{bx:.0f}" cy="-26" rx="26" ry="26" fill="#3a2a22"/><path d="M{bx - 16:.0f},-34 q10,-10 22,-4" stroke="#8a7a6a" stroke-width="4" fill="none"/>'
+    legs = 0 if mode != "walk" else 1
+    o += _cap([(-26, -120 + bob), (-30, -62), (-34, -8)], 34, pants) + _cap([(28, -120 + bob), (30, -62), (36, -8)], 34, pants)
+    o += '<ellipse cx="-34" cy="-2" rx="34" ry="14" fill="#1a1a22"/><ellipse cx="42" cy="-2" rx="34" ry="14" fill="#1a1a22"/>'
+    o += f'<g transform="translate(0,{bob:.1f}) rotate({lean:.1f},0,-120)">'
+    o += _cap([(-34, -230), (-40, -190), (-46, -150 + a * .3)], 28, coat) if mode != "stare" else ''
+    o += f'<path d="M-62,-250 Q-80,-160 -66,-100 L70,-100 Q84,-160 62,-250 Q0,-276 -62,-250Z" fill="{coat}"/><path d="M0,-250 V-104" stroke-width="4" fill="none"/>'
+    o += '<circle cx="0" cy="-200" r="6" fill="#d8c48a" stroke-width="3"/><circle cx="0" cy="-160" r="6" fill="#d8c48a" stroke-width="3"/>'
+    sh = (30, -232)
+    if mode == "stare":
+        o += _cap([(-50, -236), (-72, -180), (-60, -130)], 28, coat) + _cap([(50, -236), (72, -180), (60, -130)], 28, coat)
+        o += (f'<g transform="translate(0,-292) rotate({sn(t * 1.1) * 4:.1f})"><path d="M-56,16 Q-62,-60 0,-66 Q62,-60 56,16 Q40,76 0,96 Q-40,76 -56,16Z" fill="{beard}"/>'
+              f'<path d="M-50,-8 Q-52,-56 0,-60 Q52,-56 50,-8 Q30,20 0,20 Q-30,20 -50,-8Z" fill="{skin}"/>'
+              f'<path d="M-92,-52 Q0,-110 92,-52 L72,-38 Q0,-70 -72,-38Z" fill="{hat}"/><path d="M-52,-56 Q0,-130 52,-56Z" fill="{hat}"/>'
+              + ''.join(f'<ellipse cx="{ex}" cy="-24" rx="13" ry="{10 * (.15 if (t % 4.3) < .12 else 1):.1f}" fill="#eaffd0" stroke-width="3"/><circle cx="{ex}" cy="-24" r="{16 + sn(t * 3) * 2:.0f}" fill="#bfffa0" opacity=".3" stroke="none"/>' for ex in (-24, 24))
+              + '<path d="M-14,2 q14,14 28,0" fill="none" stroke-width="4"/></g>')
+        return o + '</g></g>'
+    hold = _cap([sh, (sh[0] + 40 * _m.sin(_m.radians(-a)), sh[1] + 40 * _m.cos(_m.radians(a))),
+                 (sh[0] + 86 * _m.sin(_m.radians(-a)), sh[1] + 86 * _m.cos(_m.radians(a)))], 28, coat)
+    hx, hy = sh[0] + 92 * _m.sin(_m.radians(-a)), sh[1] + 92 * _m.cos(_m.radians(a))
+    o += hold + f'<circle cx="{hx:.1f}" cy="{hy:.1f}" r="15" fill="{skin}" stroke-width="4"/>'
+    if mode == "bowl" and ball and u < .5:
+        o += f'<ellipse cx="{hx + 6:.1f}" cy="{hy + 18:.1f}" rx="26" ry="26" fill="#3a2a22"/>'
+    if mode == "drink":
+        o += f'<rect x="{hx - 14:.1f}" y="{hy - 40:.1f}" width="30" height="48" rx="6" fill="#8a6a3a" stroke-width="4"/>'
+    # head, profile
+    hr = sn(t * 1.1) * 3 + (-8 if mode == "bowl" and .35 < u < .5 else 0)
+    o += (f'<g transform="translate(16,-292) rotate({hr:.1f})"><path d="M-44,10 Q-52,-50 0,-60 Q50,-56 52,-14 L76,6 Q56,16 48,14 Q46,60 6,92 Q-36,70 -44,10Z" fill="{beard}"/>'
+          f'<path d="M-40,-4 Q-44,-50 0,-56 Q44,-54 50,-14 L74,4 Q54,10 44,2 Q30,14 6,8 Q-24,10 -40,-4Z" fill="{skin}"/>'
+          f'<path d="M-86,-48 Q0,-104 92,-44 L70,-30 Q0,-58 -66,-30Z" fill="{hat}"/><path d="M-46,-50 Q0,-124 46,-50Z" fill="{hat}"/>'
+          f'<ellipse cx="22" cy="-24" rx="11" ry="{9 * (.15 if (t % 4.3) < .12 else 1):.1f}" fill="#eaffd0" stroke-width="3"/><circle cx="22" cy="-24" r="{15 + sn(t * 3) * 2:.0f}" fill="#bfffa0" opacity=".3" stroke="none"/>'
+          '<path d="M16,10 q16,8 32,-2" fill="none" stroke-width="4"/></g>')
+    o += _cap([(-24, -226), (-34, -180), (-40, -140)], 26, coat) if mode == "bowl" else ''
+    return o + '</g></g>'
+
+
+def bart(x, y, s=1.0, t=0.0, mode="stand", flip=False, alpha=1.0, look=(1.0, 0.0), sack=True, hatc="#2a2a2e", duster="#a99a78", duster2="#7e7058"):
+    """Black Bart: long duster, derby hat over a flour sack with eye holes, shotgun. ~480 tall, feet at (x, y), faces RIGHT.
+    mode: stand (gun low, breathing) | aim (shotgun levelled forward, steady) | walk | write (bowed, scribbling on a paper) | tip (raises his hat)."""
+    sn = _m.sin
+    f = -1 if flip else 1
+    br = sn(t * 1.7) * 3
+    ph = t * 5.2
+    la = ra = lk = rk = 0.0
+    bob = 0.0
+    head_dy = 0.0
+    if mode == "walk":
+        la, ra = sn(ph) * 26, -sn(ph) * 26
+        lk, rk = max(0, sn(ph + 1.3)) * 30, max(0, sn(ph + 1.3 + _m.pi)) * 30
+        bob = -abs(sn(ph)) * 9
+    o = f'<g opacity="{alpha:.2f}" transform="translate({x},{y}) scale({f * s},{s})" {OUT}>'
+    sw = sn(t * 2.1) * 4 + (la * .4)
+    for hx, a, k, col in ((-18, la, lk, "#2a2a34"), (22, ra, rk, "#33333f")):
+        kn = (hx + _m.sin(_m.radians(-a)) * 80, -150 + _m.cos(_m.radians(a)) * 80 + bob)
+        ft = (kn[0] + _m.sin(_m.radians(-a + k)) * 80 * -1 * -1, min(0, kn[1] + 74))
+        o += _cap([(hx, -170 + bob), kn, (kn[0] - k * .5, -12)], 30, col) + f'<ellipse cx="{kn[0] - k * .5 + 16:.0f}" cy="-6" rx="36" ry="14" fill="#1a1612"/>'
+    o += f'<g transform="translate(0,{bob:.1f})">'
+    # duster
+    o += (f'<path d="M-60,-370 Q-78,-250 -72,-100 Q{-30 + sw:.0f},-70 {20 + sw:.0f},-92 Q{70 + sw:.0f},-78 {90 + sw:.0f},-104 Q70,-250 56,-370 Q0,-396 -60,-370Z" fill="{duster}"/>'
+          f'<path d="M0,-380 V-98" stroke-width="4" fill="none"/><path d="M-72,-110 q40,22 90,0" fill="none" stroke="{duster2}" stroke-width="8"/>'
+          f'<path d="M-50,-380 Q0,-340 50,-380 L40,-400 Q0,-380 -40,-400Z" fill="{duster2}"/>')
+    gun = None
+    if mode == "aim":
+        tr = sn(t * 17) * .8
+        gun = ((-40, -318 + br), (250, -330 + tr + br))
+        arms = [[(-10, -350), (50, -300), (30, -314)], [(20, -352), (110, -330), (150, -330 + tr)]]
+    elif mode == "walk":
+        gun = ((60, -300), (-20, -470))
+        arms = [[(10, -350), (40, -300), (60, -300)], [(10, -350), (20, -320), (34, -378)]]
+    elif mode == "write":
+        sc = sn(t * 14) * 9
+        gun = ((-40, -170), (-150, -60))
+        arms = [[(10, -350), (60, -300), (84, -300)], [(10, -350), (90, -310), (96 + sc, -296 + sn(t * 11) * 4)]]
+    elif mode == "tip":
+        k = (sn(t * 2.2) + 1) / 2
+        gun = ((-40, -170), (-150, -60))
+        arms = [[(10, -350), (30, -290), (24, -230)], [(10, -350), (60, -420 + k * 20), (24 + k * 18, -470 + k * 20)]]
+    else:
+        gun = ((-10, -230 + br), (120, -330 + br))
+        arms = [[(10, -350), (50, -290), (34, -246 + br)], [(10, -350), (70, -300), (98, -300 + br)]]
+    if gun:
+        (gx0, gy0), (gx1, gy1) = gun
+        o += _cap([(gx0, gy0), (gx1, gy1)], 14, "#4a4a52") + _cap([(gx0, gy0 + 14), (gx0 + (gx1 - gx0) * .4, gy0 + 14 + (gy1 - gy0) * .4)], 24, "#6a4a30")
+    for pts in arms:
+        o += _cap(pts, 30, duster) + f'<circle cx="{pts[-1][0]}" cy="{pts[-1][1]}" r="15" fill="#d8bd96" stroke-width="4"/>'
+    if mode == "write":
+        o += '<g transform="translate(116,-290) rotate(-8)"><rect x="-6" y="-64" width="80" height="100" fill="#efe6c8" stroke-width="4"/><path d="M8,-44 h52 M8,-24 h44 M8,-4 h56 M8,16 h38" stroke="#3a2a18" stroke-width="4"/></g>'
+        head_dy = 22
+    # head: flour sack + derby
+    hr = sn(t * .9) * 3 + look[0] * 3 + (12 if mode == "write" else 0)
+    o += f'<g transform="translate(6,{-420 + head_dy}) rotate({hr:.1f})">'
+    bl = .15 if (t % 4.0) < .12 else 1.0
+    if sack:
+        o += ('<path d="M-46,30 Q-56,-30 -34,-62 Q0,-84 34,-62 Q58,-30 46,30 Q0,44 -46,30Z" fill="#cdbd90"/>'
+              '<path d="M-44,26 q44,20 88,0" fill="none" stroke="#8a7a50" stroke-width="7"/>'
+              '<path d="M-20,-30 v40 M16,-20 v30" fill="none" stroke="#a8986c" stroke-width="3"/>')
+        for ex in (-18, 22):
+            o += f'<ellipse cx="{ex}" cy="-12" rx="11" ry="{13 * bl:.1f}" fill="#0d0f15" stroke-width="3"/><circle cx="{ex + look[0] * 3:.1f}" cy="{-12 + look[1] * 2:.1f}" r="3.5" fill="#fff" stroke="none"/>'
+    else:
+        o += ('<path d="M-44,28 Q-54,-30 -34,-60 Q0,-80 34,-60 Q56,-30 46,28 Q30,52 0,56 Q-30,52 -44,28Z" fill="#e2c29a"/>'
+              '<path d="M-40,20 Q0,70 42,20 Q30,60 0,64 Q-30,60 -40,20Z" fill="#8a8478"/><path d="M-30,30 Q0,16 32,30" fill="none" stroke="#8a8478" stroke-width="8"/>')
+        for ex in (-18, 22):
+            o += f'<ellipse cx="{ex}" cy="-10" rx="8" ry="{9 * bl:.1f}" fill="#fff" stroke-width="3"/><circle cx="{ex + look[0] * 3:.1f}" cy="-10" r="4" fill="#0d0f15" stroke="none"/>'
+    hat_up = -30 if mode == "tip" and sn(t * 2.2) > .2 else 0
+    o += (f'<g transform="translate(0,{hat_up})"><path d="M-62,-52 Q0,-76 66,-52 Q0,-34 -62,-52Z" fill="{hatc}"/><path d="M-38,-56 Q-36,-112 4,-114 Q44,-112 44,-56Z" fill="{hatc}"/>'
+          '<path d="M-36,-70 H42" stroke="#555" stroke-width="6"/></g></g>')
+    return o + '</g></g>'
+
+
+def _horse(x, y, s, t, phase, trot=1.0, col="#6a4a34", mane="#2a1c14", flip=False, head_toss=0.0):
+    sn = _m.sin
+    ph = t * 9 * trot + phase
+    o = f'<g transform="translate({x},{y}) scale({s})" {OUT}>'
+    for lx, p0, c in ((-110, 0, col), (110, 3.1, col), (-70, 1.6, "#58402c"), (70, 4.7, "#58402c")):
+        a = sn(ph + p0) * 26 * trot
+        kn = (lx + a * 1.3, -110 + 6)
+        o += _cap([(lx, -170), kn, (kn[0] - abs(a) * .6 + a * .4, -8 - max(0, sn(ph + p0 + 1.2)) * 24 * trot)], 26, c)
+    bob = sn(ph * 2) * 4 * trot
+    o += f'<g transform="translate(0,{bob:.1f})"><ellipse cx="0" cy="-200" rx="170" ry="72" fill="{col}"/>'
+    o += _cap([(-170, -220), (-230 - sn(t * 3 + phase) * 14, -170), (-240, -80)], 20, mane)
+    nk = head_toss * -10
+    o += (f'<path d="M110,-220 Q160,-290 190,-300 L214,-270 Q170,-230 150,-170Z" fill="{col}"/><path d="M120,-232 Q150,-300 176,-300 Q150,-250 130,-196Z" fill="{mane}" stroke="none"/>'
+          f'<g transform="translate(196,-292) rotate({22 + nk})"><path d="M-30,-20 Q10,-34 60,0 Q64,22 30,28 Q-20,30 -30,-20Z" fill="{col}"/><circle cx="-4" cy="-8" r="6" fill="#0d0f15" stroke="none"/><path d="M-20,-26 l-6,-26 l22,18Z" fill="{col}"/></g></g></g>')
+    return o
+
+
+def stagecoach(x, y, s=1.0, t=0.0, mode="trot", flip=False, lit="#f3c555", body="#7a2c2c"):
+    """Old Wells-Fargo-style stagecoach with a team of two horses, side view facing RIGHT, ~1500 wide, wheel bottoms at (x, y).
+    mode: trot (wheels turn, horses trot) | stop (rocking, horses stamping and tossing heads)."""
+    sn = _m.sin
+    f = -1 if flip else 1
+    tr = 1.0 if mode == "trot" else 0.0
+    rock = sn(t * 8) * 2.5 * tr + (sn(t * 2.3) * 1.2 if tr == 0 else 0)
+    o = f'<g transform="translate({x},{y}) scale({f * s},{s})" {OUT}>'
+    o += _horse(1260, -10, 1.0, t, 0.0, tr or .25, head_toss=sn(t * 3) if not tr else 0) + _horse(960, -10, 1.0, t, 1.7, tr or .25, "#8a8a8e", "#3a3a40")
+    o += '<path d="M600,-250 L1200,-250" stroke-width="8" fill="none"/>'
+    o += f'<g transform="translate(0,{rock:.1f})">'
+    o += f'<path d="M-30,-330 H620 L600,-100 H-10Z" fill="{body}"/><path d="M-60,-330 Q290,-480 650,-330Z" fill="#2c2224"/>'
+    o += f'<rect x="20" y="-300" width="150" height="130" rx="10" fill="{lit}"/><rect x="250" y="-300" width="150" height="130" rx="10" fill="{lit}"/><rect x="460" y="-300" width="110" height="130" rx="10" fill="{lit}"/>'
+    o += '<path d="M-10,-120 H600" stroke="#d8c48a" stroke-width="8" fill="none"/>'
+    o += '<rect x="-90" y="-250" width="80" height="120" rx="8" fill="#5a4030"/>'
+    # driver
+    dr = sn(t * 8) * 3 * tr
+    o += (f'<g transform="translate(540,{-400 + dr:.1f})"><rect x="-50" y="-6" width="100" height="24" fill="#3a2a1c" stroke-width="5"/><path d="M-30,0 Q-40,-80 0,-110 Q40,-80 30,0Z" fill="#4a5a6a"/><circle cx="0" cy="-130" r="26" fill="#e2c29a"/>'
+          '<path d="M-38,-140 Q0,-186 38,-140Z" fill="#2a2420"/><path d="M-30,-60 L180,-40" stroke="#3a2a1c" stroke-width="8" fill="none"/></g>')
+    o += '</g>'
+    for wx, r in ((60, 130), (480, 120)):
+        ang = t * 150 * tr
+        sp = ''.join(f'<path d="M0,0 L{r * .92 * _m.cos(_m.radians(ang + k * 30)):.1f},{r * .92 * _m.sin(_m.radians(ang + k * 30)):.1f}" stroke="#d8c48a" stroke-width="7"/>' for k in range(12))
+        o += f'<g transform="translate({wx},{-r + 6})"><circle r="{r}" fill="none" stroke="#3a2a1c" stroke-width="18"/><circle r="{r}" fill="none" stroke="#6a4a30" stroke-width="8"/>{sp}<circle r="16" fill="#2a1c12"/></g>'
+    return o + '</g>'
