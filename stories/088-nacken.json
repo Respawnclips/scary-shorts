@@ -1,0 +1,129 @@
+{
+ "id": "088-nacken",
+ "legend": "Näcken, the fiddling water spirit (Sweden, folklore)",
+ "lines": [
+  "In Sweden, they say beware a violin playing near dark water.",
+  "It could be the Näcken.",
+  "He sits on a wet rock in the stream, playing under the moon.",
+  "His music is so beautiful that you start walking towards it.",
+  "One step into the water. Then another.",
+  "To break the spell, throw a piece of steel into the stream.",
+  "Or say his name out loud, and he sinks away.",
+  "Yet some fiddlers went looking for him, to learn his secret.",
+  "They played so well afterwards that even the chairs danced, legend says.",
+  "Would you take lessons from him?"
+ ],
+ "flash_lines": [],
+ "title": "If You Hear a Violin Near Dark Water... Do Not Follow It 🎻 #shorts",
+ "description": "Swedish folklore warns of the Näcken, a water spirit whose fiddle music draws listeners into the stream. Legend also says he could teach a musician his secret.\n\n#nacken #swedishfolklore #folklore #scarystories #legends #shorts",
+ "tags": [
+  "nacken",
+  "swedish folklore",
+  "water spirit",
+  "violin",
+  "legend",
+  "shorts"
+ ],
+ "scenes": [
+  {
+   "name": "listen",
+   "from": 0,
+   "move": [
+    20,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.4,
+    0.74
+   ]
+  },
+  {
+   "name": "rock",
+   "from": 2,
+   "move": [
+    0,
+    -15,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.66
+   ]
+  },
+  {
+   "name": "lure",
+   "from": 3,
+   "move": [
+    -25,
+    0,
+    1.1,
+    1.24
+   ],
+   "focus": [
+    0.42,
+    0.72
+   ]
+  },
+  {
+   "name": "steel",
+   "from": 5,
+   "move": [
+    15,
+    0,
+    1.1,
+    1.24
+   ],
+   "focus": [
+    0.45,
+    0.72
+   ]
+  },
+  {
+   "name": "lesson",
+   "from": 7,
+   "move": [
+    -10,
+    0,
+    1.08,
+    1.16
+   ],
+   "focus": [
+    0.5,
+    0.72
+   ]
+  },
+  {
+   "name": "dance",
+   "from": 8,
+   "move": [
+    20,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.72
+   ],
+   "fog": false
+  },
+  {
+   "name": "face",
+   "from": 9,
+   "move": [
+    0,
+    0,
+    1.0,
+    1.1
+   ],
+   "focus": [
+    0.5,
+    0.4
+   ],
+   "fog": false
+  }
+ ]
+}

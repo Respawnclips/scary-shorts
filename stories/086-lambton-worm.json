@@ -1,0 +1,134 @@
+{
+ "id": "086-lambton-worm",
+ "legend": "The Lambton Worm (River Wear, County Durham, England, medieval legend)",
+ "lines": [
+  "In northern England, a young knight went fishing and hooked something horrible.",
+  "A black worm, with a mouth full of needle teeth.",
+  "He threw it down a well, and left for war.",
+  "But down in the dark, it grew.",
+  "It crawled out and coiled itself around a hill.",
+  "Years later he returned, and a wise woman gave him a plan.",
+  "Cover your armour in blades, and fight it in the river.",
+  "The worm squeezed him tight, and cut itself to pieces.",
+  "But he had sworn to kill the next living thing he saw.",
+  "It was his own father.",
+  "He refused, and legend says a curse followed. Would you have?"
+ ],
+ "flash_lines": [
+  4,
+  9
+ ],
+ "title": "He Threw a Strange Worm Down a Well... Years Later It Came Back 🐍 #shorts",
+ "description": "The legend of the Lambton Worm tells of a knight, a well and a monster big enough to coil around a hill. His victory came with a terrible promise.\n\n#lambtonworm #folklore #legends #monster #scarystories #shorts",
+ "tags": [
+  "lambton worm",
+  "english folklore",
+  "monster",
+  "legend",
+  "scary stories",
+  "shorts"
+ ],
+ "scenes": [
+  {
+   "name": "fish",
+   "from": 0,
+   "move": [
+    0,
+    0,
+    1.08,
+    1.16
+   ],
+   "focus": [
+    0.5,
+    0.68
+   ]
+  },
+  {
+   "name": "well",
+   "from": 2,
+   "move": [
+    -20,
+    0,
+    1.1,
+    1.24
+   ],
+   "focus": [
+    0.52,
+    0.76
+   ]
+  },
+  {
+   "name": "grow",
+   "from": 3,
+   "move": [
+    0,
+    -25,
+    1.08,
+    1.26
+   ],
+   "focus": [
+    0.5,
+    0.62
+   ],
+   "fog": false
+  },
+  {
+   "name": "hill",
+   "from": 4,
+   "move": [
+    -25,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.55,
+    0.45
+   ]
+  },
+  {
+   "name": "witch",
+   "from": 5,
+   "move": [
+    15,
+    0,
+    1.1,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ],
+   "fog": false
+  },
+  {
+   "name": "fight",
+   "from": 7,
+   "move": [
+    0,
+    0,
+    1.08,
+    1.24
+   ],
+   "focus": [
+    0.48,
+    0.68
+   ],
+   "rain": true
+  },
+  {
+   "name": "father",
+   "from": 9,
+   "move": [
+    -15,
+    0,
+    1.1,
+    1.28
+   ],
+   "focus": [
+    0.5,
+    0.76
+   ]
+  }
+ ]
+}

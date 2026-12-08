@@ -1,0 +1,129 @@
+{
+ "id": "088-nacken-nl",
+ "legend": "Näcken, the fiddling water spirit (Sweden, folklore)",
+ "lines": [
+  "In Zweden zeggen ze: pas op als je een viool hoort bij donker water.",
+  "Dat zou zomaar de Näcken kunnen zijn, een geest die in het water leeft.",
+  "Hij zit op een natte rots in de beek en speelt in het maanlicht.",
+  "Zijn muziek is zo prachtig dat je er vanzelf naartoe begint te lopen.",
+  "Je zet één stap in het ijskoude water. En dan nog een.",
+  "Wil je de betovering verbreken? Gooi dan een stuk staal in de beek.",
+  "Of roep heel hard zijn naam, en hij zakt weg in de diepte.",
+  "Toch gingen sommige violisten naar hem op zoek, om zijn geheim te leren.",
+  "Daarna speelden ze zo goed dat zelfs de stoelen dansten, zegt de legende.",
+  "En jij? Zou jij het aandurven om les van hem te nemen?"
+ ],
+ "flash_lines": [],
+ "title": "Hoor je een viool bij donker water? Loop er dan niet heen 🎻",
+ "description": "In Zweedse volksverhalen lokt de Näcken mensen met zijn vioolmuziek het water in. Durf jij te luisteren?\n\n#nacken #zweden #volksverhaal #engeverhalen #legende #foryou #foryoupage",
+ "tags": [
+  "nacken",
+  "zweden",
+  "watergeest",
+  "viool",
+  "enge verhalen"
+ ],
+ "scenes": [
+  {
+   "name": "listen",
+   "from": 0,
+   "move": [
+    20,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.4,
+    0.74
+   ]
+  },
+  {
+   "name": "rock",
+   "from": 2,
+   "move": [
+    0,
+    -15,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.66
+   ]
+  },
+  {
+   "name": "lure",
+   "from": 3,
+   "move": [
+    -25,
+    0,
+    1.1,
+    1.24
+   ],
+   "focus": [
+    0.42,
+    0.72
+   ]
+  },
+  {
+   "name": "steel",
+   "from": 5,
+   "move": [
+    15,
+    0,
+    1.1,
+    1.24
+   ],
+   "focus": [
+    0.45,
+    0.72
+   ]
+  },
+  {
+   "name": "lesson",
+   "from": 7,
+   "move": [
+    -10,
+    0,
+    1.08,
+    1.16
+   ],
+   "focus": [
+    0.5,
+    0.72
+   ]
+  },
+  {
+   "name": "dance",
+   "from": 8,
+   "move": [
+    20,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.72
+   ],
+   "fog": false
+  },
+  {
+   "name": "face",
+   "from": 9,
+   "move": [
+    0,
+    0,
+    1.0,
+    1.1
+   ],
+   "focus": [
+    0.5,
+    0.4
+   ],
+   "fog": false
+  }
+ ],
+ "lang": "nl"
+}

@@ -1,0 +1,134 @@
+{
+ "id": "086-lambton-worm-nl",
+ "legend": "The Lambton Worm (River Wear, County Durham, England, medieval legend)",
+ "lines": [
+  "In Noord-Engeland ging een jonge ridder vissen en haalde iets afschuwelijks boven.",
+  "Een zwarte worm, met een bek vol naaldscherpe tanden.",
+  "Hij gooide hem in een put en trok ten strijde.",
+  "Maar daar in het donker begon het te groeien.",
+  "Het kroop eruit en kronkelde zich om een heuvel.",
+  "Jaren later kwam hij terug, en een wijze vrouw gaf hem een plan.",
+  "Zet je harnas vol messen en vecht met het beest in de rivier.",
+  "De worm kneep hem stevig vast en sneed zichzelf aan stukken.",
+  "Maar hij had gezworen het eerstvolgende levende wezen dat hij zag te doden.",
+  "Het was zijn eigen vader.",
+  "Hij weigerde, en volgens de legende volgde er een vloek. Wat had jij gedaan?"
+ ],
+ "flash_lines": [
+  4,
+  9
+ ],
+ "title": "Hij gooide een rare worm in een put... jaren later kwam die terug 🐍",
+ "description": "De legende van de Lambton Worm: een ridder, een put en een monster zo groot dat het om een heuvel paste.\n\n#lambtonworm #folklore #legende #monster #engeverhalen #foryou #foryoupage",
+ "tags": [
+  "lambton worm",
+  "engeland",
+  "monster",
+  "legende",
+  "enge verhalen"
+ ],
+ "scenes": [
+  {
+   "name": "fish",
+   "from": 0,
+   "move": [
+    0,
+    0,
+    1.08,
+    1.16
+   ],
+   "focus": [
+    0.5,
+    0.68
+   ]
+  },
+  {
+   "name": "well",
+   "from": 2,
+   "move": [
+    -20,
+    0,
+    1.1,
+    1.24
+   ],
+   "focus": [
+    0.52,
+    0.76
+   ]
+  },
+  {
+   "name": "grow",
+   "from": 3,
+   "move": [
+    0,
+    -25,
+    1.08,
+    1.26
+   ],
+   "focus": [
+    0.5,
+    0.62
+   ],
+   "fog": false
+  },
+  {
+   "name": "hill",
+   "from": 4,
+   "move": [
+    -25,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.55,
+    0.45
+   ]
+  },
+  {
+   "name": "witch",
+   "from": 5,
+   "move": [
+    15,
+    0,
+    1.1,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ],
+   "fog": false
+  },
+  {
+   "name": "fight",
+   "from": 7,
+   "move": [
+    0,
+    0,
+    1.08,
+    1.24
+   ],
+   "focus": [
+    0.48,
+    0.68
+   ],
+   "rain": true
+  },
+  {
+   "name": "father",
+   "from": 9,
+   "move": [
+    -15,
+    0,
+    1.1,
+    1.28
+   ],
+   "focus": [
+    0.5,
+    0.76
+   ]
+  }
+ ],
+ "lang": "nl"
+}

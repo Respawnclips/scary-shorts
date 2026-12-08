@@ -1,0 +1,115 @@
+{
+ "id": "087-poe-toaster-nl",
+ "legend": "The Poe Toaster (Westminster burying ground, Baltimore, USA, mid-20th century to 2009)",
+ "lines": [
+  "Tientallen jaren lang sloop een vreemdeling in het zwart een begraafplaats in Baltimore op.",
+  "Altijd op de verjaardag van Edgar Allan Poe, de meester van de horror.",
+  "Een brede hoed. Een witte sjaal. Een wandelstok met een zilveren punt.",
+  "Hij knielde bij het graf van de dichter en bracht in stilte een toost uit.",
+  "Daarna liet hij drie rode rozen en een fles cognac achter.",
+  "Mensen verstopten zich in de ijskoude nacht, alleen om hem te zien.",
+  "Maar ze lieten hem met rust, en niemand heeft ooit bewezen wie hij was.",
+  "Op een jaar liet een briefje doorschemeren dat iemand anders het had overgenomen.",
+  "En na tweeduizend negen kwam hij nooit meer terug.",
+  "Wie denk jij dat hij was?"
+ ],
+ "flash_lines": [],
+ "title": "Elk jaar bezocht een vreemdeling het graf van Poe... wie was hij? 🌹",
+ "description": "Tientallen jaren liet een onbekende in het zwart rozen en cognac achter bij het graf van Edgar Allan Poe. Toen stopte het.\n\n#poetoaster #edgarallanpoe #mysterie #engeverhalen #legende #foryou #foryoupage",
+ "tags": [
+  "poe toaster",
+  "edgar allan poe",
+  "mysterie",
+  "baltimore",
+  "enge verhalen"
+ ],
+ "scenes": [
+  {
+   "name": "arrive",
+   "from": 0,
+   "move": [
+    18,
+    0,
+    1.08,
+    1.16
+   ],
+   "focus": [
+    0.48,
+    0.6
+   ]
+  },
+  {
+   "name": "look",
+   "from": 2,
+   "move": [
+    0,
+    -15,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.56
+   ],
+   "fog": false
+  },
+  {
+   "name": "toast",
+   "from": 3,
+   "move": [
+    -18,
+    0,
+    1.1,
+    1.26
+   ],
+   "focus": [
+    0.42,
+    0.74
+   ]
+  },
+  {
+   "name": "watch",
+   "from": 5,
+   "move": [
+    20,
+    0,
+    1.1,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.7
+   ],
+   "fog": false
+  },
+  {
+   "name": "note",
+   "from": 7,
+   "move": [
+    -20,
+    0,
+    1.1,
+    1.26
+   ],
+   "focus": [
+    0.55,
+    0.74
+   ]
+  },
+  {
+   "name": "empty",
+   "from": 8,
+   "move": [
+    0,
+    -15,
+    1.08,
+    1.26
+   ],
+   "focus": [
+    0.5,
+    0.64
+   ]
+  }
+ ],
+ "lang": "nl"
+}

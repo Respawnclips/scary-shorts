@@ -89,3 +89,6 @@ Each legend gets an English version (YouTube) and a Dutch version (TikTok, id en
 | 083 | 083-gef-mongoose (+ -nl) | Gef the Talking Mongoose (Cashen's Gap, Isle of Man, 1931 farmhouse legend) | 2026-12-07 |
 | 084 | 084-hudson-bowlers (+ -nl) | Henry Hudson's ghostly crew bowling in the Catskills (New York, USA, Rip Van Winkle thunder legend) | 2026-12-07 |
 | 085 | 085-black-bart (+ -nl) | Black Bart, the poet stagecoach bandit (California, USA, 1875-1883, vanished 1888) | 2026-12-07 |
+| 086 | 086-lambton-worm (+ -nl) | The Lambton Worm (River Wear, County Durham, England, medieval legend) | 2026-12-08 |
+| 087 | 087-poe-toaster (+ -nl) | The Poe Toaster (Baltimore, USA, midnight visitor at Edgar Allan Poe's grave, until 2009) | 2026-12-08 |
+| 088 | 088-nacken (+ -nl) | Näcken, the fiddling water spirit (Sweden, folklore) | 2026-12-08 |

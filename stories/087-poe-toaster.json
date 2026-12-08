@@ -1,0 +1,115 @@
+{
+ "id": "087-poe-toaster",
+ "legend": "The Poe Toaster (Westminster burying ground, Baltimore, USA, mid-20th century to 2009)",
+ "lines": [
+  "For decades, a stranger in black crept into a Baltimore graveyard.",
+  "Always on the birthday of Edgar Allan Poe, master of horror.",
+  "A wide hat. A white scarf. A silver-tipped cane.",
+  "He knelt at the poet's grave and raised a silent toast.",
+  "Then he left three red roses and a bottle of cognac.",
+  "People hid in the freezing night just to watch him.",
+  "But they let him be, and nobody ever proved who he was.",
+  "One year, a note hinted that someone new had taken over.",
+  "Then, after two thousand and nine, he never came back.",
+  "Who do you think he was?"
+ ],
+ "flash_lines": [],
+ "title": "A Stranger Visited Poe's Grave Every Year... Who Was He? 🌹 #shorts",
+ "description": "For decades a mysterious visitor in black left roses and cognac on Edgar Allan Poe's grave in Baltimore. Then the visits stopped, and he was never identified.\n\n#poetoaster #edgarallanpoe #mystery #baltimore #scarystories #shorts",
+ "tags": [
+  "poe toaster",
+  "edgar allan poe",
+  "baltimore",
+  "mystery",
+  "legend",
+  "shorts"
+ ],
+ "scenes": [
+  {
+   "name": "arrive",
+   "from": 0,
+   "move": [
+    18,
+    0,
+    1.08,
+    1.16
+   ],
+   "focus": [
+    0.48,
+    0.6
+   ]
+  },
+  {
+   "name": "look",
+   "from": 2,
+   "move": [
+    0,
+    -15,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.56
+   ],
+   "fog": false
+  },
+  {
+   "name": "toast",
+   "from": 3,
+   "move": [
+    -18,
+    0,
+    1.1,
+    1.26
+   ],
+   "focus": [
+    0.42,
+    0.74
+   ]
+  },
+  {
+   "name": "watch",
+   "from": 5,
+   "move": [
+    20,
+    0,
+    1.1,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.7
+   ],
+   "fog": false
+  },
+  {
+   "name": "note",
+   "from": 7,
+   "move": [
+    -20,
+    0,
+    1.1,
+    1.26
+   ],
+   "focus": [
+    0.55,
+    0.74
+   ]
+  },
+  {
+   "name": "empty",
+   "from": 8,
+   "move": [
+    0,
+    -15,
+    1.08,
+    1.26
+   ],
+   "focus": [
+    0.5,
+    0.64
+   ]
+  }
+ ]
+}
