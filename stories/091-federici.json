@@ -1,0 +1,133 @@
+{
+ "id": "091-federici",
+ "legend": "Federici, the ghost of the Princess Theatre (Melbourne, Australia, 1888)",
+ "lines": [
+  "In a Melbourne theatre, they say one seat belongs to a ghost.",
+  "In March 1888, the Princess Theatre was staging Faust.",
+  "A singer called Federici played the devil, all in scarlet.",
+  "At the end, he sank through a trapdoor in red smoke.",
+  "The crowd loved it.",
+  "But below the stage, his heart had failed, and he died.",
+  "Upstairs, the others took their bows.",
+  "Then they heard the news, and swore he had bowed beside them.",
+  "Since then, people have seen a man in evening dress up in the dress circle.",
+  "Would you dare to sit next to him?"
+ ],
+ "flash_lines": [],
+ "title": "He Died During The Show... Then He Took A Bow 🎭 #shorts",
+ "description": "In 1888 the singer Federici sank through a trapdoor at Melbourne's Princess Theatre and never woke up. They say he still watches from the dress circle.\n\n#federici #theatreghost #melbourne #ghoststory #scarystories #shorts",
+ "tags": [
+  "federici",
+  "theatre ghost",
+  "princess theatre melbourne",
+  "ghost story",
+  "australia",
+  "shorts"
+ ],
+ "scenes": [
+  {
+   "name": "seat",
+   "from": 0,
+   "move": [
+    20,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.66
+   ],
+   "fog": false
+  },
+  {
+   "name": "marquee",
+   "from": 1,
+   "move": [
+    0,
+    -25,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.45,
+    0.72
+   ]
+  },
+  {
+   "name": "stage",
+   "from": 2,
+   "move": [
+    -15,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.68
+   ],
+   "fog": false
+  },
+  {
+   "name": "trap",
+   "from": 3,
+   "move": [
+    0,
+    15,
+    1.1,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.68
+   ],
+   "fog": false
+  },
+  {
+   "name": "below",
+   "from": 5,
+   "move": [
+    0,
+    -20,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.64
+   ],
+   "fog": false
+  },
+  {
+   "name": "bows",
+   "from": 6,
+   "move": [
+    25,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.7,
+    0.68
+   ],
+   "fog": false
+  },
+  {
+   "name": "circle",
+   "from": 8,
+   "move": [
+    -10,
+    0,
+    1.08,
+    1.24
+   ],
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "fog": false
+  }
+ ]
+}

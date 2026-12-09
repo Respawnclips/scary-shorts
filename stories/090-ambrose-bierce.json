@@ -1,0 +1,129 @@
+{
+ "id": "090-ambrose-bierce",
+ "legend": "The disappearance of Ambrose Bierce (Chihuahua, Mexico, 1913-1914, unsolved)",
+ "lines": [
+  "This writer told tales of vanishing people. Then he vanished too.",
+  "His name was Ambrose Bierce, an American with a very sharp pen.",
+  "In 1913, aged seventy-one, he packed his bags and headed south.",
+  "Mexico was in revolution, and he wanted to see it.",
+  "He crossed the border and reached Chihuahua.",
+  "On December twenty-sixth, he wrote one last letter.",
+  "Tomorrow, it said, he would leave for an unknown destination.",
+  "Then, silence. No grave and no proof.",
+  "Some say he was shot. Others say he planned to disappear.",
+  "So where do you think he went?"
+ ],
+ "flash_lines": [],
+ "title": "He Wrote About Vanishing People... Then He Vanished 🕯️ #shorts",
+ "description": "In 1913 the American writer Ambrose Bierce rode into revolutionary Mexico and was never seen again. More than a century later, nobody knows what happened.\n\n#ambrosebierce #unsolvedmystery #history #vanished #mystery #shorts",
+ "tags": [
+  "ambrose bierce",
+  "unsolved mystery",
+  "vanished",
+  "mexican revolution",
+  "history mystery",
+  "shorts"
+ ],
+ "scenes": [
+  {
+   "name": "desk",
+   "from": 0,
+   "move": [
+    15,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.45,
+    0.66
+   ],
+   "fog": false
+  },
+  {
+   "name": "south",
+   "from": 2,
+   "move": [
+    -30,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.45,
+    0.7
+   ]
+  },
+  {
+   "name": "revolution",
+   "from": 3,
+   "move": [
+    30,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.35,
+    0.7
+   ]
+  },
+  {
+   "name": "ride",
+   "from": 4,
+   "move": [
+    -25,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.7
+   ]
+  },
+  {
+   "name": "letter",
+   "from": 5,
+   "move": [
+    0,
+    -15,
+    1.1,
+    1.24
+   ],
+   "focus": [
+    0.45,
+    0.66
+   ],
+   "fog": false
+  },
+  {
+   "name": "gone",
+   "from": 7,
+   "move": [
+    10,
+    -10,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.64
+   ]
+  },
+  {
+   "name": "crossroads",
+   "from": 8,
+   "move": [
+    0,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.68
+   ]
+  }
+ ]
+}

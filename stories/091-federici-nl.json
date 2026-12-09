@@ -1,0 +1,133 @@
+{
+ "id": "091-federici-nl",
+ "legend": "Federici, the ghost of the Princess Theatre (Melbourne, Australia, 1888)",
+ "lang": "nl",
+ "lines": [
+  "In een theater in Melbourne zeggen ze dat één stoel van een spook is.",
+  "In maart achttien achtentachtig speelde het Princess Theatre de opera Faust.",
+  "De zanger Federici speelde de duivel, helemaal in het rood.",
+  "Aan het einde zakte hij door een luik in een wolk van rode rook.",
+  "Het publiek vond het prachtig.",
+  "Maar onder het toneel was zijn hart ermee gestopt, en hij stierf.",
+  "Boven namen de anderen het applaus in ontvangst.",
+  "Toen hoorden ze het nieuws, en ze zwoeren dat hij naast hen had gebogen.",
+  "Sindsdien zien mensen een man in avondkleding op het eerste balkon.",
+  "Zou jij naast hem durven zitten?"
+ ],
+ "flash_lines": [],
+ "title": "Hij stierf tijdens de show... en boog toch nog mee 🎭",
+ "description": "In Melbourne houdt het verhaal van theaterspook Federici al sinds 1888 stand. Durf jij naast zijn stoel te zitten?\n\n#spook #theater #melbourne #spookverhaal #engeverhalen #foryou #foryoupage",
+ "tags": [
+  "federici",
+  "theaterspook",
+  "melbourne",
+  "spookverhaal",
+  "enge verhalen"
+ ],
+ "scenes": [
+  {
+   "name": "seat",
+   "from": 0,
+   "move": [
+    20,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.66
+   ],
+   "fog": false
+  },
+  {
+   "name": "marquee",
+   "from": 1,
+   "move": [
+    0,
+    -25,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.45,
+    0.72
+   ]
+  },
+  {
+   "name": "stage",
+   "from": 2,
+   "move": [
+    -15,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.68
+   ],
+   "fog": false
+  },
+  {
+   "name": "trap",
+   "from": 3,
+   "move": [
+    0,
+    15,
+    1.1,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.68
+   ],
+   "fog": false
+  },
+  {
+   "name": "below",
+   "from": 5,
+   "move": [
+    0,
+    -20,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.64
+   ],
+   "fog": false
+  },
+  {
+   "name": "bows",
+   "from": 6,
+   "move": [
+    25,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.7,
+    0.68
+   ],
+   "fog": false
+  },
+  {
+   "name": "circle",
+   "from": 8,
+   "move": [
+    -10,
+    0,
+    1.08,
+    1.24
+   ],
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "fog": false
+  }
+ ]
+}

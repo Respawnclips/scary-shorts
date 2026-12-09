@@ -324,7 +324,7 @@ def clown(x, y, s=1.0, t=0.0, mode="walk", flip=False, look=(0.0, 0.0), mouth=No
 
 
 def human(x, y, s=1.0, t=0.0, mode="stand", coat="#7c2f2b", pants="#22252d", skin="#e2c29a", hair="#17181d",
-          hat=False, flip=False, expr="calm", look=(0.0, 0.0), back=False, hold=None, num=None, socks=None, longhair=False, horns=False, beard=None, skirt=None, mask=None, nursecap=False, hold_l=None, helmet=False, spikes=False):
+          hat=False, flip=False, expr="calm", look=(0.0, 0.0), back=False, hold=None, num=None, socks=None, longhair=False, horns=False, beard=None, skirt=None, mask=None, nursecap=False, hold_l=None, helmet=False, spikes=False, cape=None, mustache=None, goatee=None, feather=None, shirt=None):
     """Rigged, animated person (feet at (x, y), ~430 units tall), drawn for time t. Use inside an "actor" scene
     (SCENES[name]["actor"] = dict(box=(x0, y0, x1, y1), fn=lambda ts, t: human(...))) so the main character really moves.
     mode: stand (breathing, looking around) | walk | wave (one arm waving) | dance (wild jerky dancing) | run | cheer (jumping, arms up) | wash (scrubbing at a sink) | scared (trembling, hands up) | reach (arm out) | point | back (stand, seen from behind).
@@ -334,7 +334,12 @@ def human(x, y, s=1.0, t=0.0, mode="stand", coat="#7c2f2b", pants="#22252d", ski
     bob = lean = 0.0; la = ra = lk = rk = 0.0
     al, el, ar, er = 4 + sn(t * 1.4) * 2, -8, -4 - sn(t * 1.4) * 2, -8
     hr = sn(t * 0.9) * 4 + look[0] * 6
-    if mode in ("walk", "run"):
+    if mode == "sing":
+        bob = sn(t * 2.4) * 4; lean = sn(t * 1.3) * 3
+        al, el = 62 + sn(t * 1.7) * 16, 40 + sn(t * 2.3) * 14
+        ar, er = -96 - sn(t * 1.5 + 1) * 26, -24 - sn(t * 2.1) * 16
+        hr = sn(t * 1.2) * 7 - 4; expr = "sing"
+    elif mode in ("walk", "run"):
         amp = 26 if mode == "walk" else 42
         la, ra = sn(ph) * amp, -sn(ph) * amp
         lk, rk = max(0, sn(ph + 1.3)) * (34 if mode == "walk" else 60), max(0, sn(ph + 1.3 + _m.pi)) * (34 if mode == "walk" else 60)
@@ -422,12 +427,19 @@ def human(x, y, s=1.0, t=0.0, mode="stand", coat="#7c2f2b", pants="#22252d", ski
         sw = sn(ph) * 10
         o += f'<path d="M-52,-185 L52,-185 L{88 + sw:.0f},-30 Q0,-10 {-88 + sw:.0f},-30Z" fill="{skirt}"/>'
     o += f'<g transform="translate(0,-170) rotate({lean:.1f})">'
+    if cape:
+        fl = sn(t * 2.0) * 16 + (sn(ph) * 20 if mode in ("walk", "run") else 0)
+        o += (f'<path d="M-52,-158 Q{-150 + fl:.0f},-40 {-132 + fl:.0f},122 Q{-60 + fl * .5:.0f},96 0,128 Q{60 + fl * .5:.0f},96 '
+              f'{132 + fl:.0f},122 Q{150 + fl:.0f},-40 52,-158Z" fill="{cape}"/>')
     o += f'<g transform="translate(-52,-150)">{arm(al, el, hold_l)}</g>'
     o += f'<path d="M-58,0 Q-70,-80 -54,-160 Q0,-186 54,-160 Q70,-80 58,0Z" fill="{coat}"/><path d="M0,-170 V-6" stroke="#0d0f15" stroke-width="3" opacity=".5" fill="none"/>' + (f'<text x="0" y="-70" font-size="64" font-weight="bold" fill="#fff" stroke="none" text-anchor="middle" font-family="DejaVu Sans">{num}</text>' if num else "")
     if spikes:
         for yy in (-135, -95, -55, -18):
             o += f'<path d="M-62,{yy - 12} L-100,{yy} L-62,{yy + 12}Z M62,{yy - 12} L100,{yy} L62,{yy + 12}Z" fill="#e4ebf5" stroke-width="4"/>'
             o += f'<path d="M-36,{yy - 6} l10,-30 l10,30Z M16,{yy - 6} l10,-30 l10,30Z" fill="#e4ebf5" stroke-width="4"/>'
+    if shirt:
+        o += (f'<path d="M-24,-166 L0,-70 L24,-166 Q0,-176 -24,-166Z" fill="{shirt}" stroke-width="4"/>'
+              '<path d="M-18,-166 L0,-154 L18,-166 L18,-146 L0,-154 L-18,-146Z" fill="#14161b" stroke-width="3"/>')
     o += f'<rect x="-11" y="-190" width="22" height="26" fill="{skin}"/>'
     # head
     o += f'<g transform="translate(0,-196) rotate({hr:.1f})">' + (f'<path d="M-48,-40 Q-52,30 -36,56 L40,56 Q54,30 48,-40Z" fill="{hair}"/>' if longhair else "") + f'<circle cx="0" cy="-36" r="42" fill="{skin}"/>'
@@ -435,7 +447,7 @@ def human(x, y, s=1.0, t=0.0, mode="stand", coat="#7c2f2b", pants="#22252d", ski
         o += f'<path d="M-44,-38 A44,44 0 0 1 44,-38 L42,-8 Q0,10 -42,-8Z" fill="{hair}"/>'
     else:
         o += f'<path d="M-43,-40 A43,43 0 0 1 43,-40 Q20,-64 0,-54 Q-22,-66 -43,-40Z" fill="{hair}"/>'
-        er_ = {"calm": 7, "scared": 11, "shocked": 13, "grin": 7, "sad": 6}[expr]
+        er_ = {"calm": 7, "scared": 11, "shocked": 13, "grin": 7, "sad": 6, "sing": 8}[expr]
         for ex in (-15, 15):
             o += (f'<ellipse cx="{ex}" cy="-34" rx="{er_}" ry="{er_ * blink:.1f}" fill="#fff" stroke-width="3"/>'
                   f'<circle cx="{ex + lx * 4:.1f}" cy="{-34 + ly * 3:.1f}" r="{3.4 * (1 if blink > .5 else .1):.1f}" fill="#0d0f15" stroke="none"/>')
@@ -444,6 +456,9 @@ def human(x, y, s=1.0, t=0.0, mode="stand", coat="#7c2f2b", pants="#22252d", ski
                   '<path d="M-26,-52 l16,-8 M26,-52 l-16,-8" fill="none" stroke-width="4"/>')
         elif expr == "sad":
             o += '<path d="M-9,-8 q9,-7 18,0" fill="none" stroke-width="4"/><path d="M-26,-54 l16,7 M26,-54 l-16,7" fill="none" stroke-width="4"/>'
+        elif expr == "sing":
+            o += (f'<ellipse cx="0" cy="-9" rx="9" ry="{6 + 8 * abs(sn(t * 7)):.1f}" fill="#2a1014" stroke-width="3"/>'
+                  '<path d="M-26,-54 l16,-5 M26,-54 l-16,-5" fill="none" stroke-width="4"/>')
         elif expr == "grin":
             o += '<path d="M-14,-14 q14,14 28,0Z" fill="#fff" stroke-width="3"/>'
         else:
@@ -454,6 +469,14 @@ def human(x, y, s=1.0, t=0.0, mode="stand", coat="#7c2f2b", pants="#22252d", ski
             o += (f'<ellipse cx="{ex}" cy="-34" rx="9" ry="{7 * blink:.1f}" fill="#e8e2d4" stroke-width="3"/>'
                   f'<circle cx="{ex + lx * 4:.1f}" cy="{-34 + ly * 3:.1f}" r="{3.4 * (1 if blink > .5 else .1):.1f}" fill="#0d0f15" stroke="none"/>')
         o += '<path d="M-12,-4 h24" fill="none" stroke="#7a7e8c" stroke-width="4"/>'
+    if mustache and not back:
+        o += f'<path d="M0,-19 Q-14,-28 -34,-10 Q-16,-12 0,-13 Q16,-12 34,-10 Q14,-28 0,-19Z" fill="{mustache}" stroke-width="3"/>'
+    if goatee and not back:
+        o += f'<path d="M-12,0 Q0,40 12,0 Q0,-4 -12,0Z" fill="{goatee}" stroke-width="3"/>'
+    if feather:
+        sw = sn(t * 2.2) * 8
+        o += (f'<path d="M-46,-58 Q-40,-100 6,-102 Q44,-100 46,-58 Q0,-76 -46,-58Z" fill="{coat}"/>'
+              f'<path d="M20,-92 Q{40 + sw:.0f},-170 {96 + sw:.0f},-176 Q{70 + sw:.0f},-130 36,-86Z" fill="{feather}" stroke-width="4"/>')
     if nursecap:
         o += ('<path d="M-38,-66 L-46,-108 Q0,-124 46,-108 L38,-66 Q0,-80 -38,-66Z" fill="#f4f6f8" stroke-width="5"/>'
               '<path d="M0,-108 v24 M-12,-96 h24" fill="none" stroke="#b0303a" stroke-width="7"/>')
@@ -4363,3 +4386,142 @@ def notes(x, y, t=0.0, n=6, col="#9ff0e0", spread=260, rise=420, s=1.0, drift=1.
               f'<path d="M14,0 V-70 q26,6 30,30" fill="none" stroke="#0d0f15" stroke-width="15"/><path d="M14,0 V-70 q26,6 30,30" fill="none" stroke="{col}" stroke-width="7"/>'
               f'<ellipse cx="0" cy="2" rx="19" ry="14" transform="rotate(-20)" fill="{col}" stroke="#0d0f15" stroke-width="5"/></g>')
     return o
+
+
+# ================================================================ 089-091 rigs: Grootslang, horse and rider
+def _gem(x, y, r=30, col="#9fe8ff", rot=0.0):
+    return (f'<g transform="translate({x:.1f},{y:.1f}) rotate({rot:.1f})"><path d="M{-r},{-r * .25:.0f} L{-r * .5:.0f},{-r * .8:.0f} L{r * .5:.0f},{-r * .8:.0f} L{r},{-r * .25:.0f} L0,{r}Z" fill="{col}" stroke="#0d0f15" stroke-width="5"/>'
+            f'<path d="M{-r},{-r * .25:.0f} H{r} M{-r * .5:.0f},{-r * .8:.0f} L0,{r} L{r * .5:.0f},{-r * .8:.0f}" fill="none" stroke="#eefcff" stroke-width="3"/></g>')
+
+
+def gem(x, y, r=30, col="#9fe8ff", rot=0.0):
+    return _gem(x, y, r, col, rot)
+
+
+def sparkle(x, y, r=24, t=0.0, ph=0.0, col="#eefcff"):
+    k = max(0.0, _m.sin(t * 4 + ph))
+    q = r * (.35 + .65 * k)
+    return (f'<path d="M{x},{y - q:.1f} L{x + q * .22:.1f},{y - q * .22:.1f} L{x + q:.1f},{y} L{x + q * .22:.1f},{y + q * .22:.1f} L{x},{y + q:.1f} '
+            f'L{x - q * .22:.1f},{y + q * .22:.1f} L{x - q:.1f},{y} L{x - q * .22:.1f},{y - q * .22:.1f}Z" fill="{col}" stroke="none" opacity="{.35 + .65 * k:.2f}"/>')
+
+
+def _slanghead(t, look, trumpet, blink, skin, skin2):
+    """Front view elephant-like head with diamond eyes, centred at (0,0), ~560 wide."""
+    sn = _m.sin
+    o = ""
+    flap = sn(t * 1.9) * 9 + trumpet * 10
+    for d in (-1, 1):
+        o += (f'<g transform="translate({d * 92},-40) scale({d},1) rotate({-flap:.1f})"><path d="M0,-40 Q120,-150 196,-70 Q236,20 160,104 Q100,150 20,66Z" fill="{skin}"/>'
+              f'<path d="M30,-20 Q110,-100 160,-52 Q188,10 134,70 Q92,100 36,46Z" fill="{skin2}" stroke-width="4"/></g>')
+    o += f'<path d="M-124,-40 Q-134,-170 0,-176 Q134,-170 124,-40 Q112,60 66,100 Q0,128 -66,100 Q-112,60 -124,-40Z" fill="{skin}"/>'
+    o += f'<path d="M-70,-148 q40,-18 70,0 q30,-18 70,0 M-40,-112 q40,-14 80,0" fill="none" stroke="{skin2}" stroke-width="7"/>'
+    for d in (-1, 1):
+        ex = d * 58
+        o += (f'<ellipse cx="{ex}" cy="-48" rx="42" ry="{34 * blink:.1f}" fill="#0d0f15"/>')
+        if blink > .5:
+            o += _gem(ex + look[0] * 9, -48 + look[1] * 7, 28, "#8ff4ff")
+        o += f'<path d="M{ex - d * 46},-66 L{ex + d * 48},-104" fill="none" stroke-width="13"/>'
+    # tusks
+    for d in (-1, 1):
+        o += f'<path d="M{d * 62},58 Q{d * 150},150 {d * 112},250 Q{d * 106},170 {d * 34},96Z" fill="#efe6c8"/>'
+    # trunk: chain of circles-segments that sways, curls up when trumpeting
+    pts = [(0.0, 20.0)]
+    ang = 0.0
+    for i in range(9):
+        ang = sn(t * 2.2 - i * .55) * (5 + i * 2.6) - trumpet * i * i * 2.4
+        a = _m.radians(ang)
+        px, py = pts[-1]
+        pts.append((px + 34 * _m.sin(a), py + 34 * _m.cos(a)))
+    for i in range(len(pts) - 1):
+        w = 88 - i * 6
+        o += f'<path d="M{pts[i][0]:.1f},{pts[i][1]:.1f} L{pts[i + 1][0]:.1f},{pts[i + 1][1]:.1f}" fill="none" stroke="#0d0f15" stroke-width="{w + 12}"/>'
+    for i in range(len(pts) - 1):
+        w = 88 - i * 6
+        o += f'<path d="M{pts[i][0]:.1f},{pts[i][1]:.1f} L{pts[i + 1][0]:.1f},{pts[i + 1][1]:.1f}" fill="none" stroke="{skin}" stroke-width="{w}"/>'
+    for i in range(1, len(pts) - 1):
+        px, py = pts[i]; w = (88 - i * 6) * .34
+        o += f'<path d="M{px - w:.1f},{py:.1f} q{w:.1f},10 {w * 2:.1f},0" fill="none" stroke="{skin2}" stroke-width="5"/>'
+    if trumpet > .3:
+        o += f'<path d="M-50,92 Q0,{110 + 40 * trumpet:.0f} 50,92 Q0,100 -50,92Z" fill="#4a1018"/>'
+    return o
+
+
+def grootslang(x, y, s=1.0, t=0.0, mode="rise", flip=False, look=(0.0, 0.0), rise=1.0, trumpet=0.0, skin="#6a7a62", skin2="#4a5848"):
+    """Rigged, animated Grootslang (elephant head, diamond eyes, serpent body). Coils rest at (x, y); ~760 tall.
+    mode: rise (neck sways up out of the coils; rise 0-1 sets height) | head (head only, centred at x,y)."""
+    sn = _m.sin
+    f = -1 if flip else 1
+    blink = .12 if (t % 3.4) < .14 else 1.0
+    o = f'<g transform="translate({x},{y}) scale({f * s},{s})" {OUT}>'
+    if mode == "head":
+        return o + f'<g transform="translate({sn(t * .8) * 14:.1f},{sn(t * 1.5) * 8:.1f}) rotate({sn(t * .9) * 4:.1f})">{_slanghead(t, look, trumpet, blink, skin, skin2)}</g></g>'
+    hh = 560 * max(.05, rise)
+    sway = sn(t * 1.3) * 60
+    neck = []
+    for i in range(13):
+        u = i / 12
+        neck.append((sn(u * _m.pi * 1.7 + t * 1.3) * 90 * (1 - u * .4) + sway * u, -40 - hh * u))
+    # back coil + tail
+    tw = sn(t * 3) * 40
+    o += _cap([(150, -30), (280, -10), (350, -80 + tw * .3), (400 + tw * .4, -160 + tw)], 52, skin2)
+    o += f'<ellipse cx="0" cy="-46" rx="250" ry="84" fill="{skin}"/>'
+    o += _cap(neck, 130, skin)
+    for i in range(1, 12):
+        px, py = neck[i]
+        o += f'<path d="M{px - 34:.0f},{py:.0f} q34,22 68,0" fill="none" stroke="#c9c08a" stroke-width="12"/>'
+    o += f'<ellipse cx="-16" cy="-10" rx="270" ry="66" fill="{skin2}"/>'
+    o += f'<path d="M-250,-20 Q-10,44 240,-16" fill="none" stroke="#c9c08a" stroke-width="16"/>'
+    for k in range(-4, 5):
+        o += f'<path d="M{k * 52 - 22},{-30} q22,20 44,0" fill="none" stroke="{skin}" stroke-width="7"/>'
+    hx, hy = neck[-1]
+    o += f'<g transform="translate({hx:.1f},{hy - 30:.1f}) rotate({sn(t * 1.1) * 7 + look[0] * 5:.1f})">{_slanghead(t, look, trumpet, blink, skin, skin2)}</g>'
+    return o + '</g>'
+
+
+def rider(x, y, s=1.0, t=0.0, speed=1.0, flip=False, horse="#7a5236", mane="#2a1c16", coat="#3a3f4e", hair="#e8e4da", hat="#4a3a2a", wave=False):
+    """Rigged horse with an old gentleman in the saddle (white moustache). Hooves at (x, y), ~600 wide, faces RIGHT.
+    speed 0 = standing (breathing, tail swishing, head nodding); >0 = walking."""
+    sn = _m.sin
+    f = -1 if flip else 1
+    ph = t * 4.6 * speed
+    bob = -abs(sn(ph)) * 10 if speed else sn(t * 1.6) * 3
+    o = f'<g transform="translate({x},{y}) scale({f * s},{s})" {OUT}>'
+
+    def leg(px, off, col):
+        a = sn(ph + off) * 24 if speed else 0
+        k = max(0, sn(ph + off + 1.7)) * 42 if speed else 0
+        return (f'<g transform="translate({px},{-190 + bob:.1f}) rotate({a:.1f})"><path d="M-30,-20 L30,-20 L16,96 L-16,96Z" fill="{col}"/>'
+                f'<g transform="translate(0,90) rotate({k:.1f})"><path d="M-15,0 H15 L12,{82 - bob:.0f} H-12Z" fill="{col}"/>'
+                f'<path d="M-18,{80 - bob:.0f} H18 L24,{100 - bob:.0f} H-24Z" fill="#14161b"/></g></g>')
+
+    o += leg(-130, _m.pi, "#5a3a26") + leg(120, 0, "#5a3a26")
+    o += (f'<path d="M-180,{-260 + bob:.0f} Q{-270 + sn(t * 3) * 24:.0f},{-220 + bob:.0f} {-240 + sn(t * 3) * 40:.0f},{-90 + bob:.0f} '
+          f'Q-220,{-200 + bob:.0f} -160,{-220 + bob:.0f}Z" fill="{mane}"/>')
+    o += f'<g transform="translate(0,{bob:.1f})"><path d="M-190,-250 Q-120,-300 0,-272 Q120,-300 188,-258 Q210,-170 130,-148 Q0,-124 -130,-148 Q-215,-170 -190,-250Z" fill="{horse}"/></g>'
+    o += leg(-150, 0, horse) + leg(150, _m.pi, horse)
+    nod = sn(ph * 2) * 4 if speed else sn(t * 1.2) * 6
+    o += (f'<g transform="translate(150,{-250 + bob:.0f}) rotate({nod:.1f})"><path d="M-40,10 Q0,-110 70,-170 L130,-140 Q90,-70 66,34Z" fill="{horse}"/>'
+          f'<path d="M-30,0 Q-6,-110 66,-180 L88,-164 Q30,-100 4,-8Z" fill="{mane}"/>'
+          f'<path d="M62,-176 Q112,-190 170,-112 Q196,-70 160,-62 Q120,-70 86,-112Z" fill="{horse}"/>'
+          f'<path d="M72,-170 L68,-226 L104,-180Z" fill="{horse}"/>'
+          f'<circle cx="108" cy="-138" r="{9 if (t % 3.1) > .12 else 2}" fill="#fff" stroke-width="4"/><circle cx="111" cy="-138" r="4" fill="#0d0f15" stroke="none"/>'
+          '<circle cx="168" cy="-84" r="6" fill="#0d0f15" stroke="none"/></g>')
+    # rider
+    rb = bob * 1.2
+    o += f'<g transform="translate(-10,{-268 + rb:.1f})">'
+    o += f'<path d="M-70,-6 Q0,-24 74,-6 L66,26 Q0,40 -62,26Z" fill="#7a2c2c"/>'
+    o += f'<path d="M-24,-20 Q50,-10 66,40 L56,128 L24,126 L30,50 L-30,22Z" fill="#2a2a34"/><path d="M22,120 H58 Q96,124 92,142 H24Z" fill="#14161b"/>'
+    o += f'<g transform="rotate({3 + sn(ph) * 2:.1f})"><path d="M-48,0 Q-60,-90 -36,-146 Q6,-166 44,-144 Q60,-80 40,0Z" fill="{coat}"/>'
+    look = sn(t * .7) * 6
+    o += (f'<g transform="translate(2,-190) rotate({look:.1f})"><circle r="44" fill="#e2c29a"/>'
+          f'<path d="M-44,-2 Q-52,30 -26,34 Q-30,10 -26,-14Z" fill="{hair}" stroke-width="4"/>'
+          f'<circle cx="8" cy="-4" r="7" fill="#fff" stroke-width="3"/><circle cx="34" cy="-4" r="7" fill="#fff" stroke-width="3"/>'
+          f'<circle cx="11" cy="-4" r="3" fill="#0d0f15" stroke="none"/><circle cx="36" cy="-4" r="3" fill="#0d0f15" stroke="none"/>'
+          f'<path d="M-4,-20 q14,-8 26,0 M28,-20 q10,-6 20,2" fill="none" stroke="{hair}" stroke-width="7"/>'
+          f'<path d="M24,16 Q6,6 -10,28 Q10,24 24,24 Q38,24 56,28 Q42,6 24,16Z" fill="{hair}" stroke-width="3"/>'
+          f'<ellipse cx="0" cy="-34" rx="76" ry="15" fill="{hat}"/><path d="M-40,-36 Q-38,-92 0,-86 Q38,-92 40,-36Z" fill="{hat}"/></g>')
+    if wave:
+        o += _arm3(24, -122, 96 + sn(t * 5) * 18, -236, coat, 30, 80, 80, 1) + f'<circle cx="{96 + sn(t * 5) * 18:.0f}" cy="-236" r="17" fill="#e2c29a"/>'
+    else:
+        o += _arm3(14, -116, 110, -40, coat, 30, 80, 80, 1) + '<circle cx="110" cy="-40" r="17" fill="#e2c29a"/><path d="M110,-40 Q180,-20 244,-80" fill="none" stroke="#3a2418" stroke-width="7"/>'
+    return o + '</g></g></g>'

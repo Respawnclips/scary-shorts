@@ -1,0 +1,134 @@
+{
+ "id": "089-grootslang",
+ "legend": "The Grootslang (Richtersveld, South Africa, diamond-cave monster legend)",
+ "lines": [
+  "In South Africa, they say something huge guards a cave full of diamonds.",
+  "It is called the Grootslang, the great snake.",
+  "Some say it has an elephant's head and a serpent's body.",
+  "Its home is the Wonder Hole, deep in the dry mountains of the Richtersveld.",
+  "Legend says that tunnel runs forty miles, all the way to the sea.",
+  "Fortune hunters came with ropes and lanterns.",
+  "Far below, the walls began to sparkle.",
+  "Then two more lights blinked in the dark. Eyes.",
+  "They say it might let you go, for one precious stone.",
+  "Would you hand over your diamond?"
+ ],
+ "flash_lines": [
+  7
+ ],
+ "title": "Something Guards This Diamond Cave... And It Has Tusks 💎 #shorts",
+ "description": "South African legend says the Grootslang, part elephant and part serpent, guards a diamond cave in the Richtersveld. Would you go down there?\n\n#grootslang #southafrica #folklore #cryptid #scarystories #shorts",
+ "tags": [
+  "grootslang",
+  "south africa legend",
+  "richtersveld",
+  "diamond cave",
+  "cryptid",
+  "folklore",
+  "shorts"
+ ],
+ "scenes": [
+  {
+   "name": "desert",
+   "from": 0,
+   "move": [
+    20,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.62
+   ]
+  },
+  {
+   "name": "rise",
+   "from": 1,
+   "move": [
+    0,
+    -20,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.38
+   ]
+  },
+  {
+   "name": "hole",
+   "from": 3,
+   "move": [
+    0,
+    35,
+    1.08,
+    1.16
+   ],
+   "focus": [
+    0.45,
+    0.7
+   ],
+   "fog": false
+  },
+  {
+   "name": "hunters",
+   "from": 5,
+   "move": [
+    -20,
+    0,
+    1.1,
+    1.22
+   ],
+   "focus": [
+    0.42,
+    0.68
+   ]
+  },
+  {
+   "name": "gems",
+   "from": 6,
+   "move": [
+    25,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.45,
+    0.7
+   ],
+   "fog": false
+  },
+  {
+   "name": "eyes",
+   "from": 7,
+   "move": [
+    0,
+    -10,
+    1.08,
+    1.24
+   ],
+   "focus": [
+    0.62,
+    0.4
+   ],
+   "fog": false
+  },
+  {
+   "name": "offer",
+   "from": 8,
+   "move": [
+    -15,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.45,
+    0.62
+   ],
+   "fog": false
+  }
+ ]
+}

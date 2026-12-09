@@ -1,0 +1,129 @@
+{
+ "id": "090-ambrose-bierce-nl",
+ "legend": "The disappearance of Ambrose Bierce (Chihuahua, Mexico, 1913-1914, unsolved)",
+ "lang": "nl",
+ "lines": [
+  "Deze schrijver vertelde over mensen die verdwenen. Toen verdween hij zelf.",
+  "Hij heette Ambrose Bierce, een Amerikaan met een vlijmscherpe pen.",
+  "In negentien dertien, eenenzeventig jaar oud, pakte hij zijn koffers en trok naar het zuiden.",
+  "In Mexico woedde een revolutie, en die wilde hij zien.",
+  "Hij stak de grens over en bereikte Chihuahua.",
+  "Op zesentwintig december schreef hij een laatste brief.",
+  "Morgen, stond erin, zou hij vertrekken naar een onbekende bestemming.",
+  "Daarna werd het stil. Geen graf en geen bewijs.",
+  "Sommigen zeggen dat hij is doodgeschoten. Anderen dat hij expres is verdwenen.",
+  "Dus waar denk jij dat hij heen ging?"
+ ],
+ "flash_lines": [],
+ "title": "Hij schreef over verdwijningen... en verdween zelf 🕯️",
+ "description": "In 1913 trok schrijver Ambrose Bierce door Mexico en werd nooit meer teruggezien. Waar is hij gebleven?\n\n#mysterie #ambrosebierce #verdwenen #geschiedenis #engeverhalen #foryou #foryoupage",
+ "tags": [
+  "ambrose bierce",
+  "mysterie",
+  "verdwenen",
+  "mexico",
+  "geschiedenis"
+ ],
+ "scenes": [
+  {
+   "name": "desk",
+   "from": 0,
+   "move": [
+    15,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.45,
+    0.66
+   ],
+   "fog": false
+  },
+  {
+   "name": "south",
+   "from": 2,
+   "move": [
+    -30,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.45,
+    0.7
+   ]
+  },
+  {
+   "name": "revolution",
+   "from": 3,
+   "move": [
+    30,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.35,
+    0.7
+   ]
+  },
+  {
+   "name": "ride",
+   "from": 4,
+   "move": [
+    -25,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.7
+   ]
+  },
+  {
+   "name": "letter",
+   "from": 5,
+   "move": [
+    0,
+    -15,
+    1.1,
+    1.24
+   ],
+   "focus": [
+    0.45,
+    0.66
+   ],
+   "fog": false
+  },
+  {
+   "name": "gone",
+   "from": 7,
+   "move": [
+    10,
+    -10,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.64
+   ]
+  },
+  {
+   "name": "crossroads",
+   "from": 8,
+   "move": [
+    0,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.68
+   ]
+  }
+ ]
+}

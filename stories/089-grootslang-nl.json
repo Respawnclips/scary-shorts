@@ -1,0 +1,133 @@
+{
+ "id": "089-grootslang-nl",
+ "legend": "The Grootslang (Richtersveld, South Africa, diamond-cave monster legend)",
+ "lang": "nl",
+ "lines": [
+  "In Zuid-Afrika zeggen ze dat iets enorms een grot vol diamanten bewaakt.",
+  "Het heet de Grootslang, een monster uit oude verhalen.",
+  "Sommigen zeggen dat het de kop van een olifant heeft en het lijf van een slang.",
+  "Hij woont in het Wondergat, diep in de droge bergen van het Richtersveld.",
+  "Volgens de legende loopt die tunnel vierenzestig kilometer door, helemaal tot aan zee.",
+  "Gelukzoekers kwamen met touwen en lantaarns.",
+  "Diep beneden begonnen de wanden te fonkelen.",
+  "Toen knipperden er nog twee lichtjes in het donker. Ogen.",
+  "Ze zeggen dat hij je misschien laat gaan, in ruil voor één kostbare steen.",
+  "Zou jij jouw diamant afgeven?"
+ ],
+ "flash_lines": [
+  7
+ ],
+ "title": "Dit monster bewaakt een grot vol diamanten 💎",
+ "description": "In Zuid-Afrikaanse verhalen bewaakt de Grootslang, half olifant en half slang, een diamantgrot. Durf jij naar beneden?\n\n#grootslang #zuidafrika #volksverhaal #monster #engeverhalen #foryou #foryoupage",
+ "tags": [
+  "grootslang",
+  "zuid-afrika",
+  "monster",
+  "legende",
+  "enge verhalen"
+ ],
+ "scenes": [
+  {
+   "name": "desert",
+   "from": 0,
+   "move": [
+    20,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.62
+   ]
+  },
+  {
+   "name": "rise",
+   "from": 1,
+   "move": [
+    0,
+    -20,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.38
+   ]
+  },
+  {
+   "name": "hole",
+   "from": 3,
+   "move": [
+    0,
+    35,
+    1.08,
+    1.16
+   ],
+   "focus": [
+    0.45,
+    0.7
+   ],
+   "fog": false
+  },
+  {
+   "name": "hunters",
+   "from": 5,
+   "move": [
+    -20,
+    0,
+    1.1,
+    1.22
+   ],
+   "focus": [
+    0.42,
+    0.68
+   ]
+  },
+  {
+   "name": "gems",
+   "from": 6,
+   "move": [
+    25,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.45,
+    0.7
+   ],
+   "fog": false
+  },
+  {
+   "name": "eyes",
+   "from": 7,
+   "move": [
+    0,
+    -10,
+    1.08,
+    1.24
+   ],
+   "focus": [
+    0.62,
+    0.4
+   ],
+   "fog": false
+  },
+  {
+   "name": "offer",
+   "from": 8,
+   "move": [
+    -15,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.45,
+    0.62
+   ],
+   "fog": false
+  }
+ ]
+}

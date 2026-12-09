@@ -92,3 +92,6 @@ Each legend gets an English version (YouTube) and a Dutch version (TikTok, id en
 | 086 | 086-lambton-worm (+ -nl) | The Lambton Worm (River Wear, County Durham, England, medieval legend) | 2026-12-08 |
 | 087 | 087-poe-toaster (+ -nl) | The Poe Toaster (Baltimore, USA, midnight visitor at Edgar Allan Poe's grave, until 2009) | 2026-12-08 |
 | 088 | 088-nacken (+ -nl) | Näcken, the fiddling water spirit (Sweden, folklore) | 2026-12-08 |
+| 089 | 089-grootslang (+ -nl) | The Grootslang (Richtersveld, South Africa, diamond-cave serpent-elephant monster legend) | 2026-12-09 |
+| 090 | 090-ambrose-bierce (+ -nl) | The disappearance of Ambrose Bierce (Chihuahua, Mexico, December 1913, unsolved) | 2026-12-09 |
+| 091 | 091-federici (+ -nl) | Federici, the ghost of the Princess Theatre (Melbourne, Australia, 1888) | 2026-12-09 |
