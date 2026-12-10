@@ -1,0 +1,135 @@
+{
+ "id": "093-hope-diamond-nl",
+ "legend": "The cursed Hope Diamond (India, Paris, Versailles; mailed to the Smithsonian, Washington D.C., 8 November 1958)",
+ "lang": "nl",
+ "lines": [
+  "In negentienachtenvijftig werd het meest vervloekte juweel ter wereld gewoon met de post verstuurd.",
+  "Volgens de legende werd het gestolen uit het oog van een beeld in India.",
+  "Een Franse handelaar, Tavernier, bracht het naar Parijs.",
+  "Het ging naar koning Lodewijk de Veertiende, en later naar Marie Antoinette.",
+  "Eigenaar na eigenaar, zeggen ze, eindigde in ellende of een vroeg graf.",
+  "Toen stuurde juwelier Harry Winston het met de post naar het Smithsonian.",
+  "De postzegels kostten twee dollar en vierenveertig cent.",
+  "Volgens de legende had de postbode die het bezorgde een vreselijk jaar.",
+  "Nu ligt het achter glas, en onder ultraviolet licht gloeit het rood op.",
+  "Zou jij het durven aanraken?"
+ ],
+ "flash_lines": [
+  4
+ ],
+ "title": "De vervloekte diamant die met de post werd verstuurd 💎",
+ "description": "Volgens de legende bracht de Hope-diamant iedere eigenaar ongeluk. In 1958 ging hij als gewoon pakketje naar het Smithsonian, voor maar $2,44 aan postzegels.\n\n#hopediamant #vloek #diamant #geschiedenis #engeverhalen #foryou #foryoupage",
+ "tags": [
+  "hope diamant",
+  "vervloekte diamant",
+  "smithsonian",
+  "geschiedenis",
+  "enge verhalen"
+ ],
+ "scenes": [
+  {
+   "name": "mail",
+   "from": 0,
+   "move": [
+    -20,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.55,
+    0.68
+   ]
+  },
+  {
+   "name": "idol",
+   "from": 1,
+   "move": [
+    0,
+    -20,
+    1.1,
+    1.26
+   ],
+   "focus": [
+    0.55,
+    0.64
+   ],
+   "fog": false
+  },
+  {
+   "name": "palace",
+   "from": 2,
+   "move": [
+    -15,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.62
+   ],
+   "fog": false
+  },
+  {
+   "name": "ruin",
+   "from": 4,
+   "move": [
+    0,
+    15,
+    1.1,
+    1.24
+   ],
+   "focus": [
+    0.6,
+    0.68
+   ],
+   "fog": false
+  },
+  {
+   "name": "post",
+   "from": 5,
+   "move": [
+    15,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.6
+   ],
+   "fog": false
+  },
+  {
+   "name": "storm",
+   "from": 7,
+   "move": [
+    -20,
+    0,
+    1.08,
+    1.2
+   ],
+   "rain": true,
+   "focus": [
+    0.55,
+    0.62
+   ]
+  },
+  {
+   "name": "museum",
+   "from": 8,
+   "move": [
+    0,
+    -20,
+    1.1,
+    1.3
+   ],
+   "focus": [
+    0.5,
+    0.6
+   ],
+   "fog": false
+  }
+ ]
+}

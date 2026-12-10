@@ -1,0 +1,132 @@
+{
+ "id": "092-snallygaster-nl",
+ "legend": "The Snallygaster (Frederick County, Maryland, USA, 1730s German settler legend, 1909 newspaper reports)",
+ "lang": "nl",
+ "lines": [
+  "In de heuvels van Maryland hebben sommige schuren nog een geschilderde zevenpuntige ster.",
+  "Ze zeggen dat die sterren iets op afstand houden.",
+  "Duitse kolonisten noemden het de Schneller Geist, de snelle geest.",
+  "In negentienhonderdnegen meldde een plaatselijke krant dat het terug was.",
+  "Getuigen beschreven enorme vleugels, een lange puntige snavel en klauwen als stalen haken.",
+  "En één enkel oog, midden op zijn voorhoofd.",
+  "Zijn schreeuw klonk volgens hen als de fluit van een locomotief.",
+  "Boeren sloten hun schuren af en hielden de lucht boven South Mountain in de gaten.",
+  "Jaren later gaven de redacteuren toe dat het verhaal verzonnen was.",
+  "Waarom staan die sterren dan nog steeds op de schuren?"
+ ],
+ "flash_lines": [
+  6
+ ],
+ "title": "Waarom hebben schuren in Maryland een zevenpuntige ster? 🌟",
+ "description": "Duitse kolonisten in Maryland vreesden een gevleugeld monster met één oog: de Snallygaster. In 1909 schreven de kranten dat het terug was.\n\n#snallygaster #monster #legende #maryland #engeverhalen #foryou #foryoupage",
+ "tags": [
+  "snallygaster",
+  "monster",
+  "legende",
+  "maryland",
+  "enge verhalen"
+ ],
+ "scenes": [
+  {
+   "name": "barn",
+   "from": 0,
+   "move": [
+    20,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.6,
+    0.62
+   ]
+  },
+  {
+   "name": "settlers",
+   "from": 2,
+   "move": [
+    -20,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.6,
+    0.72
+   ]
+  },
+  {
+   "name": "paper",
+   "from": 3,
+   "move": [
+    0,
+    -20,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.45,
+    0.6
+   ],
+   "fog": false
+  },
+  {
+   "name": "creature",
+   "from": 4,
+   "move": [
+    -15,
+    0,
+    1.1,
+    1.22
+   ],
+   "focus": [
+    0.52,
+    0.55
+   ]
+  },
+  {
+   "name": "scream",
+   "from": 6,
+   "move": [
+    -15,
+    0,
+    1.08,
+    1.2
+   ],
+   "rain": true,
+   "focus": [
+    0.45,
+    0.45
+   ]
+  },
+  {
+   "name": "editors",
+   "from": 8,
+   "move": [
+    0,
+    10,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.66
+   ],
+   "fog": false
+  },
+  {
+   "name": "ending",
+   "from": 9,
+   "move": [
+    0,
+    -25,
+    1.08,
+    1.24
+   ],
+   "focus": [
+    0.3,
+    0.45
+   ]
+  }
+ ]
+}

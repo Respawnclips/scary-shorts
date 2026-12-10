@@ -1,0 +1,115 @@
+{
+ "id": "094-borley-rectory",
+ "legend": "Borley Rectory, 'the most haunted house in England' (Borley, Essex, built 1862, ghost nun seen 1900, burned 1939)",
+ "lines": [
+  "They called it the most haunted house in England.",
+  "Borley Rectory was built in 1862, in a quiet village in Essex.",
+  "Local legend spoke of a nun who could never find rest.",
+  "On a summer evening in 1900, four sisters saw her gliding across the lawn.",
+  "She followed the same path, again and again, head bowed.",
+  "Later families heard the bells ringing by themselves.",
+  "Words appeared scrawled on the walls, begging for help.",
+  "In 1939, the house burned down.",
+  "Witnesses swore they saw a pale figure at an upstairs window in the flames.",
+  "So who was she still waiting for?"
+ ],
+ "flash_lines": [],
+ "title": "The Most Haunted House In England Had A Visitor 👻 #shorts",
+ "description": "In 1900, four sisters saw a ghostly nun gliding across the lawn of Borley Rectory in Essex. When the house burned in 1939, witnesses swore she was watching from a window.\n\n#borleyrectory #hauntedhouse #ghoststory #england #scarystories #shorts",
+ "tags": [
+  "borley rectory",
+  "haunted house",
+  "ghost nun",
+  "ghost story",
+  "england",
+  "scary stories",
+  "shorts"
+ ],
+ "scenes": [
+  {
+   "name": "house",
+   "from": 0,
+   "move": [
+    0,
+    -20,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "name": "built",
+   "from": 1,
+   "move": [
+    -20,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.6,
+    0.66
+   ]
+  },
+  {
+   "name": "legend",
+   "from": 2,
+   "move": [
+    0,
+    15,
+    1.1,
+    1.28
+   ],
+   "focus": [
+    0.5,
+    0.56
+   ]
+  },
+  {
+   "name": "lawn",
+   "from": 3,
+   "move": [
+    20,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.62
+   ]
+  },
+  {
+   "name": "inside",
+   "from": 5,
+   "move": [
+    0,
+    -15,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.42
+   ],
+   "fog": false
+  },
+  {
+   "name": "fire",
+   "from": 7,
+   "move": [
+    -10,
+    -20,
+    1.1,
+    1.3
+   ],
+   "focus": [
+    0.62,
+    0.62
+   ]
+  }
+ ]
+}

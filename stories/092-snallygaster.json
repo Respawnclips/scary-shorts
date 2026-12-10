@@ -1,0 +1,133 @@
+{
+ "id": "092-snallygaster",
+ "legend": "The Snallygaster (Frederick County, Maryland, USA, 1730s German settler legend, 1909 newspaper reports)",
+ "lines": [
+  "In the Maryland hills, some barns still carry a painted seven-pointed star.",
+  "They say the stars keep something away.",
+  "German settlers called it the Schneller Geist, the quick ghost.",
+  "In 1909, a local newspaper reported that it was back.",
+  "Witnesses described huge wings, a long pointed beak, and claws like steel hooks.",
+  "And one single eye, right in the middle of its forehead.",
+  "Its scream, they said, sounded like a locomotive whistle.",
+  "Farmers locked their barns and watched the sky over South Mountain.",
+  "Years later, the editors admitted the story was a hoax.",
+  "So why are the stars still on the barns?"
+ ],
+ "flash_lines": [
+  6
+ ],
+ "title": "Why Do Maryland Barns Have Seven-Pointed Stars? 🌟 #shorts",
+ "description": "German settlers in Maryland feared a winged, one-eyed beast called the Snallygaster, and in 1909 the newspapers said it was back. Some barns still wear the stars that are said to keep it away.\n\n#snallygaster #maryland #cryptid #americanfolklore #scarystories #shorts",
+ "tags": [
+  "snallygaster",
+  "maryland",
+  "cryptid",
+  "american folklore",
+  "frederick county",
+  "scary stories",
+  "shorts"
+ ],
+ "scenes": [
+  {
+   "name": "barn",
+   "from": 0,
+   "move": [
+    20,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.6,
+    0.62
+   ]
+  },
+  {
+   "name": "settlers",
+   "from": 2,
+   "move": [
+    -20,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.6,
+    0.72
+   ]
+  },
+  {
+   "name": "paper",
+   "from": 3,
+   "move": [
+    0,
+    -20,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.45,
+    0.6
+   ],
+   "fog": false
+  },
+  {
+   "name": "creature",
+   "from": 4,
+   "move": [
+    -15,
+    0,
+    1.1,
+    1.22
+   ],
+   "focus": [
+    0.52,
+    0.55
+   ]
+  },
+  {
+   "name": "scream",
+   "from": 6,
+   "move": [
+    -15,
+    0,
+    1.08,
+    1.2
+   ],
+   "rain": true,
+   "focus": [
+    0.45,
+    0.45
+   ]
+  },
+  {
+   "name": "editors",
+   "from": 8,
+   "move": [
+    0,
+    10,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.66
+   ],
+   "fog": false
+  },
+  {
+   "name": "ending",
+   "from": 9,
+   "move": [
+    0,
+    -25,
+    1.08,
+    1.24
+   ],
+   "focus": [
+    0.3,
+    0.45
+   ]
+  }
+ ]
+}

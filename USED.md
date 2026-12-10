@@ -95,3 +95,6 @@ Each legend gets an English version (YouTube) and a Dutch version (TikTok, id en
 | 089 | 089-grootslang (+ -nl) | The Grootslang (Richtersveld, South Africa, diamond-cave serpent-elephant monster legend) | 2026-12-09 |
 | 090 | 090-ambrose-bierce (+ -nl) | The disappearance of Ambrose Bierce (Chihuahua, Mexico, December 1913, unsolved) | 2026-12-09 |
 | 091 | 091-federici (+ -nl) | Federici, the ghost of the Princess Theatre (Melbourne, Australia, 1888) | 2026-12-09 |
+| 092 | 092-snallygaster (+ -nl) | The Snallygaster (Frederick County, Maryland, USA, winged one-eyed beast, 1909 newspaper reports) | 2026-12-10 |
+| 093 | 093-hope-diamond (+ -nl) | The cursed Hope Diamond (India legend, Paris, mailed to the Smithsonian 8 November 1958) | 2026-12-10 |
+| 094 | 094-borley-rectory (+ -nl) | Borley Rectory and its ghost nun (Essex, England, built 1862, burned 1939) | 2026-12-10 |

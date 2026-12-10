@@ -1,0 +1,136 @@
+{
+ "id": "093-hope-diamond",
+ "legend": "The cursed Hope Diamond (India, Paris, Versailles; mailed to the Smithsonian, Washington D.C., 8 November 1958)",
+ "lines": [
+  "In 1958, the world's most cursed jewel was sent by ordinary mail.",
+  "Legend says it was stolen from the eye of a statue in India.",
+  "A French trader, Tavernier, brought it to Paris.",
+  "It went to King Louis the Fourteenth, and later to Marie Antoinette.",
+  "Owner after owner, they say, met ruin or an early grave.",
+  "Then jeweller Harry Winston mailed it to the Smithsonian.",
+  "The postage was two dollars and forty-four cents.",
+  "Legend says the mailman who carried it had a terrible year.",
+  "Today it sits behind glass, and under ultraviolet light, it glows red.",
+  "Would you dare to touch it?"
+ ],
+ "flash_lines": [
+  4
+ ],
+ "title": "The Cursed Diamond That Was Sent By Mail 💎 #shorts",
+ "description": "Legend says the Hope Diamond was stolen from a statue's eye and ruined everyone who owned it. In 1958 it travelled to the Smithsonian as an ordinary parcel, for just $2.44 in postage.\n\n#hopediamond #curse #smithsonian #truehistory #scarystories #shorts",
+ "tags": [
+  "hope diamond",
+  "cursed diamond",
+  "smithsonian",
+  "history mystery",
+  "curse legend",
+  "scary stories",
+  "shorts"
+ ],
+ "scenes": [
+  {
+   "name": "mail",
+   "from": 0,
+   "move": [
+    -20,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.55,
+    0.68
+   ]
+  },
+  {
+   "name": "idol",
+   "from": 1,
+   "move": [
+    0,
+    -20,
+    1.1,
+    1.26
+   ],
+   "focus": [
+    0.55,
+    0.64
+   ],
+   "fog": false
+  },
+  {
+   "name": "palace",
+   "from": 2,
+   "move": [
+    -15,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.62
+   ],
+   "fog": false
+  },
+  {
+   "name": "ruin",
+   "from": 4,
+   "move": [
+    0,
+    15,
+    1.1,
+    1.24
+   ],
+   "focus": [
+    0.6,
+    0.68
+   ],
+   "fog": false
+  },
+  {
+   "name": "post",
+   "from": 5,
+   "move": [
+    15,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.6
+   ],
+   "fog": false
+  },
+  {
+   "name": "storm",
+   "from": 7,
+   "move": [
+    -20,
+    0,
+    1.08,
+    1.2
+   ],
+   "rain": true,
+   "focus": [
+    0.55,
+    0.62
+   ]
+  },
+  {
+   "name": "museum",
+   "from": 8,
+   "move": [
+    0,
+    -20,
+    1.1,
+    1.3
+   ],
+   "focus": [
+    0.5,
+    0.6
+   ],
+   "fog": false
+  }
+ ]
+}

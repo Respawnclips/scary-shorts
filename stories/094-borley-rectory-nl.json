@@ -1,0 +1,114 @@
+{
+ "id": "094-borley-rectory-nl",
+ "legend": "Borley Rectory, 'the most haunted house in England' (Borley, Essex, built 1862, ghost nun seen 1900, burned 1939)",
+ "lang": "nl",
+ "lines": [
+  "Ze noemden het het meest spookachtige huis van Engeland.",
+  "Borley Rectory werd gebouwd in achttien tweeënzestig, in een rustig dorp in Essex.",
+  "Een plaatselijke legende vertelde over een non die nooit rust kon vinden.",
+  "Op een zomeravond in negentienhonderd zagen vier zussen haar over het gazon zweven.",
+  "Ze volgde steeds weer hetzelfde pad, met gebogen hoofd.",
+  "Latere bewoners hoorden de bellen vanzelf rinkelen.",
+  "Er verschenen gekrabbelde woorden op de muren, die om hulp smeekten.",
+  "In negentien negenendertig brandde het huis af.",
+  "Getuigen zwoeren dat ze een bleke gestalte zagen achter een raam boven, midden in de vlammen.",
+  "Op wie wachtte ze nog steeds?"
+ ],
+ "flash_lines": [],
+ "title": "Het meest spookachtige huis van Engeland had een bezoeker 👻",
+ "description": "In 1900 zagen vier zussen een spookachtige non over het gazon van Borley Rectory zweven. Toen het huis in 1939 afbrandde, stond ze volgens getuigen achter het raam.\n\n#borleyrectory #spookhuis #spookverhaal #engeland #engeverhalen #foryou #foryoupage",
+ "tags": [
+  "borley rectory",
+  "spookhuis",
+  "spookverhaal",
+  "engeland",
+  "enge verhalen"
+ ],
+ "scenes": [
+  {
+   "name": "house",
+   "from": 0,
+   "move": [
+    0,
+    -20,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "name": "built",
+   "from": 1,
+   "move": [
+    -20,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.6,
+    0.66
+   ]
+  },
+  {
+   "name": "legend",
+   "from": 2,
+   "move": [
+    0,
+    15,
+    1.1,
+    1.28
+   ],
+   "focus": [
+    0.5,
+    0.56
+   ]
+  },
+  {
+   "name": "lawn",
+   "from": 3,
+   "move": [
+    20,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.62
+   ]
+  },
+  {
+   "name": "inside",
+   "from": 5,
+   "move": [
+    0,
+    -15,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.42
+   ],
+   "fog": false
+  },
+  {
+   "name": "fire",
+   "from": 7,
+   "move": [
+    -10,
+    -20,
+    1.1,
+    1.3
+   ],
+   "focus": [
+    0.62,
+    0.62
+   ]
+  }
+ ]
+}
