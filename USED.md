@@ -98,3 +98,6 @@ Each legend gets an English version (YouTube) and a Dutch version (TikTok, id en
 | 092 | 092-snallygaster (+ -nl) | The Snallygaster (Frederick County, Maryland, USA, winged one-eyed beast, 1909 newspaper reports) | 2026-12-10 |
 | 093 | 093-hope-diamond (+ -nl) | The cursed Hope Diamond (India legend, Paris, mailed to the Smithsonian 8 November 1958) | 2026-12-10 |
 | 094 | 094-borley-rectory (+ -nl) | Borley Rectory and its ghost nun (Essex, England, built 1862, burned 1939) | 2026-12-10 |
+| 095 | 095-tailypo (+ -nl) | Tailypo (Appalachian folktale, USA, the creature that wanted its tail back) | 2026-12-11 |
+| 096 | 096-mona-lisa (+ -nl) | The theft of the Mona Lisa (Louvre, Paris, 21 August 1911, recovered in Florence 1913) | 2026-12-11 |
+| 097 | 097-okiku (+ -nl) | Okiku and the plate-counting well ghost of Himeji Castle (Japan, Banshu Sarayashiki legend) | 2026-12-11 |

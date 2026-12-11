@@ -1,0 +1,132 @@
+{
+ "id": "095-tailypo",
+ "legend": "Tailypo (Appalachian folktale, USA: the old man, his three hounds and the creature that wanted its tail back)",
+ "lines": [
+  "Deep in the Appalachian woods, something scratched at an old man's cabin.",
+  "He lived alone, with only his three hunting dogs.",
+  "One winter night, a strange creature crept in through a crack in the logs.",
+  "The old man swung his hatchet and cut off its long tail.",
+  "It fled into the dark, and he cooked that tail for supper.",
+  "Later, a voice whispered at the door: Tailypo, tailypo, all I want's my tailypo.",
+  "His dogs chased it into the hollow, and never came back.",
+  "Then the scratching came from under his bed.",
+  "Legend says only the chimney was left standing.",
+  "Would you have given back the tail?"
+ ],
+ "flash_lines": [],
+ "title": "He Ate The Creature's Tail… Then It Came Back For It 🐾 #shorts",
+ "description": "An old Appalachian folktale tells of a lonely man who cut off a strange creature's tail and cooked it for supper. That night, a voice at his door wanted it back.\n\n#tailypo #appalachia #folklore #creepystories #scarystories #shorts",
+ "tags": [
+  "tailypo",
+  "appalachian folklore",
+  "appalachia",
+  "folktale",
+  "creature legend",
+  "scary stories",
+  "shorts"
+ ],
+ "scenes": [
+  {
+   "name": "cabin",
+   "from": 0,
+   "move": [
+    0,
+    -20,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.35,
+    0.72
+   ]
+  },
+  {
+   "name": "inside",
+   "from": 1,
+   "move": [
+    -15,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.6,
+    0.78
+   ],
+   "fog": false
+  },
+  {
+   "name": "chop",
+   "from": 3,
+   "move": [
+    0,
+    10,
+    1.1,
+    1.28
+   ],
+   "focus": [
+    0.45,
+    0.72
+   ],
+   "fog": false
+  },
+  {
+   "name": "supper",
+   "from": 4,
+   "move": [
+    15,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.4,
+    0.72
+   ],
+   "fog": false
+  },
+  {
+   "name": "door",
+   "from": 5,
+   "move": [
+    -20,
+    -10,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.55,
+    0.75
+   ]
+  },
+  {
+   "name": "bed",
+   "from": 7,
+   "move": [
+    0,
+    -15,
+    1.1,
+    1.3
+   ],
+   "focus": [
+    0.55,
+    0.7
+   ],
+   "fog": false
+  },
+  {
+   "name": "chimney",
+   "from": 8,
+   "move": [
+    0,
+    -25,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.42
+   ]
+  }
+ ]
+}

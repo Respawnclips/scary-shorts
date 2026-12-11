@@ -1,0 +1,131 @@
+{
+ "id": "096-mona-lisa-nl",
+ "legend": "The theft of the Mona Lisa (Louvre, Paris, 21 August 1911; recovered in Florence, December 1913)",
+ "lang": "nl",
+ "lines": [
+  "In augustus negentien elf verdween er een schilderij uit het Louvre, en een hele dag merkte niemand het.",
+  "Op een rustige maandag liep een werkman in een witte kiel naar de Mona Lisa.",
+  "Hij tilde haar van de muur, verstopte haar onder zijn kiel en liep zo naar buiten.",
+  "De volgende ochtend vond een schilder alleen nog vier ijzeren haken.",
+  "De politie zocht overal. Zelfs Pablo Picasso werd verhoord.",
+  "Duizenden mensen stonden in de rij, alleen om naar de lege muur te staren.",
+  "Twee jaar lang lag de glimlach verstopt in een koffer, in een kamertje in Parijs.",
+  "Toen, in negentien dertien, probeerde de dief haar in Florence te verkopen, en werd hij gepakt.",
+  "Dus wie glimlachte er al die tijd echt?"
+ ],
+ "flash_lines": [],
+ "title": "De Mona Lisa verdween en een dag lang merkte niemand het 🖼️",
+ "description": "In augustus 1911 liep een man in een witte werkmanskiel het Louvre uit met de Mona Lisa onder zijn kleding. Twee jaar lang lag de beroemdste glimlach ter wereld verstopt in een koffer in Parijs.\n\n#monalisa #louvre #kunstroof #truecrime #mysterie #foryou #foryoupage",
+ "tags": [
+  "mona lisa",
+  "louvre",
+  "kunstroof",
+  "1911",
+  "true crime",
+  "mysterie"
+ ],
+ "scenes": [
+  {
+   "name": "louvre",
+   "from": 0,
+   "move": [
+    0,
+    -20,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.72
+   ]
+  },
+  {
+   "name": "gallery",
+   "from": 1,
+   "move": [
+    -15,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.7
+   ],
+   "fog": false
+  },
+  {
+   "name": "hooks",
+   "from": 3,
+   "move": [
+    0,
+    10,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.62
+   ],
+   "fog": false
+  },
+  {
+   "name": "police",
+   "from": 4,
+   "move": [
+    20,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.45,
+    0.72
+   ]
+  },
+  {
+   "name": "crowd",
+   "from": 5,
+   "move": [
+    -20,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.6
+   ],
+   "fog": false
+  },
+  {
+   "name": "trunk",
+   "from": 6,
+   "move": [
+    0,
+    -15,
+    1.1,
+    1.26
+   ],
+   "focus": [
+    0.5,
+    0.72
+   ],
+   "fog": false
+  },
+  {
+   "name": "florence",
+   "from": 7,
+   "move": [
+    15,
+    -10,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.4,
+    0.72
+   ]
+  }
+ ]
+}

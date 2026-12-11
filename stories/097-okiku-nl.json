@@ -1,0 +1,131 @@
+{
+ "id": "097-okiku-nl",
+ "legend": "Okiku and the plate-counting ghost of Himeji Castle (Banshu Sarayashiki, Japanese ghost legend; Okiku's Well, Himeji)",
+ "lang": "nl",
+ "lines": [
+  "Bij het kasteel van Himeji in Japan staat een oude put die 's nachts nog steeds telt.",
+  "Volgens de legende bewaakte een jonge dienstmeid, Okiku, tien kostbare borden.",
+  "Op een dag was er een bord verdwenen, en zij kreeg de schuld.",
+  "Ze werd in de diepe put gegooid, en nooit meer levend gezien.",
+  "Kort daarna steeg er elke nacht een bleke gestalte op uit de put.",
+  "Eén... twee... drie... telde ze, helemaal tot negen.",
+  "Dan volgde een gil die de muren van het kasteel deed trillen.",
+  "Men zegt dat alleen iemand die tien roept, haar kan bevrijden.",
+  "De put is er vandaag nog steeds, achter een ijzeren rooster.",
+  "Durf jij ernaast te staan en te tellen?"
+ ],
+ "flash_lines": [
+  6
+ ],
+ "title": "Deze put bij een Japans kasteel telt elke nacht tot negen 🍽️",
+ "description": "Een Japanse legende vertelt over Okiku, een dienstmeid die de schuld kreeg van een verdwenen bord en in een put bij het kasteel van Himeji verdween. Elke nacht telt haar geest de borden, en bij negen begint ze te gillen.\n\n#okiku #himeji #japansespoken #spookverhaal #engeverhalen #foryou #foryoupage",
+ "tags": [
+  "okiku",
+  "himeji",
+  "japanse spoken",
+  "spookverhaal",
+  "enge verhalen",
+  "japan"
+ ],
+ "scenes": [
+  {
+   "name": "castle",
+   "from": 0,
+   "move": [
+    0,
+    -20,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.72
+   ]
+  },
+  {
+   "name": "plates",
+   "from": 1,
+   "move": [
+    -15,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.45,
+    0.72
+   ],
+   "fog": false
+  },
+  {
+   "name": "well",
+   "from": 3,
+   "move": [
+    0,
+    15,
+    1.1,
+    1.28
+   ],
+   "focus": [
+    0.5,
+    0.7
+   ]
+  },
+  {
+   "name": "rise",
+   "from": 4,
+   "move": [
+    0,
+    -15,
+    1.08,
+    1.24
+   ],
+   "focus": [
+    0.5,
+    0.6
+   ]
+  },
+  {
+   "name": "scream",
+   "from": 6,
+   "move": [
+    0,
+    0,
+    1.12,
+    1.3
+   ],
+   "focus": [
+    0.5,
+    0.45
+   ]
+  },
+  {
+   "name": "priest",
+   "from": 7,
+   "move": [
+    20,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.4,
+    0.72
+   ]
+  },
+  {
+   "name": "today",
+   "from": 8,
+   "move": [
+    0,
+    -20,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.72
+   ]
+  }
+ ]
+}

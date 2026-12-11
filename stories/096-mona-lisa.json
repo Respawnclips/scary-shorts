@@ -1,0 +1,132 @@
+{
+ "id": "096-mona-lisa",
+ "legend": "The theft of the Mona Lisa (Louvre, Paris, 21 August 1911; recovered in Florence, December 1913)",
+ "lines": [
+  "In August 1911, a painting vanished from the Louvre, and nobody noticed for a day.",
+  "On a quiet Monday, a workman in a white smock walked up to the Mona Lisa.",
+  "He lifted her off the wall, hid her under his smock, and walked out.",
+  "The next morning, a painter found only four iron hooks.",
+  "Police searched everywhere. Even Pablo Picasso was questioned.",
+  "Thousands lined up just to stare at the empty wall.",
+  "For two years, the smile lay hidden in a trunk in a Paris room.",
+  "Then, in 1913, the thief tried to sell her in Florence, and was caught.",
+  "So who was really smiling all that time?"
+ ],
+ "flash_lines": [],
+ "title": "The Mona Lisa Vanished And Nobody Noticed For A Day 🖼️ #shorts",
+ "description": "In August 1911, a man in a white workman's smock walked out of the Louvre with the Mona Lisa under his coat. For two years, the world's most famous smile was hidden in a trunk in Paris.\n\n#monalisa #louvre #arttheft #truecrime #historymystery #shorts",
+ "tags": [
+  "mona lisa",
+  "mona lisa theft",
+  "louvre",
+  "1911",
+  "art heist",
+  "true crime",
+  "history mystery",
+  "shorts"
+ ],
+ "scenes": [
+  {
+   "name": "louvre",
+   "from": 0,
+   "move": [
+    0,
+    -20,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.72
+   ]
+  },
+  {
+   "name": "gallery",
+   "from": 1,
+   "move": [
+    -15,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.7
+   ],
+   "fog": false
+  },
+  {
+   "name": "hooks",
+   "from": 3,
+   "move": [
+    0,
+    10,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.62
+   ],
+   "fog": false
+  },
+  {
+   "name": "police",
+   "from": 4,
+   "move": [
+    20,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.45,
+    0.72
+   ]
+  },
+  {
+   "name": "crowd",
+   "from": 5,
+   "move": [
+    -20,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.6
+   ],
+   "fog": false
+  },
+  {
+   "name": "trunk",
+   "from": 6,
+   "move": [
+    0,
+    -15,
+    1.1,
+    1.26
+   ],
+   "focus": [
+    0.5,
+    0.72
+   ],
+   "fog": false
+  },
+  {
+   "name": "florence",
+   "from": 7,
+   "move": [
+    15,
+    -10,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.4,
+    0.72
+   ]
+  }
+ ]
+}

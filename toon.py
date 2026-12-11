@@ -327,7 +327,8 @@ def human(x, y, s=1.0, t=0.0, mode="stand", coat="#7c2f2b", pants="#22252d", ski
           hat=False, flip=False, expr="calm", look=(0.0, 0.0), back=False, hold=None, num=None, socks=None, longhair=False, horns=False, beard=None, skirt=None, mask=None, nursecap=False, hold_l=None, helmet=False, spikes=False, cape=None, mustache=None, goatee=None, feather=None, shirt=None, crown=False):
     """Rigged, animated person (feet at (x, y), ~430 units tall), drawn for time t. Use inside an "actor" scene
     (SCENES[name]["actor"] = dict(box=(x0, y0, x1, y1), fn=lambda ts, t: human(...))) so the main character really moves.
-    mode: stand (breathing, looking around) | walk | wave (one arm waving) | dance (wild jerky dancing) | run | cheer (jumping, arms up) | wash (scrubbing at a sink) | scared (trembling, hands up) | reach (arm out) | point | back (stand, seen from behind).
+    mode: stand (breathing, looking around) | walk | wave (one arm waving) | dance (wild jerky dancing) | run | cheer (jumping, arms up) | wash (scrubbing at a sink) | scared (trembling, hands up) | reach (arm out) | point | chop (swings a held hatchet down) | carry (walks hugging something; use hold="painting") | back (stand, seen from behind).
+    hold extras: hatchet, painting (framed portrait, stays upright), whistle.
     expr: calm | scared | shocked | grin.   hold: None | lantern (hand holds a lantern that swings).   back=True hides the face."""
     sn = _m.sin
     ph = t * (5.0 if mode == "walk" else 9.0 if mode == "run" else 0)
@@ -364,6 +365,16 @@ def human(x, y, s=1.0, t=0.0, mode="stand", coat="#7c2f2b", pants="#22252d", ski
         al, el = 100 + sn(ph) * 45, 30 + sn(ph * 2) * 25
         ar, er = -100 - sn(ph + 1.2) * 45, -30 - sn(ph * 2 + 1) * 25
         hr = sn(ph * .5) * 14
+    elif mode == "chop":                                                      # raise slowly, strike fast (hatchet / axe)
+        u = (t * 1.1) % 1.0
+        k = u / 0.7 if u < 0.7 else 1 - (u - 0.7) / 0.3
+        k = k * k * (3 - 2 * k)
+        ar, er = -40 - 130 * k, -10 - 30 * k; lean = 8 - 10 * k; bob = sn(t * 1.6) * 2
+        al, el = -30 + 20 * k, -20
+    elif mode == "carry":                                                     # walking with something heavy held with both arms
+        ph = t * 4.4; la, ra = sn(ph) * 22, -sn(ph) * 22
+        lk, rk = max(0, sn(ph + 1.3)) * 30, max(0, sn(ph + 1.3 + _m.pi)) * 30
+        bob = -abs(sn(ph)) * 8; lean = 6; al, el, ar, er = -30, -40, -40, -50
     elif mode == "reach":
         ar, er = -92 + sn(t * 3) * 3, -6; bob = sn(t * 1.6) * 2
     elif mode == "point":
@@ -416,6 +427,17 @@ def human(x, y, s=1.0, t=0.0, mode="stand", coat="#7c2f2b", pants="#22252d", ski
         if item == "case":
             g += (f'<g transform="translate(0,94) rotate({-(a + e + lean):.1f})"><path d="M-18,22 v-22 h36 v22" fill="none"/>'
                   f'<rect x="-52" y="22" width="104" height="72" rx="8" fill="#3a2a1e"/></g>')
+        if item == "hatchet":
+            g += ('<g transform="translate(0,92)"><rect x="-8" y="-14" width="16" height="140" rx="6" fill="#a8743c"/>'
+                  '<path d="M-6,96 L-60,82 Q-74,112 -60,142 L-6,128Z" fill="#c8ced8" stroke-width="5"/></g>')
+        if item == "painting":
+            g += (f'<g transform="translate(0,96) rotate({-(a + e + lean):.1f})"><rect x="-74" y="-130" width="148" height="200" fill="#b8902e" stroke-width="5"/>'
+                  '<rect x="-56" y="-112" width="112" height="164" fill="#5a6a4a" stroke-width="3"/><path d="M-56,-40 Q-20,-60 0,-44 Q30,-70 56,-50 V52 H-56Z" fill="#7a7a52" stroke="none"/>'
+                  '<path d="M-34,52 Q-36,-10 0,-12 Q36,-10 34,52Z" fill="#3a2a1e" stroke-width="3"/><ellipse cx="0" cy="-54" rx="22" ry="28" fill="#d8b47a" stroke-width="3"/>'
+                  '<path d="M-24,-56 Q-26,-90 0,-88 Q26,-90 24,-56 L28,-10 L16,-30 Q0,-80 -16,-30 L-28,-10Z" fill="#2a1c14" stroke-width="3"/>'
+                  '<path d="M-7,-44 q7,4 14,0" fill="none" stroke-width="2"/><path d="M-20,30 q20,-10 40,0" fill="none" stroke="#d8b47a" stroke-width="8"/></g>')
+        if item == "whistle":
+            g += f'<g transform="translate(0,96) rotate({-(a + e + lean):.1f})"><rect x="-8" y="-12" width="44" height="18" rx="6" fill="#c8ced8" stroke-width="4"/></g>'
         if item == "lantern":
             sw = sn(t * 2.1) * 6
             g += (f'<g transform="translate(0,92) rotate({-(a + e + lean) * .9 + sw:.1f})"><path d="M0,0 V30" stroke="#0d0f15" stroke-width="5"/>'
@@ -4673,4 +4695,214 @@ def nun(x, y, s=1.0, t=0.0, mode="glide", look=(0, 0), alpha=0.85, habit="#2a2a3
                   + (f'<circle cx="{ex + lx * 3:.1f}" cy="{-4 + ly * 2:.1f}" r="4" fill="{eyes}" stroke="none"/>' if blink > .5 else ""))
     o += '<path d="M-8,24 q8,-3 16,0" fill="none" stroke-width="4"/></g>'
     o += f'<g transform="translate(50,-312)">{arm(ra, rb)}</g>'
+    return o + '</g></g>'
+
+
+# ---------------------------------------------------------------- Tailypo rig (Appalachian varmint: big ears, saucer eyes, long tail)
+def _tailyhead(t, look, mouth, blink, fur, fur2, eyec, rot=0.0):
+    """Front/3-4 head centred at (0,0), ~150 wide. mouth 0..1 opens it (whisper / hiss)."""
+    lx, ly = look
+    tw = _m.sin(t * 3.1) * 6
+    o = (f'<g transform="rotate({rot:.1f})"><path d="M-40,-30 L{-108 + tw:.0f},-138 L-6,-56Z M40,-30 L{108 - tw:.0f},-138 L6,-56Z" fill="{fur}"/>'
+         f'<path d="M-40,-44 L{-88 + tw:.0f},-114 L-20,-62Z M40,-44 L{88 - tw:.0f},-114 L20,-62Z" fill="#8a5a5a" stroke="none"/>'
+         f'<path d="M-76,0 Q-84,-60 0,-66 Q84,-60 76,0 Q72,52 0,62 Q-72,52 -76,0Z" fill="{fur}"/>'
+         f'<path d="M-76,-4 l-22,10 l20,6 M76,-4 l22,10 l-20,6" fill="{fur}"/>'
+         f'<path d="M-20,-62 l6,22 M0,-66 v22 M20,-62 l-6,22" stroke="{fur2}" stroke-width="7" fill="none"/>')
+    for ex in (-30, 30):
+        o += (f'<ellipse cx="{ex}" cy="-10" rx="24" ry="{25 * blink:.1f}" fill="{eyec}" stroke-width="4"/>'
+              + (f'<circle cx="{ex + lx * 8:.1f}" cy="{-10 + ly * 7:.1f}" r="10" fill="#0d0f15" stroke="none"/>'
+                 f'<circle cx="{ex + lx * 8 - 4:.1f}" cy="{-14 + ly * 7:.1f}" r="3" fill="#fff" stroke="none"/>' if blink > .5 else ""))
+    o += f'<ellipse cx="0" cy="30" rx="34" ry="22" fill="{fur2}"/><path d="M-9,16 L9,16 L0,26Z" fill="#1a1014" stroke-width="3"/>'
+    op = 4 + 26 * mouth
+    o += (f'<path d="M-24,38 Q0,{38 + op:.0f} 24,38 Q0,{44 + op * .2:.0f} -24,38Z" fill="#2a1014" stroke-width="4"/>'
+          f'<path d="M-16,39 l4,{8 + mouth * 6:.0f} l4,-8 M16,39 l-4,{8 + mouth * 6:.0f} l-4,-8" fill="#f4f0e0" stroke-width="2"/>'
+          '<path d="M-30,34 l-50,-8 M-30,40 l-48,8 M30,34 l50,-8 M30,40 l48,8" stroke="#cfc8b4" stroke-width="3" fill="none"/></g>')
+    return o
+
+
+def tailypo(x, y, s=1.0, t=0.0, mode="prowl", flip=False, look=(1, 0), tail=1.0, mouth=0.0,
+            fur="#3e3a40", fur2="#5e5660", eyec="#ffd84a"):
+    """Tailypo: lean dark varmint the size of a big dog, pointed ears, huge yellow eyes, long ringed tail. Feet at (x, y), faces RIGHT.
+    mode: prowl (four-legged sneak) | run | crouch (low, tail lashing, ready to pounce) | scratch (up on hind legs, claws raking at a
+          wall to its right) | rear (upright, arms spread, mouth open: 'all I want's my tailypo') | stand (upright, breathing, looking).
+    tail 0..1: 1 = full long tail, 0 = cut stump.  mouth 0..1 opens the mouth (whisper / hiss)."""
+    sn = _m.sin
+    f = -1 if flip else 1
+    blink = 0.12 if (t % 3.9) < .12 else 1.0
+    L = 0.12 + 0.88 * tail
+
+    def tail_path(bx, by, ang, wig):
+        if tail < 0.05:
+            return (f'<g transform="translate({bx},{by}) rotate({ang:.1f})"><path d="M0,-16 L-34,-12 Q-46,0 -34,12 L0,16Z" fill="{fur}"/>'
+                    f'<path d="M-36,-10 Q-44,0 -36,10" stroke="#e8e0d0" stroke-width="10" fill="none"/></g>')
+        pts = []
+        for i in range(9):
+            u = i / 8
+            pts.append((-u * 380 * L, -u * u * 260 * L + sn(t * 2.6 - u * 3) * wig * u))
+        d = "M" + " L".join(f"{px:.0f},{py:.0f}" for px, py in pts)
+        rings = "".join(f'<circle cx="{pts[i][0]:.0f}" cy="{pts[i][1]:.0f}" r="{17 - i:.0f}" fill="{fur2}" stroke="none"/>' for i in range(2, 9, 2))
+        return (f'<g transform="translate({bx},{by}) rotate({ang:.1f})"><path d="{d}" fill="none" stroke="#0d0f15" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>'
+                f'<path d="{d}" fill="none" stroke="{fur}" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>{rings}</g>')
+
+    def limb(hx, hy, a, k, c, l1=86, l2=80, w=24):
+        return (f'<g transform="translate({hx},{hy}) rotate({a:.1f})"><path d="M-{w},-6 L{w},-6 L{w * .6:.0f},{l1} L-{w * .6:.0f},{l1}Z" fill="{c}"/>'
+                f'<g transform="translate(0,{l1 - 4}) rotate({-k:.1f})"><path d="M-{w * .6:.0f},0 L{w * .6:.0f},0 L{w * .45:.0f},{l2} L-{w * .45:.0f},{l2}Z" fill="{c}"/>'
+                f'<ellipse cx="8" cy="{l2}" rx="24" ry="11" fill="{c}"/>'
+                f'<path d="M22,{l2 - 2} l14,8 M18,{l2 + 6} l12,10 M8,{l2 + 8} l6,12" stroke="#ece6d4" stroke-width="4" fill="none"/></g></g>')
+
+    o = f'<g transform="translate({x},{y}) scale({f * s},{s})" {OUT}>'
+    if mode in ("scratch", "rear", "stand"):
+        bob = sn(t * 1.8) * 4
+        if mode == "scratch":
+            u = (t * 3.2) % 1.0
+            a_r, e_r = -120 + 40 * u, -30 + 30 * u                      # raking downwards again and again
+            a_l, e_l = -100 + 30 * ((u + .5) % 1.0), -30
+            lean = 12; hr = 10 + sn(t * 6) * 3
+        elif mode == "rear":
+            a_r, e_r = -140 + sn(t * 2.4) * 10, -30 + sn(t * 3.1) * 12
+            a_l, e_l = 140 - sn(t * 2.4) * 10, 30 - sn(t * 3.1) * 12
+            lean = -4 + sn(t * 2) * 3; hr = sn(t * 1.4) * 6
+        else:
+            a_r, e_r, a_l, e_l = -20 + sn(t * 1.5) * 4, -30, 20, 30; lean = 2; hr = sn(t * .9) * 8 + look[0] * 5
+        o += f'<g transform="translate(0,{bob:.1f})">'
+        o += tail_path(-30, -170, 20, 30)
+        o += limb(-40, -190, 8, -30, fur2, 96, 92, 28) + limb(40, -190, -8, -30, fur, 96, 92, 28)
+        o += f'<g transform="translate(0,-180) rotate({lean:.1f})">'
+        o += f'<g transform="translate(-50,-230)">{limb(0, 0, a_l, e_l, fur2, 100, 92, 20)}</g>'
+        o += (f'<path d="M-70,10 Q-96,-110 -56,-240 Q0,-268 56,-240 Q96,-110 70,10Z" fill="{fur}"/>'
+              f'<path d="M-36,-30 Q0,-14 36,-30 M-40,-90 Q0,-74 40,-90 M-40,-150 Q0,-134 40,-150" stroke="{fur2}" stroke-width="10" fill="none"/>')
+        o += f'<g transform="translate(0,-292)">{_tailyhead(t, look, mouth, blink, fur, fur2, eyec, hr)}</g>'
+        o += f'<g transform="translate(50,-230)">{limb(0, 0, a_r, e_r, fur, 100, 92, 20)}</g>'
+        return o + '</g></g></g>'
+    ph = t * (5.0 if mode == "prowl" else 11.0 if mode == "run" else 0)
+    low = 60 if mode == "crouch" else 20 if mode == "prowl" else 0
+    amp = 26 if mode == "prowl" else 50 if mode == "run" else 0
+    kn = 34 if mode == "prowl" else 60 if mode == "run" else 0
+    bob = -abs(sn(ph)) * (6 if mode == "prowl" else 20) if amp else sn(t * 1.6) * 3
+    hy = -170 + low
+    wig = 40 if mode == "crouch" else 26
+    o += f'<g transform="translate(0,{bob:.1f})">'
+    o += tail_path(-150, hy - 20, -8 if mode != "run" else -20, wig)
+    o += limb(-110, hy, sn(ph + .6) * amp, max(0, sn(ph + 2)) * kn, fur2, 80 - low * .5, 76 - low * .4)
+    o += limb(120, hy, -sn(ph + .6) * amp, max(0, sn(ph + 3.5)) * kn, fur2, 80 - low * .5, 76 - low * .4)
+    o += (f'<path d="M-180,{hy - 10} Q-180,{hy - 96} -60,{hy - 100} Q60,{hy - 112} 160,{hy - 96} Q214,{hy - 70} 206,{hy - 10} '
+          f'Q180,{hy + 46} 60,{hy + 40} Q-100,{hy + 50} -180,{hy - 10}Z" fill="{fur}"/>'
+          f'<path d="M-120,{hy - 94} l10,40 M-50,{hy - 100} l8,46 M20,{hy - 104} l6,46 M90,{hy - 100} l4,40" stroke="{fur2}" stroke-width="11" fill="none"/>')
+    o += limb(-90, hy, -sn(ph) * amp, max(0, sn(ph + 1.4)) * kn, fur, 80 - low * .5, 76 - low * .4)
+    o += limb(150, hy, sn(ph) * amp, max(0, sn(ph + 2.8)) * kn, fur, 80 - low * .5, 76 - low * .4)
+    o += f'<path d="M130,{hy - 84} Q200,{hy - 124} 236,{hy - 104} L248,{hy - 14} Q190,{hy + 6} 140,{hy + 24}Z" fill="{fur}"/>'
+    o += f'<g transform="translate(262,{hy - 84 + sn(t * 1.3) * 3:.1f})">{_tailyhead(t, look, mouth, blink, fur, fur2, eyec, 6 + sn(t * 1.2) * 3)}</g>'
+    return o + '</g></g>'
+
+
+# ---------------------------------------------------------------- Okiku rig (Japanese plate-counting ghost: kimono, long black hair)
+def _plate(x, y, s=1.0, rot=0.0, col="#e8eef4", blue="#3a5aa8"):
+    return (f'<g transform="translate({x:.1f},{y:.1f}) rotate({rot:.1f}) scale({s})"><ellipse rx="58" ry="20" fill="{col}" stroke-width="5"/>'
+            f'<ellipse rx="34" ry="11" fill="none" stroke="{blue}" stroke-width="5"/><path d="M-12,-2 q12,-8 24,0" fill="none" stroke="{blue}" stroke-width="4"/></g>')
+
+
+def okiku(x, y, s=1.0, t=0.0, mode="float", flip=False, look=(0.0, 0.0), alpha=0.9, ghost=True, plate=True, scream=0.0,
+          kimono=None, obi=None):
+    """Okiku: young servant in a kimono with long black hair. Hem at (x, y), ~560 tall standing, ~360 kneeling. Front view.
+    mode: kneel (seiza, counts plates from a stack: right hand lifts a plate each ~1.1 s) | float (ghost hovering, arms hanging forward, hair over face)
+          | count (ghost, holds a plate up, counting, head nodding) | scream (head thrown back, arms flung out, mouth wide; scream 0..1)
+          | rise (like float, but slowly lifting her head to look at you).
+    ghost=True: pale blue-white, no feet, wavy hem.  ghost=False: living colours (indigo kimono, warm skin)."""
+    sn = _m.sin
+    KIM = kimono or ("#c8d8e4" if ghost else "#34466e")
+    OBI = obi or ("#8aa0b8" if ghost else "#b8443a")
+    SKIN = "#dfeaf0" if ghost else "#ecd0b0"
+    HAIR = "#08090e"
+    blink = 0.12 if (t % 4.1) < .13 else 1.0
+    kneel = mode == "kneel"
+    hov = (-30 - sn(t * 1.3) * 14) if ghost and not kneel else 0
+    sway = sn(t * 1.0) * 3 if ghost else 0
+    body_top = -230 if kneel else -400
+    hr, hy_off, lean = sn(t * .8) * 4 + look[0] * 5, 0, 0
+    a1, e1, a2, e2 = 20, -50, -20, 50                       # left / right arms
+    face_hide = 0.0
+    if kneel:
+        u = (t * .9) % 1.0
+        k = sn(u * _m.pi)
+        a2, e2 = -30 - 50 * k, 60 - 40 * k                    # right arm lifts a plate from the stack and sets it down
+        a1, e1 = 30, -70; hr = -8 + 6 * k; lean = 4
+    elif mode in ("float", "rise"):
+        a1, e1 = 8 + sn(t * 1.2) * 4, -8
+        a2, e2 = -8 - sn(t * 1.2 + 1) * 4, 8
+        lift = 0.0 if mode == "float" else min(1.0, max(0.0, (t % 9999) * 0 + look[1]))
+        hy_off = 18; hr = 14 + sn(t * .6) * 3; face_hide = 0.65
+        if mode == "rise":
+            hy_off, hr, face_hide = 6, 4 + sn(t * .6) * 3, 0.2
+    elif mode == "count":
+        a2, e2 = -70 + sn(t * 1.9) * 8, 70
+        a1, e1 = 50, -80
+        hr = sn(t * 3.6) * 6
+    elif mode == "scream":
+        sc = max(scream, .2)
+        a1, e1 = 120 + sn(t * 18) * 4, 20
+        a2, e2 = -120 - sn(t * 19) * 4, -20
+        hr = sn(t * 22) * 3 * sc; lean = sn(t * 30) * 2 * sc; hy_off = -6
+
+    def arm(a, e, hand_item):
+        g = (f'<g transform="rotate({a:.1f})"><path d="M-26,-10 Q-40,60 -30,126 L30,126 Q40,60 26,-10Z" fill="{KIM}"/>'
+             f'<g transform="translate(0,120) rotate({e:.1f})"><path d="M-30,-6 L30,-6 L44,96 Q0,116 -40,100Z" fill="{KIM}"/>'
+             f'<path d="M-34,92 Q0,104 40,92" fill="none" stroke="{OBI}" stroke-width="6"/>'
+             f'<ellipse cx="0" cy="112" rx="15" ry="18" fill="{SKIN}"/>')
+        if hand_item:
+            g += _plate(0, 126, .8, -(a + e + lean))
+        return g + '</g></g>'
+
+    f = -1 if flip else 1
+    o = f'<g transform="translate({x},{y}) scale({f * s},{s})" {OUT}><g opacity="{alpha:.2f}" transform="translate(0,{hov:.1f}) rotate({sway:.1f} 0 -300)">'
+    sw = sn(t * 1.6) * 10 if ghost else 0
+    # hair behind the body
+    hb = body_top - 120
+    if ghost:
+        o += (f'<path d="M-62,{hb} Q{-96 + sw:.0f},{hb + 160} {-82 + sw:.0f},{body_top + 150} L{82 + sw:.0f},{body_top + 150} Q{96 + sw:.0f},{hb + 160} 62,{hb}Z" fill="{HAIR}"/>')
+    if kneel:
+        o += (f'<path d="M-150,0 Q-170,-110 -70,-220 L70,-220 Q170,-110 150,0 Q0,22 -150,0Z" fill="{KIM}"/>'
+              f'<path d="M-120,-60 Q0,-40 120,-60" fill="none" stroke-width="4" opacity=".5"/>')
+    else:
+        w1, w2, w3 = (sn(t * 2.1) * 20, sn(t * 2.1 + 1.7) * 24, sn(t * 2.1 + 3.3) * 20) if ghost else (0, 0, 0)
+        hem = (f'L{-120 + w1:.0f},0 L{-80 + w1:.0f},-26 L{-40 + w2:.0f},10 L{0 + w2:.0f},-22 L{40 + w2:.0f},12 L{80 + w3:.0f},-24 L{120 + w3:.0f},0'
+               if ghost else 'L-96,0 L96,0')
+        o += f'<path d="M-70,{body_top + 10} Q-104,-200 {-120 + w1 if ghost else -96:.0f},0 {hem} Q104,-200 70,{body_top + 10}Z" fill="{KIM}"/>'
+        o += f'<path d="M20,{body_top + 100} L{40 + w2 * .3:.0f},-6" fill="none" stroke-width="4" opacity=".5"/>'
+    o += f'<g transform="translate(0,{body_top}) rotate({lean:.1f})">'
+    o += f'<g transform="translate(-58,-150)">{arm(a1, e1, plate and mode in ("count",) and False)}</g>'
+    o += (f'<path d="M-64,20 Q-74,-80 -58,-160 Q0,-178 58,-160 Q74,-80 64,20Z" fill="{KIM}"/>'
+          f'<path d="M-64,-60 H64 V0 H-64Z" fill="{OBI}" stroke-width="5"/><path d="M-36,-162 L0,-96 L36,-162" fill="none" stroke-width="5"/>'
+          f'<path d="M-30,-162 L0,-110 L30,-162" fill="none" stroke="#f0ece4" stroke-width="6"/>')
+    o += f'<rect x="-12" y="-196" width="24" height="40" fill="{SKIN}"/>'
+    # head
+    o += f'<g transform="translate(0,{-232 + hy_off}) rotate({hr:.1f})">'
+    o += f'<ellipse cx="0" cy="0" rx="44" ry="54" fill="{SKIN}"/>'
+    if mode == "scream":
+        sc = max(scream, .2)
+        o += ('<ellipse cx="-17" cy="-6" rx="11" ry="13" fill="#0d1018" stroke-width="3"/><ellipse cx="17" cy="-6" rx="11" ry="13" fill="#0d1018" stroke-width="3"/>'
+              '<circle cx="-17" cy="-6" r="4" fill="#bfe8ff" stroke="none"/><circle cx="17" cy="-6" r="4" fill="#bfe8ff" stroke="none"/>'
+              f'<ellipse cx="0" cy="30" rx="{12 + 6 * sc:.0f}" ry="{8 + 18 * sc:.0f}" fill="#120a10" stroke-width="4"/>')
+    else:
+        for ex in (-17, 17):
+            if ghost:
+                o += (f'<ellipse cx="{ex}" cy="-4" rx="11" ry="{9 * blink:.1f}" fill="#141824" stroke-width="3"/>'
+                      + (f'<circle cx="{ex + look[0] * 3:.1f}" cy="{-4 + look[1] * 2:.1f}" r="3.5" fill="#bfe8ff" stroke="none"/>' if blink > .5 else ""))
+            else:
+                o += (f'<ellipse cx="{ex}" cy="-4" rx="8" ry="{8 * blink:.1f}" fill="#fff" stroke-width="3"/>'
+                      + (f'<circle cx="{ex + look[0] * 3:.1f}" cy="{-4 + look[1] * 2:.1f}" r="3.6" fill="#0d0f15" stroke="none"/>' if blink > .5 else ""))
+        o += ('<path d="M-8,28 q8,-4 16,0" fill="none" stroke-width="4"/>' if ghost or mode != "kneel"
+              else '<path d="M-8,26 q8,5 16,0" fill="none" stroke-width="4"/>')
+    # fringe and side hair (ghost: strands hanging over the face)
+    o += f'<path d="M-48,-6 Q-50,-70 0,-68 Q50,-70 48,-6 Q30,-40 0,-36 Q-30,-40 -48,-6Z" fill="{HAIR}"/>'
+    if not ghost:
+        o += f'<ellipse cx="0" cy="-74" rx="34" ry="22" fill="{HAIR}"/><path d="M14,-86 l34,-16" stroke="#c8a040" stroke-width="6"/>'
+    if face_hide > 0:
+        o += (f'<path d="M-46,-20 Q{-30 + sw * .4:.0f},40 {-20 + sw * .5:.0f},{60 + 40 * face_hide:.0f} L{-4 + sw * .5:.0f},{56 + 30 * face_hide:.0f} Q-12,10 -20,-30Z" fill="{HAIR}"/>'
+              f'<path d="M46,-20 Q{30 + sw * .4:.0f},40 {22 + sw * .5:.0f},{64 + 40 * face_hide:.0f} L{8 + sw * .5:.0f},{56 + 30 * face_hide:.0f} Q14,10 22,-30Z" fill="{HAIR}"/>')
+    o += '</g>'
+    o += f'<g transform="translate(58,-150)">{arm(a2, e2, plate and mode in ("count", "kneel"))}</g>'
+    o += '</g>'
+    if kneel and plate:                                       # the stack of ten plates in front of her
+        for i in range(6):
+            o += _plate(160, -10 - i * 14, .9)
     return o + '</g></g>'
