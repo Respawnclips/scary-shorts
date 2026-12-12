@@ -1,0 +1,117 @@
+{
+ "id": "099-tarasque-nl",
+ "legend": "The Tarasque (Tarascon, Provence, France, medieval legend of Saint Martha; the town festival dates from 1474)",
+ "lines": [
+  "In het zuiden van Frankrijk teisterde ooit een monster een heel rivierdal.",
+  "Volgens de legende had de Tarasque een leeuwenkop, zes poten, een schildpaddenschild en een schorpioenstaart.",
+  "Het loerde in de Rhône bij Tarascon en liet boten zinken.",
+  "Ridders vochten met speren, maar niets kon het stoppen.",
+  "Toen liep een vrouw genaamd Martha helemaal alleen naar de rivier.",
+  "Ze sprenkelde wijwater en zong zacht, en het monster werd rustig.",
+  "Ze bond haar gordel om zijn nek en leidde het de stad in.",
+  "Sinds veertienhonderdvierenzeventig houdt Tarascon elk jaar in juni een optocht met een reuzen-Tarasque.",
+  "Sommigen zeggen dat het beest nooit werd gedood, alleen getemd.",
+  "Zou jij naar hem toe durven lopen?"
+ ],
+ "flash_lines": [],
+ "title": "Deze draak werd getemd door één vrouw zonder wapen 🐉",
+ "description": "Een Franse legende vertelt over een monster met een leeuwenkop en een schildpaddenschild dat de Rhône teisterde, tot een vrouw genaamd Martha het temde. Tarascon houdt nog steeds elk jaar een optocht met een reuzen-Tarasque.\n\n#tarasque #tarascon #fransevolksverhalen #draak #spookverhaal #engeverhalen #foryou #foryoupage",
+ "tags": [
+  "tarasque",
+  "tarascon",
+  "draak",
+  "franse legende",
+  "volksverhaal",
+  "enge verhalen"
+ ],
+ "scenes": [
+  {
+   "name": "river",
+   "from": 0,
+   "move": [
+    0,
+    -15,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.65
+   ]
+  },
+  {
+   "name": "knights",
+   "from": 3,
+   "move": [
+    -20,
+    0,
+    1.1,
+    1.25
+   ],
+   "focus": [
+    0.6,
+    0.75
+   ]
+  },
+  {
+   "name": "martha",
+   "from": 4,
+   "move": [
+    15,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ]
+  },
+  {
+   "name": "lead",
+   "from": 6,
+   "move": [
+    -20,
+    0,
+    1.1,
+    1.24
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ],
+   "fog": false
+  },
+  {
+   "name": "parade",
+   "from": 7,
+   "move": [
+    0,
+    -10,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.72
+   ],
+   "fog": false
+  },
+  {
+   "name": "close",
+   "from": 9,
+   "move": [
+    10,
+    0,
+    1.12,
+    1.3
+   ],
+   "focus": [
+    0.4,
+    0.7
+   ],
+   "fog": false
+  }
+ ],
+ "lang": "nl"
+}

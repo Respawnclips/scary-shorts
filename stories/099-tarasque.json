@@ -1,0 +1,118 @@
+{
+ "id": "099-tarasque",
+ "legend": "The Tarasque (Tarascon, Provence, France, medieval legend of Saint Martha; the town festival dates from 1474)",
+ "lines": [
+  "In southern France, a monster once terrorized a river valley.",
+  "Legend says it had a lion's head, six legs, a turtle's shell, and a scorpion's tail.",
+  "It lurked in the Rhône near Tarascon, sinking boats.",
+  "Knights fought it with spears, but nothing could stop it.",
+  "Then a woman named Martha walked to the river, alone.",
+  "She sprinkled holy water and sang softly, and the monster grew calm.",
+  "She tied her belt around its neck, and led it into town.",
+  "Since 1474, Tarascon parades a giant Tarasque every June.",
+  "Some say the beast was never killed, only tamed.",
+  "Would you have walked up to it?"
+ ],
+ "flash_lines": [],
+ "title": "This Dragon Was Tamed By One Woman With No Weapon 🐉 #shorts",
+ "description": "A French legend says a monster with a lion's head and a turtle's shell terrorized the Rhône valley until a woman named Martha tamed it. Tarascon still parades a giant Tarasque every June.\n\n#tarasque #tarascon #frenchlegend #dragon #folklore #shorts",
+ "tags": [
+  "tarasque",
+  "tarascon",
+  "saint martha",
+  "french legend",
+  "dragon",
+  "folklore",
+  "scary stories",
+  "shorts"
+ ],
+ "scenes": [
+  {
+   "name": "river",
+   "from": 0,
+   "move": [
+    0,
+    -15,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.65
+   ]
+  },
+  {
+   "name": "knights",
+   "from": 3,
+   "move": [
+    -20,
+    0,
+    1.1,
+    1.25
+   ],
+   "focus": [
+    0.6,
+    0.75
+   ]
+  },
+  {
+   "name": "martha",
+   "from": 4,
+   "move": [
+    15,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ]
+  },
+  {
+   "name": "lead",
+   "from": 6,
+   "move": [
+    -20,
+    0,
+    1.1,
+    1.24
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ],
+   "fog": false
+  },
+  {
+   "name": "parade",
+   "from": 7,
+   "move": [
+    0,
+    -10,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.72
+   ],
+   "fog": false
+  },
+  {
+   "name": "close",
+   "from": 9,
+   "move": [
+    10,
+    0,
+    1.12,
+    1.3
+   ],
+   "focus": [
+    0.4,
+    0.7
+   ],
+   "fog": false
+  }
+ ]
+}

@@ -101,3 +101,6 @@ Each legend gets an English version (YouTube) and a Dutch version (TikTok, id en
 | 095 | 095-tailypo (+ -nl) | Tailypo (Appalachian folktale, USA, the creature that wanted its tail back) | 2026-12-11 |
 | 096 | 096-mona-lisa (+ -nl) | The theft of the Mona Lisa (Louvre, Paris, 21 August 1911, recovered in Florence 1913) | 2026-12-11 |
 | 097 | 097-okiku (+ -nl) | Okiku and the plate-counting well ghost of Himeji Castle (Japan, Banshu Sarayashiki legend) | 2026-12-11 |
+| 098 | 098-mad-trapper (+ -nl) | The Mad Trapper of Rat River (Northwest Territories / Yukon, Canada, December 1931 - February 1932, identity never confirmed) | 2026-12-12 |
+| 099 | 099-tarasque (+ -nl) | The Tarasque (Tarascon, Provence, France, medieval legend of Saint Martha; town festival since 1474) | 2026-12-12 |
+| 100 | 100-night-marchers (+ -nl) | The Night Marchers (huaka'i po, Oahu, Hawaii, ancestral warrior procession folklore) | 2026-12-12 |

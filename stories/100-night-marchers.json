@@ -1,0 +1,116 @@
+{
+ "id": "100-night-marchers",
+ "legend": "The Night Marchers (huaka'i po, Oahu and other Hawaiian islands, ancestral warrior procession folklore)",
+ "lines": [
+  "On Oahu, in Hawaii, some roads are not safe after dark.",
+  "Locals tell of the Night Marchers, ghost warriors of the old chiefs.",
+  "They walk ancient trails by torchlight, to the sound of drums.",
+  "A hiker hears the beat, then sees torches coming closer.",
+  "The old rule is simple: do not run, and do not look.",
+  "Lie face down, stay still, and show respect.",
+  "They say the warriors pass in silence, and spare those who bow.",
+  "But those who stare, the legend warns, are never the same.",
+  "At dawn, the forest sounds normal again.",
+  "Would you lie down, or would you run?"
+ ],
+ "flash_lines": [],
+ "title": "If You Hear Drums On This Hawaiian Trail, Do Not Run 🔥 #shorts",
+ "description": "Hawaiian folklore tells of the Night Marchers, ghost warriors who walk ancient trails by torchlight to the sound of drums. The old advice: lie face down and show respect.\n\n#nightmarchers #hawaii #oahu #hawaiianlegend #folklore #shorts",
+ "tags": [
+  "night marchers",
+  "hawaii",
+  "oahu",
+  "hawaiian legend",
+  "huaka'i po",
+  "folklore",
+  "scary stories",
+  "shorts"
+ ],
+ "scenes": [
+  {
+   "name": "road",
+   "from": 0,
+   "move": [
+    0,
+    -15,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ]
+  },
+  {
+   "name": "march",
+   "from": 2,
+   "move": [
+    0,
+    -20,
+    1.1,
+    1.28
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ]
+  },
+  {
+   "name": "hiker",
+   "from": 3,
+   "move": [
+    15,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.4,
+    0.75
+   ]
+  },
+  {
+   "name": "down",
+   "from": 4,
+   "move": [
+    -15,
+    0,
+    1.1,
+    1.25
+   ],
+   "focus": [
+    0.4,
+    0.8
+   ]
+  },
+  {
+   "name": "pass",
+   "from": 6,
+   "move": [
+    20,
+    0,
+    1.1,
+    1.26
+   ],
+   "focus": [
+    0.5,
+    0.72
+   ]
+  },
+  {
+   "name": "dawn",
+   "from": 8,
+   "move": [
+    0,
+    -10,
+    1.08,
+    1.24
+   ],
+   "focus": [
+    0.5,
+    0.72
+   ],
+   "fog": false
+  }
+ ]
+}

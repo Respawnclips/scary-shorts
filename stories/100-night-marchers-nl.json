@@ -1,0 +1,115 @@
+{
+ "id": "100-night-marchers-nl",
+ "legend": "The Night Marchers (huaka'i po, Oahu and other Hawaiian islands, ancestral warrior procession folklore)",
+ "lines": [
+  "Op het Hawaïaanse eiland Oahu zijn sommige wegen na zonsondergang niet veilig.",
+  "Mensen vertellen over de Night Marchers, geestkrijgers van de oude opperhoofden.",
+  "Ze lopen bij fakkellicht over eeuwenoude paden, op het ritme van trommels.",
+  "Een wandelaar hoort de beat en ziet fakkels dichterbij komen.",
+  "De oude regel is simpel: ren niet en kijk niet.",
+  "Ga met je gezicht naar beneden liggen, blijf stil en toon respect.",
+  "Ze zeggen dat de krijgers zwijgend voorbijtrekken en wie buigt, sparen.",
+  "Maar wie staart, waarschuwt de legende, is nooit meer dezelfde.",
+  "Bij zonsopgang klinkt het bos weer gewoon.",
+  "Zou jij gaan liggen, of zou jij rennen?"
+ ],
+ "flash_lines": [],
+ "title": "Hoor je trommels op dit Hawaïaanse pad? Ren niet 🔥",
+ "description": "Een Hawaïaanse legende vertelt over de Night Marchers, geestkrijgers die bij fakkellicht over oude paden trekken op het ritme van trommels. De oude raad: ga met je gezicht naar beneden liggen en toon respect.\n\n#nightmarchers #hawaii #legende #spookverhaal #engeverhalen #foryou #foryoupage",
+ "tags": [
+  "night marchers",
+  "hawaii",
+  "oahu",
+  "legende",
+  "spookverhaal",
+  "enge verhalen"
+ ],
+ "scenes": [
+  {
+   "name": "road",
+   "from": 0,
+   "move": [
+    0,
+    -15,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ]
+  },
+  {
+   "name": "march",
+   "from": 2,
+   "move": [
+    0,
+    -20,
+    1.1,
+    1.28
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ]
+  },
+  {
+   "name": "hiker",
+   "from": 3,
+   "move": [
+    15,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.4,
+    0.75
+   ]
+  },
+  {
+   "name": "down",
+   "from": 4,
+   "move": [
+    -15,
+    0,
+    1.1,
+    1.25
+   ],
+   "focus": [
+    0.4,
+    0.8
+   ]
+  },
+  {
+   "name": "pass",
+   "from": 6,
+   "move": [
+    20,
+    0,
+    1.1,
+    1.26
+   ],
+   "focus": [
+    0.5,
+    0.72
+   ]
+  },
+  {
+   "name": "dawn",
+   "from": 8,
+   "move": [
+    0,
+    -10,
+    1.08,
+    1.24
+   ],
+   "focus": [
+    0.5,
+    0.72
+   ],
+   "fog": false
+  }
+ ],
+ "lang": "nl"
+}

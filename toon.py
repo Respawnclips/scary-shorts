@@ -436,6 +436,14 @@ def human(x, y, s=1.0, t=0.0, mode="stand", coat="#7c2f2b", pants="#22252d", ski
                   '<path d="M-34,52 Q-36,-10 0,-12 Q36,-10 34,52Z" fill="#3a2a1e" stroke-width="3"/><ellipse cx="0" cy="-54" rx="22" ry="28" fill="#d8b47a" stroke-width="3"/>'
                   '<path d="M-24,-56 Q-26,-90 0,-88 Q26,-90 24,-56 L28,-10 L16,-30 Q0,-80 -16,-30 L-28,-10Z" fill="#2a1c14" stroke-width="3"/>'
                   '<path d="M-7,-44 q7,4 14,0" fill="none" stroke-width="2"/><path d="M-20,30 q20,-10 40,0" fill="none" stroke="#d8b47a" stroke-width="8"/></g>')
+        if item == "torch":
+            fl = sn(t * 11 + a) * 8
+            g += (f'<g transform="translate(0,96) rotate({-(a + e + lean):.1f})"><rect x="-7" y="-90" width="14" height="150" rx="5" fill="#6a4a2c"/>'
+                  f'<path d="M0,-86 Q-34,{-130 + fl * .4:.0f} 0,{-190 - fl:.0f} Q34,{-130 + fl * .4:.0f} 0,-86Z" fill="#e8892a" stroke-width="4"/>'
+                  f'<path d="M0,-90 Q-16,-120 0,{-158 - fl * .7:.0f} Q16,-120 0,-90Z" fill="#f6d36a" stroke="none"/></g>')
+        if item == "spear":
+            g += ('<g transform="translate(0,92)"><rect x="-6" y="-120" width="12" height="400" rx="5" fill="#a8743c"/>'
+                  '<path d="M-14,-120 L0,-190 L14,-120Z" fill="#c8ced8" stroke-width="4"/></g>')
         if item == "whistle":
             g += f'<g transform="translate(0,96) rotate({-(a + e + lean):.1f})"><rect x="-8" y="-12" width="44" height="18" rx="6" fill="#c8ced8" stroke-width="4"/></g>'
         if item == "lantern":
@@ -4906,3 +4914,83 @@ def okiku(x, y, s=1.0, t=0.0, mode="float", flip=False, look=(0.0, 0.0), alpha=0
         for i in range(6):
             o += _plate(160, -10 - i * 14, .9)
     return o + '</g></g>'
+
+
+# ---------------------------------------------------------------- Tarasque rig (lion head, spiked turtle shell, six legs, scorpion tail)
+def tarasque(x, y, s=1.0, t=0.0, mode="stand", flip=False, look=(0.0, 0.0)):
+    """Rigged, animated Tarasque, feet at (x, y), ~650 wide, ~470 tall, faces LEFT (flip=True faces right).
+    mode: stand (breathing, tail swaying) | walk | roar (head up, jaws open, shaking) | tame (head lowered, calm, slow tail)."""
+    sn = _m.sin
+    BODY, DARK, BELLY = "#5f7a4a", "#3e5535", "#b8b070"
+    SH, SH2, MANE, TAN, TAN2 = "#7a5a38", "#4e3a24", "#d8862a", "#c8a460", "#e0c488"
+    walk = mode == "walk"
+    ph = t * 3.6
+    sp = .5 if mode == "tame" else 1.0
+    br = sn(t * 2) * 4
+    bob = -abs(sn(ph)) * 10 if walk else 0
+    shake = sn(t * 40) * 4 if mode == "roar" else 0
+    mo = (0.85 + sn(t * 18) * .15) if mode == "roar" else (0.05 if mode == "tame" else max(0, sn(t * 1.7)) * .3)
+    tail = sn(t * 2.4 * sp) * 10
+    hr = (-14 + sn(t * 9) * 3) if mode == "roar" else (14 + sn(t * 1.1) * 3 if mode == "tame" else sn(t * 1.1) * 5)
+    blink = 0.12 if (t % 3.3) < 0.12 else (0.35 if mode == "tame" else 1.0)
+
+    def leg(px, off, col):
+        a = sn(ph + off) * 22 if walk else sn(t * 1.5 + off) * 2
+        return (f'<g transform="translate({px},-140) rotate({a:.1f})"><path d="M-34,-20 Q-50,50 -28,112 L26,112 Q46,40 36,-20Z" fill="{col}"/>'
+                f'<path d="M-38,104 Q-66,108 -70,134 L32,134 L28,104Z" fill="{col}"/>'
+                + "".join(f'<path d="M{c},132 l-18,6 12,-20Z" fill="#e8e0c4" stroke-width="4"/>' for c in (-56, -32, -8)) + '</g>')
+
+    o = f'<g transform="translate({x + shake:.1f},{y}) scale({-s if flip else s},{s})" {OUT}>'
+    o += leg(-110, 3.1, DARK) + leg(10, 0.4, DARK) + leg(150, 2.0, DARK)
+    o += f'<g transform="translate(0,{bob:.1f})">'
+    # scorpion tail
+    o += (f'<g transform="translate(230,-230) rotate({tail:.1f})"><path d="M0,0 Q120,20 150,-80 Q160,-170 90,-230 Q60,-250 40,-230" fill="none" stroke="#0d0f15" stroke-width="44" stroke-linecap="round"/>'
+          f'<path d="M0,0 Q120,20 150,-80 Q160,-170 90,-230 Q60,-250 40,-230" fill="none" stroke="{BODY}" stroke-width="32" stroke-linecap="round"/>'
+          f'<path d="M30,-250 L-6,-226 L34,-212Z" fill="#e8e0c4" stroke-width="5"/>'
+          + "".join(f'<path d="M{px},{py} l{dx},-26" stroke="#0d0f15" stroke-width="5" fill="none"/>' for px, py, dx in ((80, 6, 12), (140, -40, 14), (150, -120, 12), (118, -190, 6))) + '</g>')
+    # body + belly
+    o += (f'<path d="M-200,-230 Q-120,-330 40,-330 Q230,-320 262,-230 Q250,-120 60,-110 Q-150,-110 -200,-230Z" fill="{BODY}"/>'
+          f'<path d="M-160,-170 Q40,{-100 + br:.0f} 230,-170 Q60,-140 -160,-170Z" fill="{BELLY}" stroke-width="4"/>')
+    # shell
+    o += f'<path d="M-150,-250 Q-110,{-440 - br:.0f} 60,{-444 - br:.0f} Q240,-430 258,-250 Q60,-215 -150,-250Z" fill="{SH}"/>'
+    for k in range(5):
+        px = -110 + k * 80
+        o += f'<path d="M{px - 34},{-300 - br - abs(k - 2) * -8 + 10 * abs(k - 2)} Q{px},{-352 - br} {px + 34},{-300 - br + 10 * abs(k - 2)}" fill="none" stroke="{SH2}" stroke-width="7"/>'
+    for k, (px, py, h) in enumerate(((-100, -380, 70), (-30, -420, 84), (50, -440, 90), (130, -430, 84), (200, -385, 70), (240, -320, 56))):
+        o += f'<path d="M{px - 24},{py + 12 - br} L{px + 8},{py - h - br} L{px + 28},{py + 14 - br}Z" fill="#e8e0c4" stroke-width="5"/>'
+    o += leg(-60, 1.6, BODY) + leg(60, 4.7, BODY) + leg(200, 3.1, BODY)
+    # lion head
+    o += f'<g transform="translate(-200,{-250 + br:.0f}) rotate({hr:.1f})">'
+    for i in range(16):
+        a = i * _m.tau / 16 + .1
+        c1, c2 = _m.cos(a - .2), _m.sin(a - .2)
+        c3, c4 = _m.cos(a + .2), _m.sin(a + .2)
+        tr = 128 + (i % 2) * 18 + sn(t * 3 + i) * 3
+        o += f'<path d="M{c1 * 70:.0f},{c2 * 70:.0f} L{_m.cos(a) * tr:.0f},{_m.sin(a) * tr:.0f} L{c3 * 70:.0f},{c4 * 70:.0f}Z" fill="{MANE if i % 2 else "#b86a1c"}" stroke-width="5"/>'
+    o += f'<circle r="86" fill="#a85a1c"/><path d="M20,-84 a18,18 0 1 1 34,10Z M-20,-90 a18,18 0 1 0 -34,10Z" fill="{TAN}" stroke-width="4"/>'
+    o += f'<ellipse cx="-14" cy="0" rx="74" ry="66" fill="{TAN}"/>'
+    o += f'<path d="M-52,36 Q-70,-6 -150,6 Q-176,22 -150,40 Q-90,62 -52,36Z" fill="{TAN2}"/>'
+    o += f'<g transform="translate(-60,34) rotate({mo * 34:.1f})"><path d="M10,-6 Q-50,-14 -92,-2 Q-96,26 -50,34 Q4,34 14,8Z" fill="#a88848"/>'
+    o += '<path d="M-84,0 l8,16 8,-16M-52,0 l8,14 8,-14" fill="#fff" stroke-width="3"/></g>'
+    o += f'<ellipse cx="-142" cy="8" rx="16" ry="11" fill="#1a1216" stroke-width="4"/>'
+    o += ('<path d="M-112,36 l8,26 8,-26 M-80,40 l8,24 8,-24" fill="#fff" stroke-width="3"/>' if mo > .3 else '')
+    ex, ey = -42, -22
+    o += (f'<ellipse cx="{ex}" cy="{ey}" rx="19" ry="{17 * blink:.1f}" fill="#ffd23a" stroke-width="4"/>'
+          f'<ellipse cx="{ex - 3 + look[0] * 6:.1f}" cy="{ey + look[1] * 4:.1f}" rx="4.5" ry="{13 * blink:.1f}" fill="#14161b" stroke="none"/>')
+    br_ = "M-70,-50 L-20,-38" if mode != "tame" else "M-70,-34 L-20,-48"
+    o += f'<path d="{br_}" fill="none" stroke-width="9"/>'
+    o += '</g></g>'
+    return o + '</g>'
+
+
+# ---------------------------------------------------------------- small bush plane (faces RIGHT; flip=True faces left)
+def plane(x, y, s=1.0, t=0.0, flip=False, body="#b83a2a"):
+    sn = _m.sin
+    bob = sn(t * 2.2) * 6
+    pr = abs(sn(t * 45))
+    return (f'<g transform="translate({x},{y + bob:.1f}) scale({-s if flip else s},{s}) rotate({sn(t * 1.3) * 2:.1f})" {OUT}>'
+            f'<path d="M-170,-30 L-250,-110 L-210,-110 L-130,-40Z" fill="{body}"/><path d="M-200,-14 L-270,-18 L-250,10Z" fill="{body}"/>'
+            f'<path d="M-190,0 Q-100,-60 80,-56 Q170,-50 190,0 Q100,50 -190,0Z" fill="{body}"/>'
+            f'<path d="M20,-52 Q60,-90 110,-54Z" fill="#9fd0e8"/><rect x="-150" y="-86" width="260" height="16" rx="6" fill="#3a3d49"/><path d="M-60,-70 L-70,-34 M50,-70 L60,-48" stroke="#0d0f15" stroke-width="7"/>'
+            f'<path d="M-60,20 L-90,64 M60,20 L90,64" stroke="#0d0f15" stroke-width="9"/><circle cx="-90" cy="70" r="16" fill="#2a2a30"/><circle cx="90" cy="70" r="16" fill="#2a2a30"/>'
+            f'<ellipse cx="196" cy="-6" rx="{6 + 5 * pr:.0f}" ry="76" fill="#c8ced8" opacity=".75" stroke-width="3"/></g>')
