@@ -1,0 +1,130 @@
+{
+ "id": "101-cadejo-nl",
+ "legend": "The Cadejo (Guatemala and Central America, spirit-dog folklore)",
+ "lines": [
+  "In Guatemala zeggen ze dat een hond je 's nachts naar huis kan volgen.",
+  "Hoop maar dat hij de goede kleur heeft.",
+  "Hij heet de Cadejo: ruig, met hoeven en gloeiende ogen.",
+  "De witte beschermt vermoeide reizigers op eenzame wegen.",
+  "De zwarte sleept een ketting mee, en zijn ogen gloeien rood.",
+  "Een oud verhaal gaat over een man die laat naar huis strompelde.",
+  "Achter zich hoorde hij hoeven, en rammelend ijzer.",
+  "Toen sprong er een witte hond uit het donker, precies tussen hen in.",
+  "Ze vochten tot de zwarte wegsloop.",
+  "Als jij vannacht een ketting hoort, welke hond loopt er dan achter je?"
+ ],
+ "flash_lines": [
+  7
+ ],
+ "title": "Volgt een hond je 's nachts? Kijk naar zijn kleur 🐕",
+ "description": "Volgens een legende uit Guatemala volgt de Cadejo mensen op nachtelijke wegen. De witte beschermt je, de zwarte sleept een ketting mee.\n\n#cadejo #guatemala #legende #engeverhalen #spookverhaal #foryou #foryoupage",
+ "tags": [
+  "cadejo",
+  "guatemala",
+  "legende",
+  "spookhond",
+  "enge verhalen",
+  "folklore"
+ ],
+ "scenes": [
+  {
+   "name": "village",
+   "from": 0,
+   "move": [
+    0,
+    -12,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.55,
+    0.72
+   ]
+  },
+  {
+   "name": "pair",
+   "from": 2,
+   "move": [
+    0,
+    -15,
+    1.1,
+    1.24
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ]
+  },
+  {
+   "name": "guard",
+   "from": 3,
+   "move": [
+    20,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.55,
+    0.72
+   ]
+  },
+  {
+   "name": "black",
+   "from": 4,
+   "move": [
+    -15,
+    0,
+    1.1,
+    1.26
+   ],
+   "focus": [
+    0.45,
+    0.7
+   ]
+  },
+  {
+   "name": "tale",
+   "from": 5,
+   "move": [
+    15,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.4,
+    0.72
+   ]
+  },
+  {
+   "name": "fight",
+   "from": 7,
+   "move": [
+    0,
+    -10,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.55,
+    0.74
+   ]
+  },
+  {
+   "name": "door",
+   "from": 9,
+   "move": [
+    0,
+    -15,
+    1.1,
+    1.26
+   ],
+   "focus": [
+    0.55,
+    0.74
+   ]
+  }
+ ],
+ "lang": "nl"
+}

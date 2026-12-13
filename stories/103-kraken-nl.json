@@ -1,0 +1,135 @@
+{
+ "id": "103-kraken-nl",
+ "legend": "The Kraken (Norway, sea-monster legend described by Bishop Pontoppidan in the 1750s)",
+ "lines": [
+  "Noorse zeelieden vreesden ooit een eiland dat geen eiland was.",
+  "Rond zeventienhonderdvijftig schreef een bisschop uit Bergen erover.",
+  "Hij noemde de Kraken het grootste zeemonster ter wereld.",
+  "Rond, plat en vol armen sliep het diep onder water.",
+  "Als het bovenkwam, zo zeggen ze, zagen zeelieden zijn rug aan voor land.",
+  "Sommigen zouden zelfs aan wal stappen.",
+  "En toen begon de grond te bewegen.",
+  "Zonk het weer weg, dan kon de draaikolk een boot mee de diepte in trekken.",
+  "Tegenwoordig denken velen dat de legende begon met de reuzeninktvis.",
+  "Zou jij aanleggen bij een vreemd nieuw eiland?"
+ ],
+ "flash_lines": [
+  6
+ ],
+ "title": "Dit eiland bleek te leven 🐙",
+ "description": "Een Noorse legende vertelt over de Kraken, een zeemonster zo groot dat zeelieden het voor een eiland hielden.\n\n#kraken #noorwegen #zeemonster #legende #mysterie #foryou #foryoupage",
+ "tags": [
+  "kraken",
+  "noorwegen",
+  "zeemonster",
+  "reuzeninktvis",
+  "legende",
+  "enge verhalen"
+ ],
+ "scenes": [
+  {
+   "name": "calm",
+   "from": 0,
+   "move": [
+    20,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.6,
+    0.62
+   ]
+  },
+  {
+   "name": "bishop",
+   "from": 1,
+   "move": [
+    0,
+    -12,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.52,
+    0.66
+   ],
+   "fog": false
+  },
+  {
+   "name": "deep",
+   "from": 3,
+   "move": [
+    0,
+    -15,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.72
+   ],
+   "fog": false
+  },
+  {
+   "name": "land",
+   "from": 4,
+   "move": [
+    15,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.45,
+    0.72
+   ]
+  },
+  {
+   "name": "rise",
+   "from": 6,
+   "move": [
+    0,
+    -20,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.65
+   ],
+   "rain": true
+  },
+  {
+   "name": "whirl",
+   "from": 7,
+   "move": [
+    0,
+    10,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ],
+   "rain": true
+  },
+  {
+   "name": "squid",
+   "from": 8,
+   "move": [
+    -15,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.72
+   ],
+   "fog": false
+  }
+ ],
+ "lang": "nl"
+}

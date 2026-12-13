@@ -1,0 +1,135 @@
+{
+ "id": "103-kraken",
+ "legend": "The Kraken (Norway, sea-monster legend described by Bishop Pontoppidan in the 1750s)",
+ "lines": [
+  "Norwegian sailors once feared an island that was not an island.",
+  "In the seventeen fifties, a bishop in Bergen wrote about it.",
+  "He called the Kraken the largest sea monster in the world.",
+  "Round, flat and full of arms, it slept far below.",
+  "When it rose, they say, sailors mistook its back for land.",
+  "Some might even step ashore.",
+  "Then the ground began to move.",
+  "And when it sank again, the whirlpool could drag a boat down with it.",
+  "Today, many think the legend began with the giant squid.",
+  "Would you land on a strange new island?"
+ ],
+ "flash_lines": [
+  6
+ ],
+ "title": "The Island That Was Actually Alive 🐙 #shorts",
+ "description": "Norwegian legend tells of the Kraken, a sea monster so huge that sailors mistook it for an island. In the 1750s a bishop from Bergen wrote about it.\n\n#kraken #norway #seamonster #legend #mystery #shorts",
+ "tags": [
+  "kraken",
+  "norway",
+  "sea monster",
+  "giant squid",
+  "legend",
+  "folklore",
+  "shorts"
+ ],
+ "scenes": [
+  {
+   "name": "calm",
+   "from": 0,
+   "move": [
+    20,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.6,
+    0.62
+   ]
+  },
+  {
+   "name": "bishop",
+   "from": 1,
+   "move": [
+    0,
+    -12,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.52,
+    0.66
+   ],
+   "fog": false
+  },
+  {
+   "name": "deep",
+   "from": 3,
+   "move": [
+    0,
+    -15,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.72
+   ],
+   "fog": false
+  },
+  {
+   "name": "land",
+   "from": 4,
+   "move": [
+    15,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.45,
+    0.72
+   ]
+  },
+  {
+   "name": "rise",
+   "from": 6,
+   "move": [
+    0,
+    -20,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.65
+   ],
+   "rain": true
+  },
+  {
+   "name": "whirl",
+   "from": 7,
+   "move": [
+    0,
+    10,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ],
+   "rain": true
+  },
+  {
+   "name": "squid",
+   "from": 8,
+   "move": [
+    -15,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.72
+   ],
+   "fog": false
+  }
+ ]
+}

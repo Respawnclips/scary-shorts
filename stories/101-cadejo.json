@@ -1,0 +1,130 @@
+{
+ "id": "101-cadejo",
+ "legend": "The Cadejo (Guatemala and Central America, spirit-dog folklore)",
+ "lines": [
+  "In Guatemala, they say a dog may follow you home at night.",
+  "Pray that it is the right color.",
+  "It is called the Cadejo: shaggy, hoofed, with glowing eyes.",
+  "The white one guards tired travelers on lonely roads.",
+  "The black one drags a chain, and its eyes burn red.",
+  "One old tale tells of a man stumbling home late.",
+  "Behind him, he heard hooves, and rattling iron.",
+  "Then a white dog leapt from the dark and stood between them.",
+  "They fought until the black one slunk away.",
+  "If you hear a chain tonight, which dog is yours?"
+ ],
+ "flash_lines": [
+  7
+ ],
+ "title": "If A Dog Follows You At Night, Check Its Color 🐕 #shorts",
+ "description": "Central American folklore tells of the Cadejo, a spirit dog that walks the night roads. The white one protects you, the black one drags a chain.\n\n#cadejo #guatemala #folklore #legend #scarystories #shorts",
+ "tags": [
+  "cadejo",
+  "guatemala",
+  "central america",
+  "spirit dog",
+  "folklore",
+  "scary stories",
+  "shorts"
+ ],
+ "scenes": [
+  {
+   "name": "village",
+   "from": 0,
+   "move": [
+    0,
+    -12,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.55,
+    0.72
+   ]
+  },
+  {
+   "name": "pair",
+   "from": 2,
+   "move": [
+    0,
+    -15,
+    1.1,
+    1.24
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ]
+  },
+  {
+   "name": "guard",
+   "from": 3,
+   "move": [
+    20,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.55,
+    0.72
+   ]
+  },
+  {
+   "name": "black",
+   "from": 4,
+   "move": [
+    -15,
+    0,
+    1.1,
+    1.26
+   ],
+   "focus": [
+    0.45,
+    0.7
+   ]
+  },
+  {
+   "name": "tale",
+   "from": 5,
+   "move": [
+    15,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.4,
+    0.72
+   ]
+  },
+  {
+   "name": "fight",
+   "from": 7,
+   "move": [
+    0,
+    -10,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.55,
+    0.74
+   ]
+  },
+  {
+   "name": "door",
+   "from": 9,
+   "move": [
+    0,
+    -15,
+    1.1,
+    1.26
+   ],
+   "focus": [
+    0.55,
+    0.74
+   ]
+  }
+ ]
+}

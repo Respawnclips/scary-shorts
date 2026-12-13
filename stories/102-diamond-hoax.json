@@ -1,0 +1,129 @@
+{
+ "id": "102-diamond-hoax",
+ "legend": "The Great Diamond Hoax of 1872 (San Francisco, USA, a salted diamond field)",
+ "lines": [
+  "In eighteen seventy-two, two dusty prospectors fooled some of America's richest men.",
+  "Philip Arnold and John Slack walked into a San Francisco bank with a bag of stones.",
+  "Somewhere out West, they said, lay a secret field of diamonds.",
+  "Even the famous jeweler Tiffany said the gems were worth a fortune.",
+  "Investors paid the two men hundreds of thousands of dollars.",
+  "Then a geologist named Clarence King went looking for himself.",
+  "He found diamonds where nature would never put them.",
+  "The field had been sprinkled with cheap stones, and the pair were long gone.",
+  "Would you have bought a share?"
+ ],
+ "flash_lines": [],
+ "title": "Two Cowboys Fooled America's Richest Men With Dirt 💎 #shorts",
+ "description": "In 1872 two prospectors sold a secret diamond field to wealthy investors. A geologist found out it had been salted.\n\n#diamondhoax #history #oldwest #truecrime #mystery #shorts",
+ "tags": [
+  "great diamond hoax",
+  "1872",
+  "old west",
+  "true crime history",
+  "tiffany",
+  "scam",
+  "shorts"
+ ],
+ "scenes": [
+  {
+   "name": "trek",
+   "from": 0,
+   "move": [
+    0,
+    -12,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.45,
+    0.72
+   ]
+  },
+  {
+   "name": "bank",
+   "from": 1,
+   "move": [
+    15,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.55,
+    0.68
+   ]
+  },
+  {
+   "name": "field",
+   "from": 2,
+   "move": [
+    0,
+    -20,
+    1.1,
+    1.26
+   ],
+   "focus": [
+    0.55,
+    0.74
+   ]
+  },
+  {
+   "name": "jeweler",
+   "from": 3,
+   "move": [
+    0,
+    -12,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.55
+   ],
+   "fog": false
+  },
+  {
+   "name": "money",
+   "from": 4,
+   "move": [
+    0,
+    -10,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.66
+   ],
+   "fog": false
+  },
+  {
+   "name": "survey",
+   "from": 5,
+   "move": [
+    -20,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.62,
+    0.72
+   ]
+  },
+  {
+   "name": "gone",
+   "from": 7,
+   "move": [
+    25,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.45,
+    0.72
+   ]
+  }
+ ]
+}

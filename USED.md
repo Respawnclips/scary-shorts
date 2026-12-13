@@ -104,3 +104,6 @@ Each legend gets an English version (YouTube) and a Dutch version (TikTok, id en
 | 098 | 098-mad-trapper (+ -nl) | The Mad Trapper of Rat River (Northwest Territories / Yukon, Canada, December 1931 - February 1932, identity never confirmed) | 2026-12-12 |
 | 099 | 099-tarasque (+ -nl) | The Tarasque (Tarascon, Provence, France, medieval legend of Saint Martha; town festival since 1474) | 2026-12-12 |
 | 100 | 100-night-marchers (+ -nl) | The Night Marchers (huaka'i po, Oahu, Hawaii, ancestral warrior procession folklore) | 2026-12-12 |
+| 101 | 101-cadejo (+ -nl) | El Cadejo, the white and black spirit dogs (Guatemala / Central America) | 2026-12-13 |
+| 102 | 102-diamond-hoax (+ -nl) | The Great Diamond Hoax (San Francisco, USA, 1872) | 2026-12-13 |
+| 103 | 103-kraken (+ -nl) | The Kraken (Norway, sea-monster legend, Pontoppidan 1750s) | 2026-12-13 |

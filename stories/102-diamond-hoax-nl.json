@@ -1,0 +1,129 @@
+{
+ "id": "102-diamond-hoax-nl",
+ "legend": "The Great Diamond Hoax of 1872 (San Francisco, USA, a salted diamond field)",
+ "lines": [
+  "In achttien tweeënzeventig lichtten twee stoffige goudzoekers een paar van Amerika's rijkste mannen op.",
+  "Philip Arnold en John Slack liepen een bank in San Francisco binnen met een zak stenen.",
+  "Ergens in het westen, zeiden ze, lag een geheim veld vol diamanten.",
+  "Zelfs de beroemde juwelier Tiffany zei dat de stenen een fortuin waard waren.",
+  "Investeerders betaalden de twee honderdduizenden dollars.",
+  "Toen ging een geoloog, Clarence King, zelf op onderzoek uit.",
+  "Hij vond diamanten op plekken waar de natuur ze nooit zou neerleggen.",
+  "Het veld was bestrooid met goedkope stenen, en het tweetal was allang vertrokken.",
+  "Zou jij een aandeel hebben gekocht?"
+ ],
+ "flash_lines": [],
+ "title": "Twee goudzoekers bedrogen de rijkste mannen 💎",
+ "description": "In 1872 verkochten twee goudzoekers een geheim diamantveld aan rijke investeerders. Een geoloog ontdekte dat het veld was bestrooid.\n\n#diamanten #oplichting #wildwesten #geschiedenis #mysterie #foryou #foryoupage",
+ "tags": [
+  "diamantzwendel",
+  "1872",
+  "wilde westen",
+  "oplichting",
+  "geschiedenis",
+  "mysterie"
+ ],
+ "scenes": [
+  {
+   "name": "trek",
+   "from": 0,
+   "move": [
+    0,
+    -12,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.45,
+    0.72
+   ]
+  },
+  {
+   "name": "bank",
+   "from": 1,
+   "move": [
+    15,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.55,
+    0.68
+   ]
+  },
+  {
+   "name": "field",
+   "from": 2,
+   "move": [
+    0,
+    -20,
+    1.1,
+    1.26
+   ],
+   "focus": [
+    0.55,
+    0.74
+   ]
+  },
+  {
+   "name": "jeweler",
+   "from": 3,
+   "move": [
+    0,
+    -12,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.55
+   ],
+   "fog": false
+  },
+  {
+   "name": "money",
+   "from": 4,
+   "move": [
+    0,
+    -10,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.66
+   ],
+   "fog": false
+  },
+  {
+   "name": "survey",
+   "from": 5,
+   "move": [
+    -20,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.62,
+    0.72
+   ]
+  },
+  {
+   "name": "gone",
+   "from": 7,
+   "move": [
+    25,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.45,
+    0.72
+   ]
+  }
+ ],
+ "lang": "nl"
+}

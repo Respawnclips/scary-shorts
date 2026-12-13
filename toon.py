@@ -4994,3 +4994,132 @@ def plane(x, y, s=1.0, t=0.0, flip=False, body="#b83a2a"):
             f'<path d="M20,-52 Q60,-90 110,-54Z" fill="#9fd0e8"/><rect x="-150" y="-86" width="260" height="16" rx="6" fill="#3a3d49"/><path d="M-60,-70 L-70,-34 M50,-70 L60,-48" stroke="#0d0f15" stroke-width="7"/>'
             f'<path d="M-60,20 L-90,64 M60,20 L90,64" stroke="#0d0f15" stroke-width="9"/><circle cx="-90" cy="70" r="16" fill="#2a2a30"/><circle cx="90" cy="70" r="16" fill="#2a2a30"/>'
             f'<ellipse cx="196" cy="-6" rx="{6 + 5 * pr:.0f}" ry="76" fill="#c8ced8" opacity=".75" stroke-width="3"/></g>')
+
+
+# ---------------------------------------------------------------- Cadejo rig (shaggy hoofed spirit dog, faces LEFT)
+def cadejo(x, y, s=1.0, t=0.0, mode="stand", flip=False, col="#e9ecf2", shade="#b9c2d4", eyec="#7fd8ff", chain=False, line="#0d0f15"):
+    """Hooves at (x, y), ~440 units tall. mode: stand | walk | growl | leap | sit | slink."""
+    sn = _m.sin
+    ph = t * 5.4
+    bob = sn(t * 2.0) * 4; legs = [0, 0, 0, 0]; knee = [0, 0, 0, 0]; hr = sn(t * 1.1) * 4; jaw = 4 + 3 * sn(t * 2.6); tilt = 0; crouch = 0
+    if mode in ("walk", "slink"):
+        legs = [sn(ph) * 24, sn(ph + _m.pi) * 24, sn(ph + _m.pi) * 24, sn(ph) * 24]
+        knee = [max(0, sn(ph + o)) * 30 for o in (1.3, 4.4, 4.4, 1.3)]
+        bob = -abs(sn(ph)) * 10
+        if mode == "slink": crouch = 40; hr = 24
+    elif mode == "growl":
+        crouch = 28; hr = 16 + sn(t * 23) * 2; jaw = 26 + sn(t * 17) * 8; bob = sn(t * 31) * 2.5
+    elif mode == "leap":
+        legs = [62, 48, -52, -64]; knee = [-20, -10, 24, 30]; tilt = -12 + sn(t * 4) * 4; hr = -6; jaw = 30
+    elif mode == "sit":
+        tilt = 24; legs = [-24, -24, -84, -84]; knee = [0, 0, 80, 80]; hr = -18 + sn(t * .9) * 6
+    blink = 0.12 if (t % 3.1) < 0.12 else 1.0
+    f = -1 if flip else 1
+    OL = f'stroke="{line}" stroke-width="6"'
+    o = f'<g transform="translate({x},{y}) scale({f * s},{s})" {OL}>'
+
+    def leg(px, a, k, c):
+        return (f'<g transform="translate({px},{-170 + crouch * .6}) rotate({a:.1f})"><path d="M-26,-20 L26,-20 L17,82 L-15,82Z" fill="{c}"/>'
+                f'<g transform="translate(0,76) rotate({k:.1f})"><path d="M-15,-4 L15,-4 L12,{76 - crouch * .5:.0f} L-12,{76 - crouch * .5:.0f}Z" fill="{c}"/>'
+                f'<path d="M-18,{70 - crouch * .5:.0f} L14,{70 - crouch * .5:.0f} L19,{96 - crouch * .5:.0f} L-28,{96 - crouch * .5:.0f}Z" fill="#8a7658"/>'
+                f'<path d="M-5,{82 - crouch * .5:.0f} V{96 - crouch * .5:.0f}" fill="none" stroke-width="4"/></g></g>')
+
+    o += f'<g transform="translate(0,{bob:.1f}) rotate({tilt:.1f} 110 -170)">'
+    o += leg(-70, legs[1], knee[1], shade) + leg(160, legs[3], knee[3], shade)
+    wag = sn(t * (7 if mode != "growl" else 2)) * 14
+    o += (f'<g transform="translate(176,{-226 + crouch}) rotate({wag:.1f})"><path d="M-14,-18 Q60,-30 92,-116 L104,-80 L128,-96 Q130,-30 90,4 L98,22 L60,18 L52,40 Q20,34 -10,26Z" fill="{col}"/></g>')
+    o += f'<g transform="translate(0,{crouch})">'
+    o += (f'<path d="M-130,-250 L-106,-284 L-88,-262 L-52,-296 L-30,-268 L10,-292 L30,-266 L70,-286 L92,-262 L140,-272 L150,-250 '
+          f'Q212,-232 196,-180 L212,-160 L176,-150 L170,-118 L132,-142 L96,-112 L72,-142 L30,-116 L6,-146 L-36,-114 L-52,-146 L-96,-120 L-100,-150 Q-156,-160 -130,-250Z" fill="{col}"/>'
+          f'<path d="M-60,-190 q40,22 90,0 M60,-210 q34,20 80,4" fill="none" stroke="{shade}" stroke-width="7"/>')
+    o += '</g>'
+    o += leg(-104, legs[0], knee[0], col) + leg(126, legs[2], knee[2], col)
+    o += f'<g transform="translate(-112,{-244 + crouch}) rotate({hr:.1f})">'
+    o += f'<path d="M-20,30 Q-50,-10 -36,-60 L40,-50 Q50,10 30,44Z" fill="{col}"/>'
+    o += f'<g transform="translate(-44,-58)">'
+    o += f'<path d="M-12,-46 L6,-124 L30,-50Z M34,-48 L70,-112 L68,-30Z" fill="{col}"/>'
+    o += f'<g transform="rotate({-jaw * .7:.1f} -30 30)"><path d="M-30,26 L-126,30 Q-130,52 -100,54 L-10,60Z" fill="{shade}"/>'
+    o += ('<path d="M-118,31 l9,-18 l9,19 l9,-16 l9,16 l9,-15 l9,15" fill="#f4efe2" stroke-width="3"/>' if jaw > 12 else "") + '</g>'
+    o += (f'<path d="M-60,-30 Q-20,-72 40,-52 Q88,-30 72,24 L86,44 L56,42 L60,68 L28,48 L12,62 L-6,34 L-134,20 Q-150,-6 -126,-18 L-72,-20Z" fill="{col}"/>'
+          f'<ellipse cx="-132" cy="-6" rx="17" ry="13" fill="#14141c"/>')
+    if jaw > 12:
+        o += '<path d="M-116,21 l9,18 l9,-17 l9,16 l9,-15 l9,14 l9,-13" fill="#f4efe2" stroke-width="3"/>'
+    o += glow(-44, -16, 58, eyec, .9)
+    o += f'<ellipse cx="-44" cy="-16" rx="17" ry="{12 * blink:.1f}" fill="{eyec}" stroke-width="4"/><circle cx="-49" cy="-16" r="{4.5 * (blink > .5):.1f}" fill="#0d0f15" stroke="none"/>'
+    o += '<path d="M-70,-32 L-22,-30" fill="none" stroke-width="7"/>' if mode in ("growl", "leap", "slink") else ""
+    o += '</g></g>'
+    if chain:
+        sw = sn(t * 3.2) * 10
+        o += f'<g fill="none" stroke="#9aa4b4" stroke-width="10"><path d="M-128,{-222 + crouch} l44,34" stroke-width="18" stroke="#5a6070"/>'
+        px, py = -112, -196 + crouch
+        for i in range(13):
+            qx = -112 + i * 31 + (sw if 2 < i < 10 else 0); qy = min(-8 - bob, py + i * (26 - crouch * .2))
+            o += f'<ellipse cx="{qx:.0f}" cy="{qy:.0f}" rx="{22 if i % 2 else 12}" ry="{11 if i % 2 else 19}"/>'
+        o += '</g>'
+    return o + '</g></g>'
+
+
+# ---------------------------------------------------------------- Kraken rig
+def tentacle(x, y, length=600, ang=-90, t=0.0, ph=0.0, w=90, col="#8a3f4a", sucker="#e0a8a0", curl=1.0, side=1):
+    """Waving tapering arm from base (x, y); ang: direction in degrees (-90 = up)."""
+    sn, cs = _m.sin, _m.cos
+    a = _m.radians(ang); px, py = x, y; n = 18; L = []; R = []; dots = ""
+    for i in range(n + 1):
+        u = i / n
+        aa = a + sn(t * 2.0 + ph - u * 4.2) * 0.55 * u + side * curl * 2.6 * u ** 3
+        wd = w * (1 - u * .9) / 2
+        nx, ny = -sn(aa), cs(aa)
+        L.append((px + nx * wd, py + ny * wd)); R.append((px - nx * wd, py - ny * wd))
+        if 1 < i < n - 1:
+            dots += f'<circle cx="{px + nx * wd * .45 * side:.0f}" cy="{py + ny * wd * .45 * side:.0f}" r="{wd * .34:.0f}" fill="{sucker}" stroke-width="3"/>'
+        px += cs(aa) * length / n; py += sn(aa) * length / n
+    pts = L + R[::-1]
+    return (f'<g {OUT}><path d="M' + " L".join(f"{p:.0f},{q:.0f}" for p, q in pts) + f'Z" fill="{col}"/>{dots}</g>')
+
+
+def kraken_head(x, y, s=1.0, t=0.0, eye=1.0, look=(0.0, 0.0), col="#8a3f4a", shade="#6a2c3a", eyec="#ffd23a"):
+    """Huge domed head, base centre at (x, y), ~620 wide and 560 tall. eye: 0 closed .. 1 wide open."""
+    sn = _m.sin
+    br = 1 + sn(t * 1.5) * .02
+    blink = 0.08 if (t % 4.1) < 0.14 else 1.0
+    o = f'<g transform="translate({x},{y}) scale({s},{s * br:.3f})" {OUT}>'
+    o += f'<path d="M-290,30 Q-340,-200 -230,-380 Q-110,-570 40,-560 Q250,-540 300,-320 Q340,-150 290,30Z" fill="{col}"/>'
+    o += f'<g fill="{shade}" stroke="none"><ellipse cx="-120" cy="-410" rx="46" ry="32"/><ellipse cx="90" cy="-460" rx="30" ry="22"/><ellipse cx="180" cy="-330" rx="52" ry="36"/><ellipse cx="-220" cy="-260" rx="28" ry="22"/></g>'
+    lx, ly = look
+    for ex, sd in ((-130, 1), (130, -1)):
+        o += f'<g transform="translate({ex},-160)">'
+        h = 62 * eye * blink
+        if h > 6:
+            o += glow(0, 0, 150, eyec, .6 * eye)
+            o += f'<ellipse rx="78" ry="{h:.0f}" fill="{eyec}"/><ellipse cx="{lx * 30:.0f}" cy="{ly * 16:.0f}" rx="17" ry="{h * .8:.0f}" fill="#14080a" stroke="none"/>'
+            o += f'<circle cx="{lx * 30 + 24:.0f}" cy="{-h * .3:.0f}" r="10" fill="#fff" stroke="none"/>'
+        else:
+            o += '<path d="M-78,0 Q0,34 78,0" fill="none" stroke-width="10"/>'
+        o += f'<path d="M-96,{-50 - 30 * eye:.0f} L{92:.0f},{-50 - 30 * eye + 34 * sd:.0f}" fill="none" stroke="{shade}" stroke-width="30" transform="scale(1,1)"/></g>'
+    return o + '</g>'
+
+
+def squid(x, y, s=1.0, t=0.0, col="#a84a52", shade="#7a2e3c"):
+    """Giant squid swimming to the LEFT, centre at (x, y), ~900 long."""
+    sn = _m.sin
+    o = f'<g transform="translate({x},{y}) scale({s})">'
+    for i, dy in enumerate((-46, -24, 0, 24, 46)):
+        o += tentacle(-60, dy, 330 + (i == 2) * 110, 180 + dy * .35, t * 1.4, i * 1.3, 34, col, "#e0a8a0", .25, 1 if i < 2 else -1)
+    fl = sn(t * 3) * 14
+    o += (f'<g {OUT}><path d="M280,-60 L{450 + fl:.0f},-160 L430,0 L{450 + fl:.0f},160 L280,60Z" fill="{shade}"/>'
+          f'<path d="M-90,-70 Q120,-120 340,-52 Q460,0 340,52 Q120,120 -90,70Z" fill="{col}"/>'
+          f'<path d="M60,-50 q110,-20 220,6" fill="none" stroke="{shade}" stroke-width="12"/>'
+          f'<circle cx="-30" cy="-6" r="46" fill="#f4efe2"/><circle cx="{-42 + sn(t) * 8:.0f}" cy="-6" r="24" fill="#14080a" stroke="none"/><circle cx="-34" cy="-18" r="8" fill="#fff" stroke="none"/></g>')
+    return o + '</g>'
+
+
+def gemsack(x, y, s=1.0, t=0.0, open_=True, col="#8a6a44"):
+    """Leather pouch with gems, bottom centre at (x, y), ~150 units tall."""
+    o = f'<g transform="translate({x},{y}) scale({s})" {OUT}><path d="M-70,0 Q-108,-70 -40,-112 L40,-112 Q108,-70 70,0Z" fill="{col}"/>'
+    if open_:
+        o += '<ellipse cx="0" cy="-112" rx="46" ry="13" fill="#3a2a1a"/>'
+        for gx, gy, r, c in ((-24, -122, 18, "#9fe8ff"), (8, -132, 22, "#e8f4ff"), (30, -118, 14, "#ff6a7a"), (-4, -112, 13, "#6ae89a")):
+            o += gem(gx, gy, r, c)
+    else:
+        o += '<path d="M-34,-112 L-52,-146 H52 L34,-112Z" fill="#7a5a38"/>'
+    return o + '<path d="M-42,-106 H42" fill="none" stroke="#e8c04a" stroke-width="9"/></g>'
