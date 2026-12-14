@@ -107,3 +107,6 @@ Each legend gets an English version (YouTube) and a Dutch version (TikTok, id en
 | 101 | 101-cadejo (+ -nl) | El Cadejo, the white and black spirit dogs (Guatemala / Central America) | 2026-12-13 |
 | 102 | 102-diamond-hoax (+ -nl) | The Great Diamond Hoax (San Francisco, USA, 1872) | 2026-12-13 |
 | 103 | 103-kraken (+ -nl) | The Kraken (Norway, sea-monster legend, Pontoppidan 1750s) | 2026-12-13 |
+| 104 | 104-mari-lwyd (+ -nl) | The Mari Lwyd (South Wales midwinter horse-skull custom) | 2026-12-14 |
+| 105 | 105-judge-crater (+ -nl) | The disappearance of Judge Joseph Crater (New York, USA, 6 August 1930, never found) | 2026-12-14 |
+| 106 | 106-rokurokubi (+ -nl) | The Rokurokubi (Japan, long-necked yokai of Edo-period ghost stories) | 2026-12-14 |

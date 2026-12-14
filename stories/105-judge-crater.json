@@ -1,0 +1,31 @@
+{
+ "id": "105-judge-crater",
+ "legend": "The disappearance of Judge Joseph Force Crater (New York, USA, 6 August 1930, never found)",
+ "lines": [
+  "In 1930, a New York judge walked into a summer night and vanished.",
+  "His name was Joseph Crater.",
+  "On the sixth of August, he sorted through his files and had his clerk cash two checks.",
+  "That evening he had dinner at a chophouse with a showgirl and a lawyer.",
+  "Around half past nine, they said goodbye.",
+  "First they said he took a taxi. Later, that he simply walked down the street.",
+  "Almost a month passed before the police were told.",
+  "Detectives searched, witnesses testified, and rumours spread.",
+  "Judge Crater was never found.",
+  "Where do you think he went?"
+ ],
+ "flash_lines": [8],
+ "title": "The Judge Who Walked Into the Night and Vanished 🎩 #shorts",
+ "description": "In August 1930, New York judge Joseph Crater had dinner, said goodbye and was never seen again. It became one of America's most famous disappearances.\n\n#judgecrater #newyork #unsolved #history #mystery #shorts",
+ "tags": ["judge crater", "joseph crater", "new york", "1930", "unsolved mystery", "disappearance", "shorts"],
+ "scenes": [
+  {"name": "city", "from": 0, "move": [20, 0, 1.08, 1.18], "focus": [0.4, 0.72]},
+  {"name": "portrait", "from": 1, "move": [0, -10, 1.08, 1.18], "focus": [0.5, 0.68], "fog": false},
+  {"name": "office", "from": 2, "move": [-15, 0, 1.08, 1.18], "focus": [0.4, 0.7], "fog": false},
+  {"name": "dinner", "from": 3, "move": [15, 0, 1.08, 1.18], "focus": [0.5, 0.68], "fog": false},
+  {"name": "bye", "from": 4, "move": [0, -12, 1.08, 1.18], "focus": [0.5, 0.72]},
+  {"name": "taxi", "from": 5, "move": [-15, 0, 1.08, 1.16], "focus": [0.5, 0.74]},
+  {"name": "days", "from": 6, "move": [0, -12, 1.08, 1.18], "focus": [0.5, 0.55], "fog": false},
+  {"name": "search", "from": 7, "move": [15, 0, 1.08, 1.18], "focus": [0.45, 0.72], "rain": true},
+  {"name": "gone", "from": 8, "move": [0, -18, 1.08, 1.22], "focus": [0.5, 0.74]}
+ ]
+}

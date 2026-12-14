@@ -5123,3 +5123,95 @@ def gemsack(x, y, s=1.0, t=0.0, open_=True, col="#8a6a44"):
     else:
         o += '<path d="M-34,-112 L-52,-146 H52 L34,-112Z" fill="#7a5a38"/>'
     return o + '<path d="M-42,-106 H42" fill="none" stroke="#e8c04a" stroke-width="9"/></g>'
+
+
+# ---------------------------------------------------------------- 104-106 rigs: Mari Lwyd, rokurokubi (long neck), sleeping futon
+def mari(x, y, s=1.0, t=0.0, mode="stand", flip=False, jaw=None, tilt=0.0, look=(1.0, 0.0), ph=0.0):
+    """Welsh Mari Lwyd: a horse skull on a pole over a white sheet, the carrier's boots showing. Faces RIGHT; feet at (x, y), ~700 tall.
+    mode: stand | walk | charge. jaw 0-1 opens the mouth (None = snaps by itself)."""
+    sn = _m.sin
+    w = t * (5.0 if mode == "walk" else 9.0 if mode == "charge" else 1.6) + ph
+    bob = -abs(sn(w)) * (16 if mode == "walk" else 34 if mode == "charge" else 0) + (sn(w) * 5 if mode == "stand" else 0)
+    sway = sn(w * .5) * (4 if mode != "stand" else 2.5) + (10 if mode == "charge" else 0)
+    if jaw is None:
+        jaw = max(0.0, sn(t * 7.5 + ph)) * (1.0 if (t % 2.2) < 1.3 else .15)
+    f = -1 if flip else 1
+    o = f'<g transform="translate({x},{y}) scale({f * s},{s})" {OUT}>'
+    for i, bx in enumerate((-46, 46)):
+        lift = max(0, sn(w + i * _m.pi)) * (34 if mode != "stand" else 0)
+        o += f'<g transform="translate({bx},{-lift:.0f})"><rect x="-22" y="-130" width="44" height="112" fill="#2a2e3a"/><path d="M-26,-26 Q-28,2 0,2 Q50,2 52,-10 Q46,-28 26,-30Z" fill="#14161b"/></g>'
+    o += f'<g transform="translate(0,{bob:.1f}) rotate({sway:.1f} 0 -100)">'
+    fl = sn(w * 1.3) * 14
+    o += (f'<path d="M-30,-520 Q-96,-430 -108,-300 Q-140,-180 {-156 + fl:.0f},-76 Q-110,-112 -74,-70 Q-36,-116 0,-74 Q40,-116 78,-72 Q112,-112 {152 + fl:.0f},-84 '
+          f'Q130,-240 96,-330 Q84,-440 46,-520Z" fill="#e9e6dc"/>')
+    o += '<path d="M-50,-400 Q-66,-270 -80,-120 M10,-430 Q2,-280 6,-110 M58,-360 Q70,-240 86,-130" fill="none" stroke="#a8a496" stroke-width="7"/>'
+    # head on top of the pole
+    o += f'<g transform="translate(0,-525) rotate({tilt + sn(w * .8) * 7:.1f})">'
+    cols = ("#c8303a", "#2f8a5a", "#e8c04a", "#3a6ac4", "#c8303a", "#e8c04a")
+    for i, c in enumerate(cols):
+        dx = -52 + i * 13
+        a = sn(w * 1.6 + i * .9) * 26 - 16
+        d = f"M{dx},-70 Q{dx - 56 + a * .4:.0f},30 {dx - 70 + a:.0f},{150 + i % 3 * 30}"
+        o += f'<path d="{d}" fill="none" stroke="#0d0f15" stroke-width="24"/><path d="{d}" fill="none" stroke="{c}" stroke-width="14"/>'
+    o += f'<g transform="rotate({jaw * 26:.1f} -6 -10)"><path d="M-20,-14 Q20,30 70,30 L196,40 Q222,44 214,62 Q150,84 66,64 Q-6,48 -34,4Z" fill="#d9d3c0"/>'
+    o += '<path d="M112,42 v-13 M134,43 v-13 M156,44 v-13 M178,44 v-13" fill="none" stroke="#f4f1e6" stroke-width="12"/></g>'
+    o += '<path d="M-58,-20 Q-62,-92 8,-100 Q62,-98 96,-66 L214,-24 Q244,-10 232,18 Q224,34 196,30 L76,8 Q40,22 -10,10 Q-52,6 -58,-20Z" fill="#ece7d6"/>'
+    o += '<path d="M110,24 v13 M132,27 v13 M154,30 v13 M176,32 v13" fill="none" stroke="#f4f1e6" stroke-width="12"/>'
+    o += '<path d="M100,-46 L190,-16 M196,4 q14,-8 22,2" fill="none" stroke="#8a8474" stroke-width="6"/>'
+    lx, ly = look
+    o += (f'<circle cx="24" cy="-48" r="31" fill="#14161b"/><circle cx="{24 + lx * 7:.0f}" cy="{-48 + ly * 6:.0f}" r="{19 if (t % 4.1) > .14 else 3}" fill="#4ee08a"/>'
+          f'<circle cx="{30 + lx * 7:.0f}" cy="{-55 + ly * 6:.0f}" r="6" fill="#eafff0" stroke="none"/>')
+    for ex, a in ((-34, -20), (-2, 8)):
+        o += f'<path transform="translate({ex},-90) rotate({a + sn(t * 3 + ex) * 8:.1f})" d="M-20,6 Q-22,-50 0,-86 Q22,-50 18,6Z" fill="#1c1a22"/>'
+    for i, c in enumerate(("#c8303a", "#e8c04a", "#2f8a5a")):
+        o += f'<circle cx="{-46 + i * 27}" cy="{-84 - (i == 1) * 8}" r="17" fill="{c}" stroke-width="5"/><circle cx="{-46 + i * 27}" cy="{-84 - (i == 1) * 8}" r="6" fill="#f4f1e6" stroke="none"/>'
+    return o + '</g></g></g>'
+
+
+def longneck(x, y, hx, hy, s=1.0, t=0.0, face="sleep", look=(0.0, 0.0), flip=False, amp=50, skin="#f0d4b8", tongue=0.0):
+    """Rokurokubi neck + head: the neck starts at the shoulders (x, y) and snakes to the head centre (hx, hy).
+    face: sleep | awake | smile | yawn | surprise."""
+    sn = _m.sin
+    L = _m.hypot(hx - x, hy - y) + 1e-3
+    nx, ny = -(hy - y) / L, (hx - x) / L
+    k = min(1.0, L / (380 * s)) * amp * s
+    c1 = (x + (hx - x) * .25 + nx * k * (1.6 + sn(t * 2.1)), y + (hy - y) * .45 + ny * k * (1.6 + sn(t * 2.1)))
+    c2 = (x + (hx - x) * .75 - nx * k * (1.6 + sn(t * 1.7 + 2)), y + (hy - y) * .6 - ny * k * (1.6 + sn(t * 1.7 + 2)))
+    d = f"M{x:.0f},{y:.0f} C{c1[0]:.0f},{c1[1]:.0f} {c2[0]:.0f},{c2[1]:.0f} {hx:.0f},{hy:.0f}"
+    o = f'<path d="{d}" fill="none" stroke="#0d0f15" stroke-width="{52 * s:.0f}"/><path d="{d}" fill="none" stroke="{skin}" stroke-width="{40 * s:.0f}"/>'
+    f = -1 if flip else 1
+    tilt = sn(t * 1.3) * 7
+    o += f'<g transform="translate({hx:.0f},{hy:.0f}) scale({f * s},{s}) rotate({tilt:.1f})" {OUT}>'
+    o += '<path d="M-78,-10 Q-86,-96 0,-100 Q86,-96 78,-10 Q84,50 62,74 L44,10 L-44,10 L-62,74 Q-84,50 -78,-10Z" fill="#14121a"/>'
+    o += '<ellipse cx="0" cy="-104" rx="42" ry="30" fill="#14121a"/><path d="M-48,-128 L52,-86" stroke="#e8c04a" stroke-width="9" fill="none"/><circle cx="-48" cy="-128" r="11" fill="#c8303a" stroke-width="4"/>'
+    o += f'<path d="M-58,-30 Q-58,62 0,70 Q58,62 58,-30 Q56,-72 0,-74 Q-56,-72 -58,-30Z" fill="{skin}"/>'
+    o += '<path d="M-60,-28 Q-50,-84 0,-78 Q50,-84 60,-28 Q30,-60 2,-58 Q-30,-60 -60,-28Z" fill="#14121a"/>'
+    lx, ly = look
+    blink = (t % 3.3) < .13
+    if face == "sleep" or face == "yawn" or blink:
+        o += '<path d="M-38,-12 q14,12 28,0 M10,-12 q14,12 28,0" fill="none" stroke-width="5"/>'
+    else:
+        r = 15 if face == "surprise" else 11
+        for ex in (-23, 23):
+            o += f'<ellipse cx="{ex}" cy="-12" rx="{r}" ry="{r}" fill="#fff" stroke-width="3"/><circle cx="{ex + lx * 5:.0f}" cy="{-12 + ly * 4:.0f}" r="6" fill="#14121a" stroke="none"/>'
+    o += '<circle cx="-36" cy="14" r="11" fill="#e89a90" stroke="none" opacity=".7"/><circle cx="36" cy="14" r="11" fill="#e89a90" stroke="none" opacity=".7"/>'
+    if face in ("yawn", "surprise"):
+        o += f'<ellipse cx="0" cy="34" rx="{12 if face == "yawn" else 9}" ry="{18 if face == "yawn" else 12}" fill="#6a1a24" stroke-width="4"/>'
+    elif face == "smile":
+        o += '<path d="M-20,28 q20,22 40,0" fill="none" stroke="#a8303a" stroke-width="7"/>'
+    else:
+        o += '<path d="M-10,34 q10,6 20,0" fill="none" stroke="#a8303a" stroke-width="7"/>'
+    if tongue > 0:
+        ly_ = 40 + 62 * tongue + sn(t * 9) * 10 * tongue
+        o += f'<path d="M-12,34 Q{-18 + sn(t * 7) * 8:.0f},{ly_:.0f} 4,{ly_ + 8:.0f} Q22,{ly_:.0f} 12,34Z" fill="#d8485a" stroke-width="4"/>'
+    return o + '</g>'
+
+
+def futon(x, y, s=1.0, t=0.0, col="#7a2c3c", trim="#e8dcc0"):
+    """Sleeping mat with a breathing quilt; pillow at the left, shoulders at about (x-190*s, y-90*s)."""
+    b = _m.sin(t * 1.8) * 9
+    return (f'<g transform="translate({x},{y}) scale({s})" {OUT}><path d="M-380,0 L390,0 L430,56 L-420,56Z" fill="#c8b48a"/>'
+            '<ellipse cx="-290" cy="-28" rx="88" ry="34" fill="#e8e4da"/>'
+            f'<path d="M-200,-4 Q-216,{-118 - b:.0f} -90,{-128 - b:.0f} Q70,{-150 - b * 1.4:.0f} 190,-96 Q300,-104 384,-4Z" fill="{col}"/>'
+            f'<path d="M-200,-4 Q-216,{-118 - b:.0f} -90,{-128 - b:.0f} L-60,{-126 - b:.0f} Q-150,-96 -140,-4Z" fill="{trim}"/>'
+            '<g fill="#e8a0a8" stroke="none"><circle cx="0" cy="-70" r="16"/><circle cx="130" cy="-46" r="13"/><circle cx="240" cy="-52" r="15"/><circle cx="-60" cy="-36" r="11"/></g></g>')

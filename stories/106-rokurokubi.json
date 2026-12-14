@@ -1,0 +1,29 @@
+{
+ "id": "106-rokurokubi",
+ "legend": "The Rokurokubi (Japan, long-necked yokai of Edo-period ghost stories)",
+ "lines": [
+  "In Japan, they say some women look perfectly human until they fall asleep.",
+  "Then the neck begins to grow.",
+  "She is called the rokurokubi, a famous yokai of old ghost stories.",
+  "One tale tells of a master who watched his sleeping servant.",
+  "Her head slowly rose above the blankets on a long, pale neck.",
+  "In another story, the head stretches across a dark room to lick the oil from a lamp.",
+  "In the morning, she may remember nothing,",
+  "except a very strange dream.",
+  "So if a shadow on your paper wall keeps getting longer, would you look?"
+ ],
+ "flash_lines": [1],
+ "title": "Her Neck Grows While She Sleeps 🏮 #shorts",
+ "description": "Japanese ghost stories tell of the rokurokubi, a woman whose neck stretches at night while she sleeps. By morning, she may not remember a thing.\n\n#rokurokubi #japan #yokai #folklore #creepy #shorts",
+ "tags": ["rokurokubi", "japan", "yokai", "japanese folklore", "ghost story", "legend", "shorts"],
+ "scenes": [
+  {"name": "inn", "from": 0, "move": [15, 0, 1.08, 1.18], "focus": [0.52, 0.72]},
+  {"name": "grow", "from": 1, "move": [0, -15, 1.08, 1.2], "focus": [0.4, 0.68], "fog": false},
+  {"name": "yokai", "from": 2, "move": [0, -10, 1.08, 1.2], "focus": [0.5, 0.55]},
+  {"name": "master", "from": 3, "move": [-15, 0, 1.08, 1.18], "focus": [0.35, 0.7], "fog": false},
+  {"name": "sway", "from": 4, "move": [0, -12, 1.08, 1.18], "focus": [0.5, 0.6], "fog": false},
+  {"name": "lamp", "from": 5, "move": [20, 0, 1.08, 1.2], "focus": [0.65, 0.66], "fog": false},
+  {"name": "morning", "from": 6, "move": [-10, 0, 1.08, 1.18], "focus": [0.5, 0.68], "fog": false},
+  {"name": "shadow", "from": 8, "move": [0, -15, 1.08, 1.2], "focus": [0.6, 0.55], "fog": false}
+ ]
+}

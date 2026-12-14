@@ -1,0 +1,29 @@
+{
+ "id": "104-mari-lwyd",
+ "legend": "The Mari Lwyd (South Wales midwinter custom, horse skull and rhyming battle at the door)",
+ "lines": [
+  "In Wales, a dead horse may knock on your door at Christmas.",
+  "It is called the Mari Lwyd.",
+  "A horse's skull on a pole, draped in a white sheet, with ribbons and snapping jaws.",
+  "A small band of singers leads it from house to house.",
+  "At your door, they sing a verse, asking to come in.",
+  "You must sing back and turn them away.",
+  "This battle of rhymes goes on until someone runs out of words.",
+  "If you lose, the horse comes inside.",
+  "It chases people, snaps its jaws, and expects food and ale.",
+  "Could you out-rhyme a skull?"
+ ],
+ "flash_lines": [1],
+ "title": "The Dead Horse That Knocks at Christmas 💀 #shorts",
+ "description": "In South Wales, the Mari Lwyd, a horse skull draped in white, goes from door to door at midwinter. Lose the rhyming battle and it comes inside.\n\n#marilwyd #wales #folklore #christmaslegends #creepy #shorts",
+ "tags": ["mari lwyd", "wales", "welsh folklore", "christmas legend", "horse skull", "folklore", "shorts"],
+ "scenes": [
+  {"name": "knock", "from": 0, "move": [15, 0, 1.08, 1.18], "focus": [0.45, 0.68]},
+  {"name": "skull", "from": 1, "move": [0, -15, 1.08, 1.2], "focus": [0.55, 0.66], "fog": false},
+  {"name": "party", "from": 3, "move": [30, 0, 1.08, 1.16], "focus": [0.55, 0.72]},
+  {"name": "sing", "from": 4, "move": [-15, 0, 1.08, 1.18], "focus": [0.35, 0.7]},
+  {"name": "reply", "from": 5, "move": [20, 0, 1.08, 1.18], "focus": [0.55, 0.65], "fog": false},
+  {"name": "inside", "from": 7, "move": [-20, 0, 1.08, 1.18], "focus": [0.45, 0.72], "fog": false},
+  {"name": "ask", "from": 9, "move": [0, -15, 1.08, 1.22], "focus": [0.55, 0.62], "fog": false}
+ ]
+}

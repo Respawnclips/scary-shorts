@@ -1,0 +1,149 @@
+{
+ "id": "106-rokurokubi-nl",
+ "legend": "The Rokurokubi (Japan, long-necked yokai of Edo-period ghost stories)",
+ "lines": [
+  "In Japan zeggen ze dat sommige vrouwen er heel gewoon uitzien, tot ze in slaap vallen.",
+  "Dan begint de nek te groeien.",
+  "Ze heet de rokurokubi, een beroemde geest uit oude spookverhalen.",
+  "In één verhaal kijkt een heer naar zijn slapende dienstmeid.",
+  "Haar hoofd rijst langzaam boven de dekens uit, op een lange, bleke nek.",
+  "In een ander verhaal rekt het hoofd door een donkere kamer om olie uit een lamp te likken.",
+  "'s Ochtends weet ze er soms niets meer van,",
+  "behalve een heel vreemde droom.",
+  "Dus als een schaduw op je papieren wand steeds langer wordt, ga jij dan kijken?"
+ ],
+ "flash_lines": [
+  1
+ ],
+ "title": "Haar nek groeit als ze slaapt 🏮",
+ "description": "Japanse spookverhalen vertellen over de rokurokubi, een vrouw wier nek 's nachts uitrekt. 's Ochtends weet ze van niets.\n\n#rokurokubi #japan #yokai #engeverhalen #folklore #foryou #foryoupage",
+ "tags": [
+  "rokurokubi",
+  "japan",
+  "yokai",
+  "spookverhaal",
+  "legende",
+  "engeverhalen"
+ ],
+ "scenes": [
+  {
+   "name": "inn",
+   "from": 0,
+   "move": [
+    15,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.52,
+    0.72
+   ]
+  },
+  {
+   "name": "grow",
+   "from": 1,
+   "move": [
+    0,
+    -15,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.4,
+    0.68
+   ],
+   "fog": false
+  },
+  {
+   "name": "yokai",
+   "from": 2,
+   "move": [
+    0,
+    -10,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.55
+   ]
+  },
+  {
+   "name": "master",
+   "from": 3,
+   "move": [
+    -15,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.35,
+    0.7
+   ],
+   "fog": false
+  },
+  {
+   "name": "sway",
+   "from": 4,
+   "move": [
+    0,
+    -12,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.6
+   ],
+   "fog": false
+  },
+  {
+   "name": "lamp",
+   "from": 5,
+   "move": [
+    20,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.65,
+    0.66
+   ],
+   "fog": false
+  },
+  {
+   "name": "morning",
+   "from": 6,
+   "move": [
+    -10,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.68
+   ],
+   "fog": false
+  },
+  {
+   "name": "shadow",
+   "from": 8,
+   "move": [
+    0,
+    -15,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.6,
+    0.55
+   ],
+   "fog": false
+  }
+ ],
+ "lang": "nl"
+}

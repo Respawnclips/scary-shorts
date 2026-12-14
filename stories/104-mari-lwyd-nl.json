@@ -1,0 +1,134 @@
+{
+ "id": "104-mari-lwyd-nl",
+ "legend": "The Mari Lwyd (South Wales midwinter custom, horse skull and rhyming battle at the door)",
+ "lines": [
+  "In Wales kan er met Kerst een dood paard op je deur kloppen.",
+  "Het heet de Mari Lwyd.",
+  "Een paardenschedel op een stok, in een wit laken, met linten en happende kaken.",
+  "Een groepje zangers leidt het van huis tot huis.",
+  "Aan jouw deur zingen ze een vers en vragen ze of ze binnen mogen.",
+  "Jij moet terugzingen en ze de deur wijzen.",
+  "Die strijd op rijm gaat door tot iemand geen woorden meer heeft.",
+  "Verlies je, dan komt het paard binnen.",
+  "Het jaagt achter mensen aan, hapt met zijn kaken en wil eten en bier.",
+  "Kun jij beter rijmen dan een schedel?"
+ ],
+ "flash_lines": [
+  1
+ ],
+ "title": "Dit dode paard klopt met Kerst aan 💀",
+ "description": "In Zuid-Wales gaat de Mari Lwyd midden in de winter van deur tot deur. Verlies je de rijmstrijd, dan komt het paard binnen.\n\n#marilwyd #wales #folklore #engeverhalen #kerst #foryou #foryoupage",
+ "tags": [
+  "mari lwyd",
+  "wales",
+  "folklore",
+  "kerstlegende",
+  "paardenschedel",
+  "engeverhalen"
+ ],
+ "scenes": [
+  {
+   "name": "knock",
+   "from": 0,
+   "move": [
+    15,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.45,
+    0.68
+   ]
+  },
+  {
+   "name": "skull",
+   "from": 1,
+   "move": [
+    0,
+    -15,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.55,
+    0.66
+   ],
+   "fog": false
+  },
+  {
+   "name": "party",
+   "from": 3,
+   "move": [
+    30,
+    0,
+    1.08,
+    1.16
+   ],
+   "focus": [
+    0.55,
+    0.72
+   ]
+  },
+  {
+   "name": "sing",
+   "from": 4,
+   "move": [
+    -15,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.35,
+    0.7
+   ]
+  },
+  {
+   "name": "reply",
+   "from": 5,
+   "move": [
+    20,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.55,
+    0.65
+   ],
+   "fog": false
+  },
+  {
+   "name": "inside",
+   "from": 7,
+   "move": [
+    -20,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.45,
+    0.72
+   ],
+   "fog": false
+  },
+  {
+   "name": "ask",
+   "from": 9,
+   "move": [
+    0,
+    -15,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.55,
+    0.62
+   ],
+   "fog": false
+  }
+ ],
+ "lang": "nl"
+}

@@ -1,0 +1,163 @@
+{
+ "id": "105-judge-crater-nl",
+ "legend": "The disappearance of Judge Joseph Force Crater (New York, USA, 6 August 1930, never found)",
+ "lines": [
+  "In negentien dertig liep een rechter uit New York een zomernacht in en verdween.",
+  "Zijn naam was Joseph Crater.",
+  "Op zes augustus zocht hij zijn dossiers na en liet zijn klerk veel geld opnemen.",
+  "Die avond at hij in een restaurant met een danseres en een advocaat.",
+  "Rond half tien namen ze afscheid.",
+  "Eerst zeiden ze dat hij een taxi nam. Later, dat hij gewoon de straat uit liep.",
+  "Het duurde bijna een maand voor de politie het hoorde.",
+  "Rechercheurs zochten, getuigen werden gehoord en de geruchten vlogen rond.",
+  "Rechter Crater is nooit gevonden.",
+  "Waar denk jij dat hij heen ging?"
+ ],
+ "flash_lines": [
+  8
+ ],
+ "title": "De rechter die in de nacht verdween 🎩",
+ "description": "In augustus negentien dertig at de New Yorkse rechter Joseph Crater een hapje, nam afscheid en werd nooit meer gezien.\n\n#rechtercrater #newyork #onopgelost #mysterie #geschiedenis #foryou #foryoupage",
+ "tags": [
+  "rechter crater",
+  "new york",
+  "1930",
+  "onopgelost",
+  "verdwijning",
+  "mysterie"
+ ],
+ "scenes": [
+  {
+   "name": "city",
+   "from": 0,
+   "move": [
+    20,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.4,
+    0.72
+   ]
+  },
+  {
+   "name": "portrait",
+   "from": 1,
+   "move": [
+    0,
+    -10,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.68
+   ],
+   "fog": false
+  },
+  {
+   "name": "office",
+   "from": 2,
+   "move": [
+    -15,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.4,
+    0.7
+   ],
+   "fog": false
+  },
+  {
+   "name": "dinner",
+   "from": 3,
+   "move": [
+    15,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.68
+   ],
+   "fog": false
+  },
+  {
+   "name": "bye",
+   "from": 4,
+   "move": [
+    0,
+    -12,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.72
+   ]
+  },
+  {
+   "name": "taxi",
+   "from": 5,
+   "move": [
+    -15,
+    0,
+    1.08,
+    1.16
+   ],
+   "focus": [
+    0.5,
+    0.74
+   ]
+  },
+  {
+   "name": "days",
+   "from": 6,
+   "move": [
+    0,
+    -12,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.55
+   ],
+   "fog": false
+  },
+  {
+   "name": "search",
+   "from": 7,
+   "move": [
+    15,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.45,
+    0.72
+   ],
+   "rain": true
+  },
+  {
+   "name": "gone",
+   "from": 8,
+   "move": [
+    0,
+    -18,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.74
+   ]
+  }
+ ],
+ "lang": "nl"
+}
