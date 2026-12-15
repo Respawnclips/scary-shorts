@@ -3,7 +3,7 @@
 
 Commands:
   auth            one-time login (OAuth + PKCE); prints a URL, you paste back the redirect URL
-  run [--dry-run] cron entry point: posts the next unposted Dutch video when a slot (10:00 / 15:00 / 20:30 Europe/Amsterdam) is due
+  run [--dry-run] [--now]  cron entry point (--now ignores the slot, for demos): posts the next unposted Dutch video when a slot (10:00 / 15:00 / 20:30 Europe/Amsterdam) is due
   status          shows config, token state and the queue
 
 Secrets live in tiktok_poster/.tiktok.json (NOT in git, see .gitignore). Only needs `requests`.
@@ -177,6 +177,8 @@ def cmd_run(a):
     state = load(STATE, {"posted": {}, "slots": {}})
     now = datetime.now(TZ)
     slot = due_slot(now, state)
+    if a.now:
+        slot = slot or f"manual {now.isoformat()}"
     if not slot:
         return log("no slot due")
     q = queue(cfg, state)
@@ -212,7 +214,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     sp = ap.add_subparsers(dest="cmd", required=True)
     sp.add_parser("auth").set_defaults(f=cmd_auth)
-    r = sp.add_parser("run"); r.add_argument("--dry-run", action="store_true"); r.set_defaults(f=cmd_run)
+    r = sp.add_parser("run"); r.add_argument("--dry-run", action="store_true"); r.add_argument("--now", action="store_true", help="post the next video immediately (for the review demo)"); r.set_defaults(f=cmd_run)
     sp.add_parser("status").set_defaults(f=cmd_status)
     a = ap.parse_args()
     a.f(a)
