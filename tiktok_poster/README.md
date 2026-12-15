@@ -6,7 +6,7 @@ title and hashtags from `stories/<id>-nl.json`. Same idea as the YouTube poster.
 ## One-time setup
 1. Go to https://developers.tiktok.com, log in with the TikTok account, **Manage apps → Create app** (type: Web).
 2. Add products **Login Kit** and **Content Posting API** (enable **Direct Post**). Scopes: `user.info.basic`, `video.publish`.
-3. Redirect URI: any https URL you control or any placeholder page (e.g. `https://example.com/callback`). It only has to match exactly;
+3. Redirect URI: `https://respawnclips.github.io/scary-shorts/callback/` (page is in `docs/callback/`; enable GitHub Pages with source `main` / `docs`). It only has to match exactly;
    the page may show an error, you just copy the address afterwards. Add your own TikTok account as a **Target user** (sandbox/test user) while the app is unaudited.
 4. App review: TikTok wants an app name, icon, description, a Terms and Privacy URL (a simple GitHub Pages page is fine) and a demo video of the flow.
    Submit it for review (needs the Content Posting API "Direct Post" audit). Weeks. Until then posts can only be **private** (`SELF_ONLY`).
