@@ -1,0 +1,131 @@
+{
+ "id": "107-lizard-man-nl",
+ "legend": "The Lizard Man of Scape Ore Swamp (Bishopville, South Carolina, USA, summer 1988)",
+ "lines": [
+  "In negentien achtentachtig kroop er iets uit een moeras in South Carolina.",
+  "Een jongeman verwisselde een lekke band bij Scape Ore Swamp.",
+  "Toen zag hij het aankomen. Ruim twee meter lang, groen, met gloeiende rode ogen.",
+  "Hij sprong in zijn auto en gaf vol gas.",
+  "Maar het wezen zat al op het dak, zeggen ze, en klemde zich vast met drie lange vingers.",
+  "Al snel doken er andere auto's op vol krassen en beten, met modderige voetsporen ernaast.",
+  "Een radiostation loofde een miljoen dollar uit om het levend te vangen.",
+  "Niemand heeft dat geld ooit gekregen.",
+  "Dus als jij een lekke band krijgt naast een moeras, stap je dan uit om hem te verwisselen?"
+ ],
+ "scenes": [
+  {
+   "name": "swamp",
+   "from": 0,
+   "move": [
+    15,
+    -10,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.53
+   ]
+  },
+  {
+   "name": "tire",
+   "from": 1,
+   "move": [
+    -20,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.45,
+    0.55
+   ]
+  },
+  {
+   "name": "charge",
+   "from": 2,
+   "move": [
+    0,
+    -10,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.6
+   ],
+   "fog": false
+  },
+  {
+   "name": "roof",
+   "from": 3,
+   "move": [
+    30,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.52,
+    0.52
+   ]
+  },
+  {
+   "name": "cars",
+   "from": 5,
+   "move": [
+    -25,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.45,
+    0.55
+   ]
+  },
+  {
+   "name": "reward",
+   "from": 6,
+   "move": [
+    0,
+    15,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.63,
+    0.56
+   ],
+   "fog": false
+  },
+  {
+   "name": "eyes",
+   "from": 8,
+   "move": [
+    0,
+    -12,
+    1.1,
+    1.24
+   ],
+   "focus": [
+    0.62,
+    0.51
+   ]
+  }
+ ],
+ "flash_lines": [
+  2
+ ],
+ "title": "De hagedisman die een auto aanviel 🦎",
+ "description": "In de zomer van 1988 ging in South Carolina het verhaal rond van een hagedisman van ruim twee meter.\n\n#hagedisman #cryptid #engeverhalen #legende #moeras #foryou #foryoupage",
+ "tags": [
+  "hagedisman",
+  "lizard man",
+  "cryptid",
+  "monster",
+  "legende",
+  "engeverhalen"
+ ],
+ "lang": "nl"
+}

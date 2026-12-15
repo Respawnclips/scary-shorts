@@ -1,0 +1,132 @@
+{
+ "id": "109-desert-ghoul",
+ "legend": "The Ghoul of the Arabian desert (old Arabic folklore of a shape-shifting desert spirit with a donkey's hooves)",
+ "lines": [
+  "In old Arabia, travellers feared a light in the empty desert.",
+  "At night, far from any village, a small campfire would appear.",
+  "Beside it stood a beautiful woman, calling them closer.",
+  "But this was the ghoul, and she could change her shape.",
+  "One careful rider stayed on his camel, and looked down at her feet.",
+  "They were not feet at all. They were hooves, like a donkey's.",
+  "If you followed her, they say, you wandered the sand until you were lost.",
+  "Old stories tell that a holy prayer could send her running.",
+  "So if a stranger calls you over tonight, will you check her feet?"
+ ],
+ "scenes": [
+  {
+   "name": "desert",
+   "from": 0,
+   "move": [
+    20,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.4,
+    0.52
+   ]
+  },
+  {
+   "name": "fire",
+   "from": 1,
+   "move": [
+    -15,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.62,
+    0.55
+   ]
+  },
+  {
+   "name": "change",
+   "from": 3,
+   "move": [
+    0,
+    -12,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.45
+   ],
+   "fog": false
+  },
+  {
+   "name": "hooves",
+   "from": 4,
+   "move": [
+    0,
+    25,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.66,
+    0.667
+   ],
+   "fog": false
+  },
+  {
+   "name": "lost",
+   "from": 6,
+   "move": [
+    25,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.55
+   ]
+  },
+  {
+   "name": "flee",
+   "from": 7,
+   "move": [
+    -20,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.55,
+    0.55
+   ]
+  },
+  {
+   "name": "end",
+   "from": 8,
+   "move": [
+    0,
+    -10,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.6,
+    0.667
+   ]
+  }
+ ],
+ "flash_lines": [
+  3
+ ],
+ "title": "Never Follow a Fire in the Desert... Check Her Feet 🔥 #shorts",
+ "description": "Old Arabic tales warn of the ghoul, a shape-shifter who waits by a fire in the desert. She can look like anyone, except for her hooves.\n\n#ghoul #arabianfolklore #desert #scarystories #legends #shorts",
+ "tags": [
+  "ghoul",
+  "arabian folklore",
+  "desert legend",
+  "monster",
+  "folklore",
+  "scary stories",
+  "legend",
+  "shorts"
+ ]
+}

@@ -946,7 +946,7 @@ def yuki(x, y, s=1.0, t=0.0, mode="glide", flip=False, look=(0.0, 0.0), alpha=0.
     return out + '</g></g></g>'
 
 
-def car(x, y, s=1.0, t=0.0, flip=False, body="#6a2a2a", beams=True, speed=1.0):
+def car(x, y, s=1.0, t=0.0, flip=False, body="#6a2a2a", beams=True, speed=1.0, passengers=True):
     """Old-fashioned sedan, side view facing LEFT (flip=True faces right), wheels touching y. Wheels spin, body bounces, headlight beam."""
     sn = _m.sin
     f = -1 if flip else 1
@@ -958,7 +958,7 @@ def car(x, y, s=1.0, t=0.0, flip=False, body="#6a2a2a", beams=True, speed=1.0):
     o += (f'<path d="M-290,-80 Q-300,-160 -230,-175 L240,-175 Q300,-170 300,-90 L300,-60 L-290,-60Z" fill="{body}"/>'
           f'<path d="M-150,-175 L-90,-290 L120,-290 L210,-175Z" fill="{body}"/>'
           f'<path d="M-130,-180 L-80,-272 L-10,-272 L-10,-180Z M10,-180 L10,-272 L112,-272 L180,-180Z" fill="#9fb4c8"/>'
-          f'<circle cx="-50" cy="-228" r="22" fill="#e2c29a" stroke-width="4"/><circle cx="64" cy="-228" r="22" fill="#d6b48c" stroke-width="4"/>'
+          + (('<circle cx="-50" cy="-228" r="22" fill="#e2c29a" stroke-width="4"/><circle cx="64" cy="-228" r="22" fill="#d6b48c" stroke-width="4"/>') if passengers else "") +
           f'<ellipse cx="-280" cy="-120" rx="20" ry="26" fill="#fff1b0"/><rect x="-300" y="-72" width="600" height="14" fill="#b8bcc8"/></g>')
     for wx in (-170, 170):
         a = (t * 400 * speed) % 360
@@ -5215,3 +5215,184 @@ def futon(x, y, s=1.0, t=0.0, col="#7a2c3c", trim="#e8dcc0"):
             f'<path d="M-200,-4 Q-216,{-118 - b:.0f} -90,{-128 - b:.0f} Q70,{-150 - b * 1.4:.0f} 190,-96 Q300,-104 384,-4Z" fill="{col}"/>'
             f'<path d="M-200,-4 Q-216,{-118 - b:.0f} -90,{-128 - b:.0f} L-60,{-126 - b:.0f} Q-150,-96 -140,-4Z" fill="{trim}"/>'
             '<g fill="#e8a0a8" stroke="none"><circle cx="0" cy="-70" r="16"/><circle cx="130" cy="-46" r="13"/><circle cx="240" cy="-52" r="15"/><circle cx="-60" cy="-36" r="11"/></g></g>')
+
+
+# ---------------------------------------------------------------- 2026-12-15 rigs: Lizard Man, camel, desert ghoul
+def lizardman(x, y, s=1.0, t=0.0, mode="stand", flip=False, look=(0.0, 0.0), skin="#4f8a44", skin2="#35602f", eyec="#ff2a1a"):
+    """Rigged swamp lizard man, feet at (x, y), ~600 units tall, front view, three-fingered hands, red eyes, tail.
+    mode: stand (breathing, tail swaying) | run (charging, arms reaching) | cling (arms reach forward and down to grip) | head (head and shoulders only, centred at x,y)."""
+    sn = _m.sin
+    f = -1 if flip else 1
+    blink = 0.12 if (t % 4.1) < 0.12 else 1.0
+    lx, ly = look
+
+    def hand():
+        return (f'<path d="M-22,-6 L-52,44 L-34,48 L-12,22 L-8,66 L8,66 L12,22 L34,48 L52,44 L22,-6Z" fill="{skin}" stroke-width="5"/>'
+                '<path d="M-52,44 l-4,18 l16,-13 M-8,66 l8,20 l8,-20 M52,44 l4,18 l-16,-13" fill="#e8e4c8" stroke-width="3"/>')
+
+    def arm(a, e):
+        return (f'<g transform="rotate({a:.1f})"><path d="M-28,-6 L-20,118 L20,118 L28,-6Z" fill="{skin}"/>'
+                f'<g transform="translate(0,114) rotate({e:.1f})"><path d="M-20,-4 L-13,112 L13,112 L20,-4Z" fill="{skin}"/>'
+                f'<g transform="translate(0,112)">{hand()}</g></g></g>')
+
+    def leg(a, k):
+        return (f'<g transform="rotate({a:.1f})"><path d="M-38,-8 L38,-8 L22,112 L-22,112Z" fill="{skin2}"/>'
+                f'<g transform="translate(0,108) rotate({k:.1f})"><path d="M-22,-4 L22,-4 L15,100 L-15,100Z" fill="{skin2}"/>'
+                '<g transform="translate(0,100)">' + f'<path d="M-20,-4 L-56,30 L-22,24 L0,38 L22,24 L56,30 L20,-4Z" fill="{skin}"/></g></g></g>')
+
+    def head():
+        jaw = 12 + abs(sn(t * (7 if mode == "run" else 1.7))) * (26 if mode in ("run", "cling") else 8)
+        h = (f'<g transform="rotate({sn(t * 1.3) * 5 + lx * 7:.1f})">'
+             f'<path d="M-34,-150 L-14,-186 L0,-154 L16,-190 L34,-150Z" fill="{skin2}"/>'
+             f'<path d="M-84,-60 Q-100,-160 0,-162 Q100,-160 84,-60 Q70,-6 0,4 Q-70,-6 -84,-60Z" fill="{skin}"/>'
+             f'<path d="M-56,-34 Q0,-46 56,-34 Q44,{jaw - 6:.0f} 0,{jaw:.0f} Q-44,{jaw - 6:.0f} -56,-34Z" fill="#2a0c10"/>'
+             '<path d="M-48,-33 l9,17 l9,-19 l9,17 l9,-18 M12,-38 l9,18 l9,-17 l9,19 l9,-17" fill="#f4f0d8" stroke-width="3"/>'
+             '<path d="M-14,-62 l-4,-8 M14,-62 l4,-8" stroke-width="8" fill="none"/>')
+        for ex in (-40, 40):
+            h += (f'<circle cx="{ex}" cy="-102" r="48" fill="{eyec}" opacity=".28" stroke="none"/>'
+                  f'<ellipse cx="{ex}" cy="-102" rx="27" ry="{22 * blink:.1f}" fill="{eyec}"/>'
+                  f'<ellipse cx="{ex + lx * 8:.1f}" cy="{-102 + ly * 6:.1f}" rx="5" ry="{17 * blink:.1f}" fill="#140406" stroke="none"/>')
+        h += f'<path d="M-76,-128 L-14,-116 M76,-128 L14,-116" stroke="{skin2}" stroke-width="16" fill="none"/>'
+        return h + '</g>'
+
+    o = f'<g transform="translate({x},{y}) scale({f * s},{s})" {OUT}>'
+    if mode == "head":
+        return o + f'<path d="M-150,180 Q-130,-10 0,-10 Q130,-10 150,180Z" fill="{skin2}"/><g transform="translate(0,{sn(t * 2) * 5:.1f})">{head()}</g></g>'
+    bob, lean = sn(t * 2.0) * 4, 0
+    al, el, ar, er = 14 + sn(t * 1.5) * 4, -10, -14 - sn(t * 1.5) * 4, 10
+    la = ra = lk = rk = 0.0
+    if mode == "run":
+        ph = t * 9.5
+        la, ra = sn(ph) * 34, -sn(ph) * 34
+        lk, rk = max(0, sn(ph + 1.3)) * 55, max(0, sn(ph + 1.3 + _m.pi)) * 55
+        bob = -abs(sn(ph)) * 30
+        al, el, ar, er = 70 + sn(ph) * 40, 45, -70 + sn(ph) * 40, -45
+    elif mode == "cling":
+        bob = sn(t * 17) * 5
+        al, el, ar, er = 68 + sn(t * 9) * 7, -62, -68 - sn(t * 9 + 1) * 7, 62
+        la, ra, lk, rk = 48, -48, -60, 60
+    tw = sn(t * (4 if mode == "run" else 1.6)) * 50
+    o += f'<g transform="translate(0,{bob:.1f})">'
+    o += (f'<path d="M30,-250 Q{190 + tw:.0f},-170 {230 + tw:.0f},-60 Q{250 + tw:.0f},0 {330 + tw:.0f},-30 Q{270 + tw:.0f},50 {200 + tw:.0f},-20 '
+          f'Q{150 + tw * .5:.0f},-130 0,-200Z" fill="{skin2}"/>')
+    o += f'<g transform="translate(-42,-236)">{leg(la, lk)}</g><g transform="translate(42,-236)">{leg(ra, rk)}</g>'
+    o += f'<g transform="translate(0,-230) rotate({lean:.1f})">'
+    o += f'<g transform="translate(-86,-190)">{arm(al, el)}</g><g transform="translate(86,-190)">{arm(ar, er)}</g>'
+    o += (f'<path d="M-62,10 Q-72,-90 -112,-190 Q-60,-244 0,-236 Q60,-244 112,-190 Q72,-90 62,10 Q0,40 -62,10Z" fill="{skin}"/>'
+          '<path d="M-44,-170 Q0,-190 44,-170 Q50,-60 0,-6 Q-50,-60 -44,-170Z" fill="#b9c478"/>'
+          '<path d="M-42,-130 q42,14 84,0 M-40,-90 q40,14 80,0 M-30,-52 q30,12 60,0" fill="none" stroke-width="4"/>')
+    for sx_, sy_ in ((-82, -160), (-66, -130), (-84, -186), (72, -140), (86, -176), (60, -100), (-58, -60)):
+        o += f'<path d="M{sx_ - 12},{sy_} q12,14 24,0" fill="none" stroke="{skin2}" stroke-width="6"/>'
+    o += f'<g transform="translate(0,-222)">{head()}</g>'
+    return o + '</g></g></g>'
+
+
+def camel(x, y, s=1.0, t=0.0, mode="walk", flip=False, rider=True, robe="#e4dcc4", sash="#8a3030", look=(1, 0), expr="calm", point=False):
+    """Rigged camel (side view, faces RIGHT), feet at (x, y), ~560 units tall with rider. mode: walk | stand."""
+    sn = _m.sin
+    f = -1 if flip else 1
+    walk = mode == "walk"
+    ph = t * 3.6
+    bob = -abs(sn(ph)) * 10 if walk else sn(t * 1.5) * 3
+    col, col2 = "#b08250", "#8a6038"
+
+    def leg(px, off, c):
+        a = sn(ph + off) * 20 if walk else 0
+        k = max(0, sn(ph + off + 1.6)) * 30 if walk else 0
+        return (f'<g transform="translate({px},-230) rotate({a:.1f})"><path d="M-20,-10 L-13,112 L13,112 L20,-10Z" fill="{c}"/>'
+                f'<g transform="translate(0,110) rotate({k:.1f})"><path d="M-12,-4 L-9,104 L-24,120 L24,120 L9,104 L12,-4Z" fill="{c}"/></g></g>')
+
+    o = f'<g transform="translate({x},{y}) scale({f * s},{s})" {OUT}>'
+    o += leg(-130, _m.pi, col2) + leg(110, _m.pi * 1.5, col2)
+    o += f'<g transform="translate(0,{bob:.1f})">'
+    o += f'<path d="M-180,-250 Q{-215 + sn(t * 2.4) * 14:.0f},-190 -200,-130" fill="none" stroke="{col2}" stroke-width="18"/>'
+    o += (f'<path d="M-185,-260 Q-170,-320 -100,-320 Q-40,-430 30,-325 Q100,-320 150,-300 Q170,-210 110,-200 Q0,-175 -120,-200 Q-190,-200 -185,-260Z" fill="{col}"/>')
+    nk = sn(ph) * 5 if walk else sn(t * 1.1) * 4
+    o += (f'<g transform="translate(130,-270) rotate({nk:.1f})"><path d="M-20,-30 Q70,0 80,-70 Q84,-130 100,-170 L150,-160 Q140,-90 140,-40 Q120,70 -10,50Z" fill="{col}"/>'
+          f'<path d="M92,-200 Q150,-220 200,-175 Q215,-140 180,-138 Q130,-130 96,-150Z" fill="{col}"/>'
+          f'<path d="M104,-196 L98,-232 L126,-204Z" fill="{col2}"/><circle cx="140" cy="-184" r="{8 if (t % 3.3) > .12 else 2}" fill="#0d0f15" stroke="none"/>'
+          '<path d="M166,-150 h34 M184,-170 l14,6" fill="none" stroke-width="4"/>'
+          f'<path d="M180,-156 Q40,-90 -60,-70" fill="none" stroke="#4a3020" stroke-width="7"/></g>')
+    o += f'<path d="M-105,-330 Q-35,-370 40,-328 L56,-230 L-115,-230Z" fill="{sash}"/><path d="M-115,-232 H56" stroke="#e8c04a" stroke-width="10" fill="none"/>'
+    if rider:
+        lx, ly = look
+        blink = .12 if (t % 3.7) < .12 else 1.0
+        ar = (f'<path d="M-6,-440 Q40,-430 {120 if point else 70},{-430 if point else -360}" fill="none" stroke="#0d0f15" stroke-width="44"/>'
+              f'<path d="M-6,-440 Q40,-430 {120 if point else 70},{-430 if point else -360}" fill="none" stroke="{robe}" stroke-width="32"/>'
+              f'<circle cx="{124 if point else 74}" cy="{-430 if point else -356}" r="17" fill="#c89870"/>')
+        o += (f'<g transform="rotate({sn(ph) * 2 if walk else 0:.1f},-35,-340)">'
+              f'<path d="M-90,-330 Q-90,-460 -35,-478 Q20,-460 24,-330Z" fill="{robe}"/>'
+              f'<path d="M-30,-350 L40,-300 L30,-240 L4,-244 L8,-296 L-50,-320Z" fill="{robe}"/>'
+              f'<path d="M-84,-510 Q-90,-586 -32,-590 Q26,-586 20,-510 L30,-440 L0,-468 L-64,-468 L-96,-440Z" fill="{robe}"/>'
+              '<ellipse cx="-30" cy="-516" rx="36" ry="42" fill="#c89870"/>'
+              f'<path d="M-70,-552 Q-30,-574 12,-552 L10,-536 Q-30,-556 -68,-536Z" fill="{sash}"/>')
+        for ex in (-44, -12):
+            r_ = 11 if expr in ("scared", "shocked") else 7
+            o += (f'<ellipse cx="{ex}" cy="-520" rx="{r_}" ry="{r_ * blink:.1f}" fill="#fff" stroke-width="3"/>'
+                  f'<circle cx="{ex + lx * 4:.1f}" cy="{-520 + ly * 4:.1f}" r="{3.5 * (1 if blink > .5 else .1):.1f}" fill="#0d0f15" stroke="none"/>')
+        o += '<path d="M-56,-498 Q-30,-478 -4,-498 Q-10,-466 -30,-462 Q-52,-466 -56,-498Z" fill="#2a1c14"/>'
+        if expr in ("scared", "shocked"):
+            o += '<ellipse cx="-30" cy="-486" rx="8" ry="10" fill="#2a1014" stroke-width="3"/>'
+        o += ar + '</g>'
+    o += '</g>'
+    o += leg(-100, 0, col) + leg(120, _m.pi * .5, col)
+    return o + '</g>'
+
+
+def ghoula(x, y, s=1.0, t=0.0, mode="stand", flip=False, look=(0.0, 0.0), true=0.0, lift=0.0, robe="#7a2448", veil="#2a1840"):
+    """Rigged desert ghoul in the shape of a veiled woman, hooves at (x, y), ~480 units tall.
+    mode: stand | beckon (one arm calls you closer) | flee (arms up, trembling). lift 0..1 raises the hem and shows the donkey legs
+    and hooves. true 0..1 turns the face grey with glowing eyes and a toothy grin."""
+    sn = _m.sin
+    f = -1 if flip else 1
+    lx, ly = look
+    blink = .12 if (t % 3.9) < .12 else 1.0
+    bob = sn(t * 1.8) * 4; lean = sn(t * 1.1) * 2
+    al, el, ar, er = 16 + sn(t * 1.4) * 4, -14, -16 - sn(t * 1.4) * 4, 14
+    if mode == "beckon":
+        ar, er = -105 + sn(t * 2.2) * 6, -55 + sn(t * 5) * 34
+    elif mode == "flee":
+        al, el, ar, er = 140 + sn(t * 24) * 6, 30, -140 - sn(t * 23) * 6, -30
+        lean = -12 + sn(t * 30) * 2; bob = sn(t * 33) * 3
+    skin = "#8f9a86" if true > .5 else "#d8a878"
+    hem = -10 - 210 * max(0.0, min(1.0, lift))
+
+    def arm(a, e):
+        return (f'<g transform="rotate({a:.1f})"><path d="M-20,-8 L-24,96 L24,96 L20,-8Z" fill="{robe}"/>'
+                f'<g transform="translate(0,92) rotate({e:.1f})"><path d="M-22,-4 L-30,72 L30,72 L22,-4Z" fill="{robe}"/>'
+                f'<path d="M-12,70 L-16,104 L-6,96 L0,110 L6,96 L16,104 L12,70Z" fill="{skin}" stroke-width="4"/></g></g>')
+
+    o = f'<g transform="translate({x},{y}) scale({f * s},{s})" {OUT}>'
+    # donkey legs and hooves (always there, under the robe)
+    for side in (-1, 1):
+        st = sn(t * 2.0 + side) * 3
+        o += (f'<g transform="translate({side * 38},0) rotate({st:.1f},0,-200)">'
+              f'<path d="M-24,-230 L24,-230 L14,-118 L30,-86 L16,-44 L-8,-44 L4,-88 L-14,-120Z" fill="#6a5648"/>'
+              f'<path d="M-14,-46 L22,-46 L38,0 L-28,0Z" fill="#17141a"/><path d="M-14,-46 L22,-46" stroke="#c8b8a0" stroke-width="7" fill="none"/></g>')
+    o += f'<g transform="translate(0,{bob:.1f}) rotate({lean:.1f},0,-200)">'
+    sw = sn(t * 1.7) * 14
+    o += (f'<path d="M-52,-330 Q-60,-220 {-112 + sw:.0f},{hem:.0f} Q-56,{hem + 26:.0f} 0,{hem:.0f} Q56,{hem - 24:.0f} {112 + sw:.0f},{hem:.0f} Q60,-220 52,-330Z" fill="{robe}"/>'
+          f'<path d="M{-106 + sw:.0f},{hem - 8:.0f} Q-56,{hem + 16:.0f} 0,{hem - 10:.0f} Q56,{hem - 34:.0f} {106 + sw:.0f},{hem - 8:.0f}" fill="none" stroke="#e8c04a" stroke-width="10"/>'
+          '<path d="M-54,-250 Q0,-234 54,-250" fill="none" stroke="#e8c04a" stroke-width="14"/>')
+    o += f'<g transform="translate(-48,-322)">{arm(al, el)}</g>'
+    o += f'<g transform="translate(0,-336) rotate({sn(t * .9) * 4 + lx * 6:.1f})">'
+    o += (f'<path d="M-72,-30 Q-78,-142 0,-146 Q78,-142 72,-30 Q{96 + sw:.0f},60 82,110 L40,20 L-40,20 L-82,110 Q{-96 + sw:.0f},60 -72,-30Z" fill="{veil}"/>'
+          f'<ellipse cx="0" cy="-52" rx="46" ry="56" fill="{skin}"/>'
+          '<path d="M-48,-64 Q-44,-116 0,-112 Q44,-116 48,-64 Q22,-92 0,-86 Q-22,-92 -48,-64Z" fill="#17101a"/>'
+          '<circle cx="0" cy="-104" r="9" fill="#e8c04a" stroke-width="3"/>')
+    for ex in (-19, 19):
+        if true > .5:
+            o += (f'<circle cx="{ex}" cy="-58" r="30" fill="#ffd23a" opacity=".35" stroke="none"/>'
+                  f'<ellipse cx="{ex}" cy="-58" rx="15" ry="{12 * blink:.1f}" fill="#ffd23a"/><ellipse cx="{ex + lx * 4:.1f}" cy="-58" rx="3" ry="{10 * blink:.1f}" fill="#140c10" stroke="none"/>')
+        else:
+            o += (f'<ellipse cx="{ex}" cy="-58" rx="11" ry="{8 * blink:.1f}" fill="#fff" stroke-width="3"/>'
+                  f'<circle cx="{ex + lx * 4:.1f}" cy="{-58 + ly * 3:.1f}" r="{5 * (1 if blink > .5 else .1):.1f}" fill="#3a2410" stroke="none"/>')
+    if true > .5:
+        o += ('<path d="M-32,-24 Q0,-12 32,-24 Q22,12 0,14 Q-22,12 -32,-24Z" fill="#2a0c10" stroke-width="4"/>'
+              '<path d="M-24,-20 l6,13 l7,-12 l7,13 l7,-13 l7,12 l7,-13" fill="#f4f0d8" stroke-width="2"/>'
+              '<path d="M-34,-84 l24,10 M34,-84 l-24,10" fill="none" stroke-width="7"/>')
+    else:
+        o += '<path d="M-14,-20 q14,11 28,0" fill="none" stroke="#8a2a2a" stroke-width="7"/><path d="M-32,-76 q12,-8 24,-2 M8,-78 q12,-6 24,2" fill="none" stroke-width="4"/>'
+    o += '</g>'
+    o += f'<g transform="translate(48,-322)">{arm(ar, er)}</g>'
+    return o + '</g></g>'

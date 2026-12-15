@@ -1,0 +1,131 @@
+{
+ "id": "109-desert-ghoul-nl",
+ "legend": "The Ghoul of the Arabian desert (old Arabic folklore of a shape-shifting desert spirit with a donkey's hooves)",
+ "lines": [
+  "In het oude Arabië vreesden reizigers een lichtje in de lege woestijn.",
+  "'s Nachts, ver van elk dorp, verscheen er ineens een klein kampvuur.",
+  "Daarnaast stond een mooie vrouw die hen dichterbij riep.",
+  "Maar dit was de ghoul, en zij kon van gedaante veranderen.",
+  "Eén voorzichtige ruiter bleef op zijn kameel zitten en keek omlaag naar haar voeten.",
+  "Het waren helemaal geen voeten. Het waren hoeven, als van een ezel.",
+  "Wie haar volgde, zeggen ze, dwaalde door het zand tot hij hopeloos verdwaald was.",
+  "Volgens oude verhalen kon een heilig gebed haar op de vlucht jagen.",
+  "Dus als een vreemde vrouw je vannacht wenkt, kijk jij dan eerst naar haar voeten?"
+ ],
+ "scenes": [
+  {
+   "name": "desert",
+   "from": 0,
+   "move": [
+    20,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.4,
+    0.52
+   ]
+  },
+  {
+   "name": "fire",
+   "from": 1,
+   "move": [
+    -15,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.62,
+    0.55
+   ]
+  },
+  {
+   "name": "change",
+   "from": 3,
+   "move": [
+    0,
+    -12,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.45
+   ],
+   "fog": false
+  },
+  {
+   "name": "hooves",
+   "from": 4,
+   "move": [
+    0,
+    25,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.66,
+    0.667
+   ],
+   "fog": false
+  },
+  {
+   "name": "lost",
+   "from": 6,
+   "move": [
+    25,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.55
+   ]
+  },
+  {
+   "name": "flee",
+   "from": 7,
+   "move": [
+    -20,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.55,
+    0.55
+   ]
+  },
+  {
+   "name": "end",
+   "from": 8,
+   "move": [
+    0,
+    -10,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.6,
+    0.667
+   ]
+  }
+ ],
+ "flash_lines": [
+  3
+ ],
+ "title": "Kijk altijd eerst naar haar voeten 🔥",
+ "description": "Oude Arabische verhalen waarschuwen voor de ghoul, die bij een vuurtje in de woestijn wacht.\n\n#ghoul #woestijn #folklore #engeverhalen #legende #foryou #foryoupage",
+ "tags": [
+  "ghoul",
+  "woestijn",
+  "folklore",
+  "legende",
+  "engeverhalen",
+  "spookverhaal"
+ ],
+ "lang": "nl"
+}

@@ -1,0 +1,133 @@
+{
+ "id": "108-gold-robbery",
+ "legend": "The Great Gold Robbery (London to Folkestone boat train, England, 15 May 1855)",
+ "lines": [
+  "In 1855, a fortune in gold vanished from a moving train.",
+  "It was travelling from London to Paris, locked inside iron safes.",
+  "But a gang of thieves had secretly copied the keys, using wax.",
+  "That night, they opened the safes while the train was rolling.",
+  "They took the gold, and filled the boxes with lead shot.",
+  "The trick was only discovered when the boxes reached France.",
+  "For more than a year, the police were baffled.",
+  "Then a woman who felt cheated by the gang told them everything.",
+  "So, would you ever trust a partner in crime?"
+ ],
+ "scenes": [
+  {
+   "name": "station",
+   "from": 0,
+   "move": [
+    25,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.56
+   ]
+  },
+  {
+   "name": "safes",
+   "from": 1,
+   "move": [
+    0,
+    12,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.66
+   ],
+   "fog": false
+  },
+  {
+   "name": "wax",
+   "from": 2,
+   "move": [
+    -15,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.55,
+    0.52
+   ],
+   "fog": false
+  },
+  {
+   "name": "swap",
+   "from": 3,
+   "move": [
+    20,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.45,
+    0.52
+   ],
+   "fog": false
+  },
+  {
+   "name": "paris",
+   "from": 5,
+   "move": [
+    0,
+    -12,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.52
+   ],
+   "fog": false
+  },
+  {
+   "name": "police",
+   "from": 6,
+   "move": [
+    -20,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.45,
+    0.49
+   ]
+  },
+  {
+   "name": "cell",
+   "from": 8,
+   "move": [
+    0,
+    -10,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.48
+   ],
+   "fog": false
+  }
+ ],
+ "flash_lines": [],
+ "title": "The Gold That Turned Into Lead on a Moving Train 🚂 #shorts",
+ "description": "In 1855, thieves opened iron safes on the London boat train and swapped the gold for lead shot. This is the Great Gold Robbery.\n\n#truecrime #history #heist #victorian #mystery #shorts",
+ "tags": [
+  "great gold robbery",
+  "1855",
+  "train robbery",
+  "victorian crime",
+  "heist",
+  "old true crime",
+  "history",
+  "shorts"
+ ]
+}

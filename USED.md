@@ -110,3 +110,6 @@ Each legend gets an English version (YouTube) and a Dutch version (TikTok, id en
 | 104 | 104-mari-lwyd (+ -nl) | The Mari Lwyd (South Wales midwinter horse-skull custom) | 2026-12-14 |
 | 105 | 105-judge-crater (+ -nl) | The disappearance of Judge Joseph Crater (New York, USA, 6 August 1930, never found) | 2026-12-14 |
 | 106 | 106-rokurokubi (+ -nl) | The Rokurokubi (Japan, long-necked yokai of Edo-period ghost stories) | 2026-12-14 |
+| 107 | 107-lizard-man (+ -nl) | The Lizard Man of Scape Ore Swamp (Bishopville, South Carolina, USA, summer 1988) | 2026-12-15 |
+| 108 | 108-gold-robbery (+ -nl) | The Great Gold Robbery (London-Folkestone boat train, England, 15 May 1855) | 2026-12-15 |
+| 109 | 109-desert-ghoul (+ -nl) | The shape-shifting ghoul of old Arabian desert tales (donkey hooves) | 2026-12-15 |

@@ -1,0 +1,132 @@
+{
+ "id": "107-lizard-man",
+ "legend": "The Lizard Man of Scape Ore Swamp (Bishopville, South Carolina, USA, summer 1988)",
+ "lines": [
+  "In 1988, something climbed out of a South Carolina swamp.",
+  "A young man was changing a flat tire near Scape Ore Swamp.",
+  "Then he saw it coming. Seven feet tall, green, with glowing red eyes.",
+  "He jumped into his car and hit the gas.",
+  "But the thing was already on the roof, they say, gripping with three long fingers.",
+  "Soon, other cars turned up scratched and bitten, with muddy footprints nearby.",
+  "A radio station offered a million dollars to catch it alive.",
+  "Nobody ever collected.",
+  "So if your tire goes flat beside a swamp, would you get out to fix it?"
+ ],
+ "scenes": [
+  {
+   "name": "swamp",
+   "from": 0,
+   "move": [
+    15,
+    -10,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.53
+   ]
+  },
+  {
+   "name": "tire",
+   "from": 1,
+   "move": [
+    -20,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.45,
+    0.55
+   ]
+  },
+  {
+   "name": "charge",
+   "from": 2,
+   "move": [
+    0,
+    -10,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.6
+   ],
+   "fog": false
+  },
+  {
+   "name": "roof",
+   "from": 3,
+   "move": [
+    30,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.52,
+    0.52
+   ]
+  },
+  {
+   "name": "cars",
+   "from": 5,
+   "move": [
+    -25,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.45,
+    0.55
+   ]
+  },
+  {
+   "name": "reward",
+   "from": 6,
+   "move": [
+    0,
+    15,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.63,
+    0.56
+   ],
+   "fog": false
+  },
+  {
+   "name": "eyes",
+   "from": 8,
+   "move": [
+    0,
+    -12,
+    1.1,
+    1.24
+   ],
+   "focus": [
+    0.62,
+    0.51
+   ]
+  }
+ ],
+ "flash_lines": [
+  2
+ ],
+ "title": "The Lizard Man That Attacked a Car in 1988 🦎 #shorts",
+ "description": "In the summer of 1988, South Carolina was gripped by stories of a seven foot lizard man in Scape Ore Swamp. Cars were scratched, footprints appeared, and the legend never died.\n\n#lizardman #cryptid #southcarolina #scarystories #legends #shorts",
+ "tags": [
+  "lizard man",
+  "scape ore swamp",
+  "cryptid",
+  "south carolina",
+  "monster",
+  "legend",
+  "scary stories",
+  "shorts"
+ ]
+}

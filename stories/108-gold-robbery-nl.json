@@ -1,0 +1,132 @@
+{
+ "id": "108-gold-robbery-nl",
+ "legend": "The Great Gold Robbery (London to Folkestone boat train, England, 15 May 1855)",
+ "lines": [
+  "In achttien vijfenvijftig verdween er een fortuin aan goud uit een rijdende trein.",
+  "Het was onderweg van Londen naar Parijs, veilig opgeborgen in ijzeren kluizen.",
+  "Maar een dievenbende had de sleutels stiekem nagemaakt, met behulp van was.",
+  "Die nacht maakten ze de kluizen open terwijl de trein reed.",
+  "Ze pakten het goud en vulden de kisten met loden kogeltjes.",
+  "De truc werd pas ontdekt toen de kisten in Frankrijk aankwamen.",
+  "Meer dan een jaar lang stond de politie voor een raadsel.",
+  "Toen vertelde een vrouw die zich door de bende bedrogen voelde alles.",
+  "Dus, zou jij een medeplichtige ooit vertrouwen met jouw deel van de buit?"
+ ],
+ "scenes": [
+  {
+   "name": "station",
+   "from": 0,
+   "move": [
+    25,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.56
+   ]
+  },
+  {
+   "name": "safes",
+   "from": 1,
+   "move": [
+    0,
+    12,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.66
+   ],
+   "fog": false
+  },
+  {
+   "name": "wax",
+   "from": 2,
+   "move": [
+    -15,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.55,
+    0.52
+   ],
+   "fog": false
+  },
+  {
+   "name": "swap",
+   "from": 3,
+   "move": [
+    20,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.45,
+    0.52
+   ],
+   "fog": false
+  },
+  {
+   "name": "paris",
+   "from": 5,
+   "move": [
+    0,
+    -12,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.52
+   ],
+   "fog": false
+  },
+  {
+   "name": "police",
+   "from": 6,
+   "move": [
+    -20,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.45,
+    0.49
+   ]
+  },
+  {
+   "name": "cell",
+   "from": 8,
+   "move": [
+    0,
+    -10,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.48
+   ],
+   "fog": false
+  }
+ ],
+ "flash_lines": [],
+ "title": "Het goud dat in lood veranderde 🚂",
+ "description": "In 1855 verwisselden dieven in een rijdende trein een fortuin aan goud voor lood.\n\n#truecrime #geschiedenis #treinroof #mysterie #waargebeurd #foryou #foryoupage",
+ "tags": [
+  "treinroof",
+  "goudroof",
+  "1855",
+  "truecrime",
+  "geschiedenis",
+  "mysterie"
+ ],
+ "lang": "nl"
+}
