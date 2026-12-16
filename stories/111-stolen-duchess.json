@@ -1,0 +1,136 @@
+{
+ "id": "111-stolen-duchess",
+ "legend": "The stolen Duchess of Devonshire portrait and master thief Adam Worth (London 1876, returned in Chicago 1901)",
+ "lines": [
+  "In eighteen seventy-six, all of London was talking about one painting of a duchess.",
+  "A dealer had just paid a record fortune for her.",
+  "He hung her in his gallery, and people lined up to see her.",
+  "Then, one night in May, a thief climbed in through the window.",
+  "He cut the duchess from her frame and slipped into the dark.",
+  "His name was Adam Worth, later called the Napoleon of crime.",
+  "But he never sold her. For years, they say, he hid her in a secret trunk.",
+  "Twenty-five years later, in Chicago, he finally gave her back.",
+  "Why would a master thief keep her so long? What do you think?"
+ ],
+ "scenes": [
+  {
+   "name": "auction",
+   "from": 0,
+   "move": [
+    20,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.48
+   ],
+   "fog": false
+  },
+  {
+   "name": "gallery",
+   "from": 2,
+   "move": [
+    -20,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.45,
+    0.55
+   ],
+   "fog": false
+  },
+  {
+   "name": "climb",
+   "from": 3,
+   "move": [
+    0,
+    -10,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.62,
+    0.52
+   ],
+   "fog": false
+  },
+  {
+   "name": "cut",
+   "from": 4,
+   "move": [
+    15,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.45,
+    0.55
+   ],
+   "fog": false
+  },
+  {
+   "name": "napoleon",
+   "from": 5,
+   "move": [
+    -20,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.55
+   ]
+  },
+  {
+   "name": "trunk",
+   "from": 6,
+   "move": [
+    0,
+    10,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.55,
+    0.64
+   ],
+   "fog": false
+  },
+  {
+   "name": "chicago",
+   "from": 7,
+   "move": [
+    20,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.56
+   ],
+   "fog": false
+  }
+ ],
+ "flash_lines": [
+  3
+ ],
+ "title": "The Thief Who Stole a Duchess and Kept Her 25 Years #shorts",
+ "description": "In 1876 a famous portrait vanished from a London gallery overnight. It took 25 years and a master thief named Adam Worth to bring her home.\n\n#truecrime #history #adamworth #arttheft #mystery #shorts",
+ "tags": [
+  "adam worth",
+  "duchess of devonshire",
+  "art theft",
+  "true crime",
+  "history",
+  "victorian london",
+  "mystery",
+  "shorts"
+ ]
+}

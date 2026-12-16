@@ -1,0 +1,133 @@
+{
+ "id": "110-yule-cat",
+ "legend": "The Yule Cat, Jólakötturinn (Iceland, Christmas folklore, recorded 1862)",
+ "lines": [
+  "In Iceland, Christmas has a monster, and it is a giant black cat.",
+  "They call it the Yule Cat, and it stands taller than a house.",
+  "On Christmas Eve, it prowls through the snow from farm to farm.",
+  "It peeks through every window, searching for just one thing.",
+  "Did you get at least one new piece of clothing?",
+  "If you worked hard all winter, you got new socks or a shirt.",
+  "But if you were lazy, you got nothing.",
+  "Then, they say, the cat comes for you, or at least for your Christmas dinner.",
+  "So tell me, what new thing will you wear this Christmas?"
+ ],
+ "scenes": [
+  {
+   "name": "village",
+   "from": 0,
+   "move": [
+    20,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.55,
+    0.52
+   ]
+  },
+  {
+   "name": "prowl",
+   "from": 2,
+   "move": [
+    -25,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.55,
+    0.6
+   ]
+  },
+  {
+   "name": "window",
+   "from": 3,
+   "move": [
+    0,
+    -10,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.4
+   ],
+   "fog": false
+  },
+  {
+   "name": "socks",
+   "from": 5,
+   "move": [
+    15,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.45,
+    0.62
+   ],
+   "fog": false
+  },
+  {
+   "name": "lazy",
+   "from": 6,
+   "move": [
+    -15,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.65
+   ],
+   "fog": false
+  },
+  {
+   "name": "chase",
+   "from": 7,
+   "move": [
+    25,
+    0,
+    1.08,
+    1.16
+   ],
+   "focus": [
+    0.55,
+    0.65
+   ]
+  },
+  {
+   "name": "end",
+   "from": 8,
+   "move": [
+    0,
+    -12,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.42
+   ]
+  }
+ ],
+ "flash_lines": [
+  3
+ ],
+ "title": "Iceland's Giant Christmas Cat Checks Your Clothes 🐈‍⬛ #shorts",
+ "description": "In Icelandic folklore, the Yule Cat prowls on Christmas Eve looking for anyone without new clothes. Did you get your new socks?\n\n#yulecat #iceland #christmaslegend #folklore #scarystories #shorts",
+ "tags": [
+  "yule cat",
+  "jolakotturinn",
+  "iceland",
+  "christmas legend",
+  "folklore",
+  "scary stories",
+  "monster",
+  "shorts"
+ ]
+}

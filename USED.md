@@ -113,3 +113,6 @@ Each legend gets an English version (YouTube) and a Dutch version (TikTok, id en
 | 107 | 107-lizard-man (+ -nl) | The Lizard Man of Scape Ore Swamp (Bishopville, South Carolina, USA, summer 1988) | 2026-12-15 |
 | 108 | 108-gold-robbery (+ -nl) | The Great Gold Robbery (London-Folkestone boat train, England, 15 May 1855) | 2026-12-15 |
 | 109 | 109-desert-ghoul (+ -nl) | The shape-shifting ghoul of old Arabian desert tales (donkey hooves) | 2026-12-15 |
+| 110 | 110-yule-cat (+ -nl) | The Yule Cat, Jólakötturinn (Iceland, Christmas folklore) | 2026-12-16 |
+| 111 | 111-stolen-duchess (+ -nl) | The stolen Duchess of Devonshire portrait and thief Adam Worth (London 1876, returned Chicago 1901) | 2026-12-16 |
+| 112 | 112-flying-canoe (+ -nl) | La Chasse-galerie, the flying canoe (Quebec, Canada, lumberjack legend) | 2026-12-16 |

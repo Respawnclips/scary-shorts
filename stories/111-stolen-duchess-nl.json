@@ -1,0 +1,135 @@
+{
+ "id": "111-stolen-duchess-nl",
+ "legend": "The stolen Duchess of Devonshire portrait and master thief Adam Worth (London 1876, returned in Chicago 1901)",
+ "lines": [
+  "In achttienhonderdzesenzeventig had heel Londen het over één schilderij van een hertogin.",
+  "Een kunsthandelaar had net een recordbedrag voor haar betaald.",
+  "Hij hing haar in zijn galerie, en mensen stonden in de rij om haar te zien.",
+  "Toen, op een nacht in mei, klom een dief door het raam naar binnen.",
+  "Hij sneed de hertogin uit haar lijst en verdween in het donker.",
+  "Zijn naam was Adam Worth, later de Napoleon van de misdaad genoemd.",
+  "Maar hij verkocht haar nooit. Jarenlang, zeggen ze, verstopte hij haar in een geheime koffer.",
+  "Vijfentwintig jaar later, in Chicago, gaf hij haar eindelijk terug.",
+  "Waarom hield een meesterdief haar zo lang bij zich? Wat denk jij?"
+ ],
+ "scenes": [
+  {
+   "name": "auction",
+   "from": 0,
+   "move": [
+    20,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.48
+   ],
+   "fog": false
+  },
+  {
+   "name": "gallery",
+   "from": 2,
+   "move": [
+    -20,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.45,
+    0.55
+   ],
+   "fog": false
+  },
+  {
+   "name": "climb",
+   "from": 3,
+   "move": [
+    0,
+    -10,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.62,
+    0.52
+   ],
+   "fog": false
+  },
+  {
+   "name": "cut",
+   "from": 4,
+   "move": [
+    15,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.45,
+    0.55
+   ],
+   "fog": false
+  },
+  {
+   "name": "napoleon",
+   "from": 5,
+   "move": [
+    -20,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.55
+   ]
+  },
+  {
+   "name": "trunk",
+   "from": 6,
+   "move": [
+    0,
+    10,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.55,
+    0.64
+   ],
+   "fog": false
+  },
+  {
+   "name": "chicago",
+   "from": 7,
+   "move": [
+    20,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.56
+   ],
+   "fog": false
+  }
+ ],
+ "flash_lines": [
+  3
+ ],
+ "title": "De dief die een hertogin 25 jaar verstopte",
+ "description": "In 1876 verdween een beroemd portret 's nachts uit een Londense galerie.\n\n#kunstroof #geschiedenis #mysterie #misdaad #londen #foryou #foryoupage",
+ "tags": [
+  "kunstroof",
+  "adam worth",
+  "geschiedenis",
+  "mysterie",
+  "londen",
+  "waargebeurd"
+ ],
+ "lang": "nl"
+}

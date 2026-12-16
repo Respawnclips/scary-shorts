@@ -5396,3 +5396,149 @@ def ghoula(x, y, s=1.0, t=0.0, mode="stand", flip=False, look=(0.0, 0.0), true=0
     o += '</g>'
     o += f'<g transform="translate(48,-322)">{arm(ar, er)}</g>'
     return o + '</g></g>'
+
+
+# ---------------------------------------------------------------- 2026-12-16 rigs: Yule Cat, flying canoe, stolen portrait
+def yulecat(x, y, s=1.0, t=0.0, mode="walk", flip=False, look=(0.0, 0.0), meow=0.0, fur="#2a2836", fur2="#474458", eyec="#ffd23a"):
+    """The giant black Yule Cat, side body with front-facing head, faces RIGHT, paws at (x, y), ~560 units tall.
+    mode: walk | sit | pounce (crouch and leap, paws forward) | head (huge face only, centred at x, y)."""
+    sn = _m.sin
+    f = -1 if flip else 1
+    lx, ly = look
+    blink = .1 if (t % 3.6) < .13 else 1.0
+
+    def head():
+        h = f'<g transform="rotate({sn(t * 1.2) * 5 + lx * 6:.1f})">'
+        tw = 10 if (t % 2.7) < .2 else 0
+        h += (f'<path d="M-128,-40 L{-140 - tw},-186 L-40,-112Z M128,-40 L{140 + tw},-186 L40,-112Z" fill="{fur}"/>'
+              f'<path d="M-112,-78 L{-124 - tw},-152 L-68,-108Z M112,-78 L{124 + tw},-152 L68,-108Z" fill="#8a5a6a" stroke-width="3"/>'
+              f'<path d="M-140,0 Q-150,-128 0,-130 Q150,-128 140,0 L170,30 L128,36 L140,70 L96,66 Q50,104 0,104 Q-50,104 -96,66 L-140,70 L-128,36 L-170,30Z" fill="{fur}"/>')
+        for ex in (-58, 58):
+            h += (f'<circle cx="{ex}" cy="-28" r="62" fill="{eyec}" opacity=".22" stroke="none"/>'
+                  f'<ellipse cx="{ex}" cy="-28" rx="40" ry="{34 * blink:.1f}" fill="{eyec}"/>'
+                  f'<ellipse cx="{ex + lx * 14:.1f}" cy="{-28 + ly * 10:.1f}" rx="{8 + 5 * meow:.0f}" ry="{29 * blink:.1f}" fill="#0d0a06" stroke="none"/>'
+                  f'<circle cx="{ex + lx * 14 + 8:.1f}" cy="{-40 + ly * 10:.1f}" r="{6 * blink:.1f}" fill="#fff" stroke="none"/>')
+        h += f'<ellipse cx="0" cy="40" rx="62" ry="34" fill="{fur2}" stroke="none"/><path d="M-18,20 L18,20 L0,40Z" fill="#c87a8a" stroke-width="4"/>'
+        if meow > .05:
+            h += (f'<path d="M-44,48 Q0,40 44,48 Q30,{60 + 66 * meow:.0f} 0,{62 + 70 * meow:.0f} Q-30,{60 + 66 * meow:.0f} -44,48Z" fill="#3a0c14"/>'
+                  '<path d="M-34,50 l8,26 l10,-24 M34,50 l-8,26 l-10,-24" fill="#f4f0e0" stroke-width="3"/>')
+        else:
+            h += '<path d="M0,40 v12 M0,52 q-16,18 -36,6 M0,52 q16,18 36,6" fill="none" stroke-width="6"/>'
+        for d in (-1, 1):
+            for k, dy_ in enumerate((-16, 4, 24)):
+                h += f'<path d="M{d * 56},{40 + dy_ * .4:.0f} Q{d * 140},{30 + dy_:.0f} {d * 214},{34 + dy_ * 2 + sn(t * 3 + k) * 6:.0f}" fill="none" stroke="#e8e4f0" stroke-width="4"/>'
+        return h + '</g>'
+
+    o = f'<g transform="translate({x},{y}) scale({f * s},{s})" {OUT}>'
+    if mode == "head":
+        return o + f'<g transform="translate(0,{sn(t * 1.6) * 8:.1f})">{head()}</g></g>'
+    tail = sn(t * 2.2) * 40
+    if mode == "sit":
+        o += (f'<path d="M-80,-40 Q-280,-20 {-290 + tail:.0f},-190 Q{-300 + tail:.0f},-290 {-230 + tail:.0f},-300 Q{-250 + tail:.0f},-200 {-200 + tail * .5:.0f},-130 Q-150,-90 -60,-110Z" fill="{fur}"/>'
+              f'<path d="M-170,0 Q-190,-230 -30,-300 L110,-300 Q180,-180 130,0Z" fill="{fur}"/>'
+              f'<path d="M-6,-260 Q40,-200 90,-260 L74,-150 L56,-180 L40,-130 L24,-180 L6,-150Z" fill="{fur2}" stroke="none"/>')
+        for px in (10, 100):
+            o += f'<path d="M{px - 30},-170 L{px - 26},-20 Q{px - 40},6 {px},6 Q{px + 40},6 {px + 26},-20 L{px + 30},-170" fill="{fur}"/><path d="M{px - 12},6 v-18 M{px + 12},6 v-18" fill="none" stroke-width="4"/>'
+        o += f'<g transform="translate(46,-{356 + sn(t * 1.8) * 4:.0f})">{head()}</g>'
+        return o + '</g>'
+    pounce = mode == "pounce"
+    ph = t * (8.0 if pounce else 3.6)
+
+    def leg(px, off, c):
+        a = sn(ph + off) * (16 if not pounce else 10)
+        k = max(0, sn(ph + off + 1.6)) * 26
+        if pounce:
+            a += -52 if px > 0 else 46
+        return (f'<g transform="translate({px},-220) rotate({a:.1f})"><path d="M-38,-20 L-28,110 L28,110 L38,-20Z" fill="{c}"/>'
+                f'<g transform="translate(0,106) rotate({k:.1f})"><path d="M-27,-6 L-24,86 Q-36,118 4,118 Q52,118 38,86 L27,-6Z" fill="{c}"/>'
+                '<path d="M-4,118 v-18 M18,116 v-18" fill="none" stroke-width="4"/></g></g>')
+
+    bob = -abs(sn(ph)) * (34 if pounce else 9)
+    o += f'<g transform="translate(0,{bob:.1f}) rotate({-8 if pounce else 0})">'
+    o += (f'<path d="M-190,-290 Q-340,-300 {-360 + tail:.0f},-440 Q{-365 + tail:.0f},-540 {-290 + tail:.0f},-545 Q{-315 + tail:.0f},-460 {-290 + tail * .6:.0f},-400 Q-260,-350 -170,-350Z" fill="{fur}"/>')
+    o += leg(-150, _m.pi, "#1c1a26") + leg(110, _m.pi * 1.5, "#1c1a26")
+    o += (f'<path d="M-220,-260 Q-220,-390 -90,-390 Q30,-420 140,-390 Q230,-360 200,-240 Q120,-160 -30,-180 Q-190,-160 -220,-260Z" fill="{fur}"/>'
+          f'<path d="M-160,-372 l20,-38 l18,36 l24,-42 l16,42 l26,-40 l14,40" fill="{fur}"/>'
+          f'<path d="M-130,-200 l22,40 l16,-36 l22,42 l16,-38 l24,36 l14,-40" fill="{fur}"/>')
+    o += leg(-120, 0, fur) + leg(150, _m.pi * .5, fur)
+    o += f'<g transform="translate(220,{-390 + sn(ph) * 6:.0f}) scale(.95)">{head()}</g>'
+    return o + '</g></g>'
+
+
+def flying_canoe(x, y, s=1.0, t=0.0, tilt=0.0, crew=5, flip=False, drunk=False, speed=1.0, trail=True, scared=False, empty=False):
+    """Bewitched bark canoe with paddling lumberjacks, faces RIGHT, hull centre at (x, y), ~900 wide.
+    drunk: the last man (steersman) wobbles with a bottle. scared: everyone throws up their arms."""
+    sn = _m.sin
+    f = -1 if flip else 1
+    bob = sn(t * 2.0) * 18
+    o = f'<g transform="translate({x},{y + bob:.1f}) scale({f * s},{s}) rotate({tilt + sn(t * 1.3) * 3:.1f})" {OUT}>'
+    if trail:
+        o += '<g stroke="none">'
+        for i in range(16):
+            u = (t * .9 * speed + i / 16) % 1.0
+            o += f'<circle cx="{-440 - u * 420:.0f}" cy="{20 + sn(i * 2.3 + t * 3) * 55:.0f}" r="{16 * (1 - u) + 3:.0f}" fill="#ffd98a" opacity="{.85 * (1 - u):.2f}"/>'
+        o += '</g>'
+    coats = ["#8a3030", "#2c5a4a", "#7a5a26", "#34507a", "#6a3a62"]
+    caps = ["#c8303a", "#2a2a30", "#c8303a", "#8a6a3a", "#2a2a30"]
+    step = 640 / max(1, crew - 1)
+    if not empty:
+        for i in range(crew):
+            px = -320 + i * step
+            st = sn(t * 4.2 * speed + i * .25)
+            wob = sn(t * 3.1) * 16 if (drunk and i == 0) else st * 9
+            blink = .12 if (t + i * .7) % 3.3 < .12 else 1.0
+            o += f'<g transform="translate({px:.0f},-30) rotate({wob:.1f})">'
+            o += f'<path d="M-46,10 Q-52,-110 0,-118 Q52,-110 46,10Z" fill="{coats[i % 5]}"/>'
+            o += f'<circle cx="0" cy="-150" r="40" fill="{"#e0a890" if (drunk and i == 0) else "#e2c29a"}"/>'
+            o += f'<path d="M-40,-166 Q-30,-226 14,-206 Q52,-196 40,-166Z" fill="{caps[i % 5]}"/><circle cx="-34" cy="-206" r="11" fill="#e8e4da" stroke-width="4"/>'
+            for ex in (2, 24):
+                o += f'<ellipse cx="{ex}" cy="-152" rx="{10 if scared else 7}" ry="{(10 if scared else 7) * blink:.1f}" fill="#fff" stroke-width="3"/><circle cx="{ex + 2}" cy="-152" r="3.5" fill="#0d0f15" stroke="none"/>'
+            o += f'<path d="M-16,-132 Q0,-92 34,-128 Q20,-118 -16,-132Z" fill="{"#8a3a22" if i % 2 else "#2a1c14"}" stroke-width="3"/>'
+            if scared:
+                o += '<ellipse cx="16" cy="-128" rx="8" ry="11" fill="#2a1014" stroke-width="3"/>'
+                for d in (-1, 1):
+                    o += f'<path d="M{d * 34},-86 L{d * 74 + sn(t * 22 + i) * 6:.0f},-192" stroke-width="34" fill="none"/><path d="M{d * 34},-86 L{d * 74 + sn(t * 22 + i) * 6:.0f},-192" stroke="{coats[i % 5]}" stroke-width="22" fill="none"/>'
+            elif drunk and i == 0:
+                ang = -110 + sn(t * 2.6) * 30
+                o += (f'<g transform="translate(26,-90) rotate({ang:.0f})"><rect x="-12" y="0" width="24" height="76" fill="{coats[0]}"/>'
+                      '<circle cy="84" r="14" fill="#e2c29a"/><path d="M-13,90 h26 v34 l-8,10 v22 h-10 v-22 l-8,-10Z" fill="#3a6a3a"/></g>')
+            else:
+                o += (f'<g transform="translate(10,-80) rotate({-42 + st * 30:.1f})"><path d="M0,0 L40,44" stroke-width="30" fill="none"/><path d="M0,0 L40,44" stroke="{coats[i % 5]}" stroke-width="18" fill="none"/>'
+                      '<path d="M22,-4 L58,170" stroke="#a8743c" stroke-width="12" fill="none"/><ellipse cx="66" cy="208" rx="19" ry="46" fill="#a8743c" transform="rotate(-10,66,208)"/>'
+                      '<circle cx="40" cy="44" r="14" fill="#e2c29a"/></g>')
+            o += '</g>'
+    o += ('<path d="M-500,-110 Q-430,20 -300,56 Q0,104 300,56 Q430,20 500,-110 Q440,-60 380,-48 Q0,-10 -380,-48 Q-440,-60 -500,-110Z" fill="#b07a3a"/>'
+          '<path d="M-452,-52 Q0,28 452,-52" fill="none" stroke="#5a3a1c" stroke-width="12"/>'
+          '<path d="M-300,4 l-6,40 M-150,22 l-4,52 M0,28 v54 M150,22 l4,52 M300,4 l6,40" fill="none" stroke="#5a3a1c" stroke-width="5"/>')
+    return o + '</g>'
+
+
+def duchess_portrait(x, y, s=1.0, cut=False, frame=True, t=0.0):
+    """Original cartoon take on an 18th-century portrait of a lady in a big black hat, centred at (x, y), 440x560.
+    cut=True: the canvas has been sliced out, leaving a ragged dark hole in the gold frame."""
+    o = f'<g transform="translate({x},{y}) scale({s})" {OUT}>'
+    if frame:
+        o += '<rect x="-220" y="-280" width="440" height="560" fill="#c89a32"/><rect x="-196" y="-256" width="392" height="512" fill="#8a6a1e"/>'
+        for cx_, cy_ in ((-208, -268), (208, -268), (-208, 268), (208, 268), (0, -268), (0, 268)):
+            o += f'<circle cx="{cx_}" cy="{cy_}" r="20" fill="#e8c04a" stroke-width="4"/>'
+    if cut:
+        o += ('<rect x="-176" y="-236" width="352" height="472" fill="#1a1418"/>'
+              '<path d="M-176,-236 H176 V236 H-176Z M-158,-216 L-70,-206 L20,-222 L150,-208 L160,-60 L146,80 L164,214 L40,204 L-60,222 L-160,206 L-148,60 L-166,-80Z" fill="#8a9a8a" fill-rule="evenodd" stroke-width="4"/>')
+        return o + '</g>'
+    blink = .12 if (t % 4.2) < .14 else 1.0
+    o += ('<rect x="-176" y="-236" width="352" height="472" fill="#6a7a6a"/>'
+          '<path d="M-176,60 Q-60,-10 40,60 Q110,0 176,40 V236 H-176Z" fill="#4a5a44" stroke="none"/>'
+          '<path d="M-120,236 Q-110,60 -40,40 L44,40 Q116,60 124,236Z" fill="#e8e4da"/>'
+          '<path d="M-70,62 Q0,130 74,62 L60,120 Q0,160 -56,120Z" fill="#c8d4e0" stroke-width="4"/>'
+          '<path d="M-92,-60 Q-130,60 -74,110 Q-60,40 -40,10 L48,10 Q70,40 82,110 Q134,60 96,-60Z" fill="#8a7a6a"/>'
+          '<rect x="-20" y="0" width="40" height="48" fill="#f0cfb0" stroke-width="4"/>'
+          '<ellipse cx="0" cy="-48" rx="56" ry="68" fill="#f0cfb0"/>')
+    for ex in (-21, 21):
+        o += f'<ellipse cx="{ex}" cy="-54" rx="10" ry="{8 * blink:.1f}" fill="#fff" stroke-width="3"/><circle cx="{ex + 2}" cy="-54" r="{4 * (1 if blink > .5 else .1):.1f}" fill="#2a1c14" stroke="none"/>'
+    o += ('<path d="M-16,-14 q16,10 32,-2" fill="none" stroke="#a8404a" stroke-width="7"/>'
+          '<path d="M-58,-68 Q-50,-120 0,-114 Q56,-118 58,-68 Q20,-100 -58,-68Z" fill="#8a7a6a"/>'
+          '<ellipse cx="6" cy="-116" rx="138" ry="34" fill="#17141a" transform="rotate(-10,6,-116)"/>'
+          '<path d="M-60,-122 Q-60,-188 10,-182 Q76,-186 70,-134Z" fill="#17141a"/>'
+          '<path d="M20,-176 Q70,-236 130,-212 Q160,-170 120,-140 Q118,-190 40,-160Z" fill="#2c2a3a"/>'
+          '<path d="M-58,-140 Q4,-124 70,-146" fill="none" stroke="#4a6a9a" stroke-width="14"/>')
+    return o + '</g>'

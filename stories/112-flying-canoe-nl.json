@@ -1,0 +1,131 @@
+{
+ "id": "112-flying-canoe-nl",
+ "legend": "La Chasse-galerie, the flying canoe (Quebec, Canada, lumberjack New Year's Eve legend)",
+ "lines": [
+  "In het oude Quebec vertelden houthakkers over een kano die kon vliegen.",
+  "Op een oudejaarsavond, diep in de besneeuwde bossen, hadden de mannen heimwee.",
+  "Hun geliefden waren honderden kilometers ver weg.",
+  "Dus sloten ze een deal met de duivel, zodat hun kano kon vliegen.",
+  "De regels: noem nooit de naam van God, en raak nooit een kerktoren aan.",
+  "Ze peddelden door de lucht, over bevroren rivieren en slapende dorpen.",
+  "Ze dansten de hele nacht, maar op de terugweg was hun stuurman dronken.",
+  "Hij vloekte hardop, de kano tolde rond, en ze knalden in een reusachtige den.",
+  "Zou jij in die kano stappen om iemand te zien van wie je houdt?"
+ ],
+ "scenes": [
+  {
+   "name": "camp",
+   "from": 0,
+   "move": [
+    20,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.45,
+    0.67
+   ]
+  },
+  {
+   "name": "longing",
+   "from": 2,
+   "move": [
+    0,
+    -10,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.45,
+    0.55
+   ]
+  },
+  {
+   "name": "devil",
+   "from": 3,
+   "move": [
+    -20,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.55,
+    0.62
+   ]
+  },
+  {
+   "name": "flight",
+   "from": 5,
+   "move": [
+    25,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.4
+   ]
+  },
+  {
+   "name": "party",
+   "from": 6,
+   "move": [
+    -15,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.65
+   ],
+   "fog": false
+  },
+  {
+   "name": "crash",
+   "from": 7,
+   "move": [
+    0,
+    15,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.6,
+    0.5
+   ]
+  },
+  {
+   "name": "end",
+   "from": 8,
+   "move": [
+    0,
+    -12,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.6
+   ]
+  }
+ ],
+ "flash_lines": [
+  3,
+  7
+ ],
+ "title": "Een vliegende kano... en een deal met de duivel 🛶",
+ "description": "Canadese legende: houthakkers vliegen op oudejaarsavond naar huis in een betoverde kano.\n\n#legende #canada #folklore #engeverhalen #oudejaarsavond #foryou #foryoupage",
+ "tags": [
+  "vliegende kano",
+  "quebec",
+  "canada",
+  "folklore",
+  "legende",
+  "engeverhalen"
+ ],
+ "lang": "nl"
+}

@@ -1,0 +1,132 @@
+{
+ "id": "112-flying-canoe",
+ "legend": "La Chasse-galerie, the flying canoe (Quebec, Canada, lumberjack New Year's Eve legend)",
+ "lines": [
+  "In old Quebec, lumberjacks told of a canoe that could fly.",
+  "One New Year's Eve, deep in the snowy woods, the men were homesick.",
+  "Their sweethearts were hundreds of miles away.",
+  "So they made a deal with the devil to make their canoe fly.",
+  "The rules: never say God's name, and never touch a church steeple.",
+  "They paddled through the sky, over frozen rivers and sleeping towns.",
+  "They danced all night, but on the way home, their steersman was drunk.",
+  "He swore out loud, the canoe spun, and they crashed into a giant pine.",
+  "Would you climb into that canoe to see someone you love?"
+ ],
+ "scenes": [
+  {
+   "name": "camp",
+   "from": 0,
+   "move": [
+    20,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.45,
+    0.67
+   ]
+  },
+  {
+   "name": "longing",
+   "from": 2,
+   "move": [
+    0,
+    -10,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.45,
+    0.55
+   ]
+  },
+  {
+   "name": "devil",
+   "from": 3,
+   "move": [
+    -20,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.55,
+    0.62
+   ]
+  },
+  {
+   "name": "flight",
+   "from": 5,
+   "move": [
+    25,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.4
+   ]
+  },
+  {
+   "name": "party",
+   "from": 6,
+   "move": [
+    -15,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.65
+   ],
+   "fog": false
+  },
+  {
+   "name": "crash",
+   "from": 7,
+   "move": [
+    0,
+    15,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.6,
+    0.5
+   ]
+  },
+  {
+   "name": "end",
+   "from": 8,
+   "move": [
+    0,
+    -12,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.6
+   ]
+  }
+ ],
+ "flash_lines": [
+  3,
+  7
+ ],
+ "title": "Lumberjacks Made a Devil's Deal for a Flying Canoe 🛶 #shorts",
+ "description": "A French-Canadian legend: homesick lumberjacks fly home on New Year's Eve in an enchanted canoe. There are rules, and one of them gets broken.\n\n#chassegalerie #quebec #folklore #legends #scarystories #shorts",
+ "tags": [
+  "chasse galerie",
+  "flying canoe",
+  "quebec",
+  "canadian folklore",
+  "legend",
+  "devil",
+  "scary stories",
+  "shorts"
+ ]
+}

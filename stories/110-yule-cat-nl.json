@@ -1,0 +1,132 @@
+{
+ "id": "110-yule-cat-nl",
+ "legend": "The Yule Cat, Jólakötturinn (Iceland, Christmas folklore, recorded 1862)",
+ "lines": [
+  "In IJsland heeft Kerstmis een monster, en het is een reusachtige zwarte kat.",
+  "Ze noemen hem de Kerstkat, en hij is groter dan een huis.",
+  "Op kerstavond sluipt hij door de sneeuw, van boerderij naar boerderij.",
+  "Hij gluurt door elk raam, op zoek naar maar één ding.",
+  "Heb jij minstens één nieuw kledingstuk gekregen?",
+  "Wie de hele winter hard had gewerkt, kreeg nieuwe sokken of een hemd.",
+  "Maar wie lui was geweest, kreeg helemaal niets.",
+  "Dan, zeggen ze, komt de kat jou halen, of op zijn minst je kerstmaal.",
+  "Dus vertel eens, welk nieuw kledingstuk draag jij deze kerst?"
+ ],
+ "scenes": [
+  {
+   "name": "village",
+   "from": 0,
+   "move": [
+    20,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.55,
+    0.52
+   ]
+  },
+  {
+   "name": "prowl",
+   "from": 2,
+   "move": [
+    -25,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.55,
+    0.6
+   ]
+  },
+  {
+   "name": "window",
+   "from": 3,
+   "move": [
+    0,
+    -10,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.4
+   ],
+   "fog": false
+  },
+  {
+   "name": "socks",
+   "from": 5,
+   "move": [
+    15,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.45,
+    0.62
+   ],
+   "fog": false
+  },
+  {
+   "name": "lazy",
+   "from": 6,
+   "move": [
+    -15,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.65
+   ],
+   "fog": false
+  },
+  {
+   "name": "chase",
+   "from": 7,
+   "move": [
+    25,
+    0,
+    1.08,
+    1.16
+   ],
+   "focus": [
+    0.55,
+    0.65
+   ]
+  },
+  {
+   "name": "end",
+   "from": 8,
+   "move": [
+    0,
+    -12,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.42
+   ]
+  }
+ ],
+ "flash_lines": [
+  3
+ ],
+ "title": "Krijg nieuwe sokken, of de Kerstkat komt 🐈‍⬛",
+ "description": "In IJsland sluipt op kerstavond een reusachtige kat langs de ramen.\n\n#kerstkat #ijsland #folklore #engeverhalen #kerst #foryou #foryoupage",
+ "tags": [
+  "kerstkat",
+  "ijsland",
+  "folklore",
+  "kerstlegende",
+  "engeverhalen",
+  "monster"
+ ],
+ "lang": "nl"
+}
