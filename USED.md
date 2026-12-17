@@ -116,3 +116,6 @@ Each legend gets an English version (YouTube) and a Dutch version (TikTok, id en
 | 110 | 110-yule-cat (+ -nl) | The Yule Cat, Jólakötturinn (Iceland, Christmas folklore) | 2026-12-16 |
 | 111 | 111-stolen-duchess (+ -nl) | The stolen Duchess of Devonshire portrait and thief Adam Worth (London 1876, returned Chicago 1901) | 2026-12-16 |
 | 112 | 112-flying-canoe (+ -nl) | La Chasse-galerie, the flying canoe (Quebec, Canada, lumberjack legend) | 2026-12-16 |
+| 113 | 113-tombstone-thunderbird (+ -nl) | The Tombstone Thunderbird (Arizona, USA, newspaper report of April 1890) | 2026-12-17 |
+| 114 | 114-ghost-blimp (+ -nl) | The L-8 ghost blimp, crewless Navy airship (San Francisco / Daly City, USA, 16 August 1942) | 2026-12-17 |
+| 115 | 115-vikram-vetala (+ -nl) | King Vikram and the Vetala (India, Vetala Panchavimshati) | 2026-12-17 |

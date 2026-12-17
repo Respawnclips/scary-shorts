@@ -1,0 +1,130 @@
+{
+ "id": "115-vikram-vetala",
+ "legend": "King Vikram and the Vetala (India, Vetala Panchavimshati tale cycle)",
+ "lines": [
+  "In old India, a king was sent to fetch a spirit that hung upside down in a tree.",
+  "It was called a Vetala, and they say the rule was simple: don't speak.",
+  "King Vikram swung it onto his shoulder and walked into the night.",
+  "Then the spirit told him a story that ended with a riddle.",
+  "If he knew the answer and kept quiet, a deadly curse would strike.",
+  "So he answered, and the spirit flew straight back to its tree.",
+  "This happened again and again, more than twenty times.",
+  "At last, one riddle left him speechless, and the spirit warned him of a deadly trap.",
+  "Could you stay silent, if you knew the answer?"
+ ],
+ "scenes": [
+  {
+   "name": "tree",
+   "from": 0,
+   "move": [
+    20,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.62,
+    0.55
+   ]
+  },
+  {
+   "name": "rule",
+   "from": 1,
+   "move": [
+    0,
+    -10,
+    1.1,
+    1.22
+   ],
+   "focus": [
+    0.55,
+    0.55
+   ]
+  },
+  {
+   "name": "carry",
+   "from": 2,
+   "move": [
+    -22,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.62
+   ]
+  },
+  {
+   "name": "story",
+   "from": 3,
+   "move": [
+    12,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.55
+   ]
+  },
+  {
+   "name": "fly",
+   "from": 5,
+   "move": [
+    20,
+    0,
+    1.08,
+    1.16
+   ],
+   "focus": [
+    0.55,
+    0.5
+   ]
+  },
+  {
+   "name": "again",
+   "from": 6,
+   "move": [
+    -15,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.6
+   ]
+  },
+  {
+   "name": "warn",
+   "from": 7,
+   "move": [
+    0,
+    12,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.6
+   ]
+  }
+ ],
+ "flash_lines": [
+  4
+ ],
+ "title": "Never Answer This Ghost's Riddle 🌳 #shorts",
+ "description": "An old Indian tale: King Vikram must carry a spirit through the night without saying a word. But every story ends with a riddle.\n\n#vetala #vikrambetal #indianfolklore #legends #scarystories #shorts",
+ "tags": [
+  "vetala",
+  "vikram betal",
+  "indian folklore",
+  "ghost story",
+  "riddle",
+  "legend",
+  "scary stories",
+  "shorts"
+ ]
+}

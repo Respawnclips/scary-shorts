@@ -1,0 +1,134 @@
+{
+ "id": "113-tombstone-thunderbird",
+ "legend": "The Tombstone Thunderbird (Arizona, USA, Tombstone Epitaph, April 1890)",
+ "lines": [
+  "In eighteen ninety, two cowboys met a monster in the Arizona desert.",
+  "At least, that's what a Tombstone newspaper printed.",
+  "A giant winged beast was resting on the ground, too tired to fly far.",
+  "It looked like a huge alligator, with enormous leathery wings.",
+  "The riders chased it for miles, rifles firing, until it finally fell.",
+  "Years later, people swore they had seen a photo of it.",
+  "Six men, standing in a row in front of its outstretched wings.",
+  "But that picture has never been found.",
+  "Was it just a tall tale, or is something still up there?"
+ ],
+ "scenes": [
+  {
+   "name": "ride",
+   "from": 0,
+   "move": [
+    20,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.62
+   ]
+  },
+  {
+   "name": "paper",
+   "from": 1,
+   "move": [
+    0,
+    -12,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.62
+   ],
+   "fog": false
+  },
+  {
+   "name": "found",
+   "from": 2,
+   "move": [
+    -20,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.6,
+    0.62
+   ]
+  },
+  {
+   "name": "chase",
+   "from": 4,
+   "move": [
+    25,
+    0,
+    1.08,
+    1.16
+   ],
+   "focus": [
+    0.55,
+    0.5
+   ]
+  },
+  {
+   "name": "photo",
+   "from": 5,
+   "move": [
+    0,
+    10,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.55
+   ],
+   "fog": false
+  },
+  {
+   "name": "lost",
+   "from": 7,
+   "move": [
+    -10,
+    0,
+    1.1,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.6
+   ],
+   "fog": false
+  },
+  {
+   "name": "sky",
+   "from": 8,
+   "move": [
+    0,
+    -15,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.36
+   ]
+  }
+ ],
+ "flash_lines": [
+  3,
+  8
+ ],
+ "title": "Cowboys Shot Down a Flying Monster? 🤠 #shorts",
+ "description": "Arizona, 1890: a Tombstone newspaper reported a giant featherless winged beast. Legend says there was even a photo, and nobody can find it.\n\n#thunderbird #wildwest #tombstone #cryptid #legends #shorts",
+ "tags": [
+  "thunderbird",
+  "tombstone",
+  "wild west",
+  "arizona",
+  "cryptid",
+  "american legend",
+  "scary stories",
+  "shorts"
+ ]
+}

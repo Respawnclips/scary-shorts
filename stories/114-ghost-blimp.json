@@ -1,0 +1,133 @@
+{
+ "id": "114-ghost-blimp",
+ "legend": "The L-8 ghost blimp (San Francisco to Daly City, California, USA, 16 August 1942)",
+ "lines": [
+  "In nineteen forty-two, a Navy blimp came home without its crew.",
+  "At dawn, two men took off from Treasure Island in San Francisco.",
+  "Their job was to hunt for enemy submarines along the coast.",
+  "Around half past seven, they radioed that they saw an oil slick.",
+  "Then came nothing but silence.",
+  "Hours later, the blimp drifted over the beach, sagging and alone.",
+  "It came down in a street in Daly City, with its door hanging open.",
+  "The parachutes and the life raft were still on board. The radio was on.",
+  "The two men were never found.",
+  "So where can someone go, in the middle of the sky?"
+ ],
+ "scenes": [
+  {
+   "name": "launch",
+   "from": 0,
+   "move": [
+    0,
+    -18,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.55
+   ]
+  },
+  {
+   "name": "patrol",
+   "from": 2,
+   "move": [
+    22,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.45
+   ]
+  },
+  {
+   "name": "radio",
+   "from": 3,
+   "move": [
+    -15,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.6
+   ],
+   "fog": false
+  },
+  {
+   "name": "drift",
+   "from": 5,
+   "move": [
+    20,
+    0,
+    1.08,
+    1.16
+   ],
+   "focus": [
+    0.5,
+    0.45
+   ]
+  },
+  {
+   "name": "street",
+   "from": 6,
+   "move": [
+    0,
+    12,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.55
+   ]
+  },
+  {
+   "name": "cabin",
+   "from": 7,
+   "move": [
+    -18,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.62
+   ],
+   "fog": false
+  },
+  {
+   "name": "end",
+   "from": 9,
+   "move": [
+    0,
+    -12,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.5
+   ]
+  }
+ ],
+ "flash_lines": [
+  4
+ ],
+ "title": "This Airship Landed With No One On Board 👻 #shorts",
+ "description": "San Francisco, 1942: a Navy blimp on patrol drifted back to land, completely empty. The two-man crew was never found.\n\n#ghostblimp #mystery #sanfrancisco #unsolved #history #shorts",
+ "tags": [
+  "ghost blimp",
+  "l-8",
+  "san francisco",
+  "unsolved mystery",
+  "daly city",
+  "1942",
+  "history mystery",
+  "shorts"
+ ]
+}

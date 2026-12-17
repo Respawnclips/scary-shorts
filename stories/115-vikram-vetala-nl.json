@@ -1,0 +1,129 @@
+{
+ "id": "115-vikram-vetala-nl",
+ "legend": "King Vikram and the Vetala (India, Vetala Panchavimshati tale cycle)",
+ "lines": [
+  "In het oude India moest een koning een geest halen die ondersteboven in een boom hing.",
+  "Die geest heette een Vetala, en de regel was simpel, zeggen ze: niet praten.",
+  "Koning Vikram gooide hem over zijn schouder en liep de nacht in.",
+  "Toen vertelde de geest hem een verhaal dat eindigde met een raadsel.",
+  "Als hij het antwoord wist en toch zweeg, zou een dodelijke vloek hem treffen.",
+  "Dus gaf hij antwoord, en de geest vloog meteen terug naar zijn boom.",
+  "Dat gebeurde steeds opnieuw, meer dan twintig keer.",
+  "Eindelijk kwam er een raadsel waar hij geen antwoord op had, en de geest waarschuwde hem voor een dodelijke val.",
+  "Zou jij kunnen zwijgen, als je het antwoord wist?"
+ ],
+ "scenes": [
+  {
+   "name": "tree",
+   "from": 0,
+   "move": [
+    20,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.62,
+    0.55
+   ]
+  },
+  {
+   "name": "rule",
+   "from": 1,
+   "move": [
+    0,
+    -10,
+    1.1,
+    1.22
+   ],
+   "focus": [
+    0.55,
+    0.55
+   ]
+  },
+  {
+   "name": "carry",
+   "from": 2,
+   "move": [
+    -22,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.62
+   ]
+  },
+  {
+   "name": "story",
+   "from": 3,
+   "move": [
+    12,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.55
+   ]
+  },
+  {
+   "name": "fly",
+   "from": 5,
+   "move": [
+    20,
+    0,
+    1.08,
+    1.16
+   ],
+   "focus": [
+    0.55,
+    0.5
+   ]
+  },
+  {
+   "name": "again",
+   "from": 6,
+   "move": [
+    -15,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.6
+   ]
+  },
+  {
+   "name": "warn",
+   "from": 7,
+   "move": [
+    0,
+    12,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.6
+   ]
+  }
+ ],
+ "flash_lines": [
+  4
+ ],
+ "title": "Beantwoord nooit het raadsel van deze geest 🌳",
+ "description": "Oud Indiaas verhaal: een koning moet een geest door de nacht dragen zonder iets te zeggen. Maar elk verhaal eindigt met een raadsel.\n\n#legende #india #geest #raadsel #engeverhalen #foryou #foryoupage",
+ "tags": [
+  "vetala",
+  "india",
+  "folklore",
+  "geest",
+  "raadsel",
+  "engeverhalen"
+ ],
+ "lang": "nl"
+}

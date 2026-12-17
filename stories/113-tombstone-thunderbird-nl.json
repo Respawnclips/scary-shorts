@@ -1,0 +1,133 @@
+{
+ "id": "113-tombstone-thunderbird-nl",
+ "legend": "The Tombstone Thunderbird (Arizona, USA, Tombstone Epitaph, April 1890)",
+ "lines": [
+  "In achttienhonderdnegentig stuitten twee cowboys op een monster in de woestijn van Arizona.",
+  "Dat drukte een krant uit Tombstone tenminste af.",
+  "Een reusachtig gevleugeld beest rustte op de grond, te moe om ver te vliegen.",
+  "Het leek op een enorme alligator, met gigantische leerachtige vleugels.",
+  "De ruiters joegen kilometers lang achter hem aan, al schietend, tot het eindelijk neerviel.",
+  "Jaren later zwoeren mensen dat ze er een foto van hadden gezien.",
+  "Zes mannen op een rij, voor zijn uitgespreide vleugels.",
+  "Maar die foto is nooit teruggevonden.",
+  "Was het maar een sterk verhaal, of vliegt daarboven nog steeds iets rond?"
+ ],
+ "scenes": [
+  {
+   "name": "ride",
+   "from": 0,
+   "move": [
+    20,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.62
+   ]
+  },
+  {
+   "name": "paper",
+   "from": 1,
+   "move": [
+    0,
+    -12,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.62
+   ],
+   "fog": false
+  },
+  {
+   "name": "found",
+   "from": 2,
+   "move": [
+    -20,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.6,
+    0.62
+   ]
+  },
+  {
+   "name": "chase",
+   "from": 4,
+   "move": [
+    25,
+    0,
+    1.08,
+    1.16
+   ],
+   "focus": [
+    0.55,
+    0.5
+   ]
+  },
+  {
+   "name": "photo",
+   "from": 5,
+   "move": [
+    0,
+    10,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.55
+   ],
+   "fog": false
+  },
+  {
+   "name": "lost",
+   "from": 7,
+   "move": [
+    -10,
+    0,
+    1.1,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.6
+   ],
+   "fog": false
+  },
+  {
+   "name": "sky",
+   "from": 8,
+   "move": [
+    0,
+    -15,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.36
+   ]
+  }
+ ],
+ "flash_lines": [
+  3,
+  8
+ ],
+ "title": "Cowboys schoten een vliegend monster neer? 🤠",
+ "description": "Arizona, 1890: een krant schreef over een reusachtig gevleugeld beest. En de foto ervan is spoorloos.\n\n#legende #wildwest #thunderbird #monster #engeverhalen #foryou #foryoupage",
+ "tags": [
+  "thunderbird",
+  "wilde westen",
+  "arizona",
+  "legende",
+  "monster",
+  "engeverhalen"
+ ],
+ "lang": "nl"
+}

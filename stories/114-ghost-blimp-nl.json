@@ -1,0 +1,132 @@
+{
+ "id": "114-ghost-blimp-nl",
+ "legend": "The L-8 ghost blimp (San Francisco to Daly City, California, USA, 16 August 1942)",
+ "lines": [
+  "In negentienhonderdtweeënveertig kwam een luchtschip van de marine thuis zonder bemanning.",
+  "Bij zonsopgang stegen twee mannen op vanaf Treasure Island in San Francisco.",
+  "Ze moesten langs de kust zoeken naar vijandelijke onderzeeërs.",
+  "Rond half acht meldden ze via de radio dat ze een olievlek zagen.",
+  "Daarna bleef het doodstil.",
+  "Uren later dreef het luchtschip over het strand, slap en verlaten.",
+  "Het kwam neer in een straat in Daly City, met de deur wijd open.",
+  "De parachutes en het reddingsvlot lagen nog aan boord. De radio stond aan.",
+  "De twee mannen zijn nooit teruggevonden.",
+  "Waar kun je naartoe, midden in de lucht?"
+ ],
+ "scenes": [
+  {
+   "name": "launch",
+   "from": 0,
+   "move": [
+    0,
+    -18,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.55
+   ]
+  },
+  {
+   "name": "patrol",
+   "from": 2,
+   "move": [
+    22,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.45
+   ]
+  },
+  {
+   "name": "radio",
+   "from": 3,
+   "move": [
+    -15,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.6
+   ],
+   "fog": false
+  },
+  {
+   "name": "drift",
+   "from": 5,
+   "move": [
+    20,
+    0,
+    1.08,
+    1.16
+   ],
+   "focus": [
+    0.5,
+    0.45
+   ]
+  },
+  {
+   "name": "street",
+   "from": 6,
+   "move": [
+    0,
+    12,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.55
+   ]
+  },
+  {
+   "name": "cabin",
+   "from": 7,
+   "move": [
+    -18,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.62
+   ],
+   "fog": false
+  },
+  {
+   "name": "end",
+   "from": 9,
+   "move": [
+    0,
+    -12,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.5
+   ]
+  }
+ ],
+ "flash_lines": [
+  4
+ ],
+ "title": "Dit luchtschip landde zonder bemanning 👻",
+ "description": "San Francisco, 1942: een luchtschip van de marine dreef leeg terug aan land. De twee mannen zijn nooit gevonden.\n\n#mysterie #geschiedenis #onopgelost #luchtschip #engeverhalen #foryou #foryoupage",
+ "tags": [
+  "luchtschip",
+  "mysterie",
+  "san francisco",
+  "onopgelost",
+  "geschiedenis",
+  "engeverhalen"
+ ],
+ "lang": "nl"
+}
