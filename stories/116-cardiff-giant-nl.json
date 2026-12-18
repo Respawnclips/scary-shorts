@@ -1,0 +1,131 @@
+{
+ "id": "116-cardiff-giant-nl",
+ "legend": "The Cardiff Giant hoax (New York, USA, 1869)",
+ "lines": [
+  "In achttienhonderdnegenenzestig stuitten arbeiders bij het graven van een put in New York op een stenen man van drie meter.",
+  "Kranten zeiden dat het een reus uit de Bijbel was, veranderd in steen.",
+  "Mensen betaalden om ernaar te staren.",
+  "Maar een sigarenmaker, George Hull, had alles bedacht.",
+  "Hij liet in Chicago een blok steen uithouwen en begroef het op een boerderij.",
+  "Een jaar later stuurde hij twee mannen om precies daar te graven.",
+  "Experts zagen al snel beitelsporen, en Hull gaf de waarheid toe.",
+  "Toch bleven mensen betalen om de nepreus te zien.",
+  "Zou jij het hebben geloofd?"
+ ],
+ "scenes": [
+  {
+   "name": "pit",
+   "from": 0,
+   "move": [
+    18,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.7
+   ]
+  },
+  {
+   "name": "crowd",
+   "from": 2,
+   "move": [
+    -20,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.55,
+    0.75
+   ],
+   "fog": false
+  },
+  {
+   "name": "hull",
+   "from": 3,
+   "move": [
+    10,
+    -8,
+    1.1,
+    1.24
+   ],
+   "focus": [
+    0.4,
+    0.6
+   ],
+   "fog": false
+  },
+  {
+   "name": "bury",
+   "from": 4,
+   "move": [
+    -25,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.7
+   ]
+  },
+  {
+   "name": "dig",
+   "from": 5,
+   "move": [
+    15,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ],
+   "fog": false
+  },
+  {
+   "name": "truth",
+   "from": 6,
+   "move": [
+    0,
+    10,
+    1.1,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.62
+   ],
+   "fog": false
+  },
+  {
+   "name": "still",
+   "from": 7,
+   "move": [
+    -12,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ],
+   "fog": false
+  }
+ ],
+ "flash_lines": [],
+ "title": "Een reus van steen die heel Amerika voor de gek hield? 🗿",
+ "description": "New York, 1869: arbeiders vinden een stenen man van drie meter. Mensen stonden in de rij, tot de waarheid uitkwam.\n\n#cardiffgiant #hoax #geschiedenis #legende #engeverhalen #foryou #foryoupage",
+ "tags": [
+  "cardiff giant",
+  "hoax",
+  "geschiedenis",
+  "legende",
+  "engeverhalen"
+ ],
+ "lang": "nl"
+}

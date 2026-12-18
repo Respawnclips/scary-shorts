@@ -5696,3 +5696,84 @@ def vetala(x, y, s=1.0, t=0.0, mode="hang", flip=False, look=(1.0, 0.0), talk=0.
         o += f'<g transform="translate(-40,0) rotate(78)">{torso()}{limb(-44, -140, 150 + w * 12, 12)}{limb(44, -140, -152 - w * 12, -12)}</g>'
         o += f'<g transform="translate(166,-20) rotate({6 + w * 6:.1f})">{head(True)}</g></g>'
     return o + '</g>'
+
+
+def speech(x, y, text, s=1.0, rx=230, ry=120, fs=110, tail=(-60, 110), fill="#efe8dc", tc="#17120d"):
+    """Comic speech bubble centred at (x, y); tail points to (x+tail[0], y+tail[1])."""
+    tx, ty = tail
+    return (f'<g transform="translate({x},{y}) scale({s})" {OUT}><ellipse rx="{rx}" ry="{ry}" fill="{fill}"/>'
+            f'<path d="M{tx * .3 - 40:.0f},{ry - 20} L{tx},{ty} L{tx * .3 + 40:.0f},{ry - 14}Z" fill="{fill}"/>'
+            f'<text x="0" y="{fs * .34:.0f}" font-size="{fs}" font-weight="bold" fill="{tc}" stroke="none" text-anchor="middle">{text}</text></g>')
+
+
+def giant_stone(x, y, w=900, marks=False, tilt=0.0):
+    """The Cardiff Giant: a stone man lying on his back, head to the left, toes up (centre of body at (x, y) on the ground)."""
+    st, sh = "#b9b6a6", "#8d8a7c"
+    hw = w / 2
+    o = f'<g transform="translate({x},{y}) rotate({tilt})" {OUT} stroke-linejoin="round">'
+    # legs
+    for dy in (-12, -88):
+        o += f'<path d="M{-hw * .05:.0f},{dy - 36} H{hw * .82:.0f} Q{hw * .9:.0f},{dy - 36} {hw * .9:.0f},{dy} Q{hw * .9:.0f},{dy + 36} {hw * .82:.0f},{dy + 36} H{-hw * .05:.0f}Z" fill="{st}"/>'
+    # feet pointing up
+    o += f'<path d="M{hw * .8:.0f},-124 L{hw * .98:.0f},-190 L{hw * 1.02:.0f},-100Z M{hw * .8:.0f},-44 L{hw * .98:.0f},-8 L{hw * 1.02:.0f},-64Z" fill="{sh}"/>'
+    # torso
+    o += f'<path d="M{-hw * .62:.0f},-150 Q{-hw * .3:.0f},-190 {hw * .1:.0f},-150 L{hw * .1:.0f},6 Q{-hw * .3:.0f},40 {-hw * .62:.0f},6Z" fill="{st}"/>'
+    # arms folded
+    o += f'<path d="M{-hw * .5:.0f},-120 Q{-hw * .2:.0f},-60 {hw * .02:.0f},-96 L{hw * .0:.0f},-60 Q{-hw * .25:.0f},-20 {-hw * .52:.0f},-70Z" fill="{sh}"/>'
+    # head
+    o += f'<ellipse cx="{-hw * .78:.0f}" cy="-72" rx="96" ry="106" fill="{st}"/>'
+    o += f'<path d="M{-hw * .78 - 60:.0f},-100 q26,-18 52,0 M{-hw * .78 + 14:.0f},-100 q26,-18 52,0" fill="none" stroke-width="8"/>'
+    o += f'<path d="M{-hw * .78 + 10:.0f},-90 q-14,34 6,46" fill="none" stroke-width="8"/><path d="M{-hw * .78 - 40:.0f},-30 q36,18 76,0" fill="none" stroke-width="8"/>'
+    o += f'<path d="M{-hw * .78 - 96:.0f},-96 Q{-hw * .78 - 20:.0f},-210 {-hw * .78 + 96:.0f},-100 Q{-hw * .78:.0f},-160 {-hw * .78 - 96:.0f},-96Z" fill="{sh}"/>'
+    if marks:
+        for i in range(9):
+            mx, my = -hw * .55 + i * hw * .14, -120 + (i % 3) * 36
+            o += f'<path d="M{mx:.0f},{my} l26,-12 M{mx + 4:.0f},{my + 14} l24,-10" fill="none" stroke="#ff6a3a" stroke-width="7"/>'
+    return o + '</g>'
+
+
+def sealskin(x, y, s=1.0, col="#4f525c", rot=0.0):
+    """A limp, empty seal skin (static prop) lying on the ground at (x, y)."""
+    return (f'<g transform="translate({x},{y}) rotate({rot}) scale({s})" {OUT} stroke-linejoin="round" fill="{col}">'
+            '<path d="M-190,0 Q-160,-70 -60,-60 Q40,-110 140,-50 Q220,-40 200,10 Q150,40 60,30 Q-20,50 -90,36 Q-160,50 -190,0Z"/>'
+            '<path d="M-190,0 Q-250,-30 -240,20 Q-210,30 -190,0Z M130,-48 Q190,-110 230,-70 Q200,-40 150,-30Z"/>'
+            '<ellipse cx="-30" cy="-20" rx="16" ry="9" fill="#0d0f15" stroke="none"/><ellipse cx="40" cy="-14" rx="16" ry="9" fill="#0d0f15" stroke="none"/></g>')
+
+
+def seal(x, y, s=1.0, t=0.0, mode="swim", flip=False, look=(1.0, 0.0), up=1.0, col="#6c6f78", belly="#a8a99f"):
+    """Rigged seal. swim: (x, y) is the water surface; the head bobs, blinks, whiskers twitch, a flipper waves; up (0-1) raises the head.
+    rock: (x, y) is a rock top; the seal lies there, breathing, head turning, tail flipper flapping. Faces right (flip=True faces left)."""
+    sn = _m.sin
+    f = -1 if flip else 1
+    blink = 0.1 if (t % 3.3) < 0.14 else 1.0
+    lx, ly = look
+    eye = lambda ex, ey: (f'<ellipse cx="{ex}" cy="{ey}" rx="21" ry="{23 * blink:.1f}" fill="#0b0b10"/>'
+                          f'<circle cx="{ex + lx * 6 - 6:.1f}" cy="{ey + ly * 6 - 8:.1f}" r="{6 if blink > .5 else 0}" fill="#fff" stroke="none"/>')
+    wh = sn(t * 9) * 4
+
+    def head():
+        h = f'<path d="M-100,-10 Q-110,-110 0,-118 Q104,-116 108,-10 Q110,70 0,84 Q-104,70 -100,-10Z" fill="{col}"/>'
+        h += f'<ellipse cx="40" cy="26" rx="72" ry="52" fill="{belly}"/>'
+        h += '<ellipse cx="86" cy="4" rx="26" ry="19" fill="#15151b"/>'
+        h += eye(-8, -30) + eye(62, -34)
+        h += '<path d="M-6,-62 q22,-12 44,-2 M56,-64 q24,-10 44,6" fill="none" stroke-width="6"/>'
+        for k in (-1, 0, 1):
+            h += f'<path d="M64,{34 + k * 14} q60,{k * 20 + wh:.0f} 112,{k * 32 + wh * 2:.0f}" fill="none" stroke="#efe8dc" stroke-width="4"/>'
+        h += f'<path d="M20,52 q24,{10 + 4 * sn(t * 1.3):.0f} 52,-2" fill="none" stroke-width="6"/>'
+        return h
+
+    o = f'<g transform="translate({x},{y}) scale({f * s},{s})" {OUT} stroke-linejoin="round">'
+    if mode == "swim":
+        bob = sn(t * 1.6) * 9
+        hy = -60 - 150 * up + bob
+        o += f'<path d="M-330,60 Q-250,-40 -130,-30 Q-60,{hy + 80:.0f} 40,{hy + 90:.0f} L40,200 L-330,200Z" fill="{col}"/>'
+        o += f'<g transform="translate(0,{hy:.0f}) rotate({sn(t * .9) * 6 + lx * 5:.1f})">{head()}</g>'
+        o += (f'<g transform="translate(-60,{hy + 140:.0f}) rotate({-40 + sn(t * 3.2) * 28:.0f})"><path d="M0,0 Q-26,70 8,120 Q50,60 30,0Z" fill="{col}"/></g>')
+    else:
+        br = sn(t * 1.8) * 5
+        o += f'<g transform="translate(0,{br * .4:.1f})"><path d="M-330,-10 Q-300,-170 -120,-150 Q80,-170 120,-40 Q120,0 40,2 H-300Z" fill="{col}"/>'
+        o += f'<path d="M-120,-12 Q0,-60 100,-30 Q60,0 -100,0Z" fill="{belly}" stroke="none"/>'
+        o += f'<g transform="translate(-320,-30) rotate({sn(t * 2.4) * 16:.1f})"><path d="M0,0 Q-70,-50 -120,-10 Q-70,10 -120,50 Q-50,50 0,24Z" fill="{col}"/></g>'
+        o += f'<g transform="translate(100,-190) rotate({sn(t * .8) * 8 + lx * 6:.1f})">{head()}</g>'
+        o += f'<g transform="translate(-20,-60) rotate({20 + sn(t * 2.6) * 24:.0f})"><path d="M0,0 Q50,40 20,100 Q-30,70 -26,0Z" fill="{col}"/></g></g>'
+    return o + '</g>'

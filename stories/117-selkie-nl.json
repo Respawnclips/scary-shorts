@@ -1,0 +1,115 @@
+{
+ "id": "117-selkie-nl",
+ "legend": "The Selkie (Orkney / Scotland, seal-folk folklore)",
+ "lines": [
+  "Aan de winderige kusten van Orkney fluisterden vissers over zeehonden die geen zeehonden waren.",
+  "Ze zeggen dat selkies in maanlicht hun zeehondenvel afdoen en als mensen dansen.",
+  "Op een nacht sloop een visser dichterbij en stal een vel.",
+  "Zonder dat vel kon de selkie-vrouw niet terug naar de zee.",
+  "Jarenlang bleef ze bij hem, en ze zeggen dat ze treurig zong bij het raam.",
+  "Maar ze bleef altijd zoeken naar haar vel.",
+  "Op een dag vond ze het, verstopt in het rieten dak.",
+  "Ze trok het aan en liep rechtstreeks de golven in.",
+  "Als een zeehond je de volgende keer aankijkt, zwaai je dan terug?"
+ ],
+ "scenes": [
+  {
+   "name": "shore",
+   "from": 0,
+   "move": [
+    15,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.62,
+    0.62
+   ]
+  },
+  {
+   "name": "dance",
+   "from": 1,
+   "move": [
+    -20,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.78
+   ]
+  },
+  {
+   "name": "steal",
+   "from": 2,
+   "move": [
+    12,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.6,
+    0.72
+   ]
+  },
+  {
+   "name": "window",
+   "from": 3,
+   "move": [
+    10,
+    -8,
+    1.1,
+    1.22
+   ],
+   "focus": [
+    0.4,
+    0.65
+   ],
+   "fog": false
+  },
+  {
+   "name": "find",
+   "from": 6,
+   "move": [
+    0,
+    10,
+    1.1,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.6
+   ],
+   "fog": false
+  },
+  {
+   "name": "sea",
+   "from": 7,
+   "move": [
+    -18,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.7,
+    0.65
+   ]
+  }
+ ],
+ "flash_lines": [],
+ "title": "Waarom Schotse vissers bang waren voor bepaalde zeehonden 🦭",
+ "description": "Een oude legende van Orkney: zeehonden die hun vel afdoen en als mensen dansen. Tot een visser een vel stal.\n\n#selkie #schotland #folklore #legende #engeverhalen #foryou #foryoupage",
+ "tags": [
+  "selkie",
+  "schotland",
+  "orkney",
+  "folklore",
+  "legende",
+  "engeverhalen"
+ ],
+ "lang": "nl"
+}

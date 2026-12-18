@@ -1,0 +1,132 @@
+{
+ "id": "116-cardiff-giant",
+ "legend": "The Cardiff Giant hoax (New York, USA, 1869)",
+ "lines": [
+  "In eighteen sixty-nine, workers digging a well in New York struck a ten-foot stone man.",
+  "Newspapers said it was a giant from the Bible, turned to rock.",
+  "Crowds paid to stare at it.",
+  "But a cigar maker named George Hull had planned it all.",
+  "He had a block of stone carved in Chicago, then buried it on a farm.",
+  "A year later, he sent two men to dig right on that spot.",
+  "Experts soon spotted chisel marks, and Hull admitted the truth.",
+  "Still, people kept paying to see the fake giant.",
+  "Would you have believed it?"
+ ],
+ "scenes": [
+  {
+   "name": "pit",
+   "from": 0,
+   "move": [
+    18,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.7
+   ]
+  },
+  {
+   "name": "crowd",
+   "from": 2,
+   "move": [
+    -20,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.55,
+    0.75
+   ],
+   "fog": false
+  },
+  {
+   "name": "hull",
+   "from": 3,
+   "move": [
+    10,
+    -8,
+    1.1,
+    1.24
+   ],
+   "focus": [
+    0.4,
+    0.6
+   ],
+   "fog": false
+  },
+  {
+   "name": "bury",
+   "from": 4,
+   "move": [
+    -25,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.7
+   ]
+  },
+  {
+   "name": "dig",
+   "from": 5,
+   "move": [
+    15,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ],
+   "fog": false
+  },
+  {
+   "name": "truth",
+   "from": 6,
+   "move": [
+    0,
+    10,
+    1.1,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.62
+   ],
+   "fog": false
+  },
+  {
+   "name": "still",
+   "from": 7,
+   "move": [
+    -12,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ],
+   "fog": false
+  }
+ ],
+ "flash_lines": [],
+ "title": "The 10-Foot 'Giant' That Fooled America 🗿 #shorts",
+ "description": "In 1869, workers digging a well found a ten-foot stone man. Crowds lined up to see it, until the truth came out.\n\n#cardiffgiant #hoax #historymystery #legends #scarystories #shorts",
+ "tags": [
+  "cardiff giant",
+  "hoax",
+  "1869",
+  "history mystery",
+  "legend",
+  "scary stories",
+  "shorts"
+ ]
+}

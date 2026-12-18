@@ -1,0 +1,131 @@
+{
+ "id": "118-brown-mountain-lights",
+ "legend": "The Brown Mountain Lights (North Carolina, USA, ridge lights, USGS investigations 1913 and 1922)",
+ "lines": [
+  "Near Brown Mountain in North Carolina, strange lights rise at night.",
+  "They glow red, white or gold, drift along the ridge, then vanish.",
+  "Locals have watched them for generations.",
+  "One legend says they are women searching with torches for lost warriors.",
+  "In nineteen thirteen, government scientists came to investigate.",
+  "They blamed train and car lights down in the valley.",
+  "But then a flood cut off the trains, and people say the lights kept glowing.",
+  "To this day, nobody agrees what they are.",
+  "Would you wait on that ridge to find out?"
+ ],
+ "scenes": [
+  {
+   "name": "ridge",
+   "from": 0,
+   "move": [
+    15,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.6,
+    0.6
+   ]
+  },
+  {
+   "name": "lights",
+   "from": 1,
+   "move": [
+    -18,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.55,
+    0.55
+   ]
+  },
+  {
+   "name": "legend",
+   "from": 3,
+   "move": [
+    12,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.78
+   ]
+  },
+  {
+   "name": "survey",
+   "from": 4,
+   "move": [
+    0,
+    -8,
+    1.1,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ],
+   "fog": false
+  },
+  {
+   "name": "valley",
+   "from": 5,
+   "move": [
+    -15,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.7
+   ]
+  },
+  {
+   "name": "flood",
+   "from": 6,
+   "move": [
+    0,
+    10,
+    1.1,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.62
+   ],
+   "rain": true
+  },
+  {
+   "name": "wait",
+   "from": 7,
+   "move": [
+    10,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.6,
+    0.6
+   ]
+  }
+ ],
+ "flash_lines": [
+  6
+ ],
+ "title": "Government Scientists Couldn't Explain These Mountain Lights 🔦 #shorts",
+ "description": "Red, white and gold lights drift over a North Carolina ridge. Scientists blamed trains and cars, until a flood changed the story.\n\n#brownmountainlights #northcarolina #legends #unsolvedmysteries #scarystories #shorts",
+ "tags": [
+  "brown mountain lights",
+  "north carolina",
+  "unsolved mystery",
+  "legend",
+  "ghost lights",
+  "scary stories",
+  "shorts"
+ ]
+}

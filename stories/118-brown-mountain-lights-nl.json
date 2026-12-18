@@ -1,0 +1,130 @@
+{
+ "id": "118-brown-mountain-lights-nl",
+ "legend": "The Brown Mountain Lights (North Carolina, USA, ridge lights, USGS investigations 1913 and 1922)",
+ "lines": [
+  "Bij Brown Mountain in North Carolina verschijnen 's nachts vreemde lichten.",
+  "Ze gloeien rood, wit of goud, zweven langs de bergrug en verdwijnen.",
+  "Mensen kijken er al generaties naar.",
+  "Een legende zegt dat het vrouwen zijn die met fakkels zoeken naar verdwaalde krijgers.",
+  "In negentienhonderddertien kwamen wetenschappers van de overheid het onderzoeken.",
+  "Ze wezen naar treinlichten en autolampen in het dal.",
+  "Maar toen een overstroming de treinen stillegde, bleven de lichten volgens mensen gewoon branden.",
+  "Tot op de dag van vandaag weet niemand wat het is.",
+  "Zou jij op die bergrug wachten om het te ontdekken?"
+ ],
+ "scenes": [
+  {
+   "name": "ridge",
+   "from": 0,
+   "move": [
+    15,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.6,
+    0.6
+   ]
+  },
+  {
+   "name": "lights",
+   "from": 1,
+   "move": [
+    -18,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.55,
+    0.55
+   ]
+  },
+  {
+   "name": "legend",
+   "from": 3,
+   "move": [
+    12,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.78
+   ]
+  },
+  {
+   "name": "survey",
+   "from": 4,
+   "move": [
+    0,
+    -8,
+    1.1,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ],
+   "fog": false
+  },
+  {
+   "name": "valley",
+   "from": 5,
+   "move": [
+    -15,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.7
+   ]
+  },
+  {
+   "name": "flood",
+   "from": 6,
+   "move": [
+    0,
+    10,
+    1.1,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.62
+   ],
+   "rain": true
+  },
+  {
+   "name": "wait",
+   "from": 7,
+   "move": [
+    10,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.6,
+    0.6
+   ]
+  }
+ ],
+ "flash_lines": [
+  6
+ ],
+ "title": "Wetenschappers konden deze berglichten niet verklaren 🔦",
+ "description": "Rode, witte en gouden lichten boven een bergrug in North Carolina. Een overstroming gooide alle verklaringen door elkaar.\n\n#brownmountainlights #northcarolina #mysterie #legende #engeverhalen #foryou #foryoupage",
+ "tags": [
+  "brown mountain lights",
+  "north carolina",
+  "mysterie",
+  "legende",
+  "engeverhalen"
+ ],
+ "lang": "nl"
+}

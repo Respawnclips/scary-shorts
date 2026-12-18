@@ -119,3 +119,6 @@ Each legend gets an English version (YouTube) and a Dutch version (TikTok, id en
 | 113 | 113-tombstone-thunderbird (+ -nl) | The Tombstone Thunderbird (Arizona, USA, newspaper report of April 1890) | 2026-12-17 |
 | 114 | 114-ghost-blimp (+ -nl) | The L-8 ghost blimp, crewless Navy airship (San Francisco / Daly City, USA, 16 August 1942) | 2026-12-17 |
 | 115 | 115-vikram-vetala (+ -nl) | King Vikram and the Vetala (India, Vetala Panchavimshati) | 2026-12-17 |
+| 116 | 116-cardiff-giant (+ -nl) | The Cardiff Giant hoax (New York, USA, 1869) | 2026-12-18 |
+| 117 | 117-selkie (+ -nl) | The Selkie (Orkney / Scotland, seal-folk folklore) | 2026-12-18 |
+| 118 | 118-brown-mountain-lights (+ -nl) | The Brown Mountain Lights (North Carolina, USA, ridge lights, USGS 1913 and 1922) | 2026-12-18 |
