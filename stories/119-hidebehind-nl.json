@@ -1,0 +1,130 @@
+{
+ "id": "119-hidebehind-nl",
+ "legend": "The Hidebehind (American lumberjack folklore, northern woods, collected 1910)",
+ "lines": [
+  "Houthakkers in de noordelijke bossen hebben één regel: kijk nooit achter je.",
+  "Oude kampverhalen geven de schuld aan een wezen: de hidebehind.",
+  "Ze zeggen dat hij houthakkers bij het vallen van de avond naar huis volgt.",
+  "Elke keer dat een man zich omdraait, glipt hij achter een boom.",
+  "Niemand heeft hem ooit gezien, dus niemand weet hoe hij eruitziet.",
+  "Op een nacht hoorde een jonge houthakker vlak achter zich een tak knappen.",
+  "Hij draaide zich om, maar het pad was leeg.",
+  "Hij rende helemaal terug naar het kamp en keek nooit meer om.",
+  "Heb jij ooit gevoeld dat iets je van achteren in de gaten hield?"
+ ],
+ "scenes": [
+  {
+   "name": "camp",
+   "from": 0,
+   "move": [
+    15,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.7
+   ]
+  },
+  {
+   "name": "trail",
+   "from": 2,
+   "move": [
+    -14,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.65
+   ]
+  },
+  {
+   "name": "turn",
+   "from": 3,
+   "move": [
+    10,
+    -6,
+    1.12,
+    1.28
+   ],
+   "focus": [
+    0.45,
+    0.62
+   ]
+  },
+  {
+   "name": "unseen",
+   "from": 4,
+   "move": [
+    0,
+    10,
+    1.1,
+    1.26
+   ],
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "fog": true
+  },
+  {
+   "name": "snap",
+   "from": 5,
+   "move": [
+    -12,
+    0,
+    1.1,
+    1.26
+   ],
+   "focus": [
+    0.5,
+    0.65
+   ],
+   "rain": false
+  },
+  {
+   "name": "run",
+   "from": 7,
+   "move": [
+    16,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.7
+   ]
+  },
+  {
+   "name": "ask",
+   "from": 8,
+   "move": [
+    0,
+    -8,
+    1.12,
+    1.3
+   ],
+   "focus": [
+    0.5,
+    0.5
+   ]
+  }
+ ],
+ "flash_lines": [
+  6
+ ],
+ "title": "Houthakkers kijken nooit achter zich om. Dit is waarom 🌲",
+ "description": "Oude houthakkersverhalen waarschuwen voor de hidebehind, een wezen dat altijd net uit zicht glipt. Durf jij je om te draaien?\n\n#hidebehind #houthakkers #folklore #engeverhalen #creepy #foryou #foryoupage",
+ "tags": [
+  "hidebehind",
+  "houthakkers",
+  "folklore",
+  "enge verhalen",
+  "creepy"
+ ],
+ "lang": "nl"
+}

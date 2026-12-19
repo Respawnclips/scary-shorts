@@ -5777,3 +5777,130 @@ def seal(x, y, s=1.0, t=0.0, mode="swim", flip=False, look=(1.0, 0.0), up=1.0, c
         o += f'<g transform="translate(100,-190) rotate({sn(t * .8) * 8 + lx * 6:.1f})">{head()}</g>'
         o += f'<g transform="translate(-20,-60) rotate({20 + sn(t * 2.6) * 24:.0f})"><path d="M0,0 Q50,40 20,100 Q-30,70 -26,0Z" fill="{col}"/></g></g>'
     return o + '</g>'
+
+
+def _limb(x1, y1, x2, y2, w, col, ol="#0d0f15"):
+    """Thick outlined limb segment (round caps)."""
+    return (f'<path d="M{x1:.1f},{y1:.1f} L{x2:.1f},{y2:.1f}" stroke="{ol}" stroke-width="{w + 10}" stroke-linecap="round" fill="none"/>'
+            f'<path d="M{x1:.1f},{y1:.1f} L{x2:.1f},{y2:.1f}" stroke="{col}" stroke-width="{w}" stroke-linecap="round" fill="none"/>')
+
+
+def hidebehind(x, y, s=1.0, t=0.0, mode="stalk", flip=False, look=(1.0, 0.0), col="#58564a", glow_col="#e8f2c8"):
+    """Rigged hidebehind: lanky bark-grey woodland creature (~520 units tall) with very long arms and two pale glowing eyes, no mouth.
+    Feet at (x, y). mode: stalk (creeps, long strides) | peek (stands, sways, head leans out sideways) | freeze (stiff like a trunk, eyes only) | run (long fast strides).
+    Faces right (flip=True faces left)."""
+    sn = _m.sin
+    f = -1 if flip else 1
+    ph = t * (3.6 if mode == "stalk" else 8.0 if mode == "run" else 0)
+    bob = lean = 0.0; la = ra = lk = rk = 0.0
+    sh_a, el_a, sh_b, el_b = 8 + sn(t * 1.3) * 3, -10, -8 - sn(t * 1.3) * 3, -10
+    hx = hy = 0.0; hr = sn(t * .8) * 3
+    if mode in ("stalk", "run"):
+        amp = 24 if mode == "stalk" else 40
+        la, ra = sn(ph) * amp, -sn(ph) * amp
+        lk, rk = max(0, sn(ph + 1.3)) * 40, max(0, sn(ph + 1.3 + _m.pi)) * 40
+        bob = -abs(sn(ph)) * (9 if mode == "stalk" else 16); lean = 16 if mode == "stalk" else 28
+        sh_a, sh_b = -sn(ph) * amp * 1.2 + 10, sn(ph) * amp * 1.2 - 10; el_a = el_b = -16 if mode == "stalk" else -60
+        hx = 22; hr = 10
+    elif mode == "peek":
+        sw = sn(t * 1.1)
+        lean = sw * 8; hx = 26 + 26 * sw; hy = 4; hr = 14 * sw
+        sh_a, el_a = -18 + sn(t * 1.7) * 5, -30
+    else:
+        lean = 0; hr = 0
+    blink = 0.15 if (t % 4.1) < 0.14 else 1.0
+    lx, ly = look
+
+    def arm(a, e):
+        return (f'<g transform="rotate({a:.1f})">{_limb(0, 0, 0, 150, 24, col)}'
+                f'<g transform="translate(0,150) rotate({e:.1f})">{_limb(0, 0, 0, 160, 20, col)}'
+                f'<path d="M0,160 l-14,50 M0,160 l2,56 M0,160 l16,46" stroke="#0d0f15" stroke-width="11" stroke-linecap="round" fill="none"/>'
+                f'<path d="M0,160 l-14,50 M0,160 l2,56 M0,160 l16,46" stroke="{col}" stroke-width="5" stroke-linecap="round" fill="none"/></g></g>')
+
+    def leg(a, k):
+        return (f'<g transform="rotate({a:.1f})">{_limb(0, 0, 0, 135, 26, col)}'
+                f'<g transform="translate(0,135) rotate({k:.1f})">{_limb(0, 0, 0, 125, 22, col)}'
+                f'<path d="M-6,122 Q-6,138 18,138 Q44,138 46,128 Q30,118 10,120Z" fill="#2c2b24" {OUT}/></g></g>')
+
+    o = f'<g transform="translate({x},{y}) scale({f * s},{s})" stroke-linejoin="round"><g transform="translate(0,{bob:.1f})">'
+    o += f'<g transform="translate(-14,-262)">{leg(la, lk)}</g><g transform="translate(14,-262)">{leg(ra, rk)}</g>'
+    o += f'<g transform="translate(0,-262) rotate({lean:.1f})">'
+    o += f'<g transform="translate(-6,-168)">{arm(sh_a, el_a)}</g>'
+    o += f'<path d="M-30,6 Q-40,-90 -20,-176 L28,-176 Q44,-90 30,6Z" fill="{col}" {OUT}/>'
+    o += '<path d="M-14,-120 q10,-8 22,0 M-18,-60 q14,-8 26,2" fill="none" stroke="#3a3a30" stroke-width="5"/>'
+    o += f'<ellipse cx="-12" cy="-50" rx="14" ry="9" fill="#4d6a44"/><ellipse cx="14" cy="-130" rx="11" ry="7" fill="#4d6a44"/>'
+    o += f'<g transform="translate(0,-176)">{_limb(0, 0, 4, -26, 20, col)}'
+    o += (f'<g transform="translate({hx:.1f},{-34 + hy:.1f}) rotate({hr:.1f})">'
+          f'<path d="M-38,-6 Q-42,-86 4,-92 Q46,-86 40,-4 Q22,26 0,28 Q-26,26 -38,-6Z" fill="{col}" {OUT}/>'
+          '<path d="M-20,-92 L-34,-140 M-20,-92 L-4,-132 M14,-94 L30,-146 M14,-94 L38,-122" stroke="#0d0f15" stroke-width="14" stroke-linecap="round" fill="none"/>'
+          f'<path d="M-20,-92 L-34,-140 M-20,-92 L-4,-132 M14,-94 L30,-146 M14,-94 L38,-122" stroke="{col}" stroke-width="7" stroke-linecap="round" fill="none"/>')
+    for ex in (-10, 22):
+        o += (f'<ellipse cx="{ex}" cy="-44" rx="17" ry="{21 * blink:.1f}" fill="#0b0d08"/>'
+              f'<ellipse cx="{ex + lx * 4:.1f}" cy="{-44 + ly * 4:.1f}" rx="9" ry="{12 * blink:.1f}" fill="{glow_col}" stroke="none"/>')
+    o += '<path d="M-14,-6 l14,-6 l14,6" fill="none" stroke="#2c2b24" stroke-width="5"/></g></g>'
+    o += f'<g transform="translate(6,-168)">{arm(sh_b, el_b)}</g>'
+    o += '</g></g></g>'
+    return o
+
+
+def domovoi(x, y, s=1.0, t=0.0, mode="stand", flip=False, look=(1.0, 0.0), shirt="#a8442c", beard="#c9c8c0", skin="#d9a98a"):
+    """Rigged domovoi: small shaggy Slavic house spirit (~260 units tall), huge grey beard, bushy brows, bast shoes.
+    Feet at (x, y). mode: stand (breathing, looking around) | walk (tiptoe) | wave | eat (holds bread to mouth, munches) | angry (stomps, shakes a fist, jumps) | sit.
+    Faces right (flip=True faces left)."""
+    sn = _m.sin
+    f = -1 if flip else 1
+    ph = t * 4.5
+    bob = lean = 0.0; la = ra = lk = rk = 0.0
+    al, el, ar, er = 10 + sn(t * 1.5) * 3, -12, -10 - sn(t * 1.5) * 3, -12
+    hr = sn(t * .9) * 4 + look[0] * 4
+    mouth = 0.0; item = None
+    if mode == "walk":
+        la, ra = sn(ph) * 24, -sn(ph) * 24
+        lk, rk = max(0, sn(ph + 1.3)) * 30, max(0, sn(ph + 1.3 + _m.pi)) * 30
+        bob = -abs(sn(ph)) * 6; lean = 6; al, ar = -sn(ph) * 20, sn(ph) * 20
+    elif mode == "wave":
+        ar, er = -150 + sn(t * 4) * 8, -25 + sn(t * 9) * 22; bob = sn(t * 1.6) * 2
+    elif mode == "eat":
+        k = .5 + .5 * sn(t * 2.2)
+        ar, er = -40 - 80 * k, -60 - 40 * k; al, el = -20, -30; mouth = abs(sn(t * 7)) * .8 if k > .6 else 0; item = "bread"
+        bob = sn(t * 1.8) * 2
+    elif mode == "angry":
+        j = abs(sn(t * 7))
+        bob = -j * 16; ar, er = -130 + sn(t * 12) * 18, -50; al, el = 50 + sn(t * 11) * 14, 30
+        la, ra = sn(t * 7) * 10, -sn(t * 7) * 10; mouth = .7; hr = sn(t * 10) * 6; lean = 4
+    else:
+        bob = sn(t * 1.8) * 2
+    blink = 0.12 if (t % 3.3) < 0.12 else 1.0
+    lx, ly = look
+
+    def arm(a, e, it):
+        g = (f'<g transform="rotate({a:.1f})">{_limb(0, 0, 0, 62, 20, shirt)}'
+             f'<g transform="translate(0,62) rotate({e:.1f})">{_limb(0, 0, 0, 56, 17, shirt)}<circle cy="62" r="13" fill="{skin}" {OUT}/>')
+        if it == "bread":
+            g += f'<g transform="translate(0,66) rotate({-(a + e + lean):.1f})"><ellipse cx="14" cy="-6" rx="34" ry="20" fill="#c98a45" {OUT}/><path d="M-6,-14 q10,-6 20,0 M10,-4 q10,-6 20,0" fill="none" stroke="#7a4a1c" stroke-width="4"/></g>'
+        return g + '</g></g>'
+
+    def leg(a, k):
+        return (f'<g transform="rotate({a:.1f})">{_limb(0, 0, 0, 50, 22, "#4a3a2a")}'
+                f'<g transform="translate(0,50) rotate({k:.1f})">{_limb(0, 0, 0, 44, 20, "#e0d6b8")}'
+                f'<path d="M-18,40 Q-20,58 0,58 Q34,58 38,48 Q28,38 12,38Z" fill="#8a6a3a" {OUT}/></g></g>')
+
+    o = f'<g transform="translate({x},{y}) scale({f * s},{s})" stroke-linejoin="round"><g transform="translate(0,{bob:.1f})">'
+    o += f'<g transform="translate(-14,-100)">{leg(la, lk)}</g><g transform="translate(14,-100)">{leg(ra, rk)}</g>'
+    o += f'<g transform="translate(0,-100) rotate({lean:.1f})">'
+    o += f'<g transform="translate(-34,-96)">{arm(al, el, None)}</g>'
+    o += f'<path d="M-44,10 Q-56,-60 -30,-110 L30,-110 Q56,-60 44,10Z" fill="{shirt}" {OUT}/><path d="M-44,-4 H44" stroke="#e8d8a0" stroke-width="9"/>'
+    o += (f'<g transform="translate(0,-112) rotate({hr:.1f})">'
+          f'<path d="M-52,-6 Q-62,-80 0,-86 Q62,-80 52,-6 Q56,70 6,120 Q-8,132 -14,118 Q-58,70 -52,-6Z" fill="{beard}" {OUT}/>'
+          '<path d="M-30,40 q6,30 14,50 M10,44 q4,30 -2,60 M30,24 q8,26 4,44" fill="none" stroke="#8a8a84" stroke-width="5"/>'
+          f'<ellipse cx="0" cy="-30" rx="42" ry="40" fill="{skin}" {OUT}/>'
+          f'<path d="M-46,-50 Q-40,-92 0,-86 Q40,-92 46,-50 Q30,-70 0,-68 Q-30,-70 -46,-50Z" fill="{beard}" {OUT}/>')
+    for ex in (-17, 17):
+        o += (f'<ellipse cx="{ex}" cy="-34" rx="9" ry="{10 * blink:.1f}" fill="#fff" stroke-width="4"/>'
+              f'<circle cx="{ex + lx * 3:.1f}" cy="{-34 + ly * 3:.1f}" r="{4.5 if blink > .5 else 0}" fill="#0d0f15" stroke="none"/>')
+    o += ('<path d="M-30,-48 Q-18,-62 -6,-46 M30,-48 Q18,-62 6,-46" fill="none" stroke="#8a8a84" stroke-width="12" stroke-linecap="round"/>'
+          f'<path d="M-6,-30 Q0,-8 12,-12 Q8,-28 6,-30Z" fill="#c98c6a" {OUT}/>'
+          f'<ellipse cx="0" cy="2" rx="14" ry="{3 + 9 * mouth:.1f}" fill="#4a1c1c" stroke-width="4"/></g>')
+    o += f'</g><g transform="translate(34,-196)">{arm(ar, er, item)}</g>'
+    o += '</g></g>'
+    return o

@@ -1,0 +1,131 @@
+{
+ "id": "120-leatherman-nl",
+ "legend": "The Leatherman (Connecticut and New York, USA, wandering man in a leather suit, c. 1858-1889)",
+ "lines": [
+  "Dertig jaar lang zwierf een zwijgzame man in een leren pak door Connecticut en New York.",
+  "Mensen noemden hem de Leatherman.",
+  "Zijn pak, genaaid van laarzenleer, woog bijna dertig kilo.",
+  "Elke vierendertig dagen liep hij dezelfde ronde van zeshonderd kilometer.",
+  "Boeren zetten eten op hun veranda en hij knikte dankbaar.",
+  "Hij sliep in grotten en sprak bijna nooit.",
+  "Sommigen zeiden dat hij een Fransman met een gebroken hart was, maar niemand kon het bewijzen.",
+  "In achttienhonderd negenentachtig eindigde zijn lange tocht bij Ossining, in New York.",
+  "Zelfs nu weet niemand zeker wie hij echt was.",
+  "Zou jij eten voor hem op je veranda hebben gezet?"
+ ],
+ "scenes": [
+  {
+   "name": "road",
+   "from": 0,
+   "move": [
+    14,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.7
+   ]
+  },
+  {
+   "name": "suit",
+   "from": 2,
+   "move": [
+    -10,
+    -6,
+    1.1,
+    1.26
+   ],
+   "focus": [
+    0.5,
+    0.55
+   ],
+   "fog": false
+  },
+  {
+   "name": "loop",
+   "from": 3,
+   "move": [
+    0,
+    8,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "fog": false
+  },
+  {
+   "name": "porch",
+   "from": 4,
+   "move": [
+    12,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.55,
+    0.7
+   ]
+  },
+  {
+   "name": "cave",
+   "from": 5,
+   "move": [
+    -12,
+    0,
+    1.1,
+    1.26
+   ],
+   "focus": [
+    0.5,
+    0.6
+   ],
+   "fog": false
+  },
+  {
+   "name": "winter",
+   "from": 7,
+   "move": [
+    0,
+    -10,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.7
+   ],
+   "rain": false
+  },
+  {
+   "name": "plate",
+   "from": 9,
+   "move": [
+    0,
+    8,
+    1.12,
+    1.3
+   ],
+   "focus": [
+    0.5,
+    0.6
+   ]
+  }
+ ],
+ "flash_lines": [],
+ "title": "De zwijgzame man die dertig jaar dezelfde ronde liep 🚶",
+ "description": "De Leatherman droeg een pak van laarzenleer en liep tientallen jaren een gigantische ronde door Connecticut en New York. Niemand wist wie hij was.\n\n#leatherman #geschiedenis #mysterie #onopgelost #legendes #foryou #foryoupage",
+ "tags": [
+  "leatherman",
+  "connecticut",
+  "mysterie",
+  "geschiedenis",
+  "legende"
+ ],
+ "lang": "nl"
+}

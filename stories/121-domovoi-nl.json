@@ -1,0 +1,133 @@
+{
+ "id": "121-domovoi-nl",
+ "legend": "The Domovoi (Slavic / Russian house spirit living behind the stove)",
+ "lines": [
+  "In oude Russische dorpen had elk huis een geheime huisgenoot.",
+  "Ze noemden hem de domovoi, een kleine, harige geest met een lange grijze baard.",
+  "Hij woont achter de kachel en komt alleen 's nachts tevoorschijn.",
+  "Gezinnen lieten brood, zout en een schoteltje melk voor hem staan.",
+  "Een tevreden domovoi bewaakt het huis en houdt de dieren rustig.",
+  "Maar als hij genegeerd wordt, rammelt hij volgens de legende met potten en slaat hij deuren dicht.",
+  "Als een gezin verhuisde, namen ze een gloeiende kool van de oude kachel mee.",
+  "Wie het vergat, sliep nooit meer goed in het nieuwe huis.",
+  "Luister goed vanavond. Was dat een kraak in jouw keuken?"
+ ],
+ "scenes": [
+  {
+   "name": "village",
+   "from": 0,
+   "move": [
+    14,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.6
+   ]
+  },
+  {
+   "name": "stove",
+   "from": 1,
+   "move": [
+    -10,
+    -6,
+    1.1,
+    1.26
+   ],
+   "focus": [
+    0.5,
+    0.65
+   ],
+   "fog": false
+  },
+  {
+   "name": "offering",
+   "from": 3,
+   "move": [
+    10,
+    0,
+    1.1,
+    1.24
+   ],
+   "focus": [
+    0.5,
+    0.62
+   ],
+   "fog": false
+  },
+  {
+   "name": "calm",
+   "from": 4,
+   "move": [
+    -12,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.65
+   ],
+   "fog": false
+  },
+  {
+   "name": "rage",
+   "from": 5,
+   "move": [
+    0,
+    8,
+    1.1,
+    1.26
+   ],
+   "focus": [
+    0.5,
+    0.6
+   ],
+   "fog": false
+  },
+  {
+   "name": "moving",
+   "from": 6,
+   "move": [
+    14,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.68
+   ]
+  },
+  {
+   "name": "kitchen",
+   "from": 8,
+   "move": [
+    0,
+    -8,
+    1.12,
+    1.3
+   ],
+   "focus": [
+    0.5,
+    0.6
+   ],
+   "fog": false
+  }
+ ],
+ "flash_lines": [
+  5
+ ],
+ "title": "De kleine geest die achter elke Russische kachel woont 🔥",
+ "description": "In oude Russische volksverhalen heeft elk huis een domovoi, een harige geest achter de kachel. Hou hem tevreden, anders merk je het.\n\n#domovoi #slavischefolklore #russischefolklore #engeverhalen #legendes #foryou #foryoupage",
+ "tags": [
+  "domovoi",
+  "slavische folklore",
+  "huisgeest",
+  "enge verhalen",
+  "legende"
+ ],
+ "lang": "nl"
+}

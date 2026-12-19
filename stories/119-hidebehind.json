@@ -1,0 +1,130 @@
+{
+ "id": "119-hidebehind",
+ "legend": "The Hidebehind (American lumberjack folklore, northern woods, collected 1910)",
+ "lines": [
+  "Lumberjacks in the north woods follow one rule: never look behind you.",
+  "Old camp stories blame a creature called the hidebehind.",
+  "They say it follows loggers home at dusk.",
+  "Every time a man turns around, it slips behind a tree.",
+  "No one has ever seen it, so no one knows what it looks like.",
+  "One night, a young logger heard a branch snap right behind him.",
+  "He spun around, but the trail was empty.",
+  "He ran all the way back to camp, and never looked back.",
+  "Did you ever feel something watching you from behind?"
+ ],
+ "scenes": [
+  {
+   "name": "camp",
+   "from": 0,
+   "move": [
+    15,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.7
+   ]
+  },
+  {
+   "name": "trail",
+   "from": 2,
+   "move": [
+    -14,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.65
+   ]
+  },
+  {
+   "name": "turn",
+   "from": 3,
+   "move": [
+    10,
+    -6,
+    1.12,
+    1.28
+   ],
+   "focus": [
+    0.45,
+    0.62
+   ]
+  },
+  {
+   "name": "unseen",
+   "from": 4,
+   "move": [
+    0,
+    10,
+    1.1,
+    1.26
+   ],
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "fog": true
+  },
+  {
+   "name": "snap",
+   "from": 5,
+   "move": [
+    -12,
+    0,
+    1.1,
+    1.26
+   ],
+   "focus": [
+    0.5,
+    0.65
+   ],
+   "rain": false
+  },
+  {
+   "name": "run",
+   "from": 7,
+   "move": [
+    16,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.7
+   ]
+  },
+  {
+   "name": "ask",
+   "from": 8,
+   "move": [
+    0,
+    -8,
+    1.12,
+    1.3
+   ],
+   "focus": [
+    0.5,
+    0.5
+   ]
+  }
+ ],
+ "flash_lines": [
+  6
+ ],
+ "title": "Lumberjacks Never Look Behind Them... Here's Why 🌲 #shorts",
+ "description": "Old lumberjack tales warn about the hidebehind, a creature that always slips out of sight. Would you dare to turn around?\n\n#hidebehind #lumberjack #folklore #scarystories #creepy #shorts",
+ "tags": [
+  "hidebehind",
+  "lumberjack folklore",
+  "fearsome critters",
+  "american folklore",
+  "scary stories",
+  "shorts"
+ ]
+}

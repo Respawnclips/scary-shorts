@@ -122,3 +122,6 @@ Each legend gets an English version (YouTube) and a Dutch version (TikTok, id en
 | 116 | 116-cardiff-giant (+ -nl) | The Cardiff Giant hoax (New York, USA, 1869) | 2026-12-18 |
 | 117 | 117-selkie (+ -nl) | The Selkie (Orkney / Scotland, seal-folk folklore) | 2026-12-18 |
 | 118 | 118-brown-mountain-lights (+ -nl) | The Brown Mountain Lights (North Carolina, USA, ridge lights, USGS 1913 and 1922) | 2026-12-18 |
+| 119 | 119-hidebehind (+ -nl) | The Hidebehind (American lumberjack folklore, northern woods, collected 1910) | 2026-12-19 |
+| 120 | 120-leatherman (+ -nl) | The Leatherman (Connecticut and New York, USA, wandering man in a leather suit, c. 1858-1889) | 2026-12-19 |
+| 121 | 121-domovoi (+ -nl) | The Domovoi (Slavic / Russian house spirit living behind the stove) | 2026-12-19 |
