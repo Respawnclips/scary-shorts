@@ -125,3 +125,6 @@ Each legend gets an English version (YouTube) and a Dutch version (TikTok, id en
 | 119 | 119-hidebehind (+ -nl) | The Hidebehind (American lumberjack folklore, northern woods, collected 1910) | 2026-12-19 |
 | 120 | 120-leatherman (+ -nl) | The Leatherman (Connecticut and New York, USA, wandering man in a leather suit, c. 1858-1889) | 2026-12-19 |
 | 121 | 121-domovoi (+ -nl) | The Domovoi (Slavic / Russian house spirit living behind the stove) | 2026-12-19 |
+| 122 | 122-brocken-spectre (+ -nl) | The Brocken Spectre (Brocken peak, Harz mountains, Germany, giant-shadow mountain legend) | 2026-12-20 |
+| 123 | 123-blackbeard-ghost (+ -nl) | Blackbeard's ghost and Teach's Light (Ocracoke Island, North Carolina, USA, 1718 legend) | 2026-12-20 |
+| 124 | 124-el-silbon (+ -nl) | El Silbon, the Whistler (Venezuelan llanos plains, bone-sack ghost folklore) | 2026-12-20 |

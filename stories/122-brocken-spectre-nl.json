@@ -1,0 +1,130 @@
+{
+ "id": "122-brocken-spectre-nl",
+ "legend": "The Brocken Spectre (Brocken peak, Harz mountains, Germany, giant-shadow mountain legend)",
+ "lines": [
+  "Hoog in het Duitse Harzgebergte ontmoetten wandelaars ooit een reus die hen nadeed.",
+  "De berg heet de Brocken, waar volgens de verhalen heksen samenkwamen in de Walpurgisnacht.",
+  "Klimmers zagen een enorme donkere gestalte uit de mist opstijgen, met een glanzende stralenkrans.",
+  "Stonden zij stil, dan stond hij stil.",
+  "Staken zij hun armen omhoog, dan deed hij dat ook.",
+  "Doodsbange reizigers zwoeren dat een berggeest hen uitlachte.",
+  "Volgens de legende verschijnt hij alleen als de lage zon achter je staat.",
+  "Wetenschappers zeiden later dat het je eigen schaduw is, op de wolken geworpen.",
+  "Maar de oude klimmers vergaten het nooit. Zou jij terugzwaaien?"
+ ],
+ "scenes": [
+  {
+   "name": "peaks",
+   "from": 0,
+   "move": [
+    14,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.3,
+    0.78
+   ]
+  },
+  {
+   "name": "witches",
+   "from": 1,
+   "move": [
+    -12,
+    6,
+    1.08,
+    1.24
+   ],
+   "focus": [
+    0.5,
+    0.35
+   ],
+   "fog": false
+  },
+  {
+   "name": "mist",
+   "from": 2,
+   "move": [
+    10,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.35,
+    0.6
+   ]
+  },
+  {
+   "name": "copy",
+   "from": 3,
+   "move": [
+    -10,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.55
+   ]
+  },
+  {
+   "name": "terror",
+   "from": 5,
+   "move": [
+    8,
+    -6,
+    1.1,
+    1.26
+   ],
+   "focus": [
+    0.55,
+    0.6
+   ]
+  },
+  {
+   "name": "sun",
+   "from": 6,
+   "move": [
+    -14,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.6,
+    0.6
+   ]
+  },
+  {
+   "name": "wave",
+   "from": 8,
+   "move": [
+    0,
+    -8,
+    1.12,
+    1.3
+   ],
+   "focus": [
+    0.45,
+    0.55
+   ]
+  }
+ ],
+ "flash_lines": [
+  5
+ ],
+ "title": "De reuzenschaduw die elke beweging van je nadoet 🏔️",
+ "description": "Op de Duitse Brocken ontmoetten klimmers een gigantische schaduw die hen nadeed. Berggeest of wetenschap? Jij beslist.\n\n#brocken #harz #engeverhalen #legendes #spookverhalen #foryou #foryoupage",
+ "tags": [
+  "brocken",
+  "harz",
+  "duitse folklore",
+  "enge verhalen",
+  "legendes",
+  "spookverhalen"
+ ],
+ "lang": "nl"
+}

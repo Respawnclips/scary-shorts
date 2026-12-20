@@ -5904,3 +5904,213 @@ def domovoi(x, y, s=1.0, t=0.0, mode="stand", flip=False, look=(1.0, 0.0), shirt
     o += f'</g><g transform="translate(34,-196)">{arm(ar, er, item)}</g>'
     o += '</g></g>'
     return o
+
+
+# ---------------------------------------------------------------- 122-124 rigs
+def _wisp(x, y, t, n=3, col="#9aa0aa", sp=1.0):
+    """A few rising smoke puffs from (x, y)."""
+    o = ""
+    for k in range(n):
+        u = ((t * .8 * sp) + k / n) % 1.0
+        o += f'<circle cx="{x + _m.sin(u * 6 + k) * 8:.1f}" cy="{y - u * 70:.1f}" r="{5 + u * 9:.1f}" fill="{col}" stroke="none" opacity="{.6 * (1 - u):.2f}"/>'
+    return o
+
+
+def blackbeard(x, y, s=1.0, t=0.0, mode="stand", flip=False, head=True, ghost=False, look=(1.0, 0.0), orb=False, alpha=1.0):
+    """Rigged Blackbeard (~450 units tall): long dark coat, tricorn hat, huge black beard with smoking fuses, cutlass.
+    Feet at (x, y). mode: stand (breathes, laughs) | fight (lunges and slashes the cutlass) | swim (lies flat, crawl strokes; (x, y) is the hip) | search (slow walk, arms groping ahead) | call (one arm raised, waving).
+    head=False: headless (collar only; orb=True floats a pale light where the head should be). ghost=True: pale blue see-through colours. Faces right (flip=True left)."""
+    sn = _m.sin
+    f = -1 if flip else 1
+    coat, coat2, pants, skin, hatc = (("#34456a", "#27345a", "#222c46", "#a9c8d8", "#1e2a44") if ghost else ("#6a1f24", "#4a1519", "#1d1f28", "#d6a888", "#17181d"))
+    ph = t * (3.0 if mode == "search" else 5.0)
+    bob = lean = 0.0; la = ra = lk = rk = 0.0
+    al, el, ar, er = 8 + sn(t * 1.4) * 3, -12, -8 - sn(t * 1.4) * 3, -12
+    hr = sn(t * .9) * 3 + look[0] * 3
+    item = None; laugh = 0.0
+    if mode == "stand":
+        bob = sn(t * 1.6) * 3
+        laugh = max(0.0, sn(t * 2.2)) ** 2; hr = -10 * laugh; lean = -4 * laugh
+        ar, er = -30 - 20 * laugh, -50; item = "sword"
+    elif mode == "fight":
+        k = sn(t * 4.2)
+        lean = 8 + 6 * k; bob = -abs(k) * 6
+        ar, er = -70 + 110 * k, -20 + 20 * k; item = "sword"
+        al, el = 40 - 20 * k, -30
+        la, ra = 24, -18
+    elif mode == "search":
+        la, ra = sn(ph) * 20, -sn(ph) * 20
+        lk, rk = max(0, sn(ph + 1.3)) * 28, max(0, sn(ph + 1.3 + _m.pi)) * 28
+        bob = -abs(sn(ph)) * 6; lean = 6
+        al, el = -84 + sn(t * 2) * 6, -10; ar, er = -92 + sn(t * 2 + 1) * 6, -8
+    elif mode == "call":
+        bob = sn(t * 1.6) * 2
+        ar, er = -150 + sn(t * 3) * 8, -20 + sn(t * 6) * 14
+    elif mode == "swim":
+        la, ra = sn(t * 8) * 16, -sn(t * 8) * 16
+        al, el = (t * 190) % 360, -6; ar, er = (t * 190 + 180) % 360, -6
+        lean = 0; bob = sn(t * 2) * 6
+    blink = 0.12 if (t % 3.5) < 0.12 else 1.0
+    lx, ly = look
+
+    def limb(a, k, col, up=64, lo=62, w=22):
+        return (f'<g transform="rotate({a:.1f})">{_limb(0, 0, 0, up, w, col)}'
+                f'<g transform="translate(0,{up}) rotate({k:.1f})">{_limb(0, 0, 0, lo, w - 3, col)}')
+
+    def arm(a, e, it, front=True):
+        g = limb(a, e, coat, 70, 66, 24) + f'<circle cy="70" r="15" fill="{skin}" {OUT}/>'
+        if it == "sword":
+            g += ('<g transform="translate(0,70) rotate(-90)"><path d="M-8,4 L-6,150 L0,176 L6,150 L8,4Z" fill="#dfe6f0" stroke-width="5"/>'
+                  '<rect x="-28" y="-2" width="56" height="12" fill="#c9a24a"/><rect x="-6" y="-26" width="12" height="28" fill="#4a3322"/></g>')
+        return g + '</g></g>'
+
+    def leg(a, k):
+        return (limb(a, k, pants, 78, 74, 26) + f'<path d="M-16,70 Q-18,90 4,90 Q34,90 38,80 Q28,68 10,68Z" fill="#14161c" {OUT}/></g></g>')
+
+    def headsvg():
+        o = f'<g transform="rotate({hr:.1f})">'
+        o += f'<path d="M-30,-8 Q-34,-62 0,-66 Q34,-62 30,-8Z" fill="{skin}" {OUT}/>'
+        o += ('<path d="M-46,-10 Q-60,60 -10,92 Q0,104 10,92 Q60,60 46,-10 Q40,-40 28,-30 Q10,-20 0,-24 Q-10,-20 -28,-30 Q-40,-40 -46,-10Z" '
+              'fill="#14141a" ' + OUT + '/>')
+        o += '<path d="M-30,20 q-4,30 -20,44 M30,20 q4,30 20,44 M-10,40 q-2,20 -6,40 M12,40 q2,20 6,40" fill="none" stroke="#2c2c36" stroke-width="5"/>'
+        for ex in (-14, 14):
+            o += (f'<ellipse cx="{ex}" cy="-40" rx="9" ry="{9 * blink:.1f}" fill="#fff" stroke-width="4"/>'
+                  f'<circle cx="{ex + lx * 3:.1f}" cy="{-40 + ly * 3:.1f}" r="{4 if blink > .5 else 0}" fill="#0d0f15" stroke="none"/>')
+        o += '<path d="M-24,-56 L-4,-48 M24,-56 L4,-48" stroke="#14141a" stroke-width="7" stroke-linecap="round"/>'
+        o += f'<ellipse cx="0" cy="{14 + 8 * laugh:.1f}" rx="{14 + 4 * laugh:.1f}" ry="{4 + 11 * laugh:.1f}" fill="#4a1010" stroke-width="4"/>'
+        # tricorn hat
+        o += (f'<path d="M-64,-56 Q-70,-84 -40,-86 L-30,-124 Q0,-136 30,-124 L40,-86 Q70,-84 64,-56 Q0,-72 -64,-56Z" fill="{hatc}" {OUT}/>'
+              '<path d="M-30,-100 Q0,-110 30,-100" fill="none" stroke="#c9a24a" stroke-width="5"/>')
+        o += f'<circle cx="-46" cy="-14" r="6" fill="#ff9a2a" stroke="none"/><circle cx="46" cy="-14" r="6" fill="#ff9a2a" stroke="none"/>'
+        o += _wisp(-46, -18, t, 3, "#8a8e98") + _wisp(46, -18, t + .3, 3, "#8a8e98")
+        return o + '</g>'
+
+    o = f'<g opacity="{alpha:.2f}" transform="translate({x},{y}) scale({f * s},{s})" stroke-linejoin="round">'
+    if mode == "swim":
+        o += f'<g transform="translate(0,{bob:.1f})">'
+        for sgn, ph0 in ((-1, 0.0), (1, 3.14)):
+            kick = sn(t * 8 + ph0) * 18
+            o += _limb(-110, sgn * 14, -250, sgn * 14 + kick, 26, pants)
+            o += f'<ellipse cx="-262" cy="{sgn * 14 + kick * 1.05:.1f}" rx="26" ry="12" fill="#14161c" {OUT}/>'
+        o += f'<path d="M-120,-46 Q-130,0 -120,46 L96,46 Q112,0 96,-46Z" fill="{coat}" {OUT}/><rect x="-30" y="-46" width="16" height="92" fill="#c9a24a" {OUT}/>'
+        for ph0 in (0.0, 3.14):
+            ang = t * 5.2 + ph0
+            hx_, hy_ = 60 + _m.cos(ang) * 150, -10 + _m.sin(ang) * 110
+            o += _limb(60, -10, 60 + (hx_ - 60) * .5, -10 + (hy_ + 10) * .5 - 8, 24, coat) + _limb(60 + (hx_ - 60) * .5, -10 + (hy_ + 10) * .5 - 8, hx_, hy_, 20, coat)
+            o += f'<circle cx="{hx_:.1f}" cy="{hy_:.1f}" r="15" fill="{skin}" {OUT}/>'
+        o += f'<path d="M92,-26 L116,-14 L116,14 L92,26Z" fill="{coat2}" {OUT}/>'
+        if head:
+            o += f'<g transform="translate(150,-6) rotate(80) scale(.8)">{headsvg()}</g>'
+        elif orb:
+            o += glow(150, -30, 80, "#cfe8ff", .8)
+        return o + '</g></g>'
+    o += f'<g transform="translate(0,{bob:.1f})">'
+    o += f'<g transform="translate(-16,-150)">{leg(la, lk)}</g><g transform="translate(16,-150)">{leg(ra, rk)}</g>'
+    o += f'<g transform="translate(0,-150) rotate({lean:.1f})">'
+    o += f'<g transform="translate(-36,-124)">{arm(al, el, None)}</g>'
+    o += (f'<path d="M-46,26 Q-62,-60 -34,-134 L34,-134 Q62,-60 46,26Z" fill="{coat}" {OUT}/>'
+          f'<path d="M-6,-134 L0,26 M-46,-40 H46" stroke="{coat2}" stroke-width="8" fill="none"/><rect x="-46" y="-30" width="92" height="14" fill="#c9a24a" {OUT}/>')
+    o += '<path d="M-30,-130 L0,-80 L30,-130" fill="#e8e4d4" ' + OUT + '/>'
+    o += f'<g transform="translate(0,-134)">{_limb(0, 0, 0, -22, 22, skin)}'
+    if head:
+        o += f'<g transform="translate(0,-82)">{headsvg()}</g>'
+    elif orb:
+        o += glow(0, -80 + sn(t * 2) * 8, 90 + sn(t * 5) * 8, "#cfe8ff", .85) + f'<circle cx="0" cy="{-80 + sn(t * 2) * 8:.1f}" r="22" fill="#eaf6ff" stroke="none" opacity=".9"/>'
+    o += '</g>'
+    o += f'<g transform="translate(36,-124)">{arm(ar, er, item)}</g>'
+    return o + '</g></g></g>'
+
+
+def _bone(x, y, rot=0.0, L=60, col="#e8e2cc"):
+    return (f'<g transform="translate({x:.1f},{y:.1f}) rotate({rot:.1f})"><path d="M0,{-L / 2} V{L / 2}" stroke="#0d0f15" stroke-width="16" stroke-linecap="round"/>'
+            f'<path d="M0,{-L / 2} V{L / 2}" stroke="{col}" stroke-width="9" stroke-linecap="round"/>'
+            f'<circle cx="-7" cy="{-L / 2}" r="8" fill="{col}" {OUT}/><circle cx="7" cy="{-L / 2}" r="8" fill="{col}" {OUT}/>'
+            f'<circle cx="-7" cy="{L / 2}" r="8" fill="{col}" {OUT}/><circle cx="7" cy="{L / 2}" r="8" fill="{col}" {OUT}/></g>')
+
+
+def silbon(x, y, s=1.0, t=0.0, mode="stand", flip=False, look=(1.0, 0.0), alpha=1.0, sack=True):
+    """Rigged El Silbon, the Whistler (~640 units tall): very tall, thin, pale ghost in a ragged shirt and a wide llanero hat, big sack of bones on his back, glowing eyes.
+    Feet at (x, y). mode: stand (sways, slowly turns his head) | walk (long creeping strides, sack rattles) | whistle (stands, lips pursed, music notes drift out) | count (hunched, holds up one bone at a time) | reach (long arm stretched out).
+    Faces right (flip=True left)."""
+    sn = _m.sin
+    f = -1 if flip else 1
+    skin, shirt, pants = "#bcc6c0", "#6a6a5a", "#2a2a30"
+    ph = t * 3.2
+    bob = lean = 0.0; la = ra = lk = rk = 0.0
+    al, el, ar, er = 6 + sn(t * 1.1) * 3, -10, -6 - sn(t * 1.1) * 3, -12
+    hr = sn(t * .7) * 5 + look[0] * 3
+    whistle = 0.0; hold = None; sway = sn(t * 1.0) * 3
+    if mode == "walk":
+        la, ra = sn(ph) * 26, -sn(ph) * 26
+        lk, rk = max(0, sn(ph + 1.3)) * 36, max(0, sn(ph + 1.3 + _m.pi)) * 36
+        bob = -abs(sn(ph)) * 10; lean = 7; al, ar = -sn(ph) * 22 + 8, sn(ph) * 22 - 8
+        sway = 0
+    elif mode == "whistle":
+        whistle = 1.0; hr = sn(t * 1.3) * 6 - 4
+    elif mode == "count":
+        lean = 22; bob = sn(t * 2) * 3
+        k = .5 + .5 * sn(t * 2.4)
+        ar, er = -50 - 50 * k, -60 - 30 * k; hold = "bone"; al, el = -30, -50; hr = 8
+    elif mode == "reach":
+        ar, er = -88 + sn(t * 3) * 4, -4; lean = 6; whistle = .5
+    blink = 0.1 if (t % 4.3) < 0.12 else 1.0
+    lx, ly = look
+
+    def arm(a, e, h=None):
+        g = (f'<g transform="rotate({a:.1f})">{_limb(0, 0, 0, 120, 16, shirt)}'
+             f'<g transform="translate(0,120) rotate({e:.1f})">{_limb(0, 0, 0, 118, 13, skin)}'
+             f'<path d="M0,118 l-9,34 M0,118 l1,38 M0,118 l11,32" stroke="#0d0f15" stroke-width="10" stroke-linecap="round" fill="none"/>'
+             f'<path d="M0,118 l-9,34 M0,118 l1,38 M0,118 l11,32" stroke="{skin}" stroke-width="4" stroke-linecap="round" fill="none"/>')
+        if h == "bone":
+            g += _bone(14, 150, 20 + sn(t * 3) * 14, 70)
+        return g + '</g></g>'
+
+    def leg(a, k):
+        return (f'<g transform="rotate({a:.1f})">{_limb(0, 0, 0, 150, 18, pants)}'
+                f'<g transform="translate(0,150) rotate({k:.1f})">{_limb(0, 0, 0, 140, 15, pants)}'
+                f'<path d="M-12,134 Q-14,152 6,152 Q36,152 40,142 Q30,130 12,132Z" fill="#14141a" {OUT}/></g></g>')
+
+    o = f'<g opacity="{alpha:.2f}" transform="translate({x},{y}) scale({f * s},{s})" stroke-linejoin="round"><g transform="translate({sway:.1f},{bob:.1f})">'
+    o += f'<g transform="translate(-10,-290)">{leg(la, lk)}</g><g transform="translate(10,-290)">{leg(ra, rk)}</g>'
+    o += f'<g transform="translate(0,-290) rotate({lean:.1f})">'
+    if sack:
+        rat = sn(t * 9) * (3 if mode == "walk" else 1)
+        o += f'<g transform="translate(-48,-200) rotate({rat:.1f})"><path d="M-10,-20 Q-90,0 -80,110 Q-60,190 10,170 Q40,100 24,-10Z" fill="#7a6a4a" {OUT}/><path d="M-6,-20 Q8,-44 22,-14" fill="none" stroke="#3a2c1c" stroke-width="8"/>'
+        o += _bone(-30, -34, -20, 70) + _bone(-6, -42, 14, 60) + _bone(-52, -24, -50, 52) + '<path d="M-60,40 q20,20 50,10 M-64,90 q24,16 54,4" fill="none" stroke="#4a3a24" stroke-width="5"/></g>'
+    o += f'<g transform="translate(-24,-250)">{arm(al, el, None)}</g>'
+    o += (f'<path d="M-30,10 Q-40,-120 -22,-260 L26,-260 Q40,-120 30,10Z" fill="{shirt}" {OUT}/>'
+          '<path d="M-26,-210 l30,60 M10,-180 l-14,80 M-20,-80 l24,50" stroke="#3a3a30" stroke-width="6" fill="none"/>')
+    o += f'<g transform="translate(0,-262)">{_limb(0, 0, 3, -50, 15, skin)}'
+    o += (f'<g transform="translate(6,-98) rotate({hr:.1f})">'
+          f'<path d="M-36,-4 Q-42,-70 2,-76 Q44,-70 38,-4 Q34,36 0,52 Q-32,36 -36,-4Z" fill="{skin}" {OUT}/>'
+          '<path d="M-38,-30 Q0,-52 40,-30 L40,-52 Q0,-70 -38,-52Z" fill="#26262e" stroke="none" opacity=".5"/>')
+    for ex in (-14, 17):
+        o += (f'<ellipse cx="{ex}" cy="-26" rx="12" ry="{15 * blink:.1f}" fill="#0b0d08"/>'
+              f'<ellipse cx="{ex + lx * 3:.1f}" cy="{-26 + ly * 3:.1f}" rx="6" ry="{8 * blink:.1f}" fill="#e8ff9a" stroke="none"/>')
+    if whistle:
+        o += '<ellipse cx="4" cy="22" rx="7" ry="9" fill="#2a1210" stroke-width="4"/>'
+    else:
+        o += '<path d="M-12,24 Q4,30 20,22" fill="none" stroke="#3a2a28" stroke-width="5"/>'
+    o += '<path d="M-10,-6 l8,18 l10,-4" fill="none" stroke="#7a8480" stroke-width="5"/>'
+    # wide hat
+    o += (f'<path d="M-100,-62 Q-110,-78 -60,-84 Q0,-90 62,-84 Q112,-78 104,-62 Q0,-48 -100,-62Z" fill="#2a2420" {OUT}/>'
+          f'<path d="M-40,-84 Q-44,-130 0,-134 Q44,-130 40,-84Z" fill="#332b25" {OUT}/><path d="M-40,-92 H40" stroke="#8a7a52" stroke-width="7"/></g>')
+    o += '</g>'
+    o += f'<g transform="translate(24,-250)">{arm(ar, er, hold)}</g>'
+    o += '</g></g></g>'
+    if whistle:
+        o += notes(x + f * (s * 16 + 30), y - 640 * s, t, 4, "#d8f0a0", 140 * s * f, 260 * s, s * .8, 1.0, 3)
+    return o
+
+
+def spectre(x, y, s=1.0, t=0.0, mode="stand", flip=False, alpha=.55, glory=True, **kw):
+    """Brocken spectre: a giant faceless shadow of a person on a cloud bank, with a rainbow 'glory' ring round the head. Takes the same
+    modes as human() (stand, wave, scared, point...), so it can copy what the hiker does. Feet at (x, y); s should be large (2-4)."""
+    d = "#0e1220"
+    o = f'<g opacity="{alpha:.2f}">' + human(x, y, s, t, mode, coat=d, pants=d, skin=d, hair=d, hat=True, flip=flip, expr="calm", **kw) + '</g>'
+    if glory:
+        hx, hy = x, y - 395 * s
+        for i, (r, c) in enumerate(((1.0, "#c46a6a"), (.86, "#d8c26a"), (.72, "#6ac49a"), (.58, "#6a8ac4"))):
+            o += f'<circle cx="{hx:.1f}" cy="{hy:.1f}" r="{(78 * s * r) + _m.sin(t * 1.6) * 3:.1f}" fill="none" stroke="{c}" stroke-width="{max(6, 9 * s * .5):.1f}" opacity="{.45 * alpha / .55:.2f}"/>'
+        o += glow(hx, hy, 140 * s, "#ffffff", .22)
+    return o

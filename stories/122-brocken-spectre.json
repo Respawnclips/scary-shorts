@@ -1,0 +1,28 @@
+{
+ "id": "122-brocken-spectre",
+ "legend": "The Brocken Spectre (Brocken peak, Harz mountains, Germany, giant-shadow mountain legend)",
+ "lines": [
+  "High in Germany's Harz mountains, hikers once met a giant that copied them.",
+  "The peak is the Brocken, where witches were said to gather on Walpurgis Night.",
+  "Climbers saw a huge dark figure rise from the mist, wearing a glowing halo.",
+  "It stood still when they stood still.",
+  "It raised its arms when they raised theirs.",
+  "Terrified travellers swore a mountain spirit was mocking them.",
+  "Legend says it only appears when the low sun is behind you.",
+  "Scientists later said it is your own shadow, thrown onto the clouds.",
+  "But the old climbers never forgot it. Would you wave back?"
+ ],
+ "scenes": [
+  {"name": "peaks", "from": 0, "move": [14, 0, 1.08, 1.2], "focus": [0.3, 0.78]},
+  {"name": "witches", "from": 1, "move": [-12, 6, 1.08, 1.24], "focus": [0.5, 0.35], "fog": false},
+  {"name": "mist", "from": 2, "move": [10, 0, 1.08, 1.22], "focus": [0.35, 0.6]},
+  {"name": "copy", "from": 3, "move": [-10, 0, 1.08, 1.2], "focus": [0.5, 0.55]},
+  {"name": "terror", "from": 5, "move": [8, -6, 1.1, 1.26], "focus": [0.55, 0.6]},
+  {"name": "sun", "from": 6, "move": [-14, 0, 1.08, 1.2], "focus": [0.6, 0.6]},
+  {"name": "wave", "from": 8, "move": [0, -8, 1.12, 1.3], "focus": [0.45, 0.55]}
+ ],
+ "flash_lines": [5],
+ "title": "The Giant Ghost That Copies Every Move You Make 🏔️ #shorts",
+ "description": "On Germany's Brocken mountain, climbers met a towering shadow that mimicked them. Spirit or science? You decide.\n\n#brocken #harz #germanfolklore #scarystories #legends #shorts",
+ "tags": ["brocken spectre", "harz mountains", "german folklore", "scary stories", "legends", "shorts"]
+}

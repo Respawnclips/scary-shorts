@@ -1,0 +1,27 @@
+{
+ "id": "123-blackbeard-ghost",
+ "legend": "Blackbeard's ghost and Teach's Light (Ocracoke Island, North Carolina, USA, 1718 legend)",
+ "lines": [
+  "Everyone knows Blackbeard's name. Few know his ghost never left.",
+  "In November 1718, off Ocracoke Island, the pirate fought his last battle.",
+  "Lieutenant Maynard's men finally brought the famous captain down.",
+  "His head was hung from the bow of Maynard's ship as proof.",
+  "Then came the strangest tale. They say his headless body swam around the ship.",
+  "Some say he was searching for his missing head.",
+  "Today, fishermen tell of a pale light bobbing over the water at night.",
+  "They call it Teach's Light, and say the pirate is still searching the shallows.",
+  "Walk Ocracoke's beach at night. Would you answer if he called?"
+ ],
+ "scenes": [
+  {"name": "pirate", "from": 0, "move": [10, 0, 1.1, 1.26], "focus": [0.5, 0.5], "fog": false},
+  {"name": "battle", "from": 1, "move": [-12, 0, 1.08, 1.2], "focus": [0.5, 0.6], "fog": false},
+  {"name": "bowsprit", "from": 3, "move": [12, 0, 1.08, 1.22], "focus": [0.55, 0.65], "fog": false},
+  {"name": "swim", "from": 4, "move": [-14, 0, 1.08, 1.2], "focus": [0.5, 0.75]},
+  {"name": "light", "from": 6, "move": [12, 0, 1.08, 1.22], "focus": [0.5, 0.75]},
+  {"name": "beach", "from": 8, "move": [0, -8, 1.1, 1.28], "focus": [0.5, 0.6]}
+ ],
+ "flash_lines": [4],
+ "title": "Blackbeard's Ghost Still Searches the Shallows for One Thing 🏴‍☠️ #shorts",
+ "description": "On Ocracoke Island, they say the headless ghost of Blackbeard still wades the shallows by night. Would you answer his call?\n\n#blackbeard #ocracoke #pirateghost #scarystories #legends #shorts",
+ "tags": ["blackbeard", "ocracoke", "pirate ghost", "north carolina legends", "scary stories", "shorts"]
+}

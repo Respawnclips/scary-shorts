@@ -1,0 +1,118 @@
+{
+ "id": "123-blackbeard-ghost-nl",
+ "legend": "Blackbeard's ghost and Teach's Light (Ocracoke Island, North Carolina, USA, 1718 legend)",
+ "lines": [
+  "Iedereen kent de naam Blackbeard. Maar weinig mensen weten dat zijn spook nooit is vertrokken.",
+  "In november zeventienhonderd achttien vocht de piraat zijn laatste gevecht, bij het eiland Ocracoke.",
+  "De mannen van luitenant Maynard wisten de beroemde kapitein eindelijk te verslaan.",
+  "Als bewijs werd zijn hoofd aan de boeg van Maynards schip gehangen.",
+  "Toen volgde het vreemdste verhaal. Ze zeggen dat zijn lichaam zonder hoofd om het schip heen zwom.",
+  "Sommigen zeggen dat hij zijn verloren hoofd zocht.",
+  "Vandaag vertellen vissers over een bleek licht dat 's nachts boven het water danst.",
+  "Ze noemen het Teach's Light en zeggen dat de piraat nog altijd door het ondiepe water zoekt.",
+  "Loop 's nachts over het strand van Ocracoke. Zou jij antwoorden als hij riep?"
+ ],
+ "scenes": [
+  {
+   "name": "pirate",
+   "from": 0,
+   "move": [
+    10,
+    0,
+    1.1,
+    1.26
+   ],
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "fog": false
+  },
+  {
+   "name": "battle",
+   "from": 1,
+   "move": [
+    -12,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.6
+   ],
+   "fog": false
+  },
+  {
+   "name": "bowsprit",
+   "from": 3,
+   "move": [
+    12,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.55,
+    0.65
+   ],
+   "fog": false
+  },
+  {
+   "name": "swim",
+   "from": 4,
+   "move": [
+    -14,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ]
+  },
+  {
+   "name": "light",
+   "from": 6,
+   "move": [
+    12,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ]
+  },
+  {
+   "name": "beach",
+   "from": 8,
+   "move": [
+    0,
+    -8,
+    1.1,
+    1.28
+   ],
+   "focus": [
+    0.5,
+    0.6
+   ]
+  }
+ ],
+ "flash_lines": [
+  4
+ ],
+ "title": "Het spook van Blackbeard zoekt nog steeds naar één ding 🏴‍☠️",
+ "description": "Op het eiland Ocracoke waadt het hoofdloze spook van Blackbeard nog altijd 's nachts door het ondiepe water. Zou jij antwoorden?\n\n#blackbeard #ocracoke #piraten #engeverhalen #legendes #foryou #foryoupage",
+ "tags": [
+  "blackbeard",
+  "ocracoke",
+  "piratenspook",
+  "enge verhalen",
+  "legendes",
+  "spookverhalen"
+ ],
+ "lang": "nl"
+}

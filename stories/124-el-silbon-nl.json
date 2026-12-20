@@ -1,0 +1,127 @@
+{
+ "id": "124-el-silbon-nl",
+ "legend": "El Silbon, the Whistler (Venezuelan llanos plains, bone-sack ghost folklore)",
+ "lines": [
+  "Op de vlakten van Venezuela betekent een eenzaam gefluit in de nacht: verstop je.",
+  "Ze noemen hem El Silbón, de Fluiter: een lange, magere geest met een zak op zijn rug.",
+  "De legende zegt dat hij werd vervloekt voor een vreselijk onrecht tegenover zijn eigen vader.",
+  "Nu zwerft hij voor altijd rond met de botten van zijn vader in die zak.",
+  "Hij fluit een trage, droevige melodie terwijl hij ze telt.",
+  "Klinkt het gefluit ver weg, dan is hij dichtbij.",
+  "Klinkt het dichtbij, dan is hij ver weg.",
+  "Gezinnen sloten hun deuren en baden dat hij voorbij zou gaan.",
+  "Luister vanavond goed. Hoor jij dat gefluit?"
+ ],
+ "scenes": [
+  {
+   "name": "plains",
+   "from": 0,
+   "move": [
+    12,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.35,
+    0.78
+   ]
+  },
+  {
+   "name": "silbon",
+   "from": 1,
+   "move": [
+    0,
+    10,
+    1.08,
+    1.24
+   ],
+   "focus": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "name": "curse",
+   "from": 2,
+   "move": [
+    -14,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.45,
+    0.7
+   ]
+  },
+  {
+   "name": "count",
+   "from": 4,
+   "move": [
+    10,
+    0,
+    1.1,
+    1.24
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ]
+  },
+  {
+   "name": "far",
+   "from": 5,
+   "move": [
+    -8,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.45,
+    0.65
+   ]
+  },
+  {
+   "name": "near",
+   "from": 6,
+   "move": [
+    8,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.4,
+    0.65
+   ]
+  },
+  {
+   "name": "house",
+   "from": 7,
+   "move": [
+    0,
+    -8,
+    1.1,
+    1.28
+   ],
+   "focus": [
+    0.5,
+    0.6
+   ]
+  }
+ ],
+ "flash_lines": [],
+ "title": "Hoor je een fluitje op de vlakte? Ren! El Silbón telt botten 💀",
+ "description": "In de llanos van Venezuela betekent een fluitje in het donker dat El Silbón dichtbij is, de geest met de botten van zijn vader. Hoor jij het?\n\n#elsilbon #venezuela #latijnsamerika #engeverhalen #legendes #foryou #foryoupage",
+ "tags": [
+  "el silbon",
+  "venezuela",
+  "latijns-amerikaanse folklore",
+  "enge verhalen",
+  "legendes",
+  "spookverhalen"
+ ],
+ "lang": "nl"
+}
