@@ -1,0 +1,128 @@
+{
+ "id": "125-yeti",
+ "legend": "The Yeti (Himalaya, Eric Shipton's 1951 footprint photos on the Menlung Glacier)",
+ "lines": [
+  "In 1951, two climbers in the Himalayas found something in the snow.",
+  "A trail of giant footprints, far from any village.",
+  "Eric Shipton laid an ice axe beside one, and took a photo.",
+  "The Sherpas already knew this walker. We call it the Yeti.",
+  "Legend says it is huge, hairy, and whistles in the night.",
+  "Some monasteries even kept a scalp they said was its own.",
+  "Science later tested Yeti relics. Most turned out to be bear.",
+  "But those footprints still start arguments today.",
+  "If something followed you across the snow, would you look back?"
+ ],
+ "scenes": [
+  {
+   "name": "climb",
+   "from": 0,
+   "move": [
+    14,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.4,
+    0.8
+   ]
+  },
+  {
+   "name": "prints",
+   "from": 1,
+   "move": [
+    0,
+    10,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.45,
+    0.72
+   ]
+  },
+  {
+   "name": "photo",
+   "from": 2,
+   "move": [
+    0,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.55,
+    0.68
+   ],
+   "fog": false
+  },
+  {
+   "name": "yeti",
+   "from": 3,
+   "move": [
+    18,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.6
+   ]
+  },
+  {
+   "name": "whistle",
+   "from": 4,
+   "move": [
+    -10,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.6,
+    0.6
+   ]
+  },
+  {
+   "name": "scalp",
+   "from": 5,
+   "move": [
+    10,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.65,
+    0.66
+   ],
+   "fog": false
+  },
+  {
+   "name": "follow",
+   "from": 7,
+   "move": [
+    0,
+    -8,
+    1.08,
+    1.24
+   ],
+   "focus": [
+    0.55,
+    0.55
+   ]
+  }
+ ],
+ "flash_lines": [],
+ "title": "These Giant Footprints in the Snow Were Photographed in 1951 👣 #shorts",
+ "description": "In 1951, climbers in the Himalayas photographed huge footprints in the snow. Legend says the Yeti made them.\n\n#yeti #himalayas #mystery #legends #scarystories #shorts",
+ "tags": [
+  "yeti",
+  "abominable snowman",
+  "himalayas",
+  "unsolved mystery",
+  "legends",
+  "shorts"
+ ]
+}

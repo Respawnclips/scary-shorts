@@ -1,0 +1,130 @@
+{
+ "id": "126-stewart-grave",
+ "legend": "The theft of millionaire A. T. Stewart's body (New York, USA, November 1878)",
+ "lines": [
+  "In 1878, thieves robbed one of New York's richest men. He was already dead.",
+  "Alexander Stewart had made a fortune with his giant store.",
+  "One November night, someone crept into the churchyard.",
+  "By morning, his vault was open, and his body was gone.",
+  "Then letters arrived, demanding a fortune to give him back.",
+  "Years later, the story says, a man drove out alone with twenty thousand dollars.",
+  "On a dark road, masked men handed him a heavy sack.",
+  "The thieves were never caught. Was it really Stewart inside?",
+  "Legend says his new tomb rings bells if anyone touches it. Would you try?"
+ ],
+ "scenes": [
+  {
+   "name": "city",
+   "from": 0,
+   "move": [
+    14,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.4,
+    0.75
+   ]
+  },
+  {
+   "name": "churchyard",
+   "from": 2,
+   "move": [
+    10,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.4,
+    0.75
+   ]
+  },
+  {
+   "name": "empty",
+   "from": 3,
+   "move": [
+    -10,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.55,
+    0.78
+   ]
+  },
+  {
+   "name": "letter",
+   "from": 4,
+   "move": [
+    0,
+    8,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.66
+   ],
+   "fog": false
+  },
+  {
+   "name": "drive",
+   "from": 5,
+   "move": [
+    16,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.45,
+    0.78
+   ]
+  },
+  {
+   "name": "handover",
+   "from": 6,
+   "move": [
+    0,
+    0,
+    1.08,
+    1.24
+   ],
+   "focus": [
+    0.5,
+    0.73
+   ]
+  },
+  {
+   "name": "bells",
+   "from": 8,
+   "move": [
+    0,
+    -6,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.45,
+    0.72
+   ],
+   "fog": false
+  }
+ ],
+ "flash_lines": [
+  8
+ ],
+ "title": "Someone Stole a Millionaire's Body... and Asked for Ransom ⚰️ #shorts",
+ "description": "In 1878, grave robbers took the body of New York merchant A. T. Stewart and demanded a ransom. Did the family really get him back?\n\n#truecrime #newyork #history #mystery #legends #shorts",
+ "tags": [
+  "a t stewart",
+  "grave robbery",
+  "new york history",
+  "old true crime",
+  "unsolved mystery",
+  "shorts"
+ ]
+}

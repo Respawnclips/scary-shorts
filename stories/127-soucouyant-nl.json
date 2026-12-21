@@ -1,0 +1,133 @@
+{
+ "id": "127-soucouyant-nl",
+ "legend": "The Soucouyant (Trinidad and the Caribbean, fireball hag folklore)",
+ "lines": [
+  "Op Trinidad zeggen ze: zie je 's nachts een vuurbal, doe dan je deur op slot.",
+  "Overdag is de Soucouyant een stil oud vrouwtje aan de rand van het dorp.",
+  "'s Nachts trekt ze haar huid uit en verstopt die in een vijzel.",
+  "Dan vliegt ze als een vlam over de daken.",
+  "Ze glipt door elk sleutelgat. Word je wakker met een blauwe plek? Dan is ze geweest.",
+  "Maar strooi rijst bij je deur, en ze moet elke korrel tellen.",
+  "Komt de zon op voordat ze klaar is, dan is ze gepakt.",
+  "Doe zout in haar vijzel, en ze krijgt haar huid nooit meer aan.",
+  "Dus vertel eens, ligt er vannacht ook rijst bij jouw deur?"
+ ],
+ "scenes": [
+  {
+   "name": "fireball",
+   "from": 0,
+   "move": [
+    12,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.4
+   ]
+  },
+  {
+   "name": "village",
+   "from": 1,
+   "move": [
+    -10,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.45,
+    0.72
+   ],
+   "fog": false
+  },
+  {
+   "name": "skin",
+   "from": 2,
+   "move": [
+    0,
+    8,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.45,
+    0.62
+   ],
+   "fog": false
+  },
+  {
+   "name": "flight",
+   "from": 3,
+   "move": [
+    -14,
+    0,
+    1.08,
+    1.16
+   ],
+   "focus": [
+    0.5,
+    0.42
+   ]
+  },
+  {
+   "name": "keyhole",
+   "from": 4,
+   "move": [
+    8,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.55,
+    0.55
+   ],
+   "fog": false
+  },
+  {
+   "name": "rice",
+   "from": 5,
+   "move": [
+    0,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ],
+   "fog": false
+  },
+  {
+   "name": "salt",
+   "from": 7,
+   "move": [
+    0,
+    -6,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.45,
+    0.65
+   ],
+   "fog": false
+  }
+ ],
+ "flash_lines": [
+  3
+ ],
+ "title": "Zie je 's nachts een vuurbal? Strooi rijst bij je deur 🔥",
+ "description": "Volgens de Caribische legende vliegt de Soucouyant 's nachts rond als vuurbal. Alleen rijst en zout houden haar tegen.\n\n#soucouyant #trinidad #caribisch #engeverhalen #legendes #foryou #foryoupage",
+ "tags": [
+  "soucouyant",
+  "trinidad",
+  "caribische legendes",
+  "enge verhalen",
+  "legendes"
+ ],
+ "lang": "nl"
+}

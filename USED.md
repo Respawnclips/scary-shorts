@@ -128,3 +128,6 @@ Each legend gets an English version (YouTube) and a Dutch version (TikTok, id en
 | 122 | 122-brocken-spectre (+ -nl) | The Brocken Spectre (Brocken peak, Harz mountains, Germany, giant-shadow mountain legend) | 2026-12-20 |
 | 123 | 123-blackbeard-ghost (+ -nl) | Blackbeard's ghost and Teach's Light (Ocracoke Island, North Carolina, USA, 1718 legend) | 2026-12-20 |
 | 124 | 124-el-silbon (+ -nl) | El Silbon, the Whistler (Venezuelan llanos plains, bone-sack ghost folklore) | 2026-12-20 |
+| 125 | 125-yeti (+ -nl) | The Yeti (Himalaya, Eric Shipton's 1951 footprint photos on the Menlung Glacier) | 2026-12-21 |
+| 126 | 126-stewart-grave (+ -nl) | The theft of millionaire A. T. Stewart's body (New York, USA, November 1878) | 2026-12-21 |
+| 127 | 127-soucouyant (+ -nl) | The Soucouyant (Trinidad and the Caribbean, fireball hag folklore) | 2026-12-21 |

@@ -1,0 +1,130 @@
+{
+ "id": "126-stewart-grave-nl",
+ "legend": "The theft of millionaire A. T. Stewart's body (New York, USA, November 1878)",
+ "lines": [
+  "In achttien achtenzeventig beroofden dieven een van de rijkste mannen van New York. Hij was al dood.",
+  "Alexander Stewart had een fortuin verdiend met zijn enorme warenhuis.",
+  "Op een nacht in november sloop iemand het kerkhof op.",
+  "De volgende ochtend was zijn grafkelder open en zijn lichaam verdwenen.",
+  "Toen kwamen er brieven: betaal een fortuin, dan krijgen jullie hem terug.",
+  "Jaren later, zo gaat het verhaal, reed een man alleen de nacht in met twintigduizend dollar.",
+  "Op een donkere weg gaven gemaskerde mannen hem een zware zak.",
+  "De dieven zijn nooit gepakt. Zat Stewart er echt in?",
+  "Volgens de legende gaan er klokken luiden als iemand zijn nieuwe graf aanraakt. Durf jij?"
+ ],
+ "scenes": [
+  {
+   "name": "city",
+   "from": 0,
+   "move": [
+    14,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.4,
+    0.75
+   ]
+  },
+  {
+   "name": "churchyard",
+   "from": 2,
+   "move": [
+    10,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.4,
+    0.75
+   ]
+  },
+  {
+   "name": "empty",
+   "from": 3,
+   "move": [
+    -10,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.55,
+    0.78
+   ]
+  },
+  {
+   "name": "letter",
+   "from": 4,
+   "move": [
+    0,
+    8,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.66
+   ],
+   "fog": false
+  },
+  {
+   "name": "drive",
+   "from": 5,
+   "move": [
+    16,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.45,
+    0.78
+   ]
+  },
+  {
+   "name": "handover",
+   "from": 6,
+   "move": [
+    0,
+    0,
+    1.08,
+    1.24
+   ],
+   "focus": [
+    0.5,
+    0.73
+   ]
+  },
+  {
+   "name": "bells",
+   "from": 8,
+   "move": [
+    0,
+    -6,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.45,
+    0.72
+   ],
+   "fog": false
+  }
+ ],
+ "flash_lines": [
+  8
+ ],
+ "title": "Ze stalen het lichaam van een miljonair en eisten losgeld ⚰️",
+ "description": "In 1878 stalen grafrovers het lichaam van een rijke New Yorker en eisten losgeld. Kreeg de familie hem echt terug?\n\n#truecrime #newyork #geschiedenis #mysterie #engeverhalen #foryou #foryoupage",
+ "tags": [
+  "grafroof",
+  "new york",
+  "oude misdaad",
+  "mysterie",
+  "enge verhalen"
+ ],
+ "lang": "nl"
+}

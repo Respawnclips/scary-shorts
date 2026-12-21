@@ -1,0 +1,132 @@
+{
+ "id": "127-soucouyant",
+ "legend": "The Soucouyant (Trinidad and the Caribbean, fireball hag folklore)",
+ "lines": [
+  "In Trinidad, if you see a ball of fire at night, lock your door.",
+  "By day, the Soucouyant is a quiet old woman near the village.",
+  "At night, she slips off her skin and hides it in a mortar.",
+  "Then she flies over the rooftops as a flame.",
+  "She can squeeze through a keyhole. Wake with a blue mark? She visited.",
+  "But spill rice by your door, and she must count every grain.",
+  "If the sun rises before she finishes, she is caught.",
+  "Put salt in her mortar, and she can never get her skin back.",
+  "So, is there rice by your door tonight?"
+ ],
+ "scenes": [
+  {
+   "name": "fireball",
+   "from": 0,
+   "move": [
+    12,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.4
+   ]
+  },
+  {
+   "name": "village",
+   "from": 1,
+   "move": [
+    -10,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.45,
+    0.72
+   ],
+   "fog": false
+  },
+  {
+   "name": "skin",
+   "from": 2,
+   "move": [
+    0,
+    8,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.45,
+    0.62
+   ],
+   "fog": false
+  },
+  {
+   "name": "flight",
+   "from": 3,
+   "move": [
+    -14,
+    0,
+    1.08,
+    1.16
+   ],
+   "focus": [
+    0.5,
+    0.42
+   ]
+  },
+  {
+   "name": "keyhole",
+   "from": 4,
+   "move": [
+    8,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.55,
+    0.55
+   ],
+   "fog": false
+  },
+  {
+   "name": "rice",
+   "from": 5,
+   "move": [
+    0,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ],
+   "fog": false
+  },
+  {
+   "name": "salt",
+   "from": 7,
+   "move": [
+    0,
+    -6,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.45,
+    0.65
+   ],
+   "fog": false
+  }
+ ],
+ "flash_lines": [
+  3
+ ],
+ "title": "See a Ball of Fire at Night? Put Rice by Your Door 🔥 #shorts",
+ "description": "Caribbean legend says the Soucouyant sheds her skin at night and flies as a ball of fire. Only rice and salt can stop her.\n\n#soucouyant #trinidad #caribbeanfolklore #scarystories #legends #shorts",
+ "tags": [
+  "soucouyant",
+  "trinidad folklore",
+  "caribbean legends",
+  "scary stories",
+  "shorts"
+ ]
+}

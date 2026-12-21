@@ -1,0 +1,128 @@
+{
+ "id": "125-yeti-nl",
+ "legend": "The Yeti (Himalaya, Eric Shipton's 1951 footprint photos on the Menlung Glacier)",
+ "lines": [
+  "In negentien eenenvijftig vonden twee klimmers in de Himalaya iets vreemds in de sneeuw.",
+  "Een spoor van reusachtige voetafdrukken, ver van elk dorp.",
+  "Eric Shipton legde een ijsbijl naast één afdruk en maakte een foto.",
+  "De Sherpa's kenden deze wandelaar al. Wij noemen hem de Yeti.",
+  "Volgens de legende is hij enorm, harig, en fluit hij in de nacht.",
+  "Sommige kloosters bewaarden zelfs een scalp die van hem zou zijn.",
+  "Later onderzocht de wetenschap Yetiresten. De meeste bleken van een beer.",
+  "Maar over die voetafdrukken wordt nog altijd gediscussieerd.",
+  "Als iets je door de sneeuw zou volgen, zou jij dan omkijken?"
+ ],
+ "scenes": [
+  {
+   "name": "climb",
+   "from": 0,
+   "move": [
+    14,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.4,
+    0.8
+   ]
+  },
+  {
+   "name": "prints",
+   "from": 1,
+   "move": [
+    0,
+    10,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.45,
+    0.72
+   ]
+  },
+  {
+   "name": "photo",
+   "from": 2,
+   "move": [
+    0,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.55,
+    0.68
+   ],
+   "fog": false
+  },
+  {
+   "name": "yeti",
+   "from": 3,
+   "move": [
+    18,
+    0,
+    1.08,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.6
+   ]
+  },
+  {
+   "name": "whistle",
+   "from": 4,
+   "move": [
+    -10,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.6,
+    0.6
+   ]
+  },
+  {
+   "name": "scalp",
+   "from": 5,
+   "move": [
+    10,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.65,
+    0.66
+   ],
+   "fog": false
+  },
+  {
+   "name": "follow",
+   "from": 7,
+   "move": [
+    0,
+    -8,
+    1.08,
+    1.24
+   ],
+   "focus": [
+    0.55,
+    0.55
+   ]
+  }
+ ],
+ "flash_lines": [],
+ "title": "Deze reuzenvoetafdrukken werden in 1951 gefotografeerd 👣",
+ "description": "In 1951 fotografeerden klimmers enorme voetafdrukken in de Himalaya. Was het de Yeti?\n\n#yeti #himalaya #mysterie #engeverhalen #legendes #foryou #foryoupage",
+ "tags": [
+  "yeti",
+  "himalaya",
+  "mysterie",
+  "legendes",
+  "enge verhalen"
+ ],
+ "lang": "nl"
+}

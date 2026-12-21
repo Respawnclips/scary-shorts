@@ -6114,3 +6114,152 @@ def spectre(x, y, s=1.0, t=0.0, mode="stand", flip=False, alpha=.55, glory=True,
             o += f'<circle cx="{hx:.1f}" cy="{hy:.1f}" r="{(78 * s * r) + _m.sin(t * 1.6) * 3:.1f}" fill="none" stroke="{c}" stroke-width="{max(6, 9 * s * .5):.1f}" opacity="{.45 * alpha / .55:.2f}"/>'
         o += glow(hx, hy, 140 * s, "#ffffff", .22)
     return o
+
+
+# ---------------------------------------------------------------- Yeti rig (big shaggy snow ape)
+def yeti(x, y, s=1.0, t=0.0, mode="walk", flip=False, look=(0.0, 0.0), col="#d3d9e4", alpha=1.0):
+    """Rigged yeti, feet at (x, y), ~620 units tall. mode: walk | stand | whistle | roar | reach. Faces right (flip=True: left)."""
+    sn = _m.sin
+    f = -1 if flip else 1
+    ph = t * 3.6
+    bob = sn(t * 1.7) * 5; lean = sn(t * 1.1) * 2
+    la = ra = lk = rk = 0.0
+    sh_a, el_a, sh_b, el_b = 16 + sn(t * 1.4) * 4, -18, -16 - sn(t * 1.4) * 4, -18
+    hr = sn(t * .8) * 5
+    mouth = 0.0
+    if mode == "walk":
+        la, ra = sn(ph) * 25, -sn(ph) * 25
+        lk, rk = max(0, sn(ph + 1.3)) * 40, max(0, sn(ph + 1.3 + _m.pi)) * 40
+        bob = -abs(sn(ph)) * 18; lean = 10
+        sh_a, sh_b = -sn(ph) * 32 + 8, sn(ph) * 32 - 8
+    elif mode == "whistle":
+        hr = -10 + sn(t * 1.2) * 4; mouth = .35 + .1 * sn(t * 6)
+    elif mode == "roar":
+        hr = -8 + sn(t * 25) * 3; mouth = .9 + .1 * sn(t * 14); lean = -4
+        sh_a, el_a = 128 + sn(t * 8) * 10, 30; sh_b, el_b = -128 - sn(t * 8) * 10, -30
+    elif mode == "reach":
+        lean = 8; sh_b, el_b = -92 + sn(t * 2) * 6, -10; sh_a, el_a = -62 + sn(t * 2.4) * 6, -22
+    blink = 0.12 if (t % 3.9) < 0.14 else 1.0
+    lx, ly = look
+    dk = "#a9b1c2"
+
+    def tuft(px, py, n=3, d=1):
+        return "".join(f'<path d="M{px + k * 16 * d},{py} l{6 * d},30 l{8 * d},-24" fill="{col}" stroke="#0d0f15" stroke-width="4"/>' for k in range(n))
+
+    def arm(a, e):
+        return (f'<g transform="rotate({a:.1f})">{_limb(0, 0, 0, 160, 76, col)}{tuft(-30, 120)}'
+                f'<g transform="translate(0,160) rotate({e:.1f})">{_limb(0, 0, 0, 140, 66, col)}{tuft(-26, 80)}'
+                f'<ellipse cx="0" cy="168" rx="44" ry="40" fill="#4a4652" {OUT}/>'
+                '<path d="M-20,196 l-3,24 M2,204 l0,26 M24,196 l4,24" stroke="#0d0f15" stroke-width="9" fill="none"/></g></g>')
+
+    def leg(a, k):
+        return (f'<g transform="rotate({a:.1f})">{_limb(0, 0, 0, 110, 86, col)}'
+                f'<g transform="translate(0,110) rotate({k:.1f})">{_limb(0, 0, 0, 92, 76, col)}'
+                f'<path d="M-44,92 Q-48,134 0,134 L60,134 Q92,132 82,108 Q50,86 4,90Z" fill="#4a4652" {OUT}/>{tuft(-30, 70)}</g></g>')
+
+    o = f'<g transform="translate({x},{y}) scale({f * s},{s})" opacity="{alpha}" stroke-linejoin="round"><g transform="translate(0,{bob:.1f})">'
+    o += f'<g transform="translate(-60,-232)">{leg(la, lk)}</g><g transform="translate(60,-232)">{leg(ra, rk)}</g>'
+    o += f'<g transform="translate(0,-232) rotate({lean:.1f})">'
+    o += f'<g transform="translate(-106,-208)">{arm(sh_a, el_a)}</g>'
+    o += f'<path d="M-92,30 Q-150,-90 -138,-200 Q-110,-290 0,-286 Q110,-290 138,-200 Q150,-90 92,30 Q0,70 -92,30Z" fill="{col}" {OUT}/>'
+    o += f'<path d="M-58,-150 Q0,-190 58,-150 Q76,-60 40,-6 Q0,14 -40,-6 Q-76,-60 -58,-150Z" fill="{dk}" stroke="none"/>'
+    o += tuft(-78, 24, 5) + tuft(8, 30, 4) + tuft(-112, -110, 2) + tuft(84, -110, 2)
+    o += f'<g transform="translate(0,-268) rotate({hr:.1f})">'
+    o += f'<path d="M-96,-20 Q-104,-150 -24,-170 L-12,-196 L6,-172 L30,-192 L36,-164 Q104,-140 96,-18 Q70,44 0,48 Q-70,44 -96,-20Z" fill="{col}" {OUT}/>'
+    o += f'<path d="M-62,-84 Q-40,-122 0,-102 Q40,-122 62,-84 Q70,-10 36,20 Q0,36 -36,20 Q-70,-10 -62,-84Z" fill="#565263" {OUT}/>'
+    o += '<path d="M-52,-86 L-10,-72 M52,-86 L10,-72" stroke="#0d0f15" stroke-width="12" fill="none"/>'
+    for ex in (-28, 28):
+        o += (f'<ellipse cx="{ex}" cy="-56" rx="15" ry="{14 * blink:.1f}" fill="#f4e9b0" stroke="#0d0f15" stroke-width="4"/>'
+              f'<circle cx="{ex + lx * 6:.1f}" cy="{-56 + ly * 5:.1f}" r="{6 * (1 if blink > .5 else .1):.1f}" fill="#0d0f15" stroke="none"/>')
+    o += '<path d="M-14,-30 Q0,-42 14,-30 Q0,-18 -14,-30Z" fill="#25222c"/>'
+    if mode == "whistle":
+        o += f'<ellipse cx="0" cy="0" rx="{9 + mouth * 10:.1f}" ry="{9 + mouth * 14:.1f}" fill="#1c0c10" {OUT}/>'
+    elif mouth > 0:
+        o += (f'<ellipse cx="0" cy="{-2 + mouth * 8:.1f}" rx="36" ry="{8 + mouth * 28:.1f}" fill="#2a0e14" {OUT}/>'
+              f'<path d="M-26,{-8 + mouth * 2:.1f} l8,18 l8,-16 M26,{-8 + mouth * 2:.1f} l-8,18 l-8,-16" fill="#f2efe4" stroke-width="3"/>')
+    else:
+        o += '<path d="M-24,0 Q0,10 24,0" fill="none" stroke="#0d0f15" stroke-width="6"/>'
+    o += '</g>'
+    o += f'<g transform="translate(106,-208)">{arm(sh_b, el_b)}</g>'
+    return o + '</g></g></g>'
+
+
+# ---------------------------------------------------------------- Soucouyant rig (fire spirit: woman of flame or ball of fire)
+def fireball(x, y, s=1.0, t=0.0, vx=1.0, vy=0.0, face=True, look=(0.0, 0.0)):
+    """Flying ball of fire with a flickering tail pointing away from the direction (vx, vy)."""
+    sn = _m.sin
+    ang = _m.degrees(_m.atan2(vy, vx))
+    o = glow(x, y, 300 * s, "#ff8a2a", .55) + f'<g transform="translate({x},{y}) scale({s})" stroke-linejoin="round">'
+    o += f'<g transform="rotate({ang:.1f})">'
+    for k, (col, ln, w) in enumerate((("#b8321e", 330, 96), ("#ee7a22", 250, 80), ("#f8c43c", 160, 60))):
+        a = sn(t * 13 + k) * 24; b = sn(t * 17 + k * 2) * 20
+        o += (f'<path d="M0,{-w} Q{-ln * .4:.0f},{-w * .9 + a:.0f} {-ln:.0f},{b:.0f} Q{-ln * .55:.0f},{8 + a:.0f} {-ln * .8:.0f},{w * .7 + b:.0f} '
+              f'Q{-ln * .3:.0f},{w * .7:.0f} 0,{w} A{w},{w} 0 0 0 0,{-w}Z" fill="{col}" stroke="#0d0f15" stroke-width="{6 if k == 0 else 0}"/>')
+    o += '</g>'
+    o += f'<circle r="{44 + sn(t * 15) * 4:.1f}" fill="#ffe9a0"/>'
+    if face:
+        lx, ly = look
+        for ex in (-20, 20):
+            o += f'<path d="M{ex - 14},-16 Q{ex},-2 {ex + 14},-12 Q{ex},10 {ex - 14},-16Z" fill="#2a0e0a"/><circle cx="{ex + lx * 4:.1f}" cy="{-6 + ly * 4:.1f}" r="3" fill="#fff" stroke="none"/>'
+        o += f'<path d="M-24,18 Q0,{38 + sn(t * 8) * 6:.0f} 24,18 Q0,26 -24,18Z" fill="#2a0e0a"/>'
+    return o + '</g>'
+
+
+def soucouyant(x, y, s=1.0, t=0.0, mode="stand", flip=False, look=(0.0, 0.0), alpha=1.0):
+    """Rigged woman of flame, feet at (x, y), ~480 units tall. mode: stand | rise | count (kneels, picks up grains) | shock."""
+    sn = _m.sin
+    f = -1 if flip else 1
+    skin, robe, dk = "#ee8a34", "#b8321e", "#7a1c18"
+    bob = sn(t * 2.0) * 6; lean = sn(t * 1.2) * 3
+    al, el, ar, er = 26 + sn(t * 1.8) * 8, 14, -26 - sn(t * 1.8) * 8, -14
+    hr = sn(t * 1.0) * 6 + look[0] * 6
+    drop = 0
+    if mode == "rise":
+        al, el, ar, er = 134 + sn(t * 3) * 8, 26, -134 - sn(t * 3) * 8, -26; bob = -20 + sn(t * 3) * 12
+    elif mode == "count":
+        drop = 90; lean = 26 + sn(t * 2.4) * 3; hr = 16 + sn(t * 4.8) * 3
+        al, el = -6, -20
+        ar, er = -62 + sn(t * 4.8) * 16, -16 - sn(t * 4.8 + 1) * 24
+    elif mode == "shock":
+        tr = sn(t * 34) * 3; lean = -8 + tr; al, el, ar, er = 148, 30 + tr * 2, -148, -30 - tr * 2
+    blink = 0.12 if (t % 3.4) < 0.12 else 1.0
+    lx, ly = look
+    fl = sn(t * 9) * 14; fl2 = sn(t * 11 + 2) * 14
+
+    def arm(a, e):
+        return (f'<g transform="rotate({a:.1f})">{_limb(0, 0, 0, 92, 24, skin)}'
+                f'<g transform="translate(0,92) rotate({e:.1f})">{_limb(0, 0, 0, 90, 18, skin)}'
+                f'<path d="M0,90 l-16,34 M0,90 l-2,42 M0,90 l12,38 M0,90 l24,24" stroke="#0d0f15" stroke-width="11" fill="none" stroke-linecap="round"/>'
+                f'<path d="M0,90 l-16,34 M0,90 l-2,42 M0,90 l12,38 M0,90 l24,24" stroke="{skin}" stroke-width="5" fill="none" stroke-linecap="round"/></g></g>')
+
+    o = glow(x, y - 260 * s, 380 * s, "#ff8a2a", .35)
+    o += f'<g transform="translate({x},{y}) scale({f * s},{s})" opacity="{alpha}" stroke-linejoin="round"><g transform="translate(0,{bob:.1f})">'
+    o += f'<g transform="translate(0,{drop})">'
+    if mode == "count":
+        o += f'<path d="M-90,-90 Q-130,-20 -96,-90 L-120,-80 Q-40,-190 40,-160 L110,-90 Q80,-70 -90,-90Z" fill="{dk}" {OUT}/>'
+    else:
+        o += (f'<path d="M-52,-200 L52,-200 Q{80 + fl:.0f},-90 {104 + fl:.0f},0 L62,-34 L{36 + fl2:.0f},6 L6,-36 L{-26 - fl:.0f},8 L-58,-36 L{-106 + fl2:.0f},0 '
+              f'Q{-80 + fl2:.0f},-90 -52,-200Z" fill="{robe}" {OUT}/>'
+              f'<path d="M-24,-150 Q{-30 + fl:.0f},-80 -10,-44 Q0,-100 {26 + fl2:.0f},-56 Q30,-120 18,-160Z" fill="#ee7a22" stroke="none"/>')
+    o += f'<g transform="translate(0,-200) rotate({lean:.1f})">'
+    o += f'<g transform="translate(-42,-128)">{arm(al, el)}</g>'
+    o += f'<path d="M-52,6 Q-60,-80 -44,-138 Q0,-164 44,-138 Q60,-80 52,6Z" fill="{robe}" {OUT}/>'
+    o += f'<g transform="translate(0,-166) rotate({hr:.1f})">'
+    o += (f'<path d="M-46,20 Q{-100 + fl:.0f},-50 {-64 + fl2:.0f},-110 L-44,-84 Q{-50 + fl:.0f},-150 {-10 + fl:.0f},-176 L-4,-116 Q{16 + fl2:.0f},-170 {52 + fl2:.0f},-162 L40,-98 '
+          f'Q{70 + fl:.0f},-116 {92 + fl:.0f},-92 Q64,-70 60,-24 Q{96 + fl2:.0f},6 {66 + fl2:.0f},40 Q40,10 30,20Z" fill="#f8b032" {OUT}/>')
+    o += f'<ellipse cx="0" cy="-36" rx="44" ry="50" fill="{skin}" {OUT}/>'
+    o += '<path d="M-46,-54 Q-10,-70 4,-90 Q14,-68 46,-56 Q40,-96 0,-96 Q-40,-96 -46,-54Z" fill="#f8b032" stroke-width="4"/>'
+    wide = 1.35 if mode == "shock" else 1.0
+    for ex in (-17, 17):
+        o += (f'<ellipse cx="{ex}" cy="-40" rx="{11 * wide:.1f}" ry="{10 * wide * blink:.1f}" fill="#fff2a8" stroke="#0d0f15" stroke-width="4"/>'
+              f'<circle cx="{ex + lx * 4:.1f}" cy="{-40 + ly * 4:.1f}" r="{4 * (1 if blink > .5 else .1):.1f}" fill="#5a0c08" stroke="none"/>')
+    o += '<path d="M-30,-60 l24,10 M30,-60 l-24,10" fill="none" stroke="#0d0f15" stroke-width="5"/>'
+    if mode == "shock":
+        o += '<ellipse cx="0" cy="-8" rx="12" ry="16" fill="#3a0c08" stroke="#0d0f15" stroke-width="4"/>'
+    elif mode == "count":
+        o += f'<ellipse cx="0" cy="-10" rx="9" ry="{4 + 5 * abs(sn(t * 4.8)):.1f}" fill="#3a0c08" stroke="#0d0f15" stroke-width="4"/>'
+    else:
+        o += '<path d="M-20,-14 Q0,6 20,-14 Q0,-6 -20,-14Z" fill="#3a0c08" stroke="#0d0f15" stroke-width="4"/>'
+    o += '</g>'
+    o += f'<g transform="translate(42,-128)">{arm(ar, er)}</g>'
+    return o + '</g></g></g></g>'
