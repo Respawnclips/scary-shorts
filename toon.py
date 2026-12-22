@@ -1102,7 +1102,7 @@ def gevaudan(x, y, s=1.0, t=0.0, mode="stand", flip=False, look=(0.0, 0.0), fur=
 
 
 # ---------------------------------------------------------------- Headless horseman rig (galloping horse + rider without a head, glowing pumpkin)
-def horseman(x, y, s=1.0, t=0.0, mode="gallop", flip=False, pumpkin=True, horse="#2a2f42", cloak="#1c2030", ember="#ff9a2e"):
+def horseman(x, y, s=1.0, t=0.0, mode="gallop", flip=False, pumpkin=True, horse="#2a2f42", cloak="#1c2030", ember="#ff9a2e", held="pumpkin"):
     """Rigged, animated headless rider on a black horse, hooves at (x, y), ~760 units tall, ~600 wide, faces LEFT (flip=True: right).
     mode: gallop | trot | rear (horse rears up) | stand (breathing, tail swishing, horse stamping) | throw (rider hurls the pumpkin arm forward).
     pumpkin: glowing jack-o'-lantern held in the raised hand."""
@@ -1157,7 +1157,16 @@ def horseman(x, y, s=1.0, t=0.0, mode="gallop", flip=False, pumpkin=True, horse=
     # raised arm with pumpkin
     r += f'<g transform="translate(-40,-190) rotate({arm:.1f})"><path d="M-22,-8 Q-30,50 -20,104 L20,104 Q30,50 22,-8Z" fill="#242838"/>'
     r += f'<g transform="translate(0,100) rotate({-30 + arm * -.1:.1f})"><path d="M-19,-4 Q-22,40 -15,84 L15,84 Q22,40 19,-4Z" fill="#242838"/><circle cx="0" cy="92" r="16" fill="#8a8f9c"/>'
-    if pumpkin:
+    if pumpkin and held == "head":
+        ex = sn(t * 3.1) * 7; ey = sn(t * 2.3) * 3
+        r += (f'<g transform="translate(0,104) rotate({sn(t * 1.7) * 6:.1f})"><circle cx="0" cy="0" r="120" fill="#9fe8a8" opacity="{.18 + .06 * sn(t * 9):.2f}" stroke="none"/>'
+              f'<path d="M-52,-18 Q-56,-70 0,-74 Q56,-70 52,-18 Q56,40 20,62 Q0,70 -20,62 Q-56,40 -52,-18Z" fill="#c9d3bd"/>'
+              f'<path d="M-52,-24 Q-70,-70 -30,-86 Q-10,-70 -4,-88 Q30,-84 40,-80 Q70,-60 52,-24 Q30,-56 0,-52 Q-30,-56 -52,-24Z" fill="#1a1a22" stroke-width="4"/>'
+              f'<ellipse cx="-22" cy="-14" rx="12" ry="14" fill="#fff4b8" stroke-width="4"/><ellipse cx="22" cy="-14" rx="12" ry="14" fill="#fff4b8" stroke-width="4"/>'
+              f'<circle cx="{-22 + ex:.1f}" cy="{-14 + ey:.1f}" r="5" fill="#2a0e0a" stroke="none"/><circle cx="{22 + ex:.1f}" cy="{-14 + ey:.1f}" r="5" fill="#2a0e0a" stroke="none"/>'
+              f'<path d="M-34,-36 l22,6 M34,-36 l-22,6" stroke="#1a1a22" stroke-width="5" fill="none"/>'
+              f'<path d="M-36,22 Q0,52 36,22 Q0,34 -36,22Z" fill="#3a0c08" stroke-width="4"/><path d="M-24,26 v8 M-12,30 v8 M0,32 v8 M12,30 v8 M24,26 v8" stroke="#f2ecd6" stroke-width="6"/></g>')
+    elif pumpkin:
         fl = 1 + .08 * sn(t * 23) + .05 * sn(t * 37)
         r += (f'<g transform="translate(0,112)"><circle cx="0" cy="0" r="{110 * fl:.0f}" fill="{ember}" opacity=".28" stroke="none"/>'
               f'<ellipse cx="0" cy="0" rx="62" ry="54" fill="#e0701c"/><path d="M-24,-50 Q-30,0 -24,50 M24,-50 Q30,0 24,50" fill="none" stroke="#a84c10" stroke-width="4"/>'
@@ -6263,3 +6272,37 @@ def soucouyant(x, y, s=1.0, t=0.0, mode="stand", flip=False, look=(0.0, 0.0), al
     o += '</g>'
     o += f'<g transform="translate(42,-128)">{arm(ar, er)}</g>'
     return o + '</g></g></g></g>'
+
+
+def fairy(x, y, s=1.0, t=0.0, mode="hover", flip=False, look=(0.0, 0.0), dress="#bfe8d8", wing="#e8f4ff", glowc="#c8ffe0", alpha=1.0, ph=0.0, paper=False):
+    """Tiny winged fairy, centre (x, y), ~230 units tall. mode: hover (bobs, wings beat) | dance (sways and spins) | flat (stiff cardboard cutout on a hatpin, paper=True look)."""
+    sn = _m.sin
+    f = -1 if flip else 1
+    fl = sn(t * 34 + ph) * 28
+    bob = sn(t * 2.4 + ph) * 12; sway = sn(t * 1.6 + ph) * 8
+    arm1, arm2 = -50 + sn(t * 3 + ph) * 20, 50 - sn(t * 3 + ph) * 20
+    leg = sn(t * 2.4 + ph) * 12
+    if mode == "dance":
+        sway = sn(t * 3.2 + ph) * 18; arm1, arm2 = -110 + sn(t * 6 + ph) * 20, 110 - sn(t * 6 + ph) * 20; bob = sn(t * 3.2 + ph) * 22
+    if mode == "flat":
+        fl = 0; bob = 0; sway = sn(t * 1.2 + ph) * 3
+        dress, wing = "#d8c9a4", "#e8dcc0"
+    o = ""
+    if mode != "flat":
+        o += glow(x, y, 190 * s, glowc, .42)
+    o += f'<g transform="translate({x},{y + bob * s}) scale({f * s},{s}) rotate({sway:.1f})" opacity="{alpha}" stroke-linejoin="round" {OUT}>'
+    for sg in (-1, 1):
+        o += (f'<g transform="translate({sg * 10},-30) rotate({sg * (28 + fl):.1f})"><path d="M0,0 Q{sg * 70},-120 {sg * 40},-170 Q{sg * -10},-110 0,0Z" fill="{wing}" opacity=".9"/>'
+              f'<path d="M0,0 Q{sg * 56},-40 {sg * 70},-66 Q{sg * 40},-20 0,0Z" fill="{wing}" opacity=".9" stroke-width="4"/></g>')
+    o += f'<path d="M-14,40 Q-30,{90 + leg:.0f} -22,{110 + leg:.0f} M14,40 Q30,{90 - leg:.0f} 22,{110 - leg:.0f}" stroke-width="12" fill="none" stroke="#e8c9a8"/>'
+    o += f'<path d="M-30,-40 L30,-40 L52,60 Q0,76 -52,60Z" fill="{dress}"/>'
+    for a in (arm1, arm2):
+        o += f'<g transform="translate({-26 if a < 0 else 26},-34) rotate({a:.1f})"><path d="M0,0 L0,64" stroke="#e8c9a8" stroke-width="12" stroke-linecap="round"/></g>'
+    o += f'<circle cx="0" cy="-72" r="30" fill="#f0d4b8"/><path d="M-32,-72 Q-40,-120 0,-112 Q40,-120 32,-72 Q22,-98 0,-96 Q-22,-98 -32,-72Z" fill="#c8a040"/>'
+    lx, ly = look
+    for ex in (-11, 11):
+        o += f'<circle cx="{ex + lx * 3:.1f}" cy="{-70 + ly * 3:.1f}" r="4" fill="#1a1a22" stroke="none"/>'
+    o += '<path d="M-8,-56 Q0,-48 8,-56" fill="none" stroke-width="4"/>'
+    if mode == "flat":
+        o += '<path d="M0,40 V150" stroke="#cfd4da" stroke-width="5"/><circle cx="0" cy="-150" r="0" fill="none"/>'
+    return o + '</g>'

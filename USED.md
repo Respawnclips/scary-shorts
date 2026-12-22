@@ -131,3 +131,6 @@ Each legend gets an English version (YouTube) and a Dutch version (TikTok, id en
 | 125 | 125-yeti (+ -nl) | The Yeti (Himalaya, Eric Shipton's 1951 footprint photos on the Menlung Glacier) | 2026-12-21 |
 | 126 | 126-stewart-grave (+ -nl) | The theft of millionaire A. T. Stewart's body (New York, USA, November 1878) | 2026-12-21 |
 | 127 | 127-soucouyant (+ -nl) | The Soucouyant (Trinidad and the Caribbean, fireball hag folklore) | 2026-12-21 |
+| 128 | 128-dullahan (+ -nl) | The Dullahan (Ireland, headless rider folklore) | 2026-12-22 |
+| 129 | 129-tunguska (+ -nl) | The Tunguska event (Siberia, Russia, 30 June 1908) | 2026-12-22 |
+| 130 | 130-cottingley-fairies (+ -nl) | The Cottingley Fairies (Yorkshire, England, 1917 photographs) | 2026-12-22 |

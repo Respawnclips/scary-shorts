@@ -1,0 +1,134 @@
+{
+ "id": "129-tunguska-nl",
+ "legend": "The Tunguska event (Siberia, Russia, 30 June 1908)",
+ "lines": [
+  "Op een ochtend in juni negentienhonderd acht spleet de lucht boven Siberië open.",
+  "Een vuurbal raasde over het bos, feller dan de zon.",
+  "Toen kwam er een lichtflits, en een knal die honderden kilometers ver te horen was.",
+  "Tachtig miljoen bomen vielen plat, allemaal weg van de explosie.",
+  "Die nacht kon je in Londen om middernacht de krant lezen.",
+  "Negentien jaar later trok Leonid Kulik het bos in.",
+  "Hij verwachtte een gigantische krater. Hij vond er geen.",
+  "Alleen stille bomen, die kilometers ver als lucifers lagen.",
+  "Wetenschappers zeggen dat een ruimtesteen hoog in de lucht ontplofte.",
+  "Maar wat denk jij dat die ochtend naar beneden kwam?"
+ ],
+ "scenes": [
+  {
+   "name": "sky",
+   "from": 0,
+   "move": [
+    -25,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.6,
+    0.35
+   ],
+   "fog": false
+  },
+  {
+   "name": "flash",
+   "from": 2,
+   "move": [
+    0,
+    0,
+    1.1,
+    1.25
+   ],
+   "focus": [
+    0.46,
+    0.7
+   ],
+   "fog": false
+  },
+  {
+   "name": "trees",
+   "from": 3,
+   "move": [
+    15,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.3,
+    0.78
+   ],
+   "fog": false
+  },
+  {
+   "name": "london",
+   "from": 4,
+   "move": [
+    -10,
+    0,
+    1.1,
+    1.24
+   ],
+   "focus": [
+    0.5,
+    0.72
+   ],
+   "fog": false
+  },
+  {
+   "name": "kulik",
+   "from": 5,
+   "move": [
+    20,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.4,
+    0.75
+   ],
+   "fog": false
+  },
+  {
+   "name": "silent",
+   "from": 7,
+   "move": [
+    -10,
+    5,
+    1.1,
+    1.26
+   ],
+   "focus": [
+    0.4,
+    0.72
+   ],
+   "fog": false
+  },
+  {
+   "name": "end",
+   "from": 9,
+   "move": [
+    0,
+    -10,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.45,
+    0.74
+   ]
+  }
+ ],
+ "flash_lines": [
+  2
+ ],
+ "title": "De dag dat de Siberische lucht ontplofte 💥",
+ "description": "In negentienhonderd acht ontplofte er iets boven Siberië dat miljoenen bomen platlegde, maar een krater is nooit gevonden. Wetenschappers hebben een theorie, maar het mysterie blijft fascineren.\n\n#tunguska #siberie #mysterie #geschiedenis #engeverhalen #foryou #foryoupage",
+ "tags": [
+  "tunguska",
+  "siberie",
+  "mysterie",
+  "geschiedenis"
+ ],
+ "lang": "nl"
+}

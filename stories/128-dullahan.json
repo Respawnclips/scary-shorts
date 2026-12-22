@@ -1,0 +1,131 @@
+{
+ "id": "128-dullahan",
+ "legend": "The Dullahan (Ireland, headless rider folklore)",
+ "lines": [
+  "In Ireland, if a headless rider stops at your door, he came for you.",
+  "He is the Dullahan, and he carries his own head.",
+  "The head grins, and its eyes see for miles in the dark.",
+  "His horse is black, and his whip, they say, is a spine.",
+  "Dogs go silent. Gates swing open. Locks cannot stop him.",
+  "When he halts, he calls out a name.",
+  "And that person dies on the spot.",
+  "Yet legend says he fears one thing: gold.",
+  "Even one golden pin can send him away.",
+  "So, if you hear hooves tonight, do you have any gold?"
+ ],
+ "scenes": [
+  {
+   "name": "road",
+   "from": 0,
+   "move": [
+    -30,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.62
+   ]
+  },
+  {
+   "name": "head",
+   "from": 1,
+   "move": [
+    0,
+    10,
+    1.1,
+    1.28
+   ],
+   "focus": [
+    0.5,
+    0.52
+   ],
+   "fog": false
+  },
+  {
+   "name": "whip",
+   "from": 3,
+   "move": [
+    25,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.6
+   ]
+  },
+  {
+   "name": "gate",
+   "from": 4,
+   "move": [
+    -10,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.8
+   ],
+   "fog": false
+  },
+  {
+   "name": "door",
+   "from": 5,
+   "move": [
+    20,
+    0,
+    1.1,
+    1.25
+   ],
+   "focus": [
+    0.65,
+    0.62
+   ]
+  },
+  {
+   "name": "gold",
+   "from": 7,
+   "move": [
+    -12,
+    0,
+    1.1,
+    1.26
+   ],
+   "focus": [
+    0.45,
+    0.72
+   ],
+   "fog": false
+  },
+  {
+   "name": "end",
+   "from": 9,
+   "move": [
+    0,
+    -12,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.46,
+    0.72
+   ]
+  }
+ ],
+ "flash_lines": [
+  4
+ ],
+ "title": "The Headless Rider Who Calls Your Name in Ireland 🐴 #shorts",
+ "description": "Irish legend says the Dullahan rides at night carrying his own head, and the name he calls belongs to someone who will not see morning. Only gold can drive him off.\n\n#dullahan #irishfolklore #headlesshorseman #scarystories #legends #shorts",
+ "tags": [
+  "dullahan",
+  "irish folklore",
+  "headless horseman",
+  "scary stories",
+  "shorts"
+ ]
+}

@@ -1,0 +1,131 @@
+{
+ "id": "128-dullahan-nl",
+ "legend": "The Dullahan (Ireland, headless rider folklore)",
+ "lines": [
+  "In Ierland komt een ruiter zonder hoofd die bij jouw deur stopt, voor jou.",
+  "Dit is de Dullahan, en hij draagt zijn eigen hoofd.",
+  "Het hoofd grijnst, en zijn ogen zien kilometers ver in het donker.",
+  "Zijn paard is zwart, en zijn zweep is, zo zeggen ze, een ruggengraat.",
+  "Honden zwijgen. Poorten zwaaien open. Sloten houden hem niet tegen.",
+  "Als hij stilhoudt, roept hij een naam.",
+  "En die persoon sterft ter plekke.",
+  "Maar volgens de legende vreest hij maar één ding: goud.",
+  "Zelfs één gouden speld jaagt hem weg.",
+  "Dus, als je vannacht hoefslagen hoort, heb jij dan goud?"
+ ],
+ "scenes": [
+  {
+   "name": "road",
+   "from": 0,
+   "move": [
+    -30,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.62
+   ]
+  },
+  {
+   "name": "head",
+   "from": 1,
+   "move": [
+    0,
+    10,
+    1.1,
+    1.28
+   ],
+   "focus": [
+    0.5,
+    0.52
+   ],
+   "fog": false
+  },
+  {
+   "name": "whip",
+   "from": 3,
+   "move": [
+    25,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.6
+   ]
+  },
+  {
+   "name": "gate",
+   "from": 4,
+   "move": [
+    -10,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.8
+   ],
+   "fog": false
+  },
+  {
+   "name": "door",
+   "from": 5,
+   "move": [
+    20,
+    0,
+    1.1,
+    1.25
+   ],
+   "focus": [
+    0.65,
+    0.62
+   ]
+  },
+  {
+   "name": "gold",
+   "from": 7,
+   "move": [
+    -12,
+    0,
+    1.1,
+    1.26
+   ],
+   "focus": [
+    0.45,
+    0.72
+   ],
+   "fog": false
+  },
+  {
+   "name": "end",
+   "from": 9,
+   "move": [
+    0,
+    -12,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.46,
+    0.72
+   ]
+  }
+ ],
+ "flash_lines": [
+  4
+ ],
+ "title": "De ruiter zonder hoofd die jouw naam roept 🐴",
+ "description": "Volgens de Ierse legende rijdt de Dullahan 's nachts met zijn eigen hoofd onder de arm. De naam die hij roept, is van iemand die de ochtend niet haalt. Alleen goud houdt hem tegen.\n\n#dullahan #ierland #engeverhalen #legendes #folklore #foryou #foryoupage",
+ "tags": [
+  "dullahan",
+  "ierse folklore",
+  "enge verhalen",
+  "legendes"
+ ],
+ "lang": "nl"
+}

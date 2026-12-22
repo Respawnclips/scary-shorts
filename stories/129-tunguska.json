@@ -1,0 +1,134 @@
+{
+ "id": "129-tunguska",
+ "legend": "The Tunguska event (Siberia, Russia, 30 June 1908)",
+ "lines": [
+  "On a June morning in 1908, the sky over Siberia split open.",
+  "A fireball streaked across the forest, brighter than the sun.",
+  "Then came a flash, and a roar heard hundreds of kilometres away.",
+  "Eighty million trees fell flat, all pointing away from the blast.",
+  "That night, people in London could read newspapers at midnight.",
+  "Nineteen years later, Leonid Kulik trekked into the forest.",
+  "He expected a giant crater. He found none.",
+  "Only silent trees, lying like matchsticks for miles.",
+  "Scientists say a space rock exploded high in the air.",
+  "But what do you think came down that morning?"
+ ],
+ "scenes": [
+  {
+   "name": "sky",
+   "from": 0,
+   "move": [
+    -25,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.6,
+    0.35
+   ],
+   "fog": false
+  },
+  {
+   "name": "flash",
+   "from": 2,
+   "move": [
+    0,
+    0,
+    1.1,
+    1.25
+   ],
+   "focus": [
+    0.46,
+    0.7
+   ],
+   "fog": false
+  },
+  {
+   "name": "trees",
+   "from": 3,
+   "move": [
+    15,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.3,
+    0.78
+   ],
+   "fog": false
+  },
+  {
+   "name": "london",
+   "from": 4,
+   "move": [
+    -10,
+    0,
+    1.1,
+    1.24
+   ],
+   "focus": [
+    0.5,
+    0.72
+   ],
+   "fog": false
+  },
+  {
+   "name": "kulik",
+   "from": 5,
+   "move": [
+    20,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.4,
+    0.75
+   ],
+   "fog": false
+  },
+  {
+   "name": "silent",
+   "from": 7,
+   "move": [
+    -10,
+    5,
+    1.1,
+    1.26
+   ],
+   "focus": [
+    0.4,
+    0.72
+   ],
+   "fog": false
+  },
+  {
+   "name": "end",
+   "from": 9,
+   "move": [
+    0,
+    -10,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.45,
+    0.74
+   ]
+  }
+ ],
+ "flash_lines": [
+  2
+ ],
+ "title": "The Day the Siberian Sky Exploded and Flattened a Forest 💥 #shorts",
+ "description": "In 1908 something exploded over Siberia and flattened millions of trees, yet no crater was ever found. Scientists have a theory, but the mystery still fascinates.\n\n#tunguska #siberia #mystery #historymysteries #scarystories #shorts",
+ "tags": [
+  "tunguska",
+  "tunguska event",
+  "siberia 1908",
+  "unsolved mysteries",
+  "shorts"
+ ]
+}
