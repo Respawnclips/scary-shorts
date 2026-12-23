@@ -1,0 +1,132 @@
+{
+ "id": "133-cock-lane-ghost-nl",
+ "legend": "The Cock Lane Ghost (London, England, 1762)",
+ "lines": [
+  "In zeventienhonderd tweeënzestig fluisterde heel Londen over een spook in Cock Lane.",
+  "'s Nachts hoorde een gezin gekrab en geklop in de muren.",
+  "Ze zeiden dat het de geest was van een vrouw genaamd Fanny.",
+  "Mensen vulden de straat en betaalden om haar te horen.",
+  "Zelfs de beroemde schrijver Samuel Johnson hielp mee met het onderzoek.",
+  "Ze vroegen de geest om op haar kist te kloppen, in een kerkgewelf.",
+  "Stilte. Geen enkele klop.",
+  "Het gekrab bleek van een klein houten plankje te komen.",
+  "De man achter alles ging de gevangenis in en stond aan de schandpaal.",
+  "Maar kwam elke klop wel van dat plankje?"
+ ],
+ "scenes": [
+  {
+   "name": "lane",
+   "from": 0,
+   "move": [
+    -20,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.55,
+    0.72
+   ],
+   "fog": false
+  },
+  {
+   "name": "room",
+   "from": 1,
+   "move": [
+    15,
+    0,
+    1.1,
+    1.24
+   ],
+   "focus": [
+    0.6,
+    0.75
+   ],
+   "fog": false
+  },
+  {
+   "name": "crowd",
+   "from": 3,
+   "move": [
+    0,
+    10,
+    1.1,
+    1.24
+   ],
+   "focus": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "name": "johnson",
+   "from": 4,
+   "move": [
+    -10,
+    0,
+    1.1,
+    1.24
+   ],
+   "focus": [
+    0.45,
+    0.78
+   ],
+   "fog": false
+  },
+  {
+   "name": "vault",
+   "from": 5,
+   "move": [
+    10,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.4,
+    0.78
+   ],
+   "fog": false
+  },
+  {
+   "name": "board",
+   "from": 7,
+   "move": [
+    0,
+    -10,
+    1.1,
+    1.26
+   ],
+   "focus": [
+    0.5,
+    0.8
+   ],
+   "fog": false
+  },
+  {
+   "name": "pillory",
+   "from": 8,
+   "move": [
+    0,
+    -8,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.7
+   ]
+  }
+ ],
+ "flash_lines": [],
+ "title": "Het spook van Cock Lane dat heel Londen misleidde 👻",
+ "description": "In 1762 krabde en klopte een spook in een Londens huis, en zelfs Samuel Johnson kwam kijken. De waarheid was veel simpeler.\n\n#cocklaneghost #londen #spookverhalen #engeverhalen #mysterie #foryou #foryoupage",
+ "tags": [
+  "cock lane ghost",
+  "londen",
+  "spookverhaal",
+  "enge verhalen",
+  "mysterie"
+ ],
+ "lang": "nl"
+}

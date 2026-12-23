@@ -134,3 +134,6 @@ Each legend gets an English version (YouTube) and a Dutch version (TikTok, id en
 | 128 | 128-dullahan (+ -nl) | The Dullahan (Ireland, headless rider folklore) | 2026-12-22 |
 | 129 | 129-tunguska (+ -nl) | The Tunguska event (Siberia, Russia, 30 June 1908) | 2026-12-22 |
 | 130 | 130-cottingley-fairies (+ -nl) | The Cottingley Fairies (Yorkshire, England, 1917 photographs) | 2026-12-22 |
+| 131 | 131-new-haven-ghost-ship (+ -nl) | The Phantom Ship of New Haven (Connecticut, USA, 1646-1647 colonial ghost-ship legend) | 2026-12-23 |
+| 132 | 132-kasha (+ -nl) | The Kasha (Japan, two-tailed fire cat of funeral folklore) | 2026-12-23 |
+| 133 | 133-cock-lane-ghost (+ -nl) | The Cock Lane Ghost (London, England, 1762 scratching-ghost hoax) | 2026-12-23 |

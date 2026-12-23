@@ -1,0 +1,130 @@
+{
+ "id": "132-kasha",
+ "legend": "The Kasha (Japan, fire-cat funeral folklore)",
+ "lines": [
+  "In old Japan, a storm during a funeral meant terror.",
+  "Legend says a fire cat called the Kasha hunted in the rain.",
+  "Its tails burned like torches, and its eyes glowed gold.",
+  "When thunder rolled, a black cloud swallowed the procession.",
+  "The coffin shook and rose, as if pulled by unseen claws.",
+  "The mourners froze, and the wind blew out every lantern.",
+  "Then the old priest stepped forward and began to chant.",
+  "The cat hissed, circled once, and backed away into the dark.",
+  "Some villages still keep cats away from funerals.",
+  "Would you have stayed to hold the coffin?"
+ ],
+ "scenes": [
+  {
+   "name": "proc",
+   "from": 0,
+   "move": [
+    -20,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.78
+   ]
+  },
+  {
+   "name": "cat",
+   "from": 1,
+   "move": [
+    15,
+    0,
+    1.1,
+    1.26
+   ],
+   "focus": [
+    0.5,
+    0.72
+   ]
+  },
+  {
+   "name": "cloud",
+   "from": 3,
+   "move": [
+    0,
+    10,
+    1.1,
+    1.26
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ],
+   "rain": true
+  },
+  {
+   "name": "rise",
+   "from": 4,
+   "move": [
+    0,
+    -10,
+    1.08,
+    1.24
+   ],
+   "focus": [
+    0.5,
+    0.7
+   ],
+   "rain": true
+  },
+  {
+   "name": "priest",
+   "from": 6,
+   "move": [
+    -12,
+    0,
+    1.1,
+    1.24
+   ],
+   "focus": [
+    0.4,
+    0.78
+   ]
+  },
+  {
+   "name": "back",
+   "from": 7,
+   "move": [
+    15,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.6,
+    0.78
+   ]
+  },
+  {
+   "name": "end",
+   "from": 8,
+   "move": [
+    0,
+    -8,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.6,
+    0.65
+   ]
+  }
+ ],
+ "flash_lines": [
+  3
+ ],
+ "title": "The Fire Cat That Steals Coffins in a Storm 🔥🐈‍⬛ #shorts",
+ "description": "Japanese legend says a two-tailed fire cat called the Kasha visits funerals during thunderstorms. Only one thing sends it away.\n\n#kasha #japanesefolklore #yokai #scarystories #firecat #shorts",
+ "tags": [
+  "kasha",
+  "japanese folklore",
+  "yokai",
+  "fire cat",
+  "shorts"
+ ]
+}

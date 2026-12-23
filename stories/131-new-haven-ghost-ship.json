@@ -1,0 +1,131 @@
+{
+ "id": "131-new-haven-ghost-ship",
+ "legend": "The Phantom Ship of New Haven (Connecticut, USA, 1646-1647)",
+ "lines": [
+  "In 1647, a lost ship sailed back into New Haven harbor.",
+  "The winter before, the colony's finest ship left with their loved ones aboard.",
+  "Legend says the crew sawed through miles of ice to free it.",
+  "The minister prayed that if the sea took it, God would send a sign.",
+  "Months passed. No news.",
+  "Then, one June evening, a storm rolled in, and a ship appeared.",
+  "It sailed against the wind, every sail full.",
+  "Then it faded from mast to hull, leaving only smoke.",
+  "The minister said that was his answer.",
+  "Was it a ghost, or the sea saying goodbye?"
+ ],
+ "scenes": [
+  {
+   "name": "dock",
+   "from": 0,
+   "move": [
+    -20,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "name": "depart",
+   "from": 1,
+   "move": [
+    18,
+    0,
+    1.1,
+    1.24
+   ],
+   "focus": [
+    0.55,
+    0.75
+   ],
+   "fog": false
+  },
+  {
+   "name": "ice",
+   "from": 2,
+   "move": [
+    0,
+    10,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ],
+   "fog": false
+  },
+  {
+   "name": "prayer",
+   "from": 3,
+   "move": [
+    -15,
+    0,
+    1.1,
+    1.24
+   ],
+   "focus": [
+    0.6,
+    0.8
+   ]
+  },
+  {
+   "name": "storm",
+   "from": 5,
+   "move": [
+    15,
+    0,
+    1.08,
+    1.24
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ],
+   "rain": true
+  },
+  {
+   "name": "vanish",
+   "from": 7,
+   "move": [
+    0,
+    -10,
+    1.1,
+    1.26
+   ],
+   "focus": [
+    0.5,
+    0.7
+   ]
+  },
+  {
+   "name": "end",
+   "from": 8,
+   "move": [
+    10,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.4,
+    0.8
+   ]
+  }
+ ],
+ "flash_lines": [
+  5
+ ],
+ "title": "The Ghost Ship That Sailed Home Against the Wind 👻 #shorts",
+ "description": "In 1647 a ship lost at sea sailed back into New Haven harbor, according to a famous colonial legend. Then it vanished in smoke.\n\n#ghostship #newhaven #americanlegends #scarystories #historymysteries #shorts",
+ "tags": [
+  "phantom ship of new haven",
+  "ghost ship",
+  "american legends",
+  "colonial legends",
+  "shorts"
+ ]
+}

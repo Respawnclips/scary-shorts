@@ -6306,3 +6306,160 @@ def fairy(x, y, s=1.0, t=0.0, mode="hover", flip=False, look=(0.0, 0.0), dress="
     if mode == "flat":
         o += '<path d="M0,40 V150" stroke="#cfd4da" stroke-width="5"/><circle cx="0" cy="-150" r="0" fill="none"/>'
     return o + '</g>'
+
+
+# ---------------------------------------------------------------- rigs and props for the 2026-12-23 stories
+def _flame(x, y, s, t, ph=0.0, hot="#ffd34a", mid="#ff8a1e", cold="#e0401a"):
+    """Animated flame tuft, base at (x, y), ~150*s tall."""
+    sn = _m.sin
+    w = sn(t * 9 + ph) * 14 * s
+    h = (150 + sn(t * 13 + ph) * 22) * s
+    return (glow(x, y - h * .5, 150 * s, "#ff8a1e", .35) +
+            f'<g stroke="none"><path d="M{x - 40 * s},{y} Q{x - 62 * s},{y - h * .5} {x + w},{y - h} Q{x + 54 * s},{y - h * .45} {x + 40 * s},{y}Z" fill="{cold}"/>'
+            f'<path d="M{x - 28 * s},{y} Q{x - 40 * s},{y - h * .45} {x + w * .8:.1f},{y - h * .78:.1f} Q{x + 38 * s},{y - h * .4} {x + 28 * s},{y}Z" fill="{mid}"/>'
+            f'<path d="M{x - 15 * s},{y} Q{x - 20 * s},{y - h * .3} {x + w * .5:.1f},{y - h * .5:.1f} Q{x + 20 * s},{y - h * .25} {x + 15 * s},{y}Z" fill="{hot}"/></g>')
+
+
+def kasha(x, y, s=1.0, t=0.0, mode="walk", flip=False, look=(0.0, 0.0), fur="#3a3040", fur2="#6a5868", eyec="#ffc83a"):
+    """Rigged, animated Kasha, the two-tailed fire cat of Japanese folklore, side body with front-facing head, faces RIGHT,
+    paws at (x, y), ~430 units tall. Both tails end in flames.
+    mode: walk | sit (upright, tails curling) | hiss (arched back, fur spiked, mouth open, flames flaring) | face (head only, centred at x, y)."""
+    sn = _m.sin
+    f = -1 if flip else 1
+    lx, ly = look
+    hiss = mode == "hiss"
+    blink = .1 if (t % 3.3) < .12 else 1.0
+    mo = (.55 + .45 * sn(t * 7)) if hiss else 0.0
+
+    def head():
+        h = f'<g transform="rotate({sn(t * 1.3) * 4 + lx * 5:.1f})">'
+        tw = 8 if (t % 2.4) < .2 else 0
+        h += (f'<path d="M-96,-30 L{-108 - tw},-146 L-30,-86Z M96,-30 L{108 + tw},-146 L30,-86Z" fill="{fur}"/>'
+              f'<path d="M-82,-58 L{-92 - tw},-118 L-48,-84Z M82,-58 L{92 + tw},-118 L48,-84Z" fill="#a85a5a" stroke-width="3"/>'
+              f'<path d="M-104,0 Q-112,-100 0,-102 Q112,-100 104,0 L128,24 L96,28 L104,54 L72,50 Q38,80 0,80 Q-38,80 -72,50 L-104,54 L-96,28 L-128,24Z" fill="{fur}"/>')
+        h += f'<path d="M-20,-100 L-10,-60 M0,-102 V-56 M20,-100 L10,-60" stroke="{fur2}" stroke-width="7" fill="none"/>'
+        ey = 22 if hiss else 34
+        for ex in (-42, 42):
+            h += (f'<circle cx="{ex}" cy="-20" r="48" fill="{eyec}" opacity=".25" stroke="none"/>'
+                  f'<ellipse cx="{ex}" cy="-20" rx="30" ry="{ey * blink:.1f}" fill="{eyec}"/>'
+                  f'<ellipse cx="{ex + lx * 10:.1f}" cy="{-20 + ly * 8:.1f}" rx="{6 + 4 * mo:.0f}" ry="{ey * .9 * blink:.1f}" fill="#0d0a06" stroke="none"/>')
+        h += f'<ellipse cx="0" cy="30" rx="46" ry="26" fill="{fur2}" stroke="none"/><path d="M-14,14 L14,14 L0,30Z" fill="#d07a8a" stroke-width="4"/>'
+        if mo > .05:
+            h += (f'<path d="M-36,36 Q0,28 36,36 Q26,{48 + 56 * mo:.0f} 0,{50 + 60 * mo:.0f} Q-26,{48 + 56 * mo:.0f} -36,36Z" fill="#3a0c14"/>'
+                  '<path d="M-26,38 l6,22 l8,-20 M26,38 l-6,22 l-8,-20" fill="#f4f0e0" stroke-width="3"/>')
+        else:
+            h += '<path d="M0,30 v10 M0,40 q-12,14 -28,5 M0,40 q12,14 28,5" fill="none" stroke-width="5"/>'
+        for d in (-1, 1):
+            for k, dy_ in enumerate((-10, 6, 22)):
+                h += f'<path d="M{d * 44},{30 + dy_ * .4:.0f} Q{d * 110},{22 + dy_:.0f} {d * 168},{26 + dy_ * 2 + sn(t * 3 + k) * 5:.0f}" fill="none" stroke="#e8e4f0" stroke-width="3"/>'
+        return h + '</g>'
+
+    def tails(bx, by):
+        o = ""
+        for k, (ph, dx) in enumerate(((0.0, 0), (1.8, 40))):
+            sw = sn(t * (4.5 if hiss else 2.2) + ph) * (34 if hiss else 22)
+            ex_, ey_ = bx - 130 - dx + sw, by - 300 - k * 40
+            o += (f'<path d="M{bx},{by} Q{bx - 190 - dx},{by - 40} {ex_:.0f},{ey_:.0f}" fill="none" stroke="#0d0f15" stroke-width="40" stroke-linecap="round"/>'
+                  f'<path d="M{bx},{by} Q{bx - 190 - dx},{by - 40} {ex_:.0f},{ey_:.0f}" fill="none" stroke="{fur}" stroke-width="28" stroke-linecap="round"/>')
+            o += _flame(ex_, ey_ + 10, 1.0 + (.35 if hiss else 0), t, ph)
+        return o
+
+    o = f'<g transform="translate({x},{y}) scale({f * s},{s})" {OUT}>'
+    if mode == "face":
+        return o + f'<g transform="translate(0,{sn(t * 1.6) * 6:.1f})">{head()}</g></g>'
+    if mode == "sit":
+        o += tails(-70, -60)
+        o += (f'<path d="M-130,0 Q-150,-170 -30,-230 L80,-230 Q140,-130 100,0Z" fill="{fur}"/>'
+              f'<path d="M-4,-200 Q34,-150 70,-200 L58,-110 L44,-134 L30,-96 L16,-134 L4,-110Z" fill="{fur2}" stroke="none"/>')
+        for px in (10, 78):
+            o += f'<path d="M{px - 22},-130 L{px - 18},-14 Q{px - 30},6 {px},6 Q{px + 30},6 {px + 18},-14 L{px + 22},-130" fill="{fur}"/><path d="M{px - 9},6 v-14 M{px + 9},6 v-14" fill="none" stroke-width="3"/>'
+        o += f'<g transform="translate(34,-{268 + sn(t * 1.7) * 3:.0f})">{head()}</g>'
+        return o + '</g>'
+    ph = t * (6.5 if hiss else 3.8)
+
+    def leg(px, off, c):
+        a = sn(ph + off) * (7 if hiss else 17)
+        k = max(0, sn(ph + off + 1.6)) * (6 if hiss else 24)
+        return (f'<g transform="translate({px},-170) rotate({a:.1f})"><path d="M-30,-14 L-22,86 L22,86 L30,-14Z" fill="{c}"/>'
+                f'<g transform="translate(0,82) rotate({k:.1f})"><path d="M-21,-4 L-18,66 Q-28,90 4,90 Q40,90 30,66 L21,-4Z" fill="{c}"/>'
+                '<path d="M-3,90 v-14 M14,88 v-14" fill="none" stroke-width="3"/></g></g>')
+
+    bob = -abs(sn(ph)) * (3 if hiss else 7)
+    arch = -34 if hiss else 0
+    o += f'<g transform="translate(0,{bob:.1f})">'
+    o += tails(-170, -250 + arch)
+    o += leg(-120, _m.pi, "#241c2a") + leg(86, _m.pi * 1.5, "#241c2a")
+    o += (f'<path d="M-180,-200 Q-190,{-300 + arch} -80,{-310 + arch * 1.4:.0f} Q30,{-330 + arch * 1.6:.0f} 120,{-300 + arch} Q190,-270 160,-190 Q100,-130 -20,-146 Q-150,-130 -180,-200Z" fill="{fur}"/>')
+    if hiss:
+        o += f'<path d="M-150,{-286 + arch} l16,-44 l18,40 l22,-48 l16,44 l24,-46 l14,44 l24,-40 l12,36" fill="{fur}"/>'
+    o += leg(-90, 0, fur) + leg(116, _m.pi * .5, fur)
+    o += f'<g transform="translate(176,{-296 + arch * .6 + sn(ph) * 4:.0f}) scale(.92)">{head()}</g>'
+    return o + '</g></g>'
+
+
+def scratcher(x, y, s=1.0, t=0.0, mode="float", flip=False, look=(0.0, 0.0), alpha=0.85, shroud="#cfd6e4", glowc="#bfe8ff"):
+    """Rigged, animated spirit in a long shroud and a frilled nightcap (the Cock Lane ghost), ~520 units tall, hem at (x, y), floats.
+    mode: float (drifting, arms swaying) | scratch (one arm scratches back and forth at a wall to the right) | loom (leans forward, both arms out) | face (head only, centred at x, y)."""
+    sn = _m.sin
+    f = -1 if flip else 1
+    hov = -26 - sn(t * 1.4) * 14
+    lean = sn(t * 1.0) * 3
+    blink = .15 if (t % 3.5) < .14 else 1.0
+    lx, ly = look
+    if mode == "scratch":
+        a1, e1 = -78 + sn(t * 15) * 9, 22 + sn(t * 15 + 1) * 16
+        a2, e2 = 14 + sn(t * 1.5) * 6, -12
+        lean = 5
+    elif mode == "loom":
+        a1, e1, a2, e2 = -86 + sn(t * 2.4) * 8, 6, 86 - sn(t * 2.1) * 8, -6
+        lean = -6 + sn(t * 2.5) * 3
+    else:
+        a1, e1 = -16 - sn(t * 1.3) * 7, 14 + sn(t * 1.7) * 8
+        a2, e2 = 16 + sn(t * 1.2 + 1) * 7, -14 - sn(t * 1.6) * 8
+
+    def arm(a, e):
+        return (f'<g transform="rotate({a:.1f})"><path d="M-14,-6 Q-24,50 -10,110 L12,110 Q24,50 14,-6Z" fill="{shroud}"/>'
+                f'<g transform="translate(0,106) rotate({e:.1f})"><path d="M-11,-4 Q-18,40 -8,88 L9,88 Q18,40 11,-4Z" fill="{shroud}"/>'
+                '<path d="M-8,84 l-10,40 M-2,88 l-2,46 M5,88 l4,46 M10,84 l12,38" stroke="#0d0f15" stroke-width="5" stroke-linecap="round" fill="none"/></g></g>')
+
+    def head():
+        eyes = "".join(f'<ellipse cx="{ex}" cy="-2" rx="9" ry="{12 * blink:.1f}" fill="{glowc}" stroke-width="3"/>'
+                       f'<circle cx="{ex + lx * 3:.1f}" cy="{-2 + ly * 3:.1f}" r="3" fill="#06070b" stroke="none"/>' for ex in (-17, 17))
+        return (f'<g transform="rotate({sn(t * .7) * 4 + lx * 4:.1f})">'
+                f'<path d="M-52,-20 Q-60,-96 0,-100 Q60,-96 52,-20 Q50,50 0,64 Q-50,50 -52,-20Z" fill="#e8e4ee"/>'
+                f'<path d="M-62,-30 Q-70,-128 0,-130 Q70,-128 62,-30 Q40,-70 0,-72 Q-40,-70 -62,-30Z" fill="{shroud}"/>'
+                f'<path d="M-60,-30 q-14,10 -6,26 q10,-8 12,-20 M60,-30 q14,10 6,26 q-10,-8 -12,-20" fill="{shroud}" stroke-width="4"/>'
+                + eyes + f'<ellipse cx="0" cy="34" rx="12" ry="{9 + 5 * sn(t * 2):.1f}" fill="#1a1620" stroke-width="3"/></g>')
+
+    o = f'<g transform="translate({x},{y}) scale({f * s},{s})" {OUT}>'
+    if mode == "face":
+        return o + f'<g opacity="{alpha}">{glow(0, 0, 200, glowc, .3)}{head()}</g></g>'
+    o += f'<g opacity="{alpha}" transform="translate(0,{hov:.1f})">' + glow(0, -300, 360, glowc, .22)
+    w1, w2, w3 = sn(t * 2.2) * 22, sn(t * 2.2 + 1.7) * 26, sn(t * 2.2 + 3.2) * 22
+    o += (f'<path d="M-62,-330 Q-140,-150 {-150 + w1:.0f},0 L{-100 + w1:.0f},-28 L{-50 + w2:.0f},26 L{w2:.0f},-24 L{50 + w3:.0f},28 L{100 + w3:.0f},-22 L{150 + w3:.0f},0 Q140,-150 62,-330Z" fill="{shroud}"/>'
+          f'<path d="M-24,-290 Q-36,-150 {-44 + w1:.0f},-20 M24,-290 Q36,-150 {44 + w3:.0f},-20" fill="none" stroke="#0d0f15" stroke-width="4" opacity=".35"/>')
+    o += f'<g transform="translate(0,-330) rotate({lean:.1f})">'
+    o += f'<g transform="translate(-52,-120)">{arm(a2, e2)}</g>'
+    o += f'<path d="M-56,0 Q-66,-70 -48,-140 Q0,-160 48,-140 Q66,-70 56,0Z" fill="{shroud}"/>'
+    o += f'<g transform="translate(0,-196)">{head()}</g>'
+    o += f'<g transform="translate(52,-120)">{arm(a1, e1)}</g>'
+    return o + '</g></g></g>'
+
+
+def pillory(x, y, s=1.0, col="#6a4a2c"):
+    """Wooden pillory frame (a post with a hinged board with a head hole and two hand holes), base centre at (x, y), ~560 tall, ~420 wide.
+    Draw an actor's head in the middle hole yourself: head centre is at (x, y - 400*s)."""
+    return (f'<g transform="translate({x},{y}) scale({s})" {OUT}>'
+            f'<rect x="-210" y="-60" width="420" height="60" fill="#4a3a2a"/>'
+            f'<rect x="-180" y="-560" width="40" height="500" fill="{col}"/><rect x="140" y="-560" width="40" height="500" fill="{col}"/>'
+            f'<rect x="-200" y="-470" width="400" height="48" fill="{col}"/><rect x="-200" y="-420" width="400" height="48" fill="#7a5a38"/>'
+            f'<circle cx="0" cy="-420" r="40" fill="#0d0f15"/><circle cx="-110" cy="-420" r="22" fill="#0d0f15"/><circle cx="110" cy="-420" r="22" fill="#0d0f15"/>'
+            f'<rect x="-188" y="-570" width="376" height="24" fill="#3a2a1c"/></g>')
+
+
+def hidden_board(x, y, s=1.0, ts=0.0):
+    """Small flat wooden board with a handle (the hidden scratching board), centre at (x, y), tilts when ts grows."""
+    sn = _m.sin
+    return (f'<g transform="translate({x},{y}) scale({s}) rotate({sn(ts * 3) * 3:.1f})" {OUT}><rect x="-130" y="-70" width="260" height="140" rx="10" fill="#9a7a4a"/>'
+            f'<path d="M-100,-30 h200 M-100,0 h200 M-100,30 h200" stroke="#6a4a2a" stroke-width="5" fill="none"/>'
+            f'<path d="M-150,0 h-40" stroke-width="14" stroke-linecap="round"/><circle cx="-110" cy="-20" r="6" fill="#3a2a1a" stroke="none"/></g>')

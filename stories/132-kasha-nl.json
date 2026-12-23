@@ -1,0 +1,131 @@
+{
+ "id": "132-kasha-nl",
+ "legend": "The Kasha (Japan, fire-cat funeral folklore)",
+ "lines": [
+  "In het oude Japan betekende onweer tijdens een begrafenis pure angst.",
+  "Volgens de legende joeg een vuurkat, de Kasha, in de regen.",
+  "Zijn staarten brandden als fakkels en zijn ogen gloeiden goud.",
+  "Toen de donder rolde, slokte een zwarte wolk de stoet op.",
+  "De kist trilde en steeg op, alsof onzichtbare klauwen eraan trokken.",
+  "De rouwenden verstijfden en de wind blies elke lantaarn uit.",
+  "Toen stapte de oude priester naar voren en begon te bidden.",
+  "De kat siste, draaide één keer rond en week terug de duisternis in.",
+  "Sommige dorpen houden katten nog steeds weg bij begrafenissen.",
+  "Zou jij zijn blijven staan om de kist vast te houden?"
+ ],
+ "scenes": [
+  {
+   "name": "proc",
+   "from": 0,
+   "move": [
+    -20,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.78
+   ]
+  },
+  {
+   "name": "cat",
+   "from": 1,
+   "move": [
+    15,
+    0,
+    1.1,
+    1.26
+   ],
+   "focus": [
+    0.5,
+    0.72
+   ]
+  },
+  {
+   "name": "cloud",
+   "from": 3,
+   "move": [
+    0,
+    10,
+    1.1,
+    1.26
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ],
+   "rain": true
+  },
+  {
+   "name": "rise",
+   "from": 4,
+   "move": [
+    0,
+    -10,
+    1.08,
+    1.24
+   ],
+   "focus": [
+    0.5,
+    0.7
+   ],
+   "rain": true
+  },
+  {
+   "name": "priest",
+   "from": 6,
+   "move": [
+    -12,
+    0,
+    1.1,
+    1.24
+   ],
+   "focus": [
+    0.4,
+    0.78
+   ]
+  },
+  {
+   "name": "back",
+   "from": 7,
+   "move": [
+    15,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.6,
+    0.78
+   ]
+  },
+  {
+   "name": "end",
+   "from": 8,
+   "move": [
+    0,
+    -8,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.6,
+    0.65
+   ]
+  }
+ ],
+ "flash_lines": [
+  3
+ ],
+ "title": "De vuurkat die in een onweer kisten steelt 🔥🐈‍⬛",
+ "description": "Een Japanse legende vertelt over de Kasha, een vuurkat met twee staarten die begrafenissen bezoekt tijdens onweer. Eén ding jaagt hem weg.\n\n#kasha #japansefolklore #yokai #engeverhalen #vuurkat #foryou #foryoupage",
+ "tags": [
+  "kasha",
+  "japanse folklore",
+  "yokai",
+  "vuurkat",
+  "enge verhalen"
+ ],
+ "lang": "nl"
+}
