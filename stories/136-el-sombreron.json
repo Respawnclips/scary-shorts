@@ -1,0 +1,114 @@
+{
+ "id": "136-el-sombreron",
+ "legend": "El Sombreron (Guatemala, night folklore of the tiny guitar-playing man in a huge black hat)",
+ "lines": [
+  "In Guatemala, they say a tiny man roams the night streets.",
+  "He wears a huge black hat and a suit with silver buttons.",
+  "Before you see him, you hear a guitar.",
+  "Its music drifts through the dark, and dogs begin to howl.",
+  "While the farmers sleep, he braids the manes of their horses.",
+  "Legend says he loves to serenade young women under their windows.",
+  "He leaves silver coins and flowers at their doors.",
+  "Grandmothers say a cross by the door keeps him away.",
+  "If you hear a guitar tonight, don't follow the music.",
+  "Would you look out your window?"
+ ],
+ "scenes": [
+  {
+   "name": "street",
+   "from": 0,
+   "move": [
+    -20,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.4,
+    0.85
+   ]
+  },
+  {
+   "name": "guitar",
+   "from": 2,
+   "move": [
+    0,
+    8,
+    1.1,
+    1.26
+   ],
+   "focus": [
+    0.45,
+    0.8
+   ]
+  },
+  {
+   "name": "braid",
+   "from": 4,
+   "move": [
+    0,
+    0,
+    1.1,
+    1.24
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ],
+   "fog": false
+  },
+  {
+   "name": "serenade",
+   "from": 5,
+   "move": [
+    10,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.3,
+    0.85
+   ]
+  },
+  {
+   "name": "cross",
+   "from": 7,
+   "move": [
+    -10,
+    0,
+    1.1,
+    1.24
+   ],
+   "focus": [
+    0.6,
+    0.85
+   ]
+  },
+  {
+   "name": "end",
+   "from": 8,
+   "move": [
+    0,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.7
+   ],
+   "fog": false
+  }
+ ],
+ "flash_lines": [],
+ "title": "The Tiny Man Who Braids Horses' Manes at Night 🎸 #shorts",
+ "description": "In Guatemala, folklore tells of El Sombrerón, a tiny man in a huge black hat who plays his guitar at night. Would you look out your window?\n\n#elsombreron #guatemala #latinfolklore #scarystories #legends #shorts",
+ "tags": [
+  "el sombreron",
+  "guatemala folklore",
+  "latin american legends",
+  "night legends",
+  "shorts"
+ ]
+}

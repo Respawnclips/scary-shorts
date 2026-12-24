@@ -1,0 +1,130 @@
+{
+ "id": "135-tichborne-claimant",
+ "legend": "The Tichborne Claimant (England and Australia, lost heir 1854, trials 1871-1874)",
+ "lines": [
+  "In 1854, a rich young heir sailed away and was lost at sea.",
+  "His mother, Lady Tichborne, never believed he was gone.",
+  "She placed adverts all over the world.",
+  "Years later, a butcher in Wagga Wagga, Australia, answered.",
+  "He was much heavier than Roger, and he had forgotten his French.",
+  "Yet Lady Tichborne hugged him and called him her son.",
+  "The family took him to court, and the trial dragged on for years.",
+  "The jury decided he was really Arthur Orton, a butcher from London.",
+  "He went to prison for fourteen years.",
+  "Yet crowds still cheered him. Was he a fraud, or the lost heir?"
+ ],
+ "scenes": [
+  {
+   "name": "quay",
+   "from": 0,
+   "move": [
+    -15,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.2,
+    0.85
+   ]
+  },
+  {
+   "name": "lady",
+   "from": 1,
+   "move": [
+    10,
+    0,
+    1.1,
+    1.24
+   ],
+   "focus": [
+    0.3,
+    0.8
+   ],
+   "fog": false
+  },
+  {
+   "name": "wagga",
+   "from": 3,
+   "move": [
+    -10,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.85
+   ]
+  },
+  {
+   "name": "hug",
+   "from": 5,
+   "move": [
+    0,
+    8,
+    1.1,
+    1.26
+   ],
+   "focus": [
+    0.55,
+    0.8
+   ],
+   "fog": false
+  },
+  {
+   "name": "court",
+   "from": 6,
+   "move": [
+    10,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.65,
+    0.85
+   ],
+   "fog": false
+  },
+  {
+   "name": "cell",
+   "from": 8,
+   "move": [
+    0,
+    -8,
+    1.1,
+    1.24
+   ],
+   "focus": [
+    0.5,
+    0.8
+   ],
+   "fog": false
+  },
+  {
+   "name": "cheer",
+   "from": 9,
+   "move": [
+    0,
+    6,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ]
+  }
+ ],
+ "flash_lines": [],
+ "title": "The Butcher Who Claimed to Be a Lost Heir 🎩 #shorts",
+ "description": "In 1866 a butcher from Australia claimed to be a missing English heir, and his mother believed him. The courts did not.\n\n#tichborneclaimant #historymysteries #victorianhistory #truecrime #scarystories #shorts",
+ "tags": [
+  "tichborne claimant",
+  "history mysteries",
+  "victorian crime",
+  "arthur orton",
+  "shorts"
+ ]
+}

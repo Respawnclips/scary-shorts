@@ -1,0 +1,128 @@
+{
+ "id": "134-piasa-bird-nl",
+ "legend": "The Piasa Bird (Mississippi River bluffs near Alton, Illinois, USA, Father Marquette 1673)",
+ "lines": [
+  "Hoog boven de Mississippi was een monster op een rots geschilderd.",
+  "In zestienhonderddrieënzeventig voer pater Marquette er pal langs.",
+  "Hij schreef over hoorns, rode ogen, een mensengezicht en een geschubde staart.",
+  "Volgens de legende was het echt: een gevleugeld beest, de Piasa.",
+  "'s Nachts dook het vanaf de kliffen omlaag.",
+  "Een dappere hoofdman, zo zeggen ze, verborg zijn krijgers en joeg het weg.",
+  "De schildering keek tweehonderd jaar lang uit over de rivier.",
+  "Toen werd de klif opgeblazen voor de steen.",
+  "Vandaag staart een nieuwe schildering neer op Alton, in Illinois.",
+  "Was de Piasa alleen verf, of is hij weggevlogen?"
+ ],
+ "scenes": [
+  {
+   "name": "cliff",
+   "from": 0,
+   "move": [
+    -20,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.6,
+    0.85
+   ]
+  },
+  {
+   "name": "paint",
+   "from": 2,
+   "move": [
+    0,
+    10,
+    1.1,
+    1.26
+   ],
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "fog": false
+  },
+  {
+   "name": "fly",
+   "from": 3,
+   "move": [
+    10,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.45
+   ]
+  },
+  {
+   "name": "chief",
+   "from": 5,
+   "move": [
+    -10,
+    0,
+    1.1,
+    1.24
+   ],
+   "focus": [
+    0.45,
+    0.8
+   ]
+  },
+  {
+   "name": "years",
+   "from": 6,
+   "move": [
+    10,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.6
+   ]
+  },
+  {
+   "name": "quarry",
+   "from": 7,
+   "move": [
+    0,
+    -10,
+    1.1,
+    1.24
+   ],
+   "focus": [
+    0.5,
+    0.85
+   ]
+  },
+  {
+   "name": "today",
+   "from": 8,
+   "move": [
+    0,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.55
+   ]
+  }
+ ],
+ "flash_lines": [],
+ "title": "Het monster op de klif aan de Mississippi 🐉",
+ "description": "In zestienhonderddrieënzeventig zag een ontdekkingsreiziger een gevleugeld monster op een rivierklif geschilderd. Volgens de legende was de Piasa echt.\n\n#piasa #amerikaanselegenden #engeverhalen #legende #mississippi #foryou #foryoupage",
+ "tags": [
+  "piasa",
+  "amerikaanse legendes",
+  "enge verhalen",
+  "legende",
+  "mississippi"
+ ],
+ "lang": "nl"
+}

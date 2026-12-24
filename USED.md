@@ -137,3 +137,6 @@ Each legend gets an English version (YouTube) and a Dutch version (TikTok, id en
 | 131 | 131-new-haven-ghost-ship (+ -nl) | The Phantom Ship of New Haven (Connecticut, USA, 1646-1647 colonial ghost-ship legend) | 2026-12-23 |
 | 132 | 132-kasha (+ -nl) | The Kasha (Japan, two-tailed fire cat of funeral folklore) | 2026-12-23 |
 | 133 | 133-cock-lane-ghost (+ -nl) | The Cock Lane Ghost (London, England, 1762 scratching-ghost hoax) | 2026-12-23 |
+| 134 | 134-piasa-bird (+ -nl) | The Piasa Bird (Mississippi River bluffs near Alton, Illinois, USA, Father Marquette 1673 painted-monster legend) | 2026-12-24 |
+| 135 | 135-tichborne-claimant (+ -nl) | The Tichborne Claimant (England and Australia, lost heir 1854, butcher claimant 1866, trials 1871-1874) | 2026-12-24 |
+| 136 | 136-el-sombreron (+ -nl) | El Sombrerón (Guatemala, tiny guitar-playing man in a huge black hat, night folklore) | 2026-12-24 |

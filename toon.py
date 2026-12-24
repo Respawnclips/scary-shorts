@@ -6463,3 +6463,158 @@ def hidden_board(x, y, s=1.0, ts=0.0):
     return (f'<g transform="translate({x},{y}) scale({s}) rotate({sn(ts * 3) * 3:.1f})" {OUT}><rect x="-130" y="-70" width="260" height="140" rx="10" fill="#9a7a4a"/>'
             f'<path d="M-100,-30 h200 M-100,0 h200 M-100,30 h200" stroke="#6a4a2a" stroke-width="5" fill="none"/>'
             f'<path d="M-150,0 h-40" stroke-width="14" stroke-linecap="round"/><circle cx="-110" cy="-20" r="6" fill="#3a2a1a" stroke="none"/></g>')
+
+
+# ---------------------------------------------------------------- 2026-12-24 rigs: Piasa bird, El Sombreron
+def piasa(x, y, s=1.0, t=0.0, mode="fly", flip=False, look=(0.0, 0.0), col="#2f6b5a", col2="#a83a2c", eyec="#ff3a2a"):
+    """Rigged, animated Piasa (winged horned river monster of Illinois legend, scaly body, long tail), faces RIGHT.
+    mode: fly (body centre at (x, y), wings flap, tail sways) | perch (claws at (x, y), wings half open, breathing, head turns, ~520 tall)
+    | roar (perch, mouth wide open, wings spread, flapping slowly) | face (head only, centred at x, y)."""
+    sn = _m.sin
+    f = -1 if flip else 1
+    lx, ly = look
+    blink = .1 if (t % 3.1) < .12 else 1.0
+    roar = mode == "roar"
+    mo = (.6 + .4 * sn(t * 6)) if roar else 0.0
+
+    def head(sc=1.0):
+        h = f'<g transform="scale({sc}) rotate({sn(t * 1.2) * 4 + lx * 4:.1f})">'
+        h += (f'<path d="M-52,-70 Q-120,-120 -92,-210 Q-96,-130 -34,-96Z" fill="#d8cfae"/><path d="M52,-70 Q120,-120 92,-210 Q96,-130 34,-96Z" fill="#d8cfae"/>'
+              f'<path d="M-16,-96 L0,-170 L16,-96Z" fill="{col2}"/>'
+              f'<path d="M-82,-20 Q-84,-100 0,-102 Q84,-100 82,-20 Q80,52 0,74 Q-80,52 -82,-20Z" fill="{col}"/>')
+        h += f'<path d="M-40,-92 q10,18 0,34 M0,-98 v36 M40,-92 q-10,18 0,34" fill="none" stroke="{col2}" stroke-width="6"/>'
+        for ex in (-38, 38):
+            h += (f'<circle cx="{ex}" cy="-26" r="32" fill="{eyec}" opacity=".3" stroke="none"/><ellipse cx="{ex}" cy="-26" rx="21" ry="{19 * blink:.1f}" fill="{eyec}"/>'
+                  f'<rect x="{ex + lx * 6 - 3:.1f}" y="{-26 - 16 * blink + ly * 3:.1f}" width="6" height="{32 * blink:.1f}" rx="3" fill="#120808" stroke="none"/>')
+            h += f'<path d="M{ex - 24},-50 L{ex + 24 * (1 if ex < 0 else -1) * .2},-40" fill="none" stroke-width="7"/>'
+        h += '<path d="M-10,8 l10,-12 l10,12" fill="#120808" stroke-width="4"/>'
+        if mo > .05:
+            h += (f'<path d="M-40,30 Q0,22 40,30 Q30,{44 + 50 * mo:.0f} 0,{48 + 54 * mo:.0f} Q-30,{44 + 50 * mo:.0f} -40,30Z" fill="#3a0c10"/>'
+                  '<path d="M-30,32 l6,22 l9,-20 M30,32 l-6,22 l-9,-20" fill="#f4f0e0" stroke-width="3"/>')
+        else:
+            h += '<path d="M-36,34 Q0,48 36,34" fill="none" stroke-width="5"/><path d="M-22,40 l5,12 l7,-10 M22,40 l-5,12 l-7,-10" fill="#f4f0e0" stroke-width="3"/>'
+        for d in (-1, 1):
+            for k, dy_ in enumerate((-8, 8, 24)):
+                h += f'<path d="M{d * 60},{24 + dy_ * .4:.0f} Q{d * 120},{20 + dy_:.0f} {d * 176},{24 + dy_ * 1.8 + sn(t * 3 + k) * 5:.0f}" fill="none" stroke="{col2}" stroke-width="5"/>'
+        return h + '</g>'
+
+    o = f'<g transform="translate({x},{y}) scale({f * s},{s})" {OUT}>'
+    if mode == "face":
+        return o + f'<g transform="translate(0,{sn(t * 1.5) * 6:.1f})">{head(1.4)}</g></g>'
+
+    flying = mode == "fly"
+    k_far = (.15 + .85 * sn(t * 5.0 - .5)) if flying else (.55 + .5 * sn(t * 1.6) if roar else .32 + .08 * sn(t * 1.3))
+    k_near = (.15 + .85 * sn(t * 5.0)) if flying else (.6 + .55 * sn(t * 1.6 + .4) if roar else .38 + .08 * sn(t * 1.3 + .5))
+    oy = 0 if flying else -200
+    bob = (sn(t * 5.0 + 1.2) * 14) if flying else (sn(t * 1.8) * 3)
+    tilt = (sn(t * 5.0 + 1.2) * 4) if flying else 0
+
+    def wing(kk, dark):
+        c = "#1f4a3e" if dark else col
+        c2 = "#7a2a22" if dark else col2
+        w = (f'<g transform="translate(-10,-70) scale(1,{kk:.3f})">'
+             f'<path d="M0,0 L-40,-300 L-110,-250 L-150,-300 L-210,-220 L-260,-250 L-250,-150 L-190,-80 L-90,-10Z" fill="{c}"/>'
+             f'<path d="M0,0 L-40,-300 M0,0 L-150,-300 M0,0 L-260,-250" fill="none" stroke="{c2}" stroke-width="7"/></g>')
+        return w
+
+    o += f'<g transform="translate(0,{oy + bob:.1f}) rotate({tilt:.1f})">'
+    # tail
+    sw = sn(t * (5.0 if flying else 1.6) - 1.0) * 40
+    ex_, ey_ = -400 + sw * .3, 40 + sw
+    o += (f'<path d="M-130,30 Q-270,{70 + sw * .6:.0f} {ex_:.0f},{ey_:.0f}" fill="none" stroke="#0d0f15" stroke-width="46" stroke-linecap="round"/>'
+          f'<path d="M-130,30 Q-270,{70 + sw * .6:.0f} {ex_:.0f},{ey_:.0f}" fill="none" stroke="{col}" stroke-width="34" stroke-linecap="round"/>'
+          f'<path d="M{ex_ - 10:.0f},{ey_:.0f} l-70,-50 l16,50 l-16,50Z" fill="{col2}"/>')
+    # far wing
+    o += wing(k_far, True)
+    # legs
+    if flying:
+        o += f'<path d="M-30,70 Q-50,110 -20,130 M30,70 Q50,100 20,130" fill="none" stroke="{col}" stroke-width="22" stroke-linecap="round"/><path d="M-40,128 l14,12 M-20,132 l8,14 M14,130 l8,14 M26,126 l12,12" stroke-width="5"/>'
+    else:
+        for lx_ in (-40, 50):
+            o += (f'<path d="M{lx_},60 L{lx_ + 8},170 L{lx_ - 6},200" fill="none" stroke="#0d0f15" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>'
+                  f'<path d="M{lx_},60 L{lx_ + 8},170 L{lx_ - 6},200" fill="none" stroke="{col}" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>'
+                  f'<path d="M{lx_ - 6},200 l-22,12 M{lx_ - 6},200 l4,18 M{lx_ - 6},200 l24,8" stroke="#d8cfae" stroke-width="8" stroke-linecap="round"/>')
+    # body + neck
+    br = sn(t * 1.6) * 3
+    o += (f'<path d="M-170,10 Q-130,-90 0,-95 Q110,-95 150,-40 Q170,30 120,80 Q0,{115 + br:.0f} -120,80 Q-185,60 -170,10Z" fill="{col}"/>'
+          f'<path d="M-90,50 Q0,{95 + br:.0f} 110,56 Q60,{110 + br:.0f} -20,{100 + br:.0f} Q-70,90 -90,50Z" fill="{col2}" stroke="none" opacity=".85"/>'
+          f'<path d="M-100,-60 q14,20 0,34 M-50,-78 q14,22 0,36 M10,-82 q14,22 0,36 M70,-68 q14,22 0,34" fill="none" stroke="#1f4a3e" stroke-width="6"/>'
+          f'<path d="M90,-50 Q150,-100 150,-170 L226,-160 Q226,-60 160,20Z" fill="{col}"/>')
+    # head
+    hr = sn(t * 1.1) * 4
+    o += f'<g transform="translate(205,{-205 + hr:.1f})">{head(.82)}</g>'
+    # near wing
+    o += wing(k_near, False)
+    return o + '</g></g>'
+
+
+def sombreron(x, y, s=1.0, t=0.0, mode="walk", flip=False, look=(0.0, 0.0), suit="#15151c", trim="#c8ccd8", skin="#d8b48a"):
+    """Rigged, animated El Sombreron (tiny man in black, huge hat, silver buttons, guitar), ~330 tall incl. hat, feet at (x, y), faces RIGHT.
+    mode: walk (guitar slung, swinging) | play (strums, sways, tilts head) | braid (both hands busy at head height, leaning) | flee (runs, one hand clutching the hat)."""
+    sn = _m.sin
+    f = -1 if flip else 1
+    lx, ly = look
+    ph = t * (5.2 if mode == "walk" else 10.0 if mode == "flee" else 0)
+    bob = lean = 0.0
+    la = ra = lk = rk = 0.0
+    if mode in ("walk", "flee"):
+        amp = 26 if mode == "walk" else 44
+        la, ra = sn(ph) * amp, -sn(ph) * amp
+        lk, rk = max(0, sn(ph + 1.3)) * 30, max(0, sn(ph + 1.3 + _m.pi)) * 30
+        bob = -abs(sn(ph)) * (6 if mode == "walk" else 12)
+        lean = 3 if mode == "walk" else 13
+    elif mode == "play":
+        bob = sn(t * 2.4) * 3
+        lean = sn(t * 1.6) * 4
+    elif mode == "braid":
+        bob = sn(t * 2.0) * 2
+        lean = 6 + sn(t * 1.4) * 2
+    blink = .1 if (t % 3.4) < .12 else 1.0
+    o = f'<g transform="translate({x},{y + bob:.1f}) scale({f * s},{s})" {OUT}>'
+
+    def leg(sg, a, k):
+        return (f'<g transform="translate({sg * 12},-100) rotate({a:.1f})"><path d="M-9,0 L-8,56 L9,56 L10,0Z" fill="{suit}"/>'
+                f'<g transform="translate(0,54) rotate({k:.1f})"><path d="M-8,0 L-8,40 L9,40 L9,0Z" fill="{suit}"/><path d="M-10,36 H24 Q26,52 8,52 H-10Z" fill="#05050a"/>'
+                f'<path d="M-7,50 h-2" stroke-width="4"/></g></g>')
+
+    o += leg(-1, la, lk) + leg(1, ra, rk)
+    o += f'<g transform="translate(0,-100) rotate({lean:.1f})">'
+    # guitar (behind body, slung) for walk/flee
+    def guitar(gx, gy, rot):
+        return (f'<g transform="translate({gx},{gy}) rotate({rot:.1f})"><path d="M-14,-70 L-14,-110 L-2,-110 L-2,-70 Q36,-62 34,-22 Q34,6 0,10 Q-40,8 -42,-22 Q-44,-60 -14,-70Z" fill="#8a4a24"/>'
+                f'<circle cx="-4" cy="-26" r="11" fill="#1a0e08" stroke-width="4"/><path d="M-8,-110 v-26 h14 v26" fill="#4a2c18"/></g>')
+    if mode in ("walk", "flee"):
+        o += guitar(-4, -86, -28 + sn(ph) * 6)
+    # torso
+    o += f'<path d="M-26,0 Q-30,-70 -22,-120 H24 Q30,-70 26,0Z" fill="{suit}"/>'
+    o += "".join(f'<circle cx="0" cy="{-14 - 20 * i}" r="4" fill="{trim}" stroke-width="3"/>' for i in range(5))
+    o += f'<path d="M-24,-118 L0,-96 L24,-118" fill="none" stroke="{trim}" stroke-width="4"/>'
+    # head
+    hr = sn(t * 1.2) * 3 + lx * 4
+    if mode == "play":
+        hr += sn(t * 2.4) * 5 - 4
+    o += f'<g transform="translate(0,-134) rotate({hr:.1f})"><rect x="-8" y="10" width="16" height="16" fill="{skin}"/><ellipse cx="0" cy="-8" rx="27" ry="31" fill="{skin}"/>'
+    o += (f'<ellipse cx="-10" cy="-10" rx="6" ry="{7 * blink:.1f}" fill="#fff" stroke-width="3"/><ellipse cx="12" cy="-10" rx="6" ry="{7 * blink:.1f}" fill="#fff" stroke-width="3"/>'
+          f'<circle cx="{-10 + lx * 2:.1f}" cy="{-10 + ly * 2:.1f}" r="3" fill="#0d0f15" stroke="none"/><circle cx="{12 + lx * 2:.1f}" cy="{-10 + ly * 2:.1f}" r="3" fill="#0d0f15" stroke="none"/>'
+          f'<path d="M0,-6 l6,14 l-8,2" fill="none" stroke-width="4"/>')
+    o += ('<path d="M-12,12 Q2,26 16,10" fill="#f4f0e0" stroke-width="4"/>' if mode in ("play", "walk", "braid") else '<ellipse cx="3" cy="14" rx="8" ry="9" fill="#3a0c14" stroke-width="4"/>')
+    o += f'<path d="M-34,-6 Q-40,-20 -30,-30" stroke="none" fill="none"/>'
+    # hat: huge brim, tall crown, silver band
+    tip = sn(t * 3) * 2 if mode == "flee" else 0
+    o += (f'<g transform="translate(0,-44) rotate({tip:.1f})"><path d="M-30,0 Q-34,-60 -20,-86 Q0,-100 20,-86 Q34,-60 30,0Z" fill="#0b0b10"/>'
+          f'<path d="M-31,-8 H31" stroke="{trim}" stroke-width="9"/><ellipse cx="0" cy="0" rx="150" ry="20" fill="#0b0b10"/>'
+          f'<path d="M-150,0 Q-150,12 -120,16 M150,0 Q150,12 120,16" fill="none" stroke="{trim}" stroke-width="3"/></g></g>')
+    # arms
+    def arm(sx, a1, a2, c=suit):
+        return (f'<g transform="translate({sx},-112) rotate({a1:.1f})"><path d="M-8,-4 L-7,44 L8,44 L9,-4Z" fill="{c}"/>'
+                f'<g transform="translate(0,42) rotate({a2:.1f})"><path d="M-7,0 L-6,40 L8,40 L8,0Z" fill="{c}"/><circle cx="0" cy="44" r="9" fill="{skin}"/></g></g>')
+    if mode == "play":
+        o += f'<g transform="translate(14,-70) rotate(-14)">' + guitar(0, 0, 90 + sn(t * 1.6) * 3).replace('<g transform="translate(0,0) rotate(', '<g transform="translate(0,0) scale(1.2) rotate(') + '</g>'
+        o += arm(-22, -118 + sn(t * 1.4) * 4, -10) + arm(24, -70 + sn(t * 11) * 14, -80 + sn(t * 11 + 1) * 12)
+    elif mode == "braid":
+        o += arm(-22, -150 + sn(t * 6) * 18, -28 + sn(t * 7) * 24) + arm(24, -135 + sn(t * 6 + 1.5) * 18, -34 + sn(t * 7 + 1) * 24)
+    elif mode == "flee":
+        o += arm(-22, ra * 1.2, -50) + arm(24, -165 + sn(t * 12) * 6, -70, suit)
+    else:
+        o += arm(-22, ra * .9, -14) + arm(24, la * .9, -14)
+    return o + '</g></g>'

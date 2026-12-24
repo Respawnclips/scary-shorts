@@ -1,0 +1,131 @@
+{
+ "id": "135-tichborne-claimant-nl",
+ "legend": "The Tichborne Claimant (England and Australia, lost heir 1854, trials 1871-1874)",
+ "lines": [
+  "In achttienhonderdvierenvijftig zeilde een rijke jonge erfgenaam weg en raakte op zee verloren.",
+  "Zijn moeder, lady Tichborne, geloofde nooit dat hij weg was.",
+  "Ze zette advertenties over de hele wereld.",
+  "Jaren later reageerde een slager uit Wagga Wagga in Australië.",
+  "Hij was veel zwaarder dan Roger en hij was zijn Frans vergeten.",
+  "Toch omhelsde lady Tichborne hem en noemde hem haar zoon.",
+  "De familie sleepte hem voor de rechter, en het proces sleepte jaren voort.",
+  "De jury besloot dat hij in werkelijkheid Arthur Orton was, een slager uit Londen.",
+  "Hij ging veertien jaar de gevangenis in.",
+  "Toch juichten mensen hem toe. Was hij een oplichter, of de verloren erfgenaam?"
+ ],
+ "scenes": [
+  {
+   "name": "quay",
+   "from": 0,
+   "move": [
+    -15,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.2,
+    0.85
+   ]
+  },
+  {
+   "name": "lady",
+   "from": 1,
+   "move": [
+    10,
+    0,
+    1.1,
+    1.24
+   ],
+   "focus": [
+    0.3,
+    0.8
+   ],
+   "fog": false
+  },
+  {
+   "name": "wagga",
+   "from": 3,
+   "move": [
+    -10,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.85
+   ]
+  },
+  {
+   "name": "hug",
+   "from": 5,
+   "move": [
+    0,
+    8,
+    1.1,
+    1.26
+   ],
+   "focus": [
+    0.55,
+    0.8
+   ],
+   "fog": false
+  },
+  {
+   "name": "court",
+   "from": 6,
+   "move": [
+    10,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.65,
+    0.85
+   ],
+   "fog": false
+  },
+  {
+   "name": "cell",
+   "from": 8,
+   "move": [
+    0,
+    -8,
+    1.1,
+    1.24
+   ],
+   "focus": [
+    0.5,
+    0.8
+   ],
+   "fog": false
+  },
+  {
+   "name": "cheer",
+   "from": 9,
+   "move": [
+    0,
+    6,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ]
+  }
+ ],
+ "flash_lines": [],
+ "title": "De slager die beweerde een verloren erfgenaam te zijn 🎩",
+ "description": "In achttienhonderdzesenzestig beweerde een Australische slager de vermiste Engelse erfgenaam te zijn, en zijn moeder geloofde hem. De rechters niet.\n\n#tichborne #geschiedenis #mysterie #echtgebeurd #engeverhalen #foryou #foryoupage",
+ "tags": [
+  "tichborne",
+  "geschiedenis",
+  "mysterie",
+  "oplichter",
+  "echt gebeurd"
+ ],
+ "lang": "nl"
+}

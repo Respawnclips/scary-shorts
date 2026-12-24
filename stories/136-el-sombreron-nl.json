@@ -1,0 +1,115 @@
+{
+ "id": "136-el-sombreron-nl",
+ "legend": "El Sombreron (Guatemala, night folklore of the tiny guitar-playing man in a huge black hat)",
+ "lines": [
+  "In Guatemala zeggen ze dat een piepklein mannetje 's nachts door de straten dwaalt.",
+  "Hij draagt een enorme zwarte hoed en een pak met zilveren knopen.",
+  "Voordat je hem ziet, hoor je een gitaar.",
+  "De muziek zweeft door het donker en de honden beginnen te huilen.",
+  "Terwijl de boeren slapen, vlecht hij de manen van hun paarden.",
+  "Volgens de legende zingt hij graag een serenade onder het raam van jonge vrouwen.",
+  "Hij laat zilveren munten en bloemen achter bij hun deur.",
+  "Oma's zeggen dat een kruis bij de deur hem op afstand houdt.",
+  "Hoor je vanavond een gitaar, volg de muziek dan niet.",
+  "Zou jij uit je raam kijken?"
+ ],
+ "scenes": [
+  {
+   "name": "street",
+   "from": 0,
+   "move": [
+    -20,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.4,
+    0.85
+   ]
+  },
+  {
+   "name": "guitar",
+   "from": 2,
+   "move": [
+    0,
+    8,
+    1.1,
+    1.26
+   ],
+   "focus": [
+    0.45,
+    0.8
+   ]
+  },
+  {
+   "name": "braid",
+   "from": 4,
+   "move": [
+    0,
+    0,
+    1.1,
+    1.24
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ],
+   "fog": false
+  },
+  {
+   "name": "serenade",
+   "from": 5,
+   "move": [
+    10,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.3,
+    0.85
+   ]
+  },
+  {
+   "name": "cross",
+   "from": 7,
+   "move": [
+    -10,
+    0,
+    1.1,
+    1.24
+   ],
+   "focus": [
+    0.6,
+    0.85
+   ]
+  },
+  {
+   "name": "end",
+   "from": 8,
+   "move": [
+    0,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.7
+   ],
+   "fog": false
+  }
+ ],
+ "flash_lines": [],
+ "title": "Het kleine mannetje dat 's nachts paarden vlecht 🎸",
+ "description": "In Guatemala vertelt men over El Sombrerón, een piepklein mannetje met een enorme zwarte hoed dat 's nachts gitaar speelt. Zou jij uit je raam kijken?\n\n#elsombreron #guatemala #legende #engeverhalen #folklore #foryou #foryoupage",
+ "tags": [
+  "el sombreron",
+  "guatemala",
+  "legende",
+  "enge verhalen",
+  "folklore"
+ ],
+ "lang": "nl"
+}
