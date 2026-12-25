@@ -140,3 +140,6 @@ Each legend gets an English version (YouTube) and a Dutch version (TikTok, id en
 | 134 | 134-piasa-bird (+ -nl) | The Piasa Bird (Mississippi River bluffs near Alton, Illinois, USA, Father Marquette 1673 painted-monster legend) | 2026-12-24 |
 | 135 | 135-tichborne-claimant (+ -nl) | The Tichborne Claimant (England and Australia, lost heir 1854, butcher claimant 1866, trials 1871-1874) | 2026-12-24 |
 | 136 | 136-el-sombreron (+ -nl) | El Sombrerón (Guatemala, tiny guitar-playing man in a huge black hat, night folklore) | 2026-12-24 |
+| 137 | 137-tokoloshe (+ -nl) | The Tokoloshe (Zulu and Xhosa folklore, South Africa, hairy river sprite, beds raised on bricks) | 2026-12-25 |
+| 138 | 138-earhart (+ -nl) | The disappearance of Amelia Earhart (Pacific Ocean near Howland Island, 2 July 1937, never found) | 2026-12-25 |
+| 139 | 139-jackalope (+ -nl) | The Jackalope (Douglas, Wyoming, USA, antlered rabbit of cowboy folklore, voice-mimicking legend) | 2026-12-25 |

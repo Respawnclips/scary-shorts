@@ -1,0 +1,115 @@
+{
+ "id": "137-tokoloshe",
+ "legend": "The Tokoloshe (Zulu and Xhosa folklore, South Africa, hairy river sprite and the beds raised on bricks)",
+ "lines": [
+  "In Zulu folklore, a small hairy creature called the Tokoloshe haunts the night.",
+  "They say he rises from the river, no taller than a kitchen table.",
+  "He swallows a pebble, and just like that, he becomes invisible.",
+  "Legend says a witch can send him to any sleeping house.",
+  "He creeps inside and whispers beside the bed.",
+  "But villagers know an old trick.",
+  "They lift their beds up on stacks of bricks.",
+  "The little creature is far too short to climb.",
+  "So if your bed is high tonight, now you know why.",
+  "Would you dare sleep on the floor?"
+ ],
+ "scenes": [
+  {
+   "name": "river",
+   "from": 0,
+   "move": [
+    -15,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.65
+   ]
+  },
+  {
+   "name": "pebble",
+   "from": 2,
+   "move": [
+    0,
+    10,
+    1.1,
+    1.28
+   ],
+   "focus": [
+    0.5,
+    0.7
+   ]
+  },
+  {
+   "name": "witch",
+   "from": 3,
+   "move": [
+    15,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "name": "bedroom",
+   "from": 4,
+   "move": [
+    0,
+    0,
+    1.1,
+    1.25
+   ],
+   "focus": [
+    0.6,
+    0.8
+   ],
+   "fog": false
+  },
+  {
+   "name": "bricks",
+   "from": 6,
+   "move": [
+    -10,
+    0,
+    1.08,
+    1.24
+   ],
+   "focus": [
+    0.7,
+    0.85
+   ],
+   "fog": false
+  },
+  {
+   "name": "end",
+   "from": 8,
+   "move": [
+    0,
+    0,
+    1.1,
+    1.28
+   ],
+   "focus": [
+    0.5,
+    0.65
+   ],
+   "fog": false
+  }
+ ],
+ "flash_lines": [],
+ "title": "The Tiny Night Creature That Makes People Lift Their Beds #shorts",
+ "description": "In Zulu folklore, the Tokoloshe is a small hairy spirit said to creep into sleeping houses, which is why some people raise their beds on bricks. Would you dare sleep on the floor?\n\n#tokoloshe #southafrica #zulu #folklore #scarystories #legends",
+ "tags": [
+  "tokoloshe",
+  "zulu folklore",
+  "south african legends",
+  "night legends",
+  "shorts"
+ ]
+}

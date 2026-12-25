@@ -1,0 +1,130 @@
+{
+ "id": "139-jackalope",
+ "legend": "The Jackalope (Douglas, Wyoming, USA, antlered rabbit of cowboy folklore, 1930s Herrick brothers tale, mimics voices)",
+ "lines": [
+  "On the Wyoming plains, cowboys tell of a rabbit with antlers.",
+  "They call it the jackalope, and say it appears in lightning storms.",
+  "In the nineteen thirties, two brothers in Douglas mounted antlers on a rabbit.",
+  "Yet old ranchers swear the first jackalope was real.",
+  "One night, a cowboy sat by his campfire and sang a lonely song.",
+  "Then, from the dark, a second voice sang along.",
+  "Legend says the jackalope copies any voice it hears.",
+  "It sings every word, in the cowboy's own voice.",
+  "The cowboy fell silent, but the singing went on.",
+  "Would you sing along?"
+ ],
+ "scenes": [
+  {
+   "name": "plains",
+   "from": 0,
+   "move": [
+    -20,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "name": "storm",
+   "from": 1,
+   "move": [
+    10,
+    0,
+    1.1,
+    1.26
+   ],
+   "focus": [
+    0.5,
+    0.8
+   ],
+   "rain": true
+  },
+  {
+   "name": "brothers",
+   "from": 2,
+   "move": [
+    0,
+    0,
+    1.1,
+    1.24
+   ],
+   "focus": [
+    0.5,
+    0.8
+   ],
+   "fog": false
+  },
+  {
+   "name": "rancher",
+   "from": 3,
+   "move": [
+    -10,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.4,
+    0.8
+   ]
+  },
+  {
+   "name": "camp",
+   "from": 4,
+   "move": [
+    0,
+    0,
+    1.1,
+    1.25
+   ],
+   "focus": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "name": "echo",
+   "from": 5,
+   "move": [
+    10,
+    0,
+    1.08,
+    1.24
+   ],
+   "focus": [
+    0.5,
+    0.7
+   ]
+  },
+  {
+   "name": "end",
+   "from": 8,
+   "move": [
+    0,
+    0,
+    1.1,
+    1.28
+   ],
+   "focus": [
+    0.5,
+    0.7
+   ]
+  }
+ ],
+ "flash_lines": [
+  1
+ ],
+ "title": "The Rabbit With Antlers That Sings Back at Campfires #shorts",
+ "description": "In Wyoming cowboy folklore, the jackalope is a rabbit with antlers said to copy any voice it hears. Would you sing along?\n\n#jackalope #wyoming #cowboy #americanfolklore #scarystories #legends",
+ "tags": [
+  "jackalope",
+  "wyoming folklore",
+  "american legends",
+  "cowboy legends",
+  "shorts"
+ ]
+}

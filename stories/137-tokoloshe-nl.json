@@ -1,0 +1,116 @@
+{
+ "id": "137-tokoloshe-nl",
+ "legend": "The Tokoloshe (Zulu and Xhosa folklore, South Africa, hairy river sprite and the beds raised on bricks)",
+ "lines": [
+  "In de Zoeloe-folklore waart een klein, harig wezen genaamd de Tokoloshe door de nacht.",
+  "Ze zeggen dat hij uit de rivier opstijgt, niet hoger dan een keukentafel.",
+  "Hij slikt een kiezelsteentje in, en ineens is hij onzichtbaar.",
+  "De legende zegt dat een heks hem naar elk slapend huis kan sturen.",
+  "Hij sluipt naar binnen en fluistert naast het bed.",
+  "Maar de dorpelingen kennen een oud trucje.",
+  "Ze zetten hun bed op stapels bakstenen.",
+  "Het kleine wezen is veel te kort om erop te klimmen.",
+  "Dus als jouw bed vanavond hoog staat, weet je nu waarom.",
+  "Durf jij op de grond te slapen?"
+ ],
+ "scenes": [
+  {
+   "name": "river",
+   "from": 0,
+   "move": [
+    -15,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.65
+   ]
+  },
+  {
+   "name": "pebble",
+   "from": 2,
+   "move": [
+    0,
+    10,
+    1.1,
+    1.28
+   ],
+   "focus": [
+    0.5,
+    0.7
+   ]
+  },
+  {
+   "name": "witch",
+   "from": 3,
+   "move": [
+    15,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "name": "bedroom",
+   "from": 4,
+   "move": [
+    0,
+    0,
+    1.1,
+    1.25
+   ],
+   "focus": [
+    0.6,
+    0.8
+   ],
+   "fog": false
+  },
+  {
+   "name": "bricks",
+   "from": 6,
+   "move": [
+    -10,
+    0,
+    1.08,
+    1.24
+   ],
+   "focus": [
+    0.7,
+    0.85
+   ],
+   "fog": false
+  },
+  {
+   "name": "end",
+   "from": 8,
+   "move": [
+    0,
+    0,
+    1.1,
+    1.28
+   ],
+   "focus": [
+    0.5,
+    0.65
+   ],
+   "fog": false
+  }
+ ],
+ "flash_lines": [],
+ "title": "Het kleine nachtwezen waarvoor mensen hun bed omhoog zetten",
+ "description": "In de Zoeloe-folklore is de Tokoloshe een klein, harig wezen dat 's nachts slapende huizen binnensluipt. Daarom zetten sommige mensen hun bed op bakstenen. Durf jij op de grond te slapen?\n\n#tokoloshe #zuidafrika #legende #engeverhalen #folklore #foryou #foryoupage",
+ "tags": [
+  "tokoloshe",
+  "zuid-afrika",
+  "legende",
+  "enge verhalen",
+  "folklore"
+ ],
+ "lang": "nl"
+}

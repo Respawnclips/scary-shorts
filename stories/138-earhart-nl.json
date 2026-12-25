@@ -1,0 +1,129 @@
+{
+ "id": "138-earhart-nl",
+ "legend": "The disappearance of Amelia Earhart (Pacific Ocean near Howland Island, 2 July 1937, never found)",
+ "lines": [
+  "In juli negentienhonderd zevenendertig vertrok Amelia Earhart vanuit Nieuw-Guinea.",
+  "Haar doel was een piepklein eiland in de Stille Oceaan, Howland.",
+  "De uren verstreken, met alleen oceaan in alle richtingen.",
+  "Een schip van de kustwacht wachtte bij het eiland en luisterde mee.",
+  "Haar stem kwam door, zwak en krakend van de storing.",
+  "Ze zei dat ze het eiland niet zagen en dat de brandstof opraakte.",
+  "Toen kwam haar laatste bericht, en daarna alleen nog stilte.",
+  "Schepen en vliegtuigen zochten weken, maar vonden niets.",
+  "Sommigen zeggen dat ze in zee neerstortte. Anderen zeggen dat ze op een eenzaam rif landde.",
+  "Wat denk jij dat er met haar gebeurd is?"
+ ],
+ "scenes": [
+  {
+   "name": "takeoff",
+   "from": 0,
+   "move": [
+    -20,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.6
+   ]
+  },
+  {
+   "name": "ocean",
+   "from": 1,
+   "move": [
+    10,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.6
+   ]
+  },
+  {
+   "name": "cockpit",
+   "from": 2,
+   "move": [
+    0,
+    0,
+    1.1,
+    1.25
+   ],
+   "focus": [
+    0.5,
+    0.7
+   ],
+   "fog": false
+  },
+  {
+   "name": "ship",
+   "from": 3,
+   "move": [
+    -10,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.7
+   ]
+  },
+  {
+   "name": "fuel",
+   "from": 5,
+   "move": [
+    0,
+    0,
+    1.1,
+    1.28
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ],
+   "fog": false
+  },
+  {
+   "name": "search",
+   "from": 7,
+   "move": [
+    15,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.6
+   ]
+  },
+  {
+   "name": "reef",
+   "from": 8,
+   "move": [
+    0,
+    0,
+    1.08,
+    1.24
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ]
+  }
+ ],
+ "flash_lines": [],
+ "title": "Wat gebeurde er met Amelia Earhart boven de Stille Oceaan?",
+ "description": "In 1937 verdween de beroemde piloot Amelia Earhart boven de Stille Oceaan op zoek naar het piepkleine Howland. Ze is nooit gevonden. Wat denk jij?\n\n#ameliaearhart #onopgelostmysterie #geschiedenis #engeverhalen #foryou #foryoupage",
+ "tags": [
+  "amelia earhart",
+  "mysterie",
+  "1937",
+  "stille oceaan",
+  "geschiedenis"
+ ],
+ "lang": "nl"
+}

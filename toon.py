@@ -6618,3 +6618,146 @@ def sombreron(x, y, s=1.0, t=0.0, mode="walk", flip=False, look=(0.0, 0.0), suit
     else:
         o += arm(-22, ra * .9, -14) + arm(24, la * .9, -14)
     return o + '</g></g>'
+
+
+# ---------------------------------------------------------------- Tokoloshe rig (small shaggy river sprite, ~290 tall, faces RIGHT)
+def tokoloshe(x, y, s=1.0, t=0.0, mode="walk", flip=False, look=(0.0, 0.0), alpha=1.0, k=0.0, fur="#4e4338", fur2="#85745e", eyec="#ffe04a"):
+    """Rigged, animated Tokoloshe (hairy dwarf spirit, long arms, big ears, glowing eyes), feet at (x, y), faces RIGHT.
+    mode: walk | creep (low, arms forward) | run | stand | swallow (k 0..1: raises a pebble to its mouth and gulps) | whisper (leans in, hand at mouth) |
+    jump (hops up and down, arms up, tries to climb) | peek (hands up on a sill, staring).   alpha < 1 = fading to invisible."""
+    sn = _m.sin
+    f = -1 if flip else 1
+    lx, ly = look
+    ph = t * (6.5 if mode == "walk" else 4.2 if mode == "creep" else 11.0 if mode == "run" else 0)
+    bob = lean = 0.0
+    la = ra = lk = rk = 0.0
+    al, el = 8 + sn(t * 1.5) * 3, -10.0
+    ar, er = -6 - sn(t * 1.5) * 3, -10.0
+    mouth = 0.12
+    cl = lambda v: max(0.0, min(1.0, v))
+    if mode in ("walk", "creep", "run"):
+        amp = {"walk": 30, "creep": 22, "run": 46}[mode]
+        la, ra = sn(ph) * amp, -sn(ph) * amp
+        lk, rk = max(0, sn(ph + 1.3)) * 36, max(0, sn(ph + 1.3 + _m.pi)) * 36
+        bob = -abs(sn(ph)) * {"walk": 8, "creep": 4, "run": 14}[mode]
+        lean = {"walk": 8, "creep": 24, "run": 18}[mode]
+        if mode == "creep":
+            al, el = -52 + sn(ph) * 10, -34
+            ar, er = -64 - sn(ph) * 10, -30
+        else:
+            al, ar = ra * .9, la * .9
+    elif mode == "swallow":
+        e = cl(k * 2.0) * (1 - cl((k - .72) * 5))
+        ar, er = -70 * e - 6, -130 * e - 10
+        mouth = .12 + (.9 if .28 < k < .66 else 0)
+        lean = 4 + (10 if .7 < k < .85 else 0)
+    elif mode == "whisper":
+        lean = 16 + sn(t * 1.4) * 3
+        ar, er = -78, -125
+        al, el = -34, -20
+        mouth = .3 + abs(sn(t * 9)) * .5
+        bob = sn(t * 2.0) * 3
+    elif mode == "jump":
+        bob = -abs(sn(t * 4.6)) * 80
+        al = ar = -150 + sn(t * 9) * 16
+        el = er = -18
+        la, ra = sn(t * 9) * 22, -sn(t * 9) * 22
+        lk = rk = 30
+        mouth = .6
+    elif mode == "peek":
+        al = ar = -40
+        el = er = -125
+        bob = sn(t * 1.8) * 3
+    else:
+        bob = sn(t * 1.8) * 2.5
+    blink = .1 if (t % 3.1) < .12 else 1.0
+    hr = sn(t * 1.1) * 3 + lx * 5
+    o = f'<g opacity="{alpha:.2f}" transform="translate({x},{y + bob:.1f}) scale({f * s},{s})" {OUT}>'
+
+    def leg(sg, a, kk):
+        return (f'<g transform="translate({sg * 18},-86) rotate({a:.1f})"><path d="M-15,0 L-12,44 L14,44 L16,0Z" fill="{fur}"/>'
+                f'<g transform="translate(0,42) rotate({kk:.1f})"><path d="M-12,0 L-11,38 L13,38 L13,0Z" fill="{fur}"/><path d="M-13,32 H36 Q42,48 20,48 H-13Z" fill="{fur2}"/></g></g>')
+
+    def arm(sg, a1, a2):
+        return (f'<g transform="translate({sg * 34},-172) rotate({a1:.1f})"><path d="M-12,-6 L-10,68 L11,68 L13,-6Z" fill="{fur}"/>'
+                f'<g transform="translate(0,66) rotate({a2:.1f})"><path d="M-10,0 L-9,64 L10,64 L10,0Z" fill="{fur}"/>'
+                f'<circle cx="0" cy="72" r="15" fill="{fur2}"/><path d="M-9,82 l-3,16 M0,86 l0,18 M9,82 l3,16" stroke-width="5" stroke-linecap="round"/></g></g>')
+
+    o += arm(-1, al, el)
+    o += leg(-1, la, lk) + leg(1, ra, rk)
+    o += f'<g transform="translate(0,-86) rotate({lean:.1f})"><g transform="translate(0,86)">'
+    o += f'<path d="M-36,-70 Q-58,-130 -32,-196 H36 Q58,-130 36,-70Z" fill="{fur}"/>'
+    o += f'<path d="M-34,-100 l-12,10 l10,2 l-10,12 M30,-150 l14,8 l-10,4 l12,10" fill="none" stroke-width="4"/><ellipse cx="6" cy="-120" rx="22" ry="38" fill="{fur2}" stroke="none"/>'
+    # head
+    o += f'<g transform="translate(6,-222) rotate({hr:.1f})">'
+    o += f'<path d="M-44,-14 L-100,-62 L-52,-4Z M44,-14 L100,-62 L52,-4Z" fill="{fur}"/><path d="M-50,-12 L-82,-46 M50,-12 L82,-46" stroke="#a86a6a" stroke-width="5" fill="none"/>'
+    o += f'<ellipse cx="0" cy="0" rx="54" ry="46" fill="{fur}"/><path d="M-26,-42 l-6,-22 l16,14 l6,-22 l10,22 l14,-16 l-2,24" fill="{fur}"/>'
+    o += f'<ellipse cx="4" cy="12" rx="36" ry="26" fill="{fur2}" stroke="none"/>'
+    o += f'<path d="M-40,-14 Q-22,-30 -6,-12 M10,-12 Q28,-30 46,-14" fill="none" stroke-width="7"/>'
+    for ex in (-20, 28):
+        o += (f'<ellipse cx="{ex}" cy="-8" rx="13" ry="{13 * blink:.1f}" fill="{eyec}" stroke-width="4"/>'
+              f'<ellipse cx="{ex + lx * 4:.1f}" cy="{-8 + ly * 3:.1f}" rx="4" ry="{9 * blink:.1f}" fill="#0d0f15" stroke="none"/>')
+    o += f'<path d="M4,2 l-5,14 h12Z" fill="#2a1e1a" stroke-width="3"/>'
+    o += (f'<path d="M-24,24 Q4,{26 + 24 * mouth:.1f} 32,22 Q6,{22 + 12 * mouth:.1f} -24,24Z" fill="#2a0c10" stroke-width="4"/>'
+          f'<path d="M-16,24 l4,{6 + 6 * mouth:.1f} l4,-6 M8,24 l4,{6 + 6 * mouth:.1f} l4,-6 M20,23 l3,{5 + 5 * mouth:.1f} l3,-5" fill="#f4f0e0" stroke-width="3"/>')
+    o += '</g>'
+    o += '</g></g>'
+    o += arm(1, ar, er)
+    if mode == "swallow" and k < .55:
+        e = cl(k * 2.0)
+        px = 34 + 0
+        # pebble follows the hand roughly: drawn near the mouth when raised
+        o += f'<ellipse cx="{(24 + 34 * e):.0f}" cy="{(-100 - 100 * e):.0f}" rx="9" ry="7" fill="#b8b4a8" stroke-width="3"/>'
+    return o + '</g>'
+
+
+# ---------------------------------------------------------------- Jackalope rig (antlered jackrabbit, faces RIGHT, ~200 tall sitting)
+def jackalope(x, y, s=1.0, t=0.0, mode="sit", flip=False, look=(0.0, 0.0), alpha=1.0, sing=0.0, fur="#a08060", fur2="#e0cdaa", antler="#d2bc94", eyec="#ffd23a"):
+    """Rigged, animated jackalope, feet at (x, y), faces RIGHT.  mode: sit (breathes, ears twitch, looks around) | hop (arcing hops) |
+    sing (sits up tall, head back, mouth opening and closing) | stare (low, still, big eyes).  sing=1 also opens the mouth in other modes."""
+    sn = _m.sin
+    f = -1 if flip else 1
+    lx, ly = look
+    up = {"sit": -26, "sing": -64, "stare": -12, "hop": -14}[mode]
+    hop = 0.0
+    legstretch = 0.0
+    if mode == "hop":
+        ph = t * 5.2
+        hop = -abs(sn(ph)) * 110
+        up = -14 + sn(ph) * 24
+        legstretch = max(0, sn(ph))
+    up += sn(t * 1.7) * 2
+    sing_open = 1.0 if mode == "sing" else sing
+    mouth = (.25 + abs(sn(t * 7.5)) * .75) * sing_open
+    blink = .1 if (t % 3.3) < .12 else 1.0
+    ear = sn(t * 2.3) * 7 + (sn(t * 17) * 4 if (t % 2.7) < .35 else 0)
+    head_tilt = (-26 if mode == "sing" else 0) + ly * 6 + sn(t * .9) * 3
+    o = f'<g opacity="{alpha:.2f}" transform="translate({x},{y + hop:.1f}) scale({f * s},{s})" {OUT}>'
+    # tail + hind haunch + foot
+    o += f'<circle cx="-92" cy="-62" r="21" fill="#f2ede0"/>'
+    o += f'<path d="M-30,-4 H90 Q104,-4 104,-14 Q104,-24 88,-24 H-6Z" fill="{fur}" transform="rotate({-legstretch * 14:.1f} -30 -30)"/>'
+    o += f'<ellipse cx="-36" cy="-58" rx="66" ry="54" fill="{fur}"/><path d="M-58,-84 q18,40 6,84" fill="none" stroke-width="4" opacity=".6"/>'
+    # chest/body pivots about the haunch
+    o += f'<g transform="translate(-24,-60) rotate({up:.1f})">'
+    o += f'<ellipse cx="62" cy="-6" rx="96" ry="48" fill="{fur}"/><ellipse cx="82" cy="12" rx="62" ry="28" fill="{fur2}" stroke="none"/>'
+    # front legs
+    fl = -10 - legstretch * 60
+    o += (f'<g transform="translate(112,18) rotate({fl + 90 - 90:.1f})"><path d="M-9,0 L-8,56 L10,56 L9,0Z" fill="{fur}"/><path d="M-9,52 h24 q4,10 -6,10 h-18Z" fill="{fur2}"/></g>')
+    # head
+    o += f'<g transform="translate(150,-18) rotate({-up * .55 + head_tilt:.1f})">'
+    for sg, off in ((-1, 0), (1, 14)):
+        o += f'<g transform="translate({-18 + off * .5},-30) rotate({-26 + sg * 6 + ear * sg:.1f})"><path d="M-14,0 Q-18,-90 4,-130 Q22,-90 16,0Z" fill="{fur}"/><path d="M-6,-8 Q-8,-80 4,-110 Q12,-80 8,-8Z" fill="#c88a86" stroke="none"/></g>'
+    # antlers (two beams with tines), behind the head
+    for ax, rot in ((-4, -12), (22, 14)):
+        o += (f'<g transform="translate({ax},-40) rotate({rot})" fill="none" stroke-linecap="round">'
+              f'<path d="M0,0 L-4,-60 L8,-110 M-3,-40 L-30,-66 M2,-80 L26,-96 M-1,-62 L-24,-96" stroke="#0d0f15" stroke-width="17"/>'
+              f'<path d="M0,0 L-4,-60 L8,-110 M-3,-40 L-30,-66 M2,-80 L26,-96 M-1,-62 L-24,-96" stroke="{antler}" stroke-width="8"/></g>')
+    o += f'<ellipse cx="0" cy="0" rx="50" ry="42" fill="{fur}"/><ellipse cx="32" cy="14" rx="30" ry="22" fill="{fur2}" stroke="none"/>'
+    o += f'<path d="M44,2 q16,4 18,14 q-4,10 -20,6Z" fill="{fur}"/><ellipse cx="58" cy="8" rx="8" ry="6" fill="#d89a9a" stroke-width="3"/>'
+    o += (f'<path d="M30,24 Q50,{24 + 30 * mouth:.1f} 62,18 Q46,{22 + 10 * mouth:.1f} 30,24Z" fill="#3a1016" stroke-width="3"/>'
+          f'<path d="M50,{20 + 4 * mouth:.1f} v{8 + 8 * mouth:.1f} h7 v-8" fill="#f4f0e0" stroke-width="3" opacity="{1 if mouth > .2 else 0}"/>')
+    o += (f'<ellipse cx="20" cy="-8" rx="13" ry="{13 * blink:.1f}" fill="{eyec}" stroke-width="4"/>'
+          f'<ellipse cx="{22 + lx * 4:.1f}" cy="{-8 + ly * 3:.1f}" rx="5" ry="{9 * blink:.1f}" fill="#0d0f15" stroke="none"/>'
+          f'<path d="M32,12 l40,-6 M32,18 l42,6" stroke-width="2" fill="none" opacity=".7"/>')
+    o += '</g></g>'
+    return o + '</g>'

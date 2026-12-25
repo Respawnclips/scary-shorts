@@ -1,0 +1,131 @@
+{
+ "id": "139-jackalope-nl",
+ "legend": "The Jackalope (Douglas, Wyoming, USA, antlered rabbit of cowboy folklore, 1930s Herrick brothers tale, mimics voices)",
+ "lines": [
+  "Op de vlaktes van Wyoming vertellen cowboys over een konijn met een gewei.",
+  "Ze noemen het de jackalope en zeggen dat hij verschijnt tijdens onweer.",
+  "In de jaren dertig zetten twee broers in Douglas een gewei op een konijn.",
+  "Toch zweren oude veehouders dat de eerste jackalope echt was.",
+  "Op een nacht zat een cowboy bij zijn kampvuur een eenzaam lied te zingen.",
+  "Toen zong ineens een tweede stem mee uit het donker.",
+  "De legende zegt dat de jackalope elke stem kan nadoen.",
+  "Hij zingt elk woord mee, met de stem van de cowboy zelf.",
+  "De cowboy zweeg, maar het gezang ging gewoon door.",
+  "Zou jij meezingen?"
+ ],
+ "scenes": [
+  {
+   "name": "plains",
+   "from": 0,
+   "move": [
+    -20,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "name": "storm",
+   "from": 1,
+   "move": [
+    10,
+    0,
+    1.1,
+    1.26
+   ],
+   "focus": [
+    0.5,
+    0.8
+   ],
+   "rain": true
+  },
+  {
+   "name": "brothers",
+   "from": 2,
+   "move": [
+    0,
+    0,
+    1.1,
+    1.24
+   ],
+   "focus": [
+    0.5,
+    0.8
+   ],
+   "fog": false
+  },
+  {
+   "name": "rancher",
+   "from": 3,
+   "move": [
+    -10,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.4,
+    0.8
+   ]
+  },
+  {
+   "name": "camp",
+   "from": 4,
+   "move": [
+    0,
+    0,
+    1.1,
+    1.25
+   ],
+   "focus": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "name": "echo",
+   "from": 5,
+   "move": [
+    10,
+    0,
+    1.08,
+    1.24
+   ],
+   "focus": [
+    0.5,
+    0.7
+   ]
+  },
+  {
+   "name": "end",
+   "from": 8,
+   "move": [
+    0,
+    0,
+    1.1,
+    1.28
+   ],
+   "focus": [
+    0.5,
+    0.7
+   ]
+  }
+ ],
+ "flash_lines": [
+  1
+ ],
+ "title": "Het konijn met gewei dat meezingt bij kampvuren",
+ "description": "In de cowboyfolklore van Wyoming is de jackalope een konijn met gewei dat elke stem kan nadoen. Zou jij meezingen?\n\n#jackalope #wyoming #cowboy #engeverhalen #folklore #foryou #foryoupage",
+ "tags": [
+  "jackalope",
+  "wyoming",
+  "cowboy legende",
+  "enge verhalen",
+  "folklore"
+ ],
+ "lang": "nl"
+}
