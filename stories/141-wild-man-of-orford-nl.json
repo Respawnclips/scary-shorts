@@ -1,0 +1,129 @@
+{
+ "id": "141-wild-man-of-orford-nl",
+ "legend": "The Wild Man of Orford (Suffolk, England, c. 1170, medieval chronicle of a hairy man netted by fishermen and held in Orford Castle)",
+ "lines": [
+  "Achthonderd jaar geleden viste een groep vissers uit Suffolk iets vreemds op.",
+  "In hun net spartelde een wilde man, bedekt met ruig haar.",
+  "Volgens de legende sprak hij nooit, hij gromde alleen.",
+  "Soldaten van kasteel Orford sloten hem op in de toren.",
+  "Hij at rauwe vis en staarde naar de zee.",
+  "Niemand kreeg hem aan het praten.",
+  "Op een dag glipte hij langs de bewakers en rende naar de golven.",
+  "Hij dook erin en kwam weer boven, alsof hij hen uitlachte.",
+  "Toen verdween hij, en de oude kronieken noemen hem nooit meer.",
+  "Was hij een mens, of iets uit de zee?"
+ ],
+ "scenes": [
+  {
+   "name": "coast",
+   "from": 0,
+   "move": [
+    -20,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "name": "net",
+   "from": 1,
+   "move": [
+    0,
+    0,
+    1.1,
+    1.26
+   ],
+   "focus": [
+    0.5,
+    0.8
+   ],
+   "fog": false
+  },
+  {
+   "name": "keep",
+   "from": 3,
+   "move": [
+    0,
+    10,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ]
+  },
+  {
+   "name": "cell",
+   "from": 4,
+   "move": [
+    0,
+    0,
+    1.1,
+    1.25
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ],
+   "fog": false
+  },
+  {
+   "name": "escape",
+   "from": 6,
+   "move": [
+    15,
+    0,
+    1.1,
+    1.24
+   ],
+   "focus": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "name": "sea",
+   "from": 7,
+   "move": [
+    -10,
+    0,
+    1.1,
+    1.26
+   ],
+   "focus": [
+    0.65,
+    0.75
+   ]
+  },
+  {
+   "name": "end",
+   "from": 9,
+   "move": [
+    0,
+    0,
+    1.1,
+    1.28
+   ],
+   "focus": [
+    0.5,
+    0.7
+   ]
+  }
+ ],
+ "flash_lines": [],
+ "title": "De harige wilde man die vissers uit de zee haalden",
+ "description": "In middeleeuws Suffolk zeiden vissers dat ze een harige wilde man in hun net hadden. De soldaten van kasteel Orford sloten hem op. Hij sprak nooit en dook terug de zee in.\n\n#orford #suffolk #middeleeuwen #engeverhalen #legendes #foryou #foryoupage",
+ "tags": [
+  "wilde man van orford",
+  "suffolk",
+  "middeleeuwen",
+  "enge verhalen",
+  "legendes"
+ ],
+ "lang": "nl"
+}

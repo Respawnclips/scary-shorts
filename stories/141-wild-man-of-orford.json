@@ -1,0 +1,128 @@
+{
+ "id": "141-wild-man-of-orford",
+ "legend": "The Wild Man of Orford (Suffolk, England, c. 1170, medieval chronicle of a hairy man netted by fishermen and held in Orford Castle)",
+ "lines": [
+  "Eight hundred years ago, Suffolk fishermen hauled up a strange catch.",
+  "In their net thrashed a wild man, covered in shaggy hair.",
+  "Legend says he never spoke, he only growled.",
+  "Soldiers at Orford Castle locked him in the keep.",
+  "He ate raw fish and stared at the sea.",
+  "No one could make him speak.",
+  "One day he slipped past the guards and ran for the waves.",
+  "He dived in, and popped up again, as if laughing.",
+  "Then he vanished, and the old chronicles never mention him again.",
+  "Was he a man, or something from the sea?"
+ ],
+ "scenes": [
+  {
+   "name": "coast",
+   "from": 0,
+   "move": [
+    -20,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "name": "net",
+   "from": 1,
+   "move": [
+    0,
+    0,
+    1.1,
+    1.26
+   ],
+   "focus": [
+    0.5,
+    0.8
+   ],
+   "fog": false
+  },
+  {
+   "name": "keep",
+   "from": 3,
+   "move": [
+    0,
+    10,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ]
+  },
+  {
+   "name": "cell",
+   "from": 4,
+   "move": [
+    0,
+    0,
+    1.1,
+    1.25
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ],
+   "fog": false
+  },
+  {
+   "name": "escape",
+   "from": 6,
+   "move": [
+    15,
+    0,
+    1.1,
+    1.24
+   ],
+   "focus": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "name": "sea",
+   "from": 7,
+   "move": [
+    -10,
+    0,
+    1.1,
+    1.26
+   ],
+   "focus": [
+    0.65,
+    0.75
+   ]
+  },
+  {
+   "name": "end",
+   "from": 9,
+   "move": [
+    0,
+    0,
+    1.1,
+    1.28
+   ],
+   "focus": [
+    0.5,
+    0.7
+   ]
+  }
+ ],
+ "flash_lines": [],
+ "title": "The Hairy Wild Man Fishermen Pulled From the Sea #shorts",
+ "description": "In medieval Suffolk, fishermen said they netted a hairy wild man and the soldiers of Orford Castle locked him up. He never spoke, then he dived back into the sea.\n\n#orford #suffolk #medievalmysteries #englishfolklore #scarystories #legends",
+ "tags": [
+  "wild man of orford",
+  "suffolk legends",
+  "english folklore",
+  "medieval mysteries",
+  "shorts"
+ ]
+}

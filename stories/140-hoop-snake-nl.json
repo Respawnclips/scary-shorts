@@ -1,0 +1,126 @@
+{
+ "id": "140-hoop-snake-nl",
+ "legend": "The Hoop Snake (American farm folklore, 1700s-1800s tall tale of a snake that bites its tail and rolls like a wheel, stinger in the tail)",
+ "lines": [
+  "Oude Amerikaanse boeren waarschuwden voor een slang die als een wiel kon rollen.",
+  "Ze noemden hem de hoepelslang.",
+  "Volgens de legende beet hij in zijn eigen staart en maakte zo een ring.",
+  "Dan rolde hij de heuvel af, sneller dan een galopperend paard.",
+  "Een boer die zijn akker ploegde, zag hem aankomen.",
+  "De slang stormde op hem af, met zijn giftige staart recht op hem gericht.",
+  "Hij dook net op tijd achter een oude eik.",
+  "De angel boorde zich diep in de schors.",
+  "De volgende ochtend, zeggen ze, was de hele boom opgezwollen en dood.",
+  "Was jij op tijd weggedoken?"
+ ],
+ "scenes": [
+  {
+   "name": "hill",
+   "from": 0,
+   "move": [
+    -20,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.6,
+    0.6
+   ]
+  },
+  {
+   "name": "tail",
+   "from": 2,
+   "move": [
+    0,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.6
+   ]
+  },
+  {
+   "name": "roll",
+   "from": 3,
+   "move": [
+    15,
+    0,
+    1.1,
+    1.24
+   ],
+   "focus": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "name": "plow",
+   "from": 4,
+   "move": [
+    -10,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.4,
+    0.8
+   ]
+  },
+  {
+   "name": "chase",
+   "from": 5,
+   "move": [
+    10,
+    0,
+    1.1,
+    1.26
+   ],
+   "focus": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "name": "tree",
+   "from": 6,
+   "move": [
+    0,
+    0,
+    1.1,
+    1.25
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ]
+  },
+  {
+   "name": "dead",
+   "from": 8,
+   "move": [
+    0,
+    0,
+    1.08,
+    1.26
+   ],
+   "focus": [
+    0.45,
+    0.75
+   ]
+  }
+ ],
+ "flash_lines": [],
+ "title": "De slang die als een wiel rolt en met zijn staart steekt",
+ "description": "In oude Amerikaanse boerenverhalen bijt de hoepelslang in zijn eigen staart en rolt hij achter zijn slachtoffers aan. Was jij op tijd weggedoken?\n\n#hoepelslang #engeverhalen #folklore #legendes #creepy #foryou #foryoupage",
+ "tags": [
+  "hoepelslang",
+  "amerikaanse folklore",
+  "enge verhalen",
+  "legendes"
+ ],
+ "lang": "nl"
+}

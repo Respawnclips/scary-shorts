@@ -1,0 +1,127 @@
+{
+ "id": "142-dokkaebi-wrestler-nl",
+ "legend": "The Dokkaebi (Korea, goblin of folklore with horns and a magic club who challenges travelers to wrestle at night; turns out to be an old broom)",
+ "lines": [
+  "In het oude Korea waren reizigers 's nachts bang op de bergwegen.",
+  "Uit de mist kon een dokkaebi stappen, een kobold met hoorns.",
+  "Hij droeg een toverknuppel en hield van één ding: worstelen.",
+  "Op een nacht kwam een eenzame reiziger een vreemdeling tegen op het pad.",
+  "De vreemdeling grijnsde en zei: worstel met mij.",
+  "Ze vochten de hele nacht, tot de reiziger hem liet struikelen en met zijn riem aan een boom vastbond.",
+  "Bij zonsopgang ging hij terug kijken.",
+  "De kobold was weg. Alleen een oude bezem hing aan de boom.",
+  "Zou jij in het donker worstelen?"
+ ],
+ "scenes": [
+  {
+   "name": "road",
+   "from": 0,
+   "move": [
+    -15,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "name": "mist",
+   "from": 1,
+   "move": [
+    10,
+    0,
+    1.1,
+    1.24
+   ],
+   "focus": [
+    0.6,
+    0.75
+   ]
+  },
+  {
+   "name": "club",
+   "from": 2,
+   "move": [
+    0,
+    0,
+    1.1,
+    1.26
+   ],
+   "focus": [
+    0.5,
+    0.7
+   ],
+   "fog": false
+  },
+  {
+   "name": "meet",
+   "from": 3,
+   "move": [
+    0,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "name": "wrestle",
+   "from": 5,
+   "move": [
+    0,
+    0,
+    1.1,
+    1.26
+   ],
+   "focus": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "name": "dawn",
+   "from": 6,
+   "move": [
+    -10,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.6,
+    0.75
+   ]
+  },
+  {
+   "name": "end",
+   "from": 8,
+   "move": [
+    0,
+    0,
+    1.1,
+    1.28
+   ],
+   "focus": [
+    0.6,
+    0.7
+   ]
+  }
+ ],
+ "flash_lines": [],
+ "title": "De kobold die reizigers 's nachts uitdaagt om te worstelen",
+ "description": "In Koreaanse verhalen is de dokkaebi een kobold met hoorns en een toverknuppel die reizigers uitdaagt tot een worstelpartij. Een reiziger bond er een vast aan een boom en vond bij zonsopgang een bezem.\n\n#dokkaebi #korea #koreaansefolklore #engeverhalen #legendes #foryou #foryoupage",
+ "tags": [
+  "dokkaebi",
+  "koreaanse folklore",
+  "kobold",
+  "enge verhalen",
+  "legendes"
+ ],
+ "lang": "nl"
+}

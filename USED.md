@@ -143,3 +143,6 @@ Each legend gets an English version (YouTube) and a Dutch version (TikTok, id en
 | 137 | 137-tokoloshe (+ -nl) | The Tokoloshe (Zulu and Xhosa folklore, South Africa, hairy river sprite, beds raised on bricks) | 2026-12-25 |
 | 138 | 138-earhart (+ -nl) | The disappearance of Amelia Earhart (Pacific Ocean near Howland Island, 2 July 1937, never found) | 2026-12-25 |
 | 139 | 139-jackalope (+ -nl) | The Jackalope (Douglas, Wyoming, USA, antlered rabbit of cowboy folklore, voice-mimicking legend) | 2026-12-25 |
+| 140 | 140-hoop-snake (+ -nl) | The Hoop Snake (American farm folklore, snake that bites its tail and rolls like a wheel, stinging tail, 1700s-1800s tall tale) | 2026-12-26 |
+| 141 | 141-wild-man-of-orford (+ -nl) | The Wild Man of Orford (Suffolk, England, c. 1170, medieval chronicle, hairy man netted by fishermen and held in Orford Castle) | 2026-12-26 |
+| 142 | 142-dokkaebi-wrestler (+ -nl) | The Dokkaebi (Korea, horned goblin with magic club who wrestles travelers at night, turns out to be an old broom) | 2026-12-26 |

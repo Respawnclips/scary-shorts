@@ -6761,3 +6761,298 @@ def jackalope(x, y, s=1.0, t=0.0, mode="sit", flip=False, look=(0.0, 0.0), alpha
           f'<path d="M32,12 l40,-6 M32,18 l42,6" stroke-width="2" fill="none" opacity=".7"/>')
     o += '</g></g>'
     return o + '</g>'
+
+
+# ---------------------------------------------------------------- Hoop snake rig (striped snake that bites its tail and rolls, faces RIGHT)
+def _snakebody(pts, w, col, col2):
+    d = "M" + " L".join(f"{px:.1f},{py:.1f}" for px, py in pts)
+    return (f'<path d="{d}" fill="none" stroke="#0d0f15" stroke-width="{w + 12}" stroke-linecap="round" stroke-linejoin="round"/>'
+            f'<path d="{d}" fill="none" stroke="{col}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round"/>'
+            f'<path d="{d}" fill="none" stroke="{col2}" stroke-width="{w * .5:.0f}" stroke-dasharray="{w * .45:.0f} {w * .85:.0f}" stroke-linejoin="round" opacity=".9"/>')
+
+
+def _snakehead(px, py, ang, mouth, look, blink, col, t, eyec="#ffd23a"):
+    lx, ly = look
+    tongue = max(0.0, _m.sin(t * 7)) * 34
+    return (f'<g transform="translate({px:.1f},{py:.1f}) rotate({ang:.1f})">'
+            f'<path d="M20,0 l{40 + tongue:.0f},0 m0,0 l14,-10 m-14,10 l14,10" fill="none" stroke="#c8303a" stroke-width="5" opacity="{1 if tongue > 6 else 0}"/>'
+            f'<path d="M-30,-30 Q10,-44 50,-16 Q58,-4 52,{6 + 30 * mouth:.0f} Q10,{40 + 20 * mouth:.0f} -30,30Z" fill="{col}"/>'
+            f'<path d="M52,{6 + 30 * mouth:.0f} Q20,{14 + 16 * mouth:.0f} 8,6" fill="#3a0c14" stroke-width="4" opacity="{1 if mouth > .15 else 0}"/>'
+            f'<path d="M34,{2 + 4 * mouth:.0f} l4,12 l4,-12" fill="#f4f0e0" stroke-width="3" opacity="{1 if mouth > .15 else 0}"/>'
+            f'<ellipse cx="18" cy="-14" rx="12" ry="{12 * blink:.1f}" fill="{eyec}" stroke-width="4"/>'
+            f'<ellipse cx="{20 + lx * 3:.1f}" cy="{-14 + ly * 3:.1f}" rx="3.5" ry="{9 * blink:.1f}" fill="#0d0f15" stroke="none"/></g>')
+
+
+def hoopsnake(x, y, s=1.0, t=0.0, mode="coil", flip=False, look=(0.0, 0.0), k=1.0, col="#6c7a3a", col2="#d6cc84", alpha=1.0):
+    """Rigged, animated hoop snake, feet/ground at (x, y), faces RIGHT.
+    mode: coil (rears up, sways, tongue flicks) | loop (k 0..1: curls into a ring, head reaching for its own tail; k=1 = closed ring) |
+    roll (closed ring spinning like a wheel; move x yourself) | strike (body stretched flat, wavering, stinger driven into something at (0,-150), head on the left)."""
+    sn = _m.sin
+    f = -1 if flip else 1
+    blink = .1 if (t % 3.3) < .12 else 1.0
+    o = f'<g opacity="{alpha:.2f}" transform="translate({x},{y}) scale({f * s},{s})">'
+    R = 150
+    stinger = lambda px, py, ang: (f'<g transform="translate({px:.1f},{py:.1f}) rotate({ang:.1f})"><path d="M0,-12 L64,0 L0,12Z" fill="#c8ced8" stroke="#0d0f15" stroke-width="5"/></g>')
+    if mode == "coil":
+        pts = []
+        for i in range(0, 25):
+            u = i / 24
+            pts.append((-300 + u * 300, -20 + 12 * sn(u * 15 + t * 2.2)))
+        for i in range(1, 41):
+            v = i / 40
+            pts.append((46 * sn(v * 7 - t * 2.0) * (.35 + v * .65) + v * 30, -20 - v * 300 + 8 * sn(t * 1.4)))
+        hx, hy = pts[-1]
+        o += stinger(-300, -20, 180)
+        o += _snakebody(pts, 42, col, col2)
+        o += _snakehead(hx + 6, hy - 6, -70 + sn(t * 1.1) * 14 + look[0] * 8, .15 + .1 * abs(sn(t * 3)), look, blink, col, t)
+    elif mode in ("loop", "roll"):
+        kk = 1.0 if mode == "roll" else max(0.05, min(1.0, k))
+        a = 0.0
+        rot = 0.0
+        if mode == "roll":
+            rot = (t * 560) % 360
+        N = 64
+        pts = []
+        phi_end = 2 * _m.pi * kk
+        for i in range(N + 1):
+            ph = phi_end * i / N
+            r = R + (sn(i * .7 + t * 6) * 4 if mode == "roll" else sn(i * .5 + t * 3) * 6)
+            pts.append((r * sn(ph), -R - 10 + r * _m.cos(ph)))
+        bounce = -abs(sn(t * 9)) * 10 if mode == "roll" else 0
+        o += f'<g transform="translate(0,{bounce:.1f})">'
+        if mode == "roll":
+            for i in range(4):
+                o += f'<ellipse cx="{-R - 60 - i * 70}" cy="{-24 - i * 18}" rx="{40 + i * 14}" ry="{16 + i * 6}" fill="#9a8a6a" opacity="{.45 - i * .1:.2f}"/>'
+        o += f'<g transform="rotate({rot:.1f} 0 {-R - 10})">'
+        o += stinger(pts[0][0] - 4, pts[0][1] + 6, 90 + 90 + (0 if kk >= 1 else 0))
+        o += _snakebody(pts, 40, col, col2)
+        ex, ey = pts[-1]
+        ang = _m.degrees(_m.atan2(-_m.sin(phi_end), _m.cos(phi_end)))
+        mo = .08 if kk >= 1 else .5 + .3 * abs(sn(t * 5))
+        o += _snakehead(ex, ey, ang, mo, look, blink, col, t)
+        o += '</g></g>'
+    else:  # strike: stinger stuck in a tree trunk at (0,-150), body leaning away to the left
+        pts = []
+        for i in range(0, 37):
+            u = i / 36
+            pts.append((-u * 460, -150 + 46 * sn(u * 9 - t * 8) * u + 30 * u * u))
+        hx, hy = pts[-1]
+        o += _snakebody(pts[::-1], 40, col, col2)
+        o += stinger(8, -150, 0)
+        o += _snakehead(hx - 6, hy, 180 + sn(t * 6) * 10, .5 + .4 * abs(sn(t * 5)), look, blink, col, t)
+    return o + '</g>'
+
+
+# ---------------------------------------------------------------- Wild man of Orford rig (hairy sea-man, ~400 tall, faces RIGHT)
+def wildman(x, y, s=1.0, t=0.0, mode="stand", flip=False, look=(0.0, 0.0), k=0.0, skin="#c8a07c", hair="#5e5a46", alpha=1.0, fish=False):
+    """Rigged, animated hairy wild man with long matted hair, feet at (x, y), faces RIGHT.
+    mode: stand (hunched, breathing, looks around) | thrash (flailing, caught in a net) | eat (gnaws a raw fish) | run | dive (k 0..1: leaps forward in an arc) |
+    laugh (head back, shoulders shaking, one arm waving: for peeking out of the sea)."""
+    sn = _m.sin
+    f = -1 if flip else 1
+    lx, ly = look
+    ph = t * (11.0 if mode == "run" else 0)
+    bob = lean = 0.0
+    la = ra = lk = rk = 0.0
+    al, el = 8 + sn(t * 1.5) * 3, -12.0
+    ar, er = -8 - sn(t * 1.5) * 3, -12.0
+    mouth = .12
+    hr = sn(t * 1.1) * 4 + lx * 6
+    rot = 0.0
+    lift = 0.0
+    showfish = fish
+    if mode == "stand":
+        bob = sn(t * 1.8) * 3; lean = 14 + sn(t * 1.2) * 2
+        al, ar = 14 + sn(t * 1.3) * 5, 10 - sn(t * 1.1) * 5
+    elif mode == "thrash":
+        bob = sn(t * 13) * 7; lean = sn(t * 10) * 9
+        al, ar = -120 + sn(t * 11) * 50, -135 + sn(t * 9 + 1) * 55
+        el, er = -40 + sn(t * 12) * 30, -50 + sn(t * 8) * 30
+        la, ra = sn(t * 12) * 22, -sn(t * 12) * 22
+        lk, rk = 24, 24 + sn(t * 9) * 10
+        mouth = .5 + abs(sn(t * 8)) * .5; hr = sn(t * 9) * 12
+    elif mode == "eat":
+        e = .5 + .5 * sn(t * 3.4)
+        lean = 16; bob = sn(t * 3.4) * 2
+        ar, er = -40 - 50 * e, -70 - 60 * e
+        al, el = 18, -16
+        mouth = .1 + .6 * e; hr = -4 + sn(t * 3.4) * 4
+        showfish = True
+    elif mode == "run":
+        la, ra = sn(ph) * 46, -sn(ph) * 46
+        lk, rk = max(0, sn(ph + 1.3)) * 56, max(0, sn(ph + 1.3 + _m.pi)) * 56
+        bob = -abs(sn(ph)) * 16; lean = 22
+        al, ar = -sn(ph) * 40 + 6, sn(ph) * 40 - 6; el = er = -60
+        mouth = .4
+    elif mode == "dive":
+        kk = max(0.0, min(1.0, k))
+        rot = 20 + kk * 75
+        lift = -_m.sin(kk * _m.pi) * 170
+        al = ar = -168; el = er = -6
+        la, ra = 10, 6; lk = rk = 18
+        mouth = .6
+    elif mode == "laugh":
+        bob = sn(t * 14) * 4; lean = -10
+        ar, er = -150 + sn(t * 4) * 12, -25 + sn(t * 9) * 22
+        al, el = 24, -20
+        mouth = .6 + abs(sn(t * 8)) * .4; hr = -14 + sn(t * 3) * 3
+    blink = .1 if (t % 3.2) < .12 else 1.0
+    o = f'<g opacity="{alpha:.2f}" transform="translate({x},{y + lift:.1f}) scale({f * s},{s})" {OUT}>'
+    o += f'<g transform="translate(0,{-90 + bob:.1f}) rotate({rot:.1f}) translate(0,90)">'
+
+    def leg(sg, a, kk):
+        return (f'<g transform="translate({sg * 17},-92) rotate({a:.1f})"><path d="M-15,0 L-12,48 L14,48 L16,0Z" fill="{skin}"/>'
+                f'<path d="M-14,10 l-6,8 l6,2 M12,18 l8,6 l-8,4" fill="none" stroke="{hair}" stroke-width="4"/>'
+                f'<g transform="translate(0,46) rotate({kk:.1f})"><path d="M-12,0 L-11,40 L13,40 L13,0Z" fill="{skin}"/><path d="M-13,34 H34 Q40,50 18,50 H-13Z" fill="{skin}"/></g></g>')
+
+    def arm(sg, a1, a2, fz):
+        g = (f'<g transform="translate({sg * 36},-188) rotate({a1:.1f})"><path d="M-13,-6 L-11,66 L12,66 L14,-6Z" fill="{skin}"/>'
+             f'<path d="M-12,10 l-8,10 l8,2 M12,30 l9,8 l-9,3" fill="none" stroke="{hair}" stroke-width="4"/>'
+             f'<g transform="translate(0,64) rotate({a2:.1f})"><path d="M-11,0 L-10,62 L11,62 L11,0Z" fill="{skin}"/><circle cx="0" cy="70" r="14" fill="{skin}"/>'
+             f'<path d="M-9,80 l-3,14 M0,84 l0,16 M9,80 l3,14" stroke-width="5" stroke-linecap="round"/>')
+        if fz:
+            g += ('<g transform="translate(0,84) rotate(-70)"><path d="M-40,0 Q-8,-24 40,-8 L62,-26 L62,22 L40,6 Q-8,22 -40,0Z" fill="#9ab4c4" stroke-width="4"/>'
+                  '<circle cx="-24" cy="-3" r="4" fill="#0d0f15" stroke="none"/></g>')
+        return g + '</g></g>'
+
+    o += arm(-1, al, el, False)
+    o += leg(-1, la, lk) + leg(1, ra, rk)
+    o += f'<g transform="translate(0,-92) rotate({lean:.1f}) translate(0,92)">'
+    o += f'<path d="M-40,-80 Q-62,-150 -36,-212 H40 Q62,-150 40,-80Z" fill="{skin}"/>'
+    o += (f'<path d="M-34,-110 l-14,10 l12,2 l-12,12 M-30,-170 l-12,8 l12,3 M30,-150 l16,8 l-12,4 l14,12 M24,-100 l12,8 l-10,3" fill="none" stroke="{hair}" stroke-width="5"/>'
+          f'<path d="M-38,-86 Q0,-60 38,-86 L40,-70 Q0,-40 -40,-70Z" fill="{hair}" stroke-width="4"/>')
+    o += f'<g transform="translate(6,-238) rotate({hr:.1f})">'
+    o += f'<path d="M-62,-6 Q-80,-70 -26,-72 Q10,-96 52,-60 Q74,-30 56,10 Q70,90 20,100 Q-6,60 -34,96 Q-80,80 -62,-6Z" fill="{hair}"/>'
+    o += f'<ellipse cx="4" cy="0" rx="40" ry="42" fill="{skin}"/>'
+    o += f'<path d="M-30,30 Q4,86 40,30 Q20,50 4,52 Q-12,50 -30,30Z" fill="{hair}" stroke-width="4"/>'
+    for ex in (-14, 22):
+        o += (f'<ellipse cx="{ex}" cy="-8" rx="11" ry="{12 * blink:.1f}" fill="#fff" stroke-width="4"/>'
+              f'<circle cx="{ex + lx * 3:.1f}" cy="{-8 + ly * 3:.1f}" r="4.5" fill="#0d0f15" stroke="none"/>')
+    o += f'<path d="M-28,-24 Q-14,-34 -2,-22 M12,-22 Q26,-34 40,-22" fill="none" stroke-width="6"/>'
+    o += f'<path d="M6,-2 l-7,18 h14Z" fill="{skin}" stroke-width="3"/>'
+    o += f'<path d="M-12,30 Q6,{30 + 28 * mouth:.1f} 24,30 Q6,{26 + 8 * mouth:.1f} -12,30Z" fill="#2a0c10" stroke-width="4"/>'
+    o += '</g></g>'
+    o += arm(1, ar, er, showfish)
+    return o + '</g></g>'
+
+
+# ---------------------------------------------------------------- Dokkaebi rig (Korean goblin: horns, wild hair, tiger-stripe loincloth, magic club; faces RIGHT)
+def dokkaebi(x, y, s=1.0, t=0.0, mode="stand", flip=False, look=(0.0, 0.0), alpha=1.0, skin="#4f7f8c", skin2="#7fb0b8", hair="#1c1a26", club=True):
+    """Rigged, animated dokkaebi, ~470 tall incl. horns, feet at (x, y), faces RIGHT.
+    mode: stand (club resting on shoulder, grinning, belly breathing) | walk (club on shoulder) | wrestle (crouched, both arms forward, shoving and swaying) |
+    laugh (head back, belly shaking, club raised) | club (raises the glowing magic club overhead and swings it)."""
+    sn = _m.sin
+    f = -1 if flip else 1
+    lx, ly = look
+    ph = t * (5.0 if mode == "walk" else 0)
+    bob = lean = 0.0
+    la = ra = lk = rk = 0.0
+    al, el, ar, er = 8, -14.0, -150.0, -50.0
+    mouth = .25
+    hr = sn(t * 1.1) * 3 + lx * 5
+    glowv = 0.0
+    if mode == "stand":
+        bob = sn(t * 1.7) * 3
+        ar, er = -140 + sn(t * 1.4) * 4, -60
+        al = 12 + sn(t * 1.3) * 4
+    elif mode == "walk":
+        la, ra = sn(ph) * 28, -sn(ph) * 28
+        lk, rk = max(0, sn(ph + 1.3)) * 34, max(0, sn(ph + 1.3 + _m.pi)) * 34
+        bob = -abs(sn(ph)) * 9; lean = 5
+        al = sn(ph) * 24; ar, er = -138 + sn(ph) * 3, -58
+    elif mode == "wrestle":
+        bob = 10 + sn(t * 5) * 5; lean = 12 + sn(t * 4.2) * 5
+        la, ra = -16, 20
+        lk, rk = 24, 28
+        al, el = -88 + sn(t * 4.2) * 10, -30
+        ar, er = -78 - sn(t * 4.2 + 1) * 12, -40
+        mouth = .5 + .3 * abs(sn(t * 6)); club = False
+    elif mode == "laugh":
+        bob = sn(t * 15) * 5; lean = -14
+        al, el = 18, -20
+        ar, er = -160 + sn(t * 3) * 6, -30
+        hr = -16 + sn(t * 3) * 3; mouth = .7 + .3 * abs(sn(t * 8))
+    elif mode == "club":
+        u = (t * .9) % 1.0
+        sw = _m.sin(u * _m.pi * 2)
+        bob = sn(t * 2) * 3; lean = -6 + 6 * sw
+        al, el = 14, -18
+        ar, er = -165 + 25 * sw, -20 - 30 * sw
+        glowv = 1.0; mouth = .45 + .2 * abs(sn(t * 5))
+    blink = .1 if (t % 3.5) < .12 else 1.0
+    o = f'<g opacity="{alpha:.2f}" transform="translate({x},{y + bob:.1f}) scale({f * s},{s})" {OUT}>'
+
+    def leg(sg, a, kk):
+        return (f'<g transform="translate({sg * 22},-106) rotate({a:.1f})"><path d="M-20,0 L-15,56 L17,56 L21,0Z" fill="{skin}"/>'
+                f'<g transform="translate(0,54) rotate({kk:.1f})"><path d="M-15,0 L-14,44 L16,44 L16,0Z" fill="{skin}"/>'
+                f'<path d="M-16,40 H40 Q46,58 22,58 H-16Z" fill="{skin2}"/><path d="M26,40 l4,-6 M34,42 l4,-6" stroke-width="4"/></g></g>')
+
+    def clubsvg():
+        g = (f'<g transform="translate(0,84)">' + (f'<g stroke="none">{glow(0, -150, 150, "#ffd23a", .55)}</g>' if glowv else '') +
+             '<path d="M-12,40 L-12,-60 Q-52,-84 -46,-190 Q0,-226 46,-190 Q52,-84 12,-60 L12,40Z" fill="#8a5a2c"/>'
+             '<circle cx="-24" cy="-160" r="9" fill="#c89a4a" stroke-width="3"/><circle cx="20" cy="-176" r="9" fill="#c89a4a" stroke-width="3"/>'
+             '<circle cx="-6" cy="-132" r="9" fill="#c89a4a" stroke-width="3"/><circle cx="26" cy="-136" r="8" fill="#c89a4a" stroke-width="3"/>'
+             '<circle cx="-30" cy="-120" r="8" fill="#c89a4a" stroke-width="3"/><circle cx="2" cy="-196" r="8" fill="#c89a4a" stroke-width="3"/></g>')
+        return g
+
+    def arm(sg, a1, a2, c):
+        g = (f'<g transform="translate({sg * 44},-228) rotate({a1:.1f})"><path d="M-17,-8 L-14,70 L15,70 L18,-8Z" fill="{skin}"/>'
+             f'<g transform="translate(0,68) rotate({a2:.1f})"><path d="M-14,0 L-12,64 L13,64 L15,0Z" fill="{skin}"/><circle cx="0" cy="72" r="17" fill="{skin2}"/>')
+        if c and club:
+            g += clubsvg()
+        return g + '</g></g>'
+
+    o += arm(-1, al, el, False)
+    o += leg(-1, la, lk) + leg(1, ra, rk)
+    o += f'<g transform="translate(0,-106) rotate({lean:.1f}) translate(0,106)">'
+    o += f'<path d="M-52,-100 Q-76,-190 -48,-260 H52 Q80,-190 54,-100Z" fill="{skin}"/><ellipse cx="2" cy="-170" rx="38" ry="52" fill="{skin2}" stroke="none"/>'
+    o += '<path d="M-58,-92 H58 L64,-40 Q0,-24 -64,-40Z" fill="#e0b030" stroke-width="5"/>'
+    o += '<path d="M-40,-92 l8,50 M-10,-92 l4,56 M22,-92 l-2,56 M46,-92 l-8,50" stroke-width="7" fill="none"/>'
+    o += f'<g transform="translate(8,-292) rotate({hr:.1f})">'
+    o += f'<path d="M-52,-24 Q-70,-110 -20,-96 Q-14,-142 8,-100 Q36,-150 46,-92 Q86,-100 62,-20Z" fill="{hair}"/>'
+    o += f'<path d="M-36,-70 Q-56,-130 -34,-150 Q-20,-110 -18,-80Z M26,-80 Q44,-136 66,-146 Q62,-100 46,-72Z" fill="#e8e0c8" stroke-width="5"/>'
+    o += f'<ellipse cx="0" cy="0" rx="58" ry="56" fill="{skin}"/><ellipse cx="2" cy="22" rx="40" ry="28" fill="{skin2}" stroke="none"/>'
+    for ex in (-22, 26):
+        o += (f'<ellipse cx="{ex}" cy="-10" rx="14" ry="{15 * blink:.1f}" fill="#fff4b0" stroke-width="4"/>'
+              f'<circle cx="{ex + lx * 4:.1f}" cy="{-10 + ly * 3:.1f}" r="5.5" fill="#0d0f15" stroke="none"/>')
+    o += '<path d="M-42,-34 L-8,-22 M12,-22 L48,-36" fill="none" stroke-width="8"/><path d="M4,0 l-8,18 h16Z" fill="#3a6a74" stroke-width="3"/>'
+    o += (f'<path d="M-34,24 Q4,{24 + 36 * mouth:.1f} 42,24 Q4,{20 + 12 * mouth:.1f} -34,24Z" fill="#2a0c10" stroke-width="5"/>'
+          f'<path d="M-24,26 l5,{8 + 8 * mouth:.1f} l5,-8 M24,26 l5,{8 + 8 * mouth:.1f} l5,-8" fill="#f4f0e0" stroke-width="3"/>')
+    o += '</g></g>'
+    o += arm(1, ar, er, True)
+    return o + '</g>'
+
+
+def broom(x, y, s=1.0, rot=0.0):
+    return (f'<g transform="translate({x},{y}) rotate({rot}) scale({s})" {OUT}><rect x="-9" y="-330" width="18" height="260" rx="6" fill="#8a6a3c"/>'
+            f'<path d="M-40,-80 Q-60,10 -48,40 L48,40 Q60,10 40,-80Z" fill="#c8a860"/><path d="M-26,-70 l-6,100 M-8,-70 l-2,104 M10,-70 l2,104 M28,-70 l6,100" fill="none" stroke-width="4"/>'
+            f'<rect x="-44" y="-96" width="88" height="22" rx="6" fill="#6a4a2c"/><path d="M-30,10 q10,-14 20,0 M12,22 q12,-10 22,2" fill="none" stroke="#7a1c1c" stroke-width="6" opacity=".6"/></g>')
+
+
+def fishnet(x0, y0, x1, y1, col="#d8d0b0", n=11, sag=.0):
+    """Mesh of net lines in the box; draw it in fg over an actor."""
+    w, h = x1 - x0, y1 - y0
+    g = f'<g fill="none" stroke="{col}" stroke-width="5" opacity=".9">'
+    for i in range(n + 1):
+        px = x0 + w * i / n
+        g += f'<path d="M{px:.0f},{y0} Q{px + (i - n / 2) * 6:.0f},{y0 + h * .55 + sag:.0f} {x0 + w * (.18 + .64 * i / n):.0f},{y1}"/>'
+    for j in range(1, 9):
+        py = y0 + h * j / 9
+        inset = (j / 9) ** 2 * w * .16
+        g += f'<path d="M{x0 + inset:.0f},{py:.0f} Q{x0 + w / 2:.0f},{py + 36:.0f} {x1 - inset:.0f},{py:.0f}"/>'
+    return g + '</g>'
+
+
+def keep(x, y, s=1.0, lit="#f3c555", stone="#6a6e7a", dark="#3c404c"):
+    """Squat medieval castle keep with three corner turrets, centred on x, base at y (~700 tall)."""
+    g = f'<g transform="translate({x},{y}) scale({s})" {OUT}>'
+    g += f'<rect x="-210" y="-560" width="420" height="560" fill="{stone}"/>'
+    for tx in (-250, 250):
+        g += f'<rect x="{tx - 62}" y="-640" width="124" height="640" fill="{dark}"/><path d="M{tx - 76},-640 h152 v-30 h-30 v18 h-24 v-18 h-44 v18 h-24 v-18 h-30Z" fill="{dark}"/>'
+    g += f'<rect x="-52" y="-700" width="104" height="160" fill="{stone}"/><path d="M-66,-700 h132 v-30 h-26 v18 h-20 v-18 h-34 v18 h-20 v-18 h-26Z" fill="{stone}"/>'
+    g += f'<path d="M-210,-560 h420 v-34 h-36 v20 h-30 v-20 h-48 v20 h-30 v-20 h-48 v20 h-30 v-20 h-48 v20 h-30 v-20 h-48 v20 h-30 v-20 h-36Z" fill="{stone}"/>'
+    g += f'<path d="M-60,0 V-120 Q0,-190 60,-120 V0Z" fill="#14121a"/>'
+    for wx, wy in ((-130, -420), (130, -420), (0, -360), (-130, -250), (130, -250)):
+        g += f'<path d="M{wx - 14},{wy + 50} v-60 q14,-24 28,0 v60Z" fill="{lit}"/>'
+    g += f'<path d="M-14,-640 v-50 q14,-22 28,0 v50Z" fill="{lit}"/>'
+    return g + '</g>'
