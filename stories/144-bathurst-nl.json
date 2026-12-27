@@ -1,0 +1,112 @@
+{
+ "id": "144-bathurst-nl",
+ "legend": "The disappearance of Benjamin Bathurst (Perleberg, Prussia/Germany, 25 November 1809, British diplomat vanished at an inn, never found)",
+ "lines": [
+  "In achttienhonderdnegen verdween een Britse diplomaat voor de ogen van zijn bedienden.",
+  "Hij heette Benjamin Bathurst en haastte zich terug naar huis vanuit Wenen.",
+  "Bij een herberg in Perleberg, in Duitsland, hield hij halt om van paarden te wisselen.",
+  "Het was eind november, en het erf was koud en donker.",
+  "Hij stapte naar buiten om de paarden te controleren, en liep om ze heen.",
+  "Zijn bedienden wachtten. Aan de andere kant kwam hij nooit tevoorschijn.",
+  "Ze doorzochten de herberg, de stallen en het hele stadje.",
+  "Ze vonden een paar spullen van hem, maar de man zelf nooit.",
+  "Sommigen zeggen ontvoerd. Anderen zeggen iets vreemders. Wat denk jij?"
+ ],
+ "scenes": [
+  {
+   "name": "carriage",
+   "from": 0,
+   "move": [
+    -15,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "name": "inn",
+   "from": 2,
+   "move": [
+    10,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "name": "horses",
+   "from": 4,
+   "move": [
+    0,
+    0,
+    1.1,
+    1.26
+   ],
+   "focus": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "name": "servants",
+   "from": 5,
+   "move": [
+    -10,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "name": "search",
+   "from": 6,
+   "move": [
+    12,
+    0,
+    1.08,
+    1.24
+   ],
+   "focus": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "name": "empty",
+   "from": 8,
+   "move": [
+    0,
+    0,
+    1.1,
+    1.28
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ]
+  }
+ ],
+ "flash_lines": [],
+ "title": "De diplomaat die om een paar paarden heen liep en verdween",
+ "description": "In achttienhonderdnegen liep de Britse diplomaat Benjamin Bathurst bij een herberg in Pruisen om zijn paarden heen en werd nooit meer gezien. Ontvoering, moord of iets vreemders?\n\n#mysterie #onopgelost #geschiedenis #truecrime #engeverhalen #legendes #foryou #foryoupage",
+ "tags": [
+  "benjamin bathurst",
+  "onopgeloste mysteries",
+  "geschiedenis",
+  "verdwenen",
+  "enge verhalen"
+ ],
+ "lang": "nl"
+}

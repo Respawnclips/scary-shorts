@@ -146,3 +146,6 @@ Each legend gets an English version (YouTube) and a Dutch version (TikTok, id en
 | 140 | 140-hoop-snake (+ -nl) | The Hoop Snake (American farm folklore, snake that bites its tail and rolls like a wheel, stinging tail, 1700s-1800s tall tale) | 2026-12-26 |
 | 141 | 141-wild-man-of-orford (+ -nl) | The Wild Man of Orford (Suffolk, England, c. 1170, medieval chronicle, hairy man netted by fishermen and held in Orford Castle) | 2026-12-26 |
 | 142 | 142-dokkaebi-wrestler (+ -nl) | The Dokkaebi (Korea, horned goblin with magic club who wrestles travelers at night, turns out to be an old broom) | 2026-12-26 |
+| 143 | 143-la-llorona (+ -nl) | La Llorona, the Weeping Woman (Mexico and Latin America, river ghost folklore, wailing woman in white searching for her lost children) | 2026-12-27 |
+| 144 | 144-bathurst (+ -nl) | The disappearance of Benjamin Bathurst (Perleberg, Prussia/Germany, 25 November 1809, British diplomat vanished at an inn, never found) | 2026-12-27 |
+| 145 | 145-bear-lake-monster (+ -nl) | The Bear Lake Monster (Bear Lake, Utah/Idaho border, USA, 1868 newspaper report by Joseph C. Rich, settler lake serpent) | 2026-12-27 |

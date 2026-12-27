@@ -7056,3 +7056,151 @@ def keep(x, y, s=1.0, lit="#f3c555", stone="#6a6e7a", dark="#3c404c"):
         g += f'<path d="M{wx - 14},{wy + 50} v-60 q14,-24 28,0 v60Z" fill="{lit}"/>'
     g += f'<path d="M-14,-640 v-50 q14,-22 28,0 v50Z" fill="{lit}"/>'
     return g + '</g>'
+
+
+# ---------------------------------------------------------------- La Llorona rig (white gown, long black hair, crying)
+def llorona(x, y, s=1.0, t=0.0, mode="float", flip=False, look=(0.0, 0.0), alpha=0.92, gown="#e6edf6", hair="#0b0b12", eyec="#9fe8ff"):
+    """Rigged, animated weeping woman ghost, ~480 tall, hem at (x, y), hovering. Faces the camera.
+    mode: float (drifts, arms hanging out, gown waving) | wail (head back, hands at face, mouth open) | reach (arms rise and fall towards you) | walk (slow glide, searching)."""
+    sn = _m.sin
+    f = -1 if flip else 1
+    lx, ly = look
+    bob = sn(t * 1.5) * 10 - 24
+    al, el = 24 + sn(t * 1.3) * 5, -18.0
+    hr = sn(t * 1.1) * 4 + lx * 5
+    lean = 0.0
+    mouth = .25
+    if mode == "wail":
+        al, el = 150 + sn(t * 3) * 4, 38 + sn(t * 4) * 5
+        hr = -9 + sn(t * 2.4) * 3; mouth = .65 + .35 * abs(sn(t * 3.2)); bob += sn(t * 7) * 3
+    elif mode == "reach":
+        u = sn(t * 1.6)
+        al, el = 78 + 22 * u, -4 - 14 * u
+        hr = sn(t * 1.2) * 3; mouth = .5 + .3 * abs(sn(t * 3))
+    elif mode == "walk":
+        al, el = 14 + sn(t * 2.4) * 10, -22
+        lean = 4 + sn(t * 1.6) * 2; hr = sn(t * 1.8) * 9 + lx * 6; bob += sn(t * 2.4) * 4
+    ar, er = -al, -el
+    blink = .1 if (t % 4.1) < .12 else 1.0
+    o = f'<g opacity="{alpha:.2f}" transform="translate({x},{y + bob:.1f}) scale({f * s},{s})" {OUT}>'
+    o += f'<g stroke="none">{glow(0, -240, 300, "#bfe8ff", .22)}</g>'
+    sw = sn(t * 1.7) * 18
+    o += (f'<path d="M-62,-440 Q-120,-300 {-96 + sw:.0f},-120 Q{-60 + sw:.0f},-60 {-34 + sw:.0f},-70 Q{10 + sw * .5:.0f},-40 {50 + sw:.0f},-70 '
+          f'Q{86 + sw:.0f},-110 {104 + sw:.0f},-130 Q130,-300 62,-440Z" fill="{hair}"/>')
+    pts = [(-150 + k * 50 + sn(t * 2 + k) * 6, 8 + sn(t * 3 + k * 1.7) * 14 + (18 if k % 2 else 0)) for k in range(7)]
+    hem = "".join(f"L{px:.0f},{py:.0f} " for px, py in pts[::-1])
+    o += f'<path d="M-52,-350 Q-72,-200 {pts[0][0] + 6:.0f},{pts[0][1]:.0f} " fill="none" stroke="none"/>'
+    o += (f'<path d="M-52,-350 Q-80,-190 {pts[0][0]:.0f},{pts[0][1]:.0f} {"".join(f"L{px:.0f},{py:.0f} " for px, py in pts[1:])}'
+          f'Q{80 + sw * .3:.0f},-190 52,-350Z" fill="{gown}"/>')
+    o += '<path d="M-20,-330 Q-30,-170 -40,-30 M20,-330 Q26,-170 36,-30 M0,-300 Q4,-150 0,-20" fill="none" stroke="#9aa8bc" stroke-width="4" opacity=".6"/>'
+
+    def arm(a, e, sg):
+        return (f'<g transform="translate({sg * 50},-330) rotate({a:.1f})"><path d="M-22,-6 Q-34,50 -32,108 L32,108 Q34,50 22,-6Z" fill="{gown}"/>'
+                f'<g transform="translate(0,104) rotate({e:.1f})"><path d="M-30,0 Q-38,50 -26,100 L26,100 Q38,50 30,0Z" fill="{gown}"/>'
+                f'<circle cx="0" cy="106" r="17" fill="#d8e2ea"/><path d="M-8,118 l-4,22 M2,122 l0,24 M12,118 l5,20" stroke-width="5" fill="none"/></g></g>')
+
+    o += arm(al, el, -1) + arm(ar, er, 1)
+    o += f'<g transform="translate(0,-350) rotate({lean:.1f})"><rect x="-14" y="-6" width="28" height="30" fill="#d8e2ea"/>'
+    o += f'<g transform="translate(0,-48) rotate({hr:.1f})">'
+    o += f'<path d="M-62,10 Q-70,-70 0,-76 Q70,-70 62,10 Q40,-34 0,-30 Q-40,-34 -62,10Z" fill="{hair}"/>'
+    o += '<ellipse cx="0" cy="0" rx="48" ry="58" fill="#dde6ee"/>'
+    o += f'<path d="M-52,-18 Q-50,-70 0,-70 Q50,-70 52,-18 Q30,-52 0,-44 Q-30,-52 -52,-18Z" fill="{hair}" stroke="none"/>'
+    o += f'<path d="M-50,-20 Q-62,40 -56,100 L-40,100 Q-38,40 -34,-4Z M50,-20 Q62,40 56,100 L40,100 Q38,40 34,-4Z" fill="{hair}"/>'
+    for ex in (-19, 21):
+        o += (f'<ellipse cx="{ex}" cy="-6" rx="13" ry="{15 * blink:.1f}" fill="#0d0f15" stroke-width="3"/>'
+              f'<circle cx="{ex + lx * 3:.1f}" cy="{-6 + ly * 2:.1f}" r="4.5" fill="{eyec}" stroke="none"/>')
+    o += '<path d="M-34,-24 L-8,-16 M12,-16 L38,-26" fill="none" stroke-width="5"/>'
+    for k, ex in enumerate((-19, 21)):
+        ty = ((t * 1.1 + k * .5) % 1.0)
+        o += f'<ellipse cx="{ex}" cy="{14 + ty * 64:.0f}" rx="5" ry="8" fill="#9fe8ff" stroke="none" opacity="{1 - ty:.2f}"/>'
+    o += f'<ellipse cx="1" cy="30" rx="{10 + 8 * mouth:.1f}" ry="{6 + 22 * mouth:.1f}" fill="#1a0c12" stroke-width="4"/>'
+    o += '</g></g>'
+    return o + '</g>'
+
+
+# ---------------------------------------------------------------- Bear Lake Monster rig (swimming serpent, horse-like head with ears)
+def bearlake(x, y, s=1.0, t=0.0, mode="swim", flip=False, look=(0.0, 0.0), alpha=1.0, k=None, col="#5c6e4a", col2="#93a272", eyec="#ffe27a"):
+    """Rigged, animated lake serpent. (x, y) = waterline where the neck rises; head on the right, humps trail to the left (flip=True mirrors).
+    mode: swim (neck raised, humps rolling) | rise (neck high, mouth opening, roars) | dive (head low, only eyes and ears above the water).
+    k overrides the neck height 0..1. Draw a water layer in fg over the lower part."""
+    sn = _m.sin
+    f = -1 if flip else 1
+    lx, ly = look
+    rise = {"swim": .55, "rise": 1.0, "dive": .12}.get(mode, .55) if k is None else k
+    mouth = (.3 + .7 * abs(sn(t * 2.6))) if mode == "rise" else (.12 + .1 * sn(t * 3))
+    H = 120 + 380 * rise
+    hx, hy = 70 + sn(t * .9) * 30 + 70 * rise, -H + sn(t * 1.7) * 12
+    c1 = (-90 + sn(t * 1.2) * 40, -H * .45)
+    c2 = (hx - 120 + sn(t * 1.5 + 1) * 30, -H * .8)
+    blink = .1 if (t % 3.3) < .12 else 1.0
+    o = f'<g opacity="{alpha:.2f}" transform="translate({x},{y}) scale({f * s},{s})" {OUT}>'
+    # trailing humps and tail
+    for i in range(3):
+        cx = -300 - i * 300
+        h = (150 - i * 30) * (.62 + .38 * sn(t * 2.1 - i * 1.4))
+        w = 170 - i * 20
+        o += f'<path d="M{cx - w},6 Q{cx - w * .5:.0f},{-h * 1.9:.0f} {cx},{-h * 1.9:.0f} Q{cx + w * .6:.0f},{-h * 1.9:.0f} {cx + w},6Z" fill="{col}"/>'
+        o += f'<path d="M{cx - w * .5:.0f},{-h * 1.2:.0f} q{w * .5:.0f},-20 {w:.0f},0" fill="none" stroke="{col2}" stroke-width="10" stroke-linecap="round"/>'
+    tl = sn(t * 2.1 - 4.2) * 30
+    o += f'<path d="M-1000,6 Q-1180,{-30 + tl:.0f} -1380,{-110 + tl * 2:.0f} Q-1200,{-8 + tl:.0f} -950,6Z" fill="{col}"/>'
+    o += f'<path d="M-170,8 Q-150,-170 -20,-190 Q70,-170 90,8Z" fill="{col}"/>'
+    nk = f'M-30,0 C{c1[0]:.0f},{c1[1]:.0f} {c2[0]:.0f},{c2[1]:.0f} {hx:.0f},{hy + 30:.0f}'
+    o += f'<path d="{nk}" fill="none" stroke="#0d0f15" stroke-width="86" stroke-linecap="round"/><path d="{nk}" fill="none" stroke="{col}" stroke-width="74" stroke-linecap="round"/>'
+    o += f'<path d="{nk}" fill="none" stroke="{col2}" stroke-width="22" stroke-linecap="round" opacity=".7" transform="translate(16,0)"/>'
+    hr = sn(t * 1.3) * 5 - 6 * rise + lx * 6
+    o += f'<g transform="translate({hx:.0f},{hy:.0f}) rotate({hr:.1f})">'
+    o += (f'<path d="M-40,-34 L-70,-112 L-4,-52Z" fill="{col}"/><path d="M-4,-44 L-14,-122 L38,-46Z" fill="{col}"/>'
+          f'<path d="M-40,-44 L-58,-92 L-24,-54Z" fill="#c88a78" stroke="none"/><path d="M-6,-52 L-12,-104 L22,-54Z" fill="#c88a78" stroke="none"/>')
+    o += f'<g transform="translate(-8,22) rotate({mouth * 34:.1f})"><path d="M-6,0 Q50,22 100,6 Q84,44 -2,38Z" fill="{col}"/>'
+    o += '<path d="M60,12 l6,16 l8,-16 M26,14 l4,12 l7,-12" fill="#f4f0e0" stroke-width="3"/></g>'
+    o += f'<path d="M-52,-34 Q10,-62 96,-24 Q124,2 100,24 Q30,10 -8,26 Q-56,20 -52,-34Z" fill="{col}"/>'
+    o += '<path d="M60,-20 l8,-4 M52,-6 l8,-4" stroke-width="3" fill="none"/><circle cx="96" cy="-6" r="6" fill="#0d0f15" stroke="none"/>'
+    o += (f'<ellipse cx="14" cy="-20" rx="15" ry="{15 * blink:.1f}" fill="{eyec}" stroke-width="4"/><circle cx="{17 + lx * 3:.1f}" cy="{-20 + ly * 2:.1f}" r="5.5" fill="#0d0f15" stroke="none"/>')
+    o += '<path d="M-6,-40 L28,-34" fill="none" stroke-width="6"/>'
+    o += '</g>'
+    # wake ripples
+    for r in range(3):
+        u = ((t * .6 + r / 3) % 1.0)
+        o += f'<ellipse cx="-20" cy="6" rx="{80 + u * 220:.0f}" ry="{14 + u * 34:.0f}" fill="none" stroke="#bfe0f0" stroke-width="5" opacity="{(1 - u) * .6:.2f}"/>'
+    return o + '</g>'
+
+
+def furcoat(x, y, s=1.0, col="#6a4a34"):
+    return (f'<g transform="translate({x},{y}) scale({s})" {OUT}><path d="M-170,0 Q-190,-60 -110,-80 Q-60,-120 0,-90 Q80,-130 130,-70 Q200,-50 170,0 Q60,24 -170,0Z" fill="{col}"/>'
+            f'<path d="M-100,-20 l16,-30 M-20,-30 l10,-36 M60,-24 l18,-34 M120,-14 l16,-24" stroke="#3a2a1e" stroke-width="5" fill="none"/></g>')
+
+
+def reeds(y, seed=1, n=16, col="#1c2a24", x0=0, x1=1350):
+    r = random.Random(seed); g = f'<g fill="none" stroke="{col}" stroke-linecap="round">'
+    for _ in range(n):
+        px = r.randint(x0, x1); h = r.randint(180, 420); bend = r.randint(-60, 60)
+        g += f'<path d="M{px},{y} Q{px + bend // 2},{y - h * .6:.0f} {px + bend},{y - h}" stroke-width="{r.randint(7, 12)}"/>'
+        if r.random() < .5:
+            g += f'<path d="M{px + bend},{y - h} l0,-60" stroke-width="18"/>'
+    return g + '</g>'
+
+
+def lakewater(y, col="#14283e", col2="#1e3c58", seed=3):
+    """Opaque water body from y down, with a wavy top edge; put in mid/fg."""
+    r = random.Random(seed); d = f'M-20,{y} '
+    for i in range(0, 15):
+        d += f'Q{i * 100 + 30},{y + r.randint(-16, 16)} {i * 100 + 80},{y} '
+    d += 'L1370,2420 L-20,2420Z'
+    s = f'<path d="{d}" fill="{col}" {OUT}/>'
+    for i in range(10):
+        yy = y + 70 + i * 90
+        s += f'<path d="M{r.randint(0, 600)},{yy} q60,-14 120,0 t120,0" fill="none" stroke="{col2}" stroke-width="5" opacity=".8"/>'
+    return s
+
+
+def fachwerk(x, y, s=1.0, lit="#f3c555", wall="#cdbf9a", beam="#3a2a1e", roof="#4a2c2c"):
+    """Half-timbered gabled German inn, centred on x, base at y (~620 tall incl. roof)."""
+    g = f'<g transform="translate({x},{y}) scale({s})" {OUT}><rect x="-230" y="-380" width="460" height="380" fill="{wall}"/>'
+    g += f'<path d="M-270,-370 L0,-620 L270,-370Z" fill="{roof}"/><path d="M-200,-376 L0,-566 L200,-376Z" fill="{wall}"/>'
+    g += f'<path d="M-230,-190 H230 M-76,-380 V0 M76,-380 V0 M-230,-380 L-76,-190 M230,-380 L76,-190 M0,-566 V-380" stroke="{beam}" stroke-width="14" fill="none"/>'
+    for wx in (-170, 100):
+        g += f'<rect x="{wx}" y="-340" width="70" height="90" fill="{lit}"/><path d="M{wx + 35},-340 v90 M{wx},-295 h70" stroke="{beam}" stroke-width="5" fill="none"/>'
+        g += f'<rect x="{wx}" y="-150" width="70" height="90" fill="{lit}"/><path d="M{wx + 35},-150 v90 M{wx},-105 h70" stroke="{beam}" stroke-width="5" fill="none"/>'
+    g += f'<rect x="-34" y="-150" width="68" height="150" rx="6" fill="#4a3322"/><circle cx="-14" cy="-70" r="6" fill="#e8c04a" stroke="none"/>'
+    g += f'<rect x="-30" y="-440" width="60" height="50" fill="{lit}"/><path d="M-30,-415 h60 M0,-440 v50" stroke="{beam}" stroke-width="5"/>'
+    return g + '</g>'

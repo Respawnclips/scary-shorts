@@ -1,0 +1,112 @@
+{
+ "id": "144-bathurst",
+ "legend": "The disappearance of Benjamin Bathurst (Perleberg, Prussia/Germany, 25 November 1809, British diplomat vanished at an inn, never found)",
+ "lines": [
+  "In 1809, a British diplomat vanished in front of his own servants.",
+  "His name was Benjamin Bathurst, and he was racing home from Vienna.",
+  "He stopped at an inn in Perleberg, in Germany, to change horses.",
+  "It was late November, and the yard was cold and dark.",
+  "He stepped out to check the horses, and walked around them.",
+  "His servants waited. He never came out the other side.",
+  "They searched the inn, the stables, and the whole town.",
+  "They found some of his belongings, but never the man.",
+  "Some say kidnapped. Some say stranger. What do you think?"
+ ],
+ "scenes": [
+  {
+   "name": "carriage",
+   "from": 0,
+   "move": [
+    -15,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "name": "inn",
+   "from": 2,
+   "move": [
+    10,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "name": "horses",
+   "from": 4,
+   "move": [
+    0,
+    0,
+    1.1,
+    1.26
+   ],
+   "focus": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "name": "servants",
+   "from": 5,
+   "move": [
+    -10,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "name": "search",
+   "from": 6,
+   "move": [
+    12,
+    0,
+    1.08,
+    1.24
+   ],
+   "focus": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "name": "empty",
+   "from": 8,
+   "move": [
+    0,
+    0,
+    1.1,
+    1.28
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ]
+  }
+ ],
+ "flash_lines": [],
+ "title": "The Diplomat Who Walked Around Some Horses and Vanished #shorts",
+ "description": "In 1809, British diplomat Benjamin Bathurst stepped around his carriage horses at an inn in Prussia and was never seen again. Kidnapping, murder, or something stranger?\n\n#mystery #unsolved #history #truecrime #scarystories #legends",
+ "tags": [
+  "benjamin bathurst",
+  "unsolved mysteries",
+  "historical mysteries",
+  "vanished",
+  "1809",
+  "shorts"
+ ]
+}

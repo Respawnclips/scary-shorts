@@ -1,0 +1,130 @@
+{
+ "id": "143-la-llorona-nl",
+ "legend": "La Llorona, the Weeping Woman (Mexico and Latin America, river ghost folklore)",
+ "lines": [
+  "Luister goed bij elke rivier in Mexico, als het donker is.",
+  "Volgens de legende zweeft er een bleke vrouw in een wit gewaad langs het water.",
+  "Haar haar is lang en zwart, en ze huilt altijd.",
+  "Ze jammert maar één ding: ay, mis hijos, mijn kinderen.",
+  "Ze zou ze aan de rivier verloren zijn, en ze zoekt al eeuwen naar ze.",
+  "Op een nacht liep een man langs de oever naar huis.",
+  "Hij hoorde het gejammer vlak achter zich, en het kwam steeds dichterbij.",
+  "Hij rende tot de zon opkwam en keek nooit om.",
+  "Zou jij je omdraaien?"
+ ],
+ "scenes": [
+  {
+   "name": "river",
+   "from": 0,
+   "move": [
+    -15,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.4,
+    0.75
+   ]
+  },
+  {
+   "name": "face",
+   "from": 2,
+   "move": [
+    0,
+    -10,
+    1.1,
+    1.26
+   ],
+   "focus": [
+    0.5,
+    0.55
+   ],
+   "fog": false
+  },
+  {
+   "name": "search",
+   "from": 4,
+   "move": [
+    12,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "name": "walker",
+   "from": 5,
+   "move": [
+    -12,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.4,
+    0.8
+   ]
+  },
+  {
+   "name": "behind",
+   "from": 6,
+   "move": [
+    0,
+    0,
+    1.1,
+    1.26
+   ],
+   "focus": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "name": "run",
+   "from": 7,
+   "move": [
+    10,
+    0,
+    1.08,
+    1.24
+   ],
+   "focus": [
+    0.6,
+    0.8
+   ]
+  },
+  {
+   "name": "end",
+   "from": 8,
+   "move": [
+    0,
+    0,
+    1.1,
+    1.28
+   ],
+   "focus": [
+    0.5,
+    0.6
+   ],
+   "fog": false
+  }
+ ],
+ "flash_lines": [
+  6
+ ],
+ "title": "De huilende vrouw die elke rivier in Mexico spookt",
+ "description": "In Mexicaanse verhalen is La Llorona een geest in het wit die 's nachts bij de rivier jammert op zoek naar haar verloren kinderen. Een man hoorde haar achter zich en rende weg.\n\n#lallorona #mexico #folklore #engeverhalen #spookverhaal #legendes #foryou #foryoupage",
+ "tags": [
+  "la llorona",
+  "mexicaanse folklore",
+  "spookverhaal",
+  "enge verhalen",
+  "legendes"
+ ],
+ "lang": "nl"
+}

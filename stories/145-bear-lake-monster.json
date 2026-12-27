@@ -1,0 +1,128 @@
+{
+ "id": "145-bear-lake-monster",
+ "legend": "The Bear Lake Monster (Bear Lake, Utah/Idaho border, USA, 1868 newspaper report by Joseph C. Rich, settler lake serpent legend)",
+ "lines": [
+  "In 1868, a newspaper reported a monster in Bear Lake.",
+  "The lake sits on the border of Utah and Idaho.",
+  "Settlers said a huge serpent glided across the dark water.",
+  "It had a long neck, a head like a horse, and ears.",
+  "They say it swam faster than a galloping horse.",
+  "A local leader, Joseph Rich, wrote that people had really seen it.",
+  "Fishermen rowed home early, and told the story by the fire.",
+  "Even today, people watch the black water for ripples.",
+  "Would you swim in Bear Lake?"
+ ],
+ "scenes": [
+  {
+   "name": "lake",
+   "from": 0,
+   "move": [
+    -15,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.4,
+    0.8
+   ]
+  },
+  {
+   "name": "settlers",
+   "from": 2,
+   "move": [
+    10,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "name": "head",
+   "from": 3,
+   "move": [
+    0,
+    -10,
+    1.1,
+    1.26
+   ],
+   "focus": [
+    0.6,
+    0.6
+   ],
+   "fog": false
+  },
+  {
+   "name": "race",
+   "from": 4,
+   "move": [
+    -12,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "name": "paper",
+   "from": 5,
+   "move": [
+    0,
+    0,
+    1.1,
+    1.24
+   ],
+   "focus": [
+    0.45,
+    0.8
+   ],
+   "fog": false
+  },
+  {
+   "name": "fire",
+   "from": 6,
+   "move": [
+    10,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "name": "end",
+   "from": 7,
+   "move": [
+    0,
+    0,
+    1.1,
+    1.28
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ]
+  }
+ ],
+ "flash_lines": [],
+ "title": "The Lake Monster That Swims Faster Than a Horse #shorts",
+ "description": "In 1868, settlers around Bear Lake on the Utah-Idaho border told of a giant serpent with a horse-like head and ears. A local leader even wrote it down for the newspaper.\n\n#bearlake #utah #lakemonster #cryptid #scarystories #legends",
+ "tags": [
+  "bear lake monster",
+  "utah legends",
+  "lake monsters",
+  "cryptids",
+  "american folklore",
+  "shorts"
+ ]
+}

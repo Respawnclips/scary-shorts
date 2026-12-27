@@ -1,0 +1,130 @@
+{
+ "id": "143-la-llorona",
+ "legend": "La Llorona, the Weeping Woman (Mexico and Latin America, river ghost folklore)",
+ "lines": [
+  "Near any river in Mexico, listen closely at night.",
+  "Legend says a pale woman in a white gown drifts along the water.",
+  "Her hair is long and black, and she is always crying.",
+  "She wails one thing: ay, mis hijos, my children.",
+  "They say she lost them to the river, and has searched for them ever since.",
+  "One night, a man was walking home along the bank.",
+  "He heard the wailing right behind him, and it came closer.",
+  "He ran until the sun came up, and never looked back.",
+  "Would you turn around?"
+ ],
+ "scenes": [
+  {
+   "name": "river",
+   "from": 0,
+   "move": [
+    -15,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.4,
+    0.75
+   ]
+  },
+  {
+   "name": "face",
+   "from": 2,
+   "move": [
+    0,
+    -10,
+    1.1,
+    1.26
+   ],
+   "focus": [
+    0.5,
+    0.55
+   ],
+   "fog": false
+  },
+  {
+   "name": "search",
+   "from": 4,
+   "move": [
+    12,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "name": "walker",
+   "from": 5,
+   "move": [
+    -12,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.4,
+    0.8
+   ]
+  },
+  {
+   "name": "behind",
+   "from": 6,
+   "move": [
+    0,
+    0,
+    1.1,
+    1.26
+   ],
+   "focus": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "name": "run",
+   "from": 7,
+   "move": [
+    10,
+    0,
+    1.08,
+    1.24
+   ],
+   "focus": [
+    0.6,
+    0.8
+   ]
+  },
+  {
+   "name": "end",
+   "from": 8,
+   "move": [
+    0,
+    0,
+    1.1,
+    1.28
+   ],
+   "focus": [
+    0.5,
+    0.6
+   ],
+   "fog": false
+  }
+ ],
+ "flash_lines": [
+  6
+ ],
+ "title": "The Weeping Woman Who Haunts Every River in Mexico #shorts",
+ "description": "In Mexican folklore, La Llorona is a ghost in white who wails by the river at night, searching for her lost children. One man heard her behind him and ran.\n\n#lallorona #mexico #folklore #ghoststory #scarystories #legends",
+ "tags": [
+  "la llorona",
+  "mexican folklore",
+  "weeping woman",
+  "ghost stories",
+  "latin american legends",
+  "shorts"
+ ]
+}
