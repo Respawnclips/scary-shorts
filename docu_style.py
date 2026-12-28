@@ -95,6 +95,12 @@ def torso(who, x, y, s=3.0, flip=False):
             path("M-56,128 Q0,196 56,128", SKIN_S, extra='stroke-width="7"') +
             clipped(path("M-158,300 Q-166,150 -56,128 L56,128 Q166,150 158,300 L158,420 L-158,420 Z", "#000", sw=0),
                     ell(150, 290, 150, 220, INK, "none", op=0.28)))
+    body_clip = path("M-158,300 Q-166,150 -56,128 L56,128 Q166,150 158,300 L158,420 L-158,420 Z", "#000", sw=0)
+    rib = "".join(line(-150 + k * 12, 140, -150 + k * 12, 420, INK, 2, 0.16) for k in range(26))
+    folds = path("M-120,190 Q-90,230 -110,300 M120,190 Q92,232 112,300 M-60,330 Q-20,350 -40,410 M70,320 Q40,350 60,414", "none", INK, 4, 0.28)
+    body += clipped(body_clip, (rib if who in ("child", "grown", "daughter") else "") + folds)
+    if who == "mom":
+        body += rect(-52, 214, 104, 72, "#8f8873", INK, 5) + path("M-120,260 L-112,300 L-92,296 L-96,254 Z", "#5d4a3a", INK, 4, 0.9)
     if who == "child":
         body += "".join(ell(0, 215 + i * 52, 6, 6, INK, "none") for i in range(4)) + path("M0,196 L0,420", "none", sw=5)
     elif who == "mom":
@@ -149,6 +155,11 @@ def head(who, expr="calm", t=0.0, look=(0.0, 0.0), x=0, y=0, s=3.0, tremble=Fals
     out.append(clipped(ell(0, 0, 92, 106, "#000", sw=0), ell(30, 18, 92, 106, SKIN_S, "none", op=0.42) + ell(-36, -56, 30, 15, SKIN_L, "none", rot=-22, op=0.7)))
     if gaunt > 0.2:                                                          # hollow cheeks
         out.append(clipped(ell(0, 0, 92, 106, "#000", sw=0), "".join(ell(sd * 64, 40, 20, 40 * (0.6 + gaunt * 0.5), SKIN_S, "none", op=0.55, rot=sd * 12) for sd in (-1, 1))))
+    # skin details: freckles for the young, cheek lines for the gaunt
+    if who in ("child", "daughter"):
+        out.append("".join(ell(sd * (30 + 14 * (k % 3)) + (k % 2) * 6, 38 + (k // 3) * 11, 2.6, 2.6, "#5a4c46", "none", op=0.55) for sd in (-1, 1) for k in range(6)))
+    if gaunt > 0.3:
+        out.append(path("M-52,36 Q-46,66 -30,84 M52,36 Q46,66 30,84", "none", SKIN_S, 5, 0.7 * gaunt) + path("M-60,-34 Q-40,-42 -20,-34 M20,-34 Q40,-42 60,-34", "none", SKIN_S, 4, 0.45))
     # eyes
     for sd in (-1, 1):
         ex = sd * 38
@@ -160,6 +171,9 @@ def head(who, expr="calm", t=0.0, look=(0.0, 0.0), x=0, y=0, s=3.0, tremble=Fals
                             rect(ex - 40, -40, 80, 2 + 66 * max(lid, blink), SKIN, "none") +
                             (rect(ex - 40, -40 + 66 * max(lid, blink), 80, 5, INK, "none") if max(lid, blink) > 0.02 else "")))
         out.append(ell(ex, -4, 26, 29, "none", sw=5))
+        out.append(path(f"M{ex - 24},12 Q{ex},28 {ex + 24},12", "none", SKIN_S, 4, 0.55))
+        if who in ("mom", "grown", "daughter", "child"):
+            out.append(path(f"M{ex + sd * 24},-24 l{sd * 11},-7 M{ex + sd * 14},-30 l{sd * 8},-11 M{ex + sd * 3},-32 l{sd * 3},-12", "none", INK, 4))
         out.append(_brow(sd, {"calm": "calm", "smile": "up", "scared": "scared", "sad": "sad", "weak": "sad", "ask": "ask", "whisper": "calm"}[expr]))
     out.append(path("M2,10 Q-12,40 6,46", "none", SKIN_S, 6))
     out.append(path("M-4,46 Q6,50 14,44", "none", INK, 5, 0.8))
@@ -177,7 +191,7 @@ def head(who, expr="calm", t=0.0, look=(0.0, 0.0), x=0, y=0, s=3.0, tremble=Fals
     elif expr == "whisper":
         out.append(path("M-20,72 Q0,78 20,72", "none", INK, 7))
     else:
-        out.append(path("M-24,72 Q0,76 24,71", "none", INK, 7))
+        out.append(path("M-24,71 Q-12,64 0,68 Q12,64 24,70 Q0,80 -24,71 Z", "#6b4e4e", INK, 5, 0.95) + path("M-22,71 Q0,76 22,70", "none", INK, 5))
     # hair in front
     if c["kind"] in ("braids", "pigtails"):
         out.append(path("M-98,-12 Q-108,-116 0,-118 Q108,-116 98,-12 Q82,-54 40,-62 Q-10,-84 -60,-52 Q-86,-40 -98,-12 Z", c["hair"], sw=7))
@@ -189,6 +203,8 @@ def head(who, expr="calm", t=0.0, look=(0.0, 0.0), x=0, y=0, s=3.0, tremble=Fals
     elif c["kind"] == "bob":
         out.append(path("M-102,-4 Q-110,-122 0,-122 Q110,-122 102,-4 Q96,-52 40,-70 Q-30,-52 -102,-4 Z", c["hair"], sw=7))
         out.append(path("M-102,-4 Q-90,40 -98,84 L-84,70 Q-80,20 -88,-14 Z M102,-4 Q90,40 98,84 L84,70 Q80,20 88,-14 Z", c["hair"], sw=5))
+    if c["kind"] in ("braids", "pigtails", "bob"):
+        out.append("".join(path(f"M{-80 + k * 22},-100 Q{-70 + k * 22},-70 {-60 + k * 20},-56", "none", SKIN_L, 3, 0.22) for k in range(8)))
     if c["kind"] == "braids" and expr != "calm_hat":
         out.append(path("M-30,-98 Q0,-84 30,-98", "none", SKIN_L, 4, 0.3))
     tf = f"translate({x} {y + sway * 4}) rotate({rot}) scale({-s if flip else s} {s})"
@@ -381,3 +397,13 @@ def sprout(x, y, k=1.0):
     """A tulip leaf pair growing from the bulb; k 0..1."""
     return g(path("M0,0 C-20,-80 -90,-150 -70,-300 C-40,-230 10,-150 0,0 Z", "#667a4a", INK, 7) + path("M0,0 C20,-90 70,-170 100,-290 C50,-230 -4,-140 0,0 Z", "#76904f", INK, 7),
              f"translate({x} {y}) scale({k})")
+
+
+# ------------------------------------------------------------------ optional AI/hand-made background images
+def img_layer(path_, grade=0.18):
+    """Full-canvas background from an image file (cover-fit), slightly darkened so it sits with the drawn characters."""
+    import base64, mimetypes
+    mt = mimetypes.guess_type(path_)[0] or "image/png"
+    b64 = base64.b64encode(open(path_, "rb").read()).decode()
+    return (f'<image x="0" y="0" width="{CW}" height="{CH}" preserveAspectRatio="xMidYMid slice" href="data:{mt};base64,{b64}"/>'
+            f'<rect width="{CW}" height="{CH}" fill="#0b0d12" opacity="{grade}"/>')

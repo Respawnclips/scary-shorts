@@ -337,7 +337,49 @@ def _proj(lon, lat, lon0, lat0, R, cx, cy):
     return cx + R * x, cy - R * y, vis > 0
 
 
-_DENSE = {k: _dense(v) for k, v in _LAND.items()}
+import json as _json, os as _os
+import numpy as np
+_HERE = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))) if "__file__" in globals() else "."
+
+
+def _densify_np(ring, step=2.0):
+    ring = [tuple(q) for q in ring]
+    lons = np.degrees(np.unwrap(np.radians([q[0] for q in ring])))      # remove +-180 jumps so no edge sweeps across the globe
+    ring = [(lo, q[1]) for lo, q in zip(lons, ring)]
+    out = []
+    for (a, b), (c, d) in zip(ring[:-1], ring[1:]):
+        n = max(1, int(max(abs(c - a), abs(d - b)) / step))
+        out += [(a + (c - a) * k / n, b + (d - b) * k / n) for k in range(n)]
+    out.append(ring[-1])
+    return np.array(out, float)
+
+
+def _load_geo():
+    land = _json.load(open(f"{_HERE}/geo_land.json"))
+    rings = []
+    for f in land["features"]:
+        g = f["geometry"]; polys = g["coordinates"] if g["type"] == "MultiPolygon" else [g["coordinates"]]
+        for poly_ in polys:
+            r = np.array(poly_[0], float)
+            if r[:, 1].min() < -60 or len(r) < 4: continue            # skip Antarctica and specks
+            rings.append(_densify_np(poly_[0]))
+    bor = _json.load(open(f"{_HERE}/geo_borders.json"))["coordinates"]
+    lines = [_densify_np(l, 3.0) for l in bor if len(l) > 1]
+    return rings, lines
+
+
+_RINGS, _BLINES = _load_geo()
+
+
+def _proj_np(arr, lon0, lat0, R, cx, cy):
+    l = np.radians(arr[:, 0]); p = np.radians(arr[:, 1]); l0 = math.radians(lon0); p0 = math.radians(lat0)
+    x = np.cos(p) * np.sin(l - l0)
+    y = math.cos(p0) * np.sin(p) - math.sin(p0) * np.cos(p) * np.cos(l - l0)
+    vis = math.sin(p0) * np.sin(p) + math.cos(p0) * np.cos(p) * np.cos(l - l0)
+    back = vis < 0
+    n = np.hypot(x, y); n[n == 0] = 1.0
+    x = np.where(back, x / n, x); y = np.where(back, y / n, y)
+    return cx + R * x, cy - R * y, ~back
 _STOPS = [(0.75, -98, 38), (1.45, 78, 22), (2.1, 112, 32), (2.75, 8, 8), (3.4, -52, -12), (4.0, 150, -25), (4.7, 5.5, 52.0)]   # (time, lon, lat)
 _TICKS = [t for t, _, _ in _STOPS]
 
@@ -366,10 +408,21 @@ def _globe(ts, t, cx=675, cy=1090, R=520):
     out += ell(cx, cy, R + 60, R + 60, "#2a3d6b", "none", op=0.9)
     out += ell(cx, cy, R, R, "#4a8fd0", INK, 10)
     land = ""
-    for name, pts in _DENSE.items():
-        pp = [_proj(lo, la, lon0, lat0, R, cx, cy) for lo, la in pts]
-        if any(v for _, _, v in pp):
-            land += poly([(x, y) for x, y, _ in pp], "#92a96a", INK, 5)
+    for ring in _RINGS:
+        xs, ys, vis = _proj_np(ring, lon0, lat0, R, cx, cy)
+        if vis.any():
+            land += '<path d="M' + " L".join(f"{x:.0f},{y:.0f}" for x, y in zip(xs, ys)) + 'Z" fill="#92a96a" stroke="#0d0c10" stroke-width="4"/>'
+    bord = ""
+    for ln in _BLINES:
+        xs, ys, vis = _proj_np(ln, lon0, lat0, R, cx, cy)
+        if not vis.any(): continue
+        seg = []
+        for x, y, v in zip(xs, ys, vis):
+            if v: seg.append(f"{x:.0f},{y:.0f}")
+            elif seg:
+                bord += '<path d="M' + " L".join(seg) + '" fill="none" stroke="#5f7442" stroke-width="2"/>'; seg = []
+        if len(seg) > 1: bord += '<path d="M' + " L".join(seg) + '" fill="none" stroke="#5f7442" stroke-width="2"/>'
+    land += bord
     cid = uid()
     shade = (f'<defs><radialGradient id="{cid}" cx="0.35" cy="0.3" r="0.8"><stop offset="0.5" stop-color="#001030" stop-opacity="0"/>'
              f'<stop offset="1" stop-color="#001030" stop-opacity="0.45"/></radialGradient></defs><circle cx="{cx}" cy="{cy}" r="{R}" fill="url(#{cid})"/>')
@@ -399,3 +452,25 @@ def _globe(ts, t, cx=675, cy=1090, R=520):
 
 S("globe", bg=rect(-20, -20, CW + 40, CH + 40, "#1c2a4d", "none", 0),
   actor=dict(box=(0, 0, CW, CH), fn=_globe), focus=(0.5, 0.45))
+
+
+# ================================================================== optional image backgrounds (drop files in backgrounds/<key>.png)
+BG_MAP = {
+    "kitchen_a": ["child_front", "mom_sad", "grown_front", "mom_eyes", "mom_whisper"],
+    "kitchen_b": ["child_smile", "mom_smile", "mom_weak", "child_scared", "grown_whisper"],
+    "wall_plain": ["child_up", "lamp_dark"],
+    "living_room": ["daughter_front", "daughter_ask"],
+    "street_night": ["city_night"], "street_snow": ["street_wide"], "checkpoint": ["checkpoint"], "market": ["market_empty"],
+    "stove": ["stove_cold", "mom_back_pot"], "road_polder": ["road_wide"], "snow_field": ["father_back"],
+    "door_light": ["door_silhouette", "door_daughter"], "bedroom": ["bed_wide", "bed_still"],
+    "rooftops": ["rooftops_sky"], "sky_bread": ["bread_fall"], "years_room": ["years"], "window_back": ["grown_back"],
+    "street_spring": ["street_spring"], "drawer": ["drawer"], "street_night_wide": ["winter_wide"], "wood_table": [],
+}
+for _key, _names in BG_MAP.items():
+    for _ext in ("png", "jpg", "jpeg", "webp"):
+        _f = f"{_HERE}/backgrounds/{_key}.{_ext}"
+        if _os.path.exists(_f):
+            _layer = wrap(img_layer(_f), wob=False)
+            for _n in _names:
+                if _n in SCENES: SCENES[_n]["bg"] = _layer
+            break
