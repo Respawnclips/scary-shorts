@@ -116,6 +116,9 @@ def docu_audio(voice, D, T, story, seed):
         add(fo, s0, x * 0.5)
         L2 = int(2.2 * SR); x = bandpass(rng.standard_normal(L2), 900, 4200) * np.minimum(1, np.arange(L2) / SR / 0.1) * np.exp(-np.arange(L2) / SR / 1.3)
         add(fo, s0 + 0.12, x * 0.16)
+    for tk in f.get("ticks", []):                               # soft clicks (globe stops)
+        xx = np.arange(int(0.12 * SR)) / SR
+        add(fo, float(tk), (np.sin(2 * np.pi * 1450 * xx) * np.exp(-xx / 0.012) + 0.5 * np.sin(2 * np.pi * 620 * xx) * np.exp(-xx / 0.03)) * 0.16)
     for ft in f.get("clink", []):                               # spoon against a bowl
         xx = np.arange(int(0.5 * SR)) / SR; tt = T(*ft)
         add(fo, tt, (np.sin(2 * np.pi * 3830 * xx) + 0.6 * np.sin(2 * np.pi * 5290 * xx)) * np.exp(-xx / 0.09) * 0.07)
@@ -163,6 +166,7 @@ def caption_track(story, times):
     out = []
     for ln, (a, b) in zip(story["lines"], times):
         ph = [p.strip() for p in ln["cap"].split("|") if p.strip()]
+        if not ph: continue
         w = np.array([len(p) + 2 for p in ph], float); cum = np.concatenate([[0], np.cumsum(w)]) / w.sum()
         for p, c0, c1 in zip(ph, cum[:-1], cum[1:]):
             out.append((a + (b - a) * c0, a + (b - a) * c1 + (0.0 if c1 < 1 else 0.06), p))
@@ -245,35 +249,45 @@ def main():
     grain = [(prng.standard_normal((H, W)) * 2.2).astype(np.int16) for _ in range(6)]
     mark = max(1, int(1.2 * FPS))
 
-    def frame(t):
-        si = max(i for i, s in enumerate(starts) if s <= t)
-        sh = shots[si]; a, b = starts[si], ends[si]; ts = t - a; p = ts / max(0.01, b - a)
+    def shot_img(si, t):
+        sh = shots[si]; a, b = starts[si], ends[si]; ts = t - a; p = min(1.0, ts / max(0.01, b - a))
         if sh["scene"] == "black":
-            img = black.copy()
-        else:
-            L = layers[sh["scene"]]; sc = scenes[sh["scene"]]
-            z, ddx, ddy = camera(sh.get("move", "push"), p, ts, b - a); Z = BASE * z
-            fx, fy = sh.get("focus", sc.get("focus", (0.5, 0.5)))
-            cw, chh = CW / Z, CH / Z
-            wgt = min(1.0, (z - 1.0) / 0.18)                                           # zoom toward the focus point
-            cxn = CW / 2 + (fx * CW - CW / 2) * 0.7 * wgt; cyn = CH / 2 + (fy * CH - CH / 2) * 0.7 * wgt
-            cx0 = min(max(cxn - cw / 2, 0), CW - cw); cy0 = min(max(cyn - chh / 2, 0), CH - chh)
-            img = None
-            for name in ("bg", "mid", "glow", "fg"):
-                dp = DEPTH[name]; srcim = L[name]
-                if name == "mid" and "actor" in sc:
-                    srcim = srcim.copy(); srcim.alpha_composite(actors.draw(sc["actor"], ts, t), sc["actor"]["box"][:2])
-                ox = min(max(cx0 + ddx * dp, 0), CW - cw); oy = min(max(cy0 + ddy * dp, 0), CH - chh)
-                c = srcim.resize((W, H), Image.BICUBIC, box=(ox, oy, ox + cw, oy + chh))
-                if name == "glow":
-                    pulse = 0.82 + 0.18 * np.sin(2 * np.pi * t / 2.0)                  # glow pulse, one cycle per 2 s
-                    c.putalpha(c.getchannel("A").point(lambda v: int(v * pulse)))
-                img = c if img is None else (img.alpha_composite(c) or img)
-            dr = ImageDraw.Draw(img, "RGBA")                                            # slow dust
+            return black.copy()
+        L = layers[sh["scene"]]; sc = scenes[sh["scene"]]
+        z, ddx, ddy = camera(sh.get("move", "push"), p, ts, b - a); Z = BASE * z
+        fx, fy = sh.get("focus", sc.get("focus", (0.5, 0.5)))
+        cw, chh = CW / Z, CH / Z
+        wgt = min(1.0, (z - 1.0) / 0.18)                                           # zoom toward the focus point
+        cxn = CW / 2 + (fx * CW - CW / 2) * 0.7 * wgt; cyn = CH / 2 + (fy * CH - CH / 2) * 0.7 * wgt
+        cx0 = min(max(cxn - cw / 2, 0), CW - cw); cy0 = min(max(cyn - chh / 2, 0), CH - chh)
+        img = None
+        for name in ("bg", "mid", "glow", "fg"):
+            dp = DEPTH[name]; srcim = L[name]
+            if name == "mid" and "actor" in sc:
+                srcim = srcim.copy(); srcim.alpha_composite(actors.draw(sc["actor"], ts, t), sc["actor"]["box"][:2])
+            ox = min(max(cx0 + ddx * dp, 0), CW - cw); oy = min(max(cy0 + ddy * dp, 0), CH - chh)
+            c = srcim.resize((W, H), Image.BICUBIC, box=(ox, oy, ox + cw, oy + chh))
+            if name == "glow":
+                pulse = 0.82 + 0.18 * np.sin(2 * np.pi * t / 2.0)                  # glow pulse, one cycle per 2 s
+                c.putalpha(c.getchannel("A").point(lambda v: int(v * pulse)))
+            img = c if img is None else (img.alpha_composite(c) or img)
+        if not sh.get("nodust"):
+            dr = ImageDraw.Draw(img, "RGBA")                                        # slow dust
             for mx, my, vx, vy, mr, ph in motes:
                 x, y = (mx + vx * t) % W, (my + vy * t) % H
                 dr.ellipse((x - mr, y - mr, x + mr, y + mr), fill=(225, 225, 215, int(45 + 40 * np.sin(t * 1.1 + ph))))
-            img.alpha_composite(vig)
+        img.alpha_composite(vig)
+        return img
+
+    def frame(t):
+        si = max(i for i, s in enumerate(starts) if s <= t)
+        sh = shots[si]; ts = t - starts[si]
+        img = shot_img(si, t)
+        xf = sh.get("xfade", 0)
+        if xf and ts < xf and si > 0:                                               # dissolve from the previous shot
+            prev = shot_img(si - 1, t)
+            img = Image.blend(prev, img, smooth(ts / xf))
+        if sh["scene"] != "black":
             for c0, c1, txt in caps:
                 if c0 <= t < c1:
                     ci = cap_img(txt); age = t - c0

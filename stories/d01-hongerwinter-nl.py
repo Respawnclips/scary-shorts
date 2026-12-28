@@ -307,7 +307,7 @@ S("final_bulb", bg=wall_plaster(110, 0, 1500, "#262c32", "#303740") + rect(-20, 
   actor=dict(box=(250, 200, 1100, 1550), fn=lambda ts, t: wrap(sprout(675, 1330, smooth((ts - 0.3) / 3.0) * 1.05) + bulb(675, 1400, 1.05) if ts > 0.0 else "")), focus=(0.5, 0.45))
 
 
-# ================================================================== OPENING v2: the globe spins and picks a place
+# ================================================================== OPENING v3: roulette globe (blue, green land), stops on the Netherlands, drains to grey
 _LAND = {
  "eurasia": [(-10,36),(-9,43),(-4,48),(2,51),(5,53),(8,55),(10,58),(5,62),(15,69),(30,71),(60,69),(80,73),(110,77),(140,72),(170,69),(180,65),(160,58),(142,52),(135,43),(122,38),(122,30),(110,20),(105,10),(100,2),(98,15),(92,22),(80,15),(77,8),(72,20),(60,25),(57,26),(50,30),(48,28),(44,13),(35,30),(30,36),(27,40),(24,38),(20,40),(15,38),(12,44),(3,43),(-2,37)],
  "africa": [(-17,21),(-10,35),(10,37),(32,31),(43,12),(51,12),(40,-5),(40,-16),(33,-27),(20,-35),(12,-18),(9,4),(-8,5),(-17,14)],
@@ -316,6 +316,15 @@ _LAND = {
  "australia": [(114,-22),(131,-12),(142,-11),(153,-27),(146,-39),(135,-34),(115,-34)],
  "greenland": [(-55,60),(-20,70),(-20,82),(-60,82),(-72,76)],
 }
+
+
+
+def _dense(pts, step=3.0):
+    out = []
+    for (a, b), (c, d) in zip(pts, pts[1:] + pts[:1]):
+        n = max(1, int(max(abs(c - a), abs(d - b)) / step))
+        out += [(a + (c - a) * k / n, b + (d - b) * k / n) for k in range(n)]
+    return out
 
 
 def _proj(lon, lat, lon0, lat0, R, cx, cy):
@@ -328,30 +337,65 @@ def _proj(lon, lat, lon0, lat0, R, cx, cy):
     return cx + R * x, cy - R * y, vis > 0
 
 
-def _globe(ts, t, cx=675, cy=900, R=470):
-    k = min(1.0, ts / 2.7); e = 1 - (1 - k) ** 3
-    lon0 = 5 - (1 - e) * 1000
-    lat0 = 52 - (1 - e) * 32
-    body = ell(cx, cy, R + 70, R + 70, "#aab6c0", "none", op=0.07) + ell(cx, cy, R, R, "#243038", INK, 10)
+_DENSE = {k: _dense(v) for k, v in _LAND.items()}
+_STOPS = [(0.75, -98, 38), (1.45, 78, 22), (2.1, 112, 32), (2.75, 8, 8), (3.4, -52, -12), (4.0, 150, -25), (4.7, 5.5, 52.0)]   # (time, lon, lat)
+_TICKS = [t for t, _, _ in _STOPS]
+
+
+def _aim(ts):
+    """Roulette: spin to a place, pause briefly, spin on; the last stop is the Netherlands."""
+    lon, lat, t0 = 20.0, 10.0, 0.0
+    for k, (t1, lo, la) in enumerate(_STOPS):
+        hold = 0.14 if k < len(_STOPS) - 1 else 0.0
+        if ts < t1 - hold:
+            u = smooth((ts - t0) / max(0.01, (t1 - hold) - t0)) if k < len(_STOPS) - 1 else 1 - (1 - min(1.0, (ts - t0) / max(0.01, t1 - t0))) ** 3
+            d = ((lo - lon + 180) % 360) - 180 - 360 * (1 if k < 3 else 0)
+            return lon + d * u, lat + (la - lat) * u
+        if ts < t1:
+            return lo, la
+        lon, lat, t0 = lo, la, t1
+    return _STOPS[-1][1], _STOPS[-1][2]
+
+
+def _globe(ts, t, cx=675, cy=1090, R=520):
+    lon0, lat0 = _aim(ts)
+    gray = smooth((ts - 5.6) / 1.2)
+    out = ""
+    # night sky with stars (drawn here so the whole frame can drain to grey)
+    out += rect(-20, -20, CW + 40, CH + 40, "#1c2a4d", "none", 0) + speckle(77, 90, 0, 0, CW, CH, "#aeb9d6", 0.6, 2, 4)
+    out += ell(cx, cy, R + 60, R + 60, "#2a3d6b", "none", op=0.9)
+    out += ell(cx, cy, R, R, "#4a8fd0", INK, 10)
     land = ""
-    for pts in _LAND.values():
+    for name, pts in _DENSE.items():
         pp = [_proj(lo, la, lon0, lat0, R, cx, cy) for lo, la in pts]
         if any(v for _, _, v in pp):
-            land += poly([(x, y) for x, y, _ in pp], "#707b84", INK, 5)
-    grat = ""
-    for lo in range(-180, 180, 30):
-        seg = [_proj(lo, la, lon0, lat0, R, cx, cy) for la in range(-80, 81, 10)]
-        d = " ".join(f"{'M' if i == 0 else 'L'}{x:.0f},{y:.0f}" for i, (x, y, v) in enumerate(seg) if v)
-        grat += path(d, "none", "#9fb0bc", 2, 0.18) if d else ""
+            land += poly([(x, y) for x, y, _ in pp], "#92a96a", INK, 5)
     cid = uid()
-    shade = f'<defs><radialGradient id="{cid}" cx="0.35" cy="0.3" r="0.8"><stop offset="0.45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.62"/></radialGradient></defs><circle cx="{cx}" cy="{cy}" r="{R}" fill="url(#{cid})"/>'
-    inner = clipped(ell(cx, cy, R, R, "#000", "none"), land + grat) + shade + ell(cx, cy, R, R, "none", INK, 10)
-    pin = ""
-    if ts > 2.5:
-        a = smooth((ts - 2.5) / 0.5); pul = 1 + 0.18 * math.sin(t * 6)
-        pin = radial(cx, cy, 300, AMBER, 0.8 * a, 0.3) + ell(cx, cy, 20 * pul, 20 * pul, AMBER, INK, 5, op=a) + ell(cx, cy, 52 * pul, 52 * pul, "none", AMBER, 5, op=0.7 * a)
-    return wrap(body + inner + pin)
+    shade = (f'<defs><radialGradient id="{cid}" cx="0.35" cy="0.3" r="0.8"><stop offset="0.5" stop-color="#001030" stop-opacity="0"/>'
+             f'<stop offset="1" stop-color="#001030" stop-opacity="0.45"/></radialGradient></defs><circle cx="{cx}" cy="{cy}" r="{R}" fill="url(#{cid})"/>')
+    out += clipped(ell(cx, cy, R, R, "#000", "none"), land) + shade + ell(cx, cy, R, R, "none", INK, 10)
+    # needle: white pin at the top, red-orange pointer down to the centre
+    py = cy - R - 40
+    out += poly([(cx - 20, py + 10), (cx + 20, py + 10), (cx, cy - 20)], "#e8552a", INK, 6) + ell(cx, py, 26, 26, "#f1ede2", INK, 7) + ell(cx, py, 8, 8, INK, "none")
+    # burst on the last stop
+    if ts > 4.7:
+        a = ts - 4.7
+        if a < 0.8:
+            for k in range(12):
+                ang = k * math.pi / 6; r0 = 60 + 150 * smooth(a / 0.5); r1 = r0 + 70 * (1 - a / 0.8)
+                out += line(cx + math.cos(ang) * r0, cy + math.sin(ang) * r0, cx + math.cos(ang) * r1, cy + math.sin(ang) * r1, "#f1ede2", 7, 1 - a / 0.8)
+        out += ell(cx, cy, 36, 36, "none", "#f1ede2", 7, op=min(1, a * 3)) + (ell(cx, cy, 11, 11, AMBER, INK, 4) if a > 0.1 else "")
+    # titles
+    def T(txt, y, col, size, a): return text(CW / 2, y, txt, size, col, extra=f'opacity="{a:.2f}" stroke="{INK}" stroke-width="10" paint-order="stroke"') if a > 0.01 else ""
+    if ts < 4.6:
+        out += T("Waar word je", 280, "#f4efe2", 118, 1) + T("deze keer geboren?", 405, "#ffb02e", 118, 1)
+    else:
+        out += T("NEDERLAND", 300, "#f4efe2", 128, smooth((ts - 4.6) / 0.25)) + T("Amsterdam", 425, "#ffb02e", 112, smooth((ts - 5.0) / 0.3))
+    fid = uid(); sat = 1 - gray; dim = 1 - 0.35 * gray
+    return (f'<defs><filter id="{fid}"><feColorMatrix type="saturate" values="{sat:.3f}"/><feComponentTransfer><feFuncR type="linear" slope="{dim:.3f}"/>'
+            f'<feFuncG type="linear" slope="{dim:.3f}"/><feFuncB type="linear" slope="{dim:.3f}"/></feComponentTransfer></filter></defs>'
+            f'<g filter="url(#{fid})">{wrap(out)}</g>')
 
 
-S("globe", bg=rect(-20, -20, CW + 40, CH + 40, "#08090c", "none", 0) + speckle(77, 70, 0, 0, CW, CH, "#d8dde2", 0.5, 2, 4),
-  actor=dict(box=(0, 250, CW, 1600), fn=_globe), focus=(0.5, 0.38))
+S("globe", bg=rect(-20, -20, CW + 40, CH + 40, "#1c2a4d", "none", 0),
+  actor=dict(box=(0, 0, CW, CH), fn=_globe), focus=(0.5, 0.45))

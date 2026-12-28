@@ -12,9 +12,9 @@
  ],
  "lines": [
   {
-   "say": "De wereld draait, en kiest waar jij wordt geboren.",
-   "cap": "De wereld draait,|en kiest waar|jij wordt geboren.",
-   "pause": 0.35
+   "say": "Waar word je deze keer geboren?",
+   "cap": "",
+   "pause": 3.2
   },
   {
    "say": "Amsterdam. Winter negentien vierenveertig.",
@@ -172,18 +172,21 @@
    "scene": "globe",
    "line": 0,
    "frac": 0,
-   "move": "push"
+   "move": "hold",
+   "nodust": true
   },
   {
    "scene": "city_night",
    "line": 1,
-   "frac": 0.0,
-   "move": "push"
+   "frac": 0.4,
+   "move": "push",
+   "xfade": 0.9
   },
   {
    "scene": "street_wide",
    "line": 1,
-   "frac": 0.75,
+   "frac": 1.0,
+   "off": 0.3,
    "move": "pull"
   },
   {
@@ -554,6 +557,15 @@
     0.0,
     3.0
    ]
+  ],
+  "ticks": [
+   0.87,
+   1.5699999999999998,
+   2.22,
+   2.87,
+   3.52,
+   4.12,
+   4.82
   ]
  },
  "drone_from": [
