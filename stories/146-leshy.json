@@ -1,0 +1,128 @@
+{
+ "id": "146-leshy",
+ "legend": "The Leshy (Russia and Slavic lands, forest-spirit folklore, shoes on the wrong feet, leads travelers astray)",
+ "lines": [
+  "Lost in a Russian forest? Beware of the Leshy.",
+  "In Slavic folklore, he is the spirit who guards the woods.",
+  "He can grow as tall as the pines, or shrink to a blade of grass.",
+  "Legend says his shoes are on the wrong feet, and he casts no shadow.",
+  "He walks beside travelers and copies their voices.",
+  "Soon every path loops back to the same old tree.",
+  "The old advice: turn your coat inside out, and swap your shoes.",
+  "Then the Leshy forgets you, and the trail appears.",
+  "Would you answer if the forest called your name?"
+ ],
+ "scenes": [
+  {
+   "name": "edge",
+   "from": 0,
+   "move": [
+    -12,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ]
+  },
+  {
+   "name": "giant",
+   "from": 2,
+   "move": [
+    0,
+    -14,
+    1.1,
+    1.26
+   ],
+   "focus": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "name": "shoes",
+   "from": 3,
+   "move": [
+    8,
+    0,
+    1.12,
+    1.28
+   ],
+   "focus": [
+    0.5,
+    0.7
+   ],
+   "fog": false
+  },
+  {
+   "name": "copy",
+   "from": 4,
+   "move": [
+    10,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ]
+  },
+  {
+   "name": "loop",
+   "from": 5,
+   "move": [
+    -10,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ]
+  },
+  {
+   "name": "inside",
+   "from": 6,
+   "move": [
+    0,
+    0,
+    1.1,
+    1.26
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ],
+   "fog": false
+  },
+  {
+   "name": "dawn",
+   "from": 7,
+   "move": [
+    0,
+    -10,
+    1.08,
+    1.24
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ]
+  }
+ ],
+ "flash_lines": [],
+ "title": "The Forest Spirit That Makes You Walk in Circles #shorts",
+ "description": "In Slavic folklore, the Leshy guards the forest and leads travelers astray. Legend says the only escape is to turn your clothes inside out.\n\n#leshy #slavicfolklore #russia #forestspirit #scarystories #legends",
+ "tags": [
+  "leshy",
+  "slavic folklore",
+  "russian legends",
+  "forest spirit",
+  "folklore",
+  "shorts"
+ ]
+}

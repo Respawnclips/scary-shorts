@@ -1,0 +1,131 @@
+{
+ "id": "147-piltdown-nl",
+ "legend": "The Piltdown Man hoax (Piltdown, Sussex, England, announced December 1912, exposed 1953, forger never proven)",
+ "lines": [
+  "In negentien twaalf kondigde een Engelse advocaat de ontbrekende schakel aan.",
+  "Charles Dawson zei dat er bij Piltdown, in Sussex, een eeuwenoude schedel was opgegraven.",
+  "Experts in Londen bestudeerden hem en noemden hem de eerste Engelsman.",
+  "De kranten juichten, en het museum showde hem vol trots.",
+  "Maar de vreemde kaak paste nooit helemaal bij de schedel.",
+  "In negentien drieënvijftig bleek uit nieuwe tests dat de botten waren ingekleurd om oud te lijken.",
+  "De schedel was van een mens, en de kaak kwam van een orang-oetan.",
+  "Iemand had het vervalst, en de wereld veertig jaar voor de gek gehouden.",
+  "Tot op de dag van vandaag weet niemand zeker wie het deed. Wie verdenk jij?"
+ ],
+ "scenes": [
+  {
+   "name": "announce",
+   "from": 0,
+   "move": [
+    -10,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ]
+  },
+  {
+   "name": "pit",
+   "from": 1,
+   "move": [
+    10,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "name": "lab",
+   "from": 2,
+   "move": [
+    0,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ],
+   "fog": false
+  },
+  {
+   "name": "jaw",
+   "from": 4,
+   "move": [
+    0,
+    -10,
+    1.1,
+    1.28
+   ],
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "fog": false
+  },
+  {
+   "name": "test",
+   "from": 5,
+   "move": [
+    -10,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ],
+   "fog": false
+  },
+  {
+   "name": "orang",
+   "from": 6,
+   "move": [
+    0,
+    0,
+    1.1,
+    1.28
+   ],
+   "focus": [
+    0.5,
+    0.55
+   ],
+   "fog": false
+  },
+  {
+   "name": "who",
+   "from": 7,
+   "move": [
+    0,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ],
+   "fog": false
+  }
+ ],
+ "flash_lines": [],
+ "title": "De schedel die wetenschappers 40 jaar voor de gek hield",
+ "description": "In 1912 werd de Piltdown-mens bejubeld als de ontbrekende schakel. In 1953 bleek het een vervalsing: een mensenschedel met de kaak van een orang-oetan.\n\n#piltdown #vervalsing #geschiedenis #mysterie #engeverhalen #onopgelost #foryou #foryoupage",
+ "tags": [
+  "piltdown",
+  "vervalsing",
+  "onopgeloste mysteries",
+  "geschiedenis",
+  "nepfossiel"
+ ],
+ "lang": "nl"
+}

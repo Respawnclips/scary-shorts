@@ -1,0 +1,131 @@
+{
+ "id": "147-piltdown",
+ "legend": "The Piltdown Man hoax (Piltdown, Sussex, England, announced December 1912, exposed 1953, forger never proven)",
+ "lines": [
+  "In 1912, an English lawyer announced the missing link.",
+  "Charles Dawson said an ancient skull was dug up near Piltdown, in Sussex.",
+  "Experts in London studied it and called it the first Englishman.",
+  "Newspapers cheered, and the museum proudly showed it off.",
+  "But the strange jaw never quite fit the skull.",
+  "In 1953, new tests showed the bones had been stained to look old.",
+  "The skull was human, and the jaw came from an orangutan.",
+  "Someone had faked it, and fooled the world for forty years.",
+  "To this day, nobody knows for sure who did it. Who do you suspect?"
+ ],
+ "scenes": [
+  {
+   "name": "announce",
+   "from": 0,
+   "move": [
+    -10,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ]
+  },
+  {
+   "name": "pit",
+   "from": 1,
+   "move": [
+    10,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "name": "lab",
+   "from": 2,
+   "move": [
+    0,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ],
+   "fog": false
+  },
+  {
+   "name": "jaw",
+   "from": 4,
+   "move": [
+    0,
+    -10,
+    1.1,
+    1.28
+   ],
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "fog": false
+  },
+  {
+   "name": "test",
+   "from": 5,
+   "move": [
+    -10,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ],
+   "fog": false
+  },
+  {
+   "name": "orang",
+   "from": 6,
+   "move": [
+    0,
+    0,
+    1.1,
+    1.28
+   ],
+   "focus": [
+    0.5,
+    0.55
+   ],
+   "fog": false
+  },
+  {
+   "name": "who",
+   "from": 7,
+   "move": [
+    0,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ],
+   "fog": false
+  }
+ ],
+ "flash_lines": [],
+ "title": "The Skull That Fooled Scientists for 40 Years #shorts",
+ "description": "In 1912, the Piltdown Man was hailed as the missing link. In 1953, tests proved it was a fake: a human skull with an orangutan jaw.\n\n#piltdownman #hoax #history #mystery #scarystories #unsolved",
+ "tags": [
+  "piltdown man",
+  "hoax",
+  "unsolved mysteries",
+  "history",
+  "fake fossil",
+  "shorts"
+ ]
+}

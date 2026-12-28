@@ -1,0 +1,128 @@
+{
+ "id": "146-leshy-nl",
+ "legend": "The Leshy (Russia and Slavic lands, forest-spirit folklore, shoes on the wrong feet, leads travelers astray)",
+ "lines": [
+  "Verdwaald in een Russisch bos? Pas op voor de Leshy.",
+  "In de Slavische volksverhalen is hij de geest die over de bossen waakt.",
+  "Hij kan zo groot worden als de dennen, of zo klein als een grasspriet.",
+  "Volgens de legende draagt hij zijn schoenen aan de verkeerde voeten, en heeft hij geen schaduw.",
+  "Hij loopt naast reizigers mee en bootst hun stem na.",
+  "Al snel leidt elk pad terug naar dezelfde oude boom.",
+  "Het oude advies: draai je jas binnenstebuiten, en wissel je schoenen om.",
+  "Dan vergeet de Leshy je, en verschijnt het pad.",
+  "Zou jij antwoorden als het bos je naam riep?"
+ ],
+ "scenes": [
+  {
+   "name": "edge",
+   "from": 0,
+   "move": [
+    -12,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ]
+  },
+  {
+   "name": "giant",
+   "from": 2,
+   "move": [
+    0,
+    -14,
+    1.1,
+    1.26
+   ],
+   "focus": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "name": "shoes",
+   "from": 3,
+   "move": [
+    8,
+    0,
+    1.12,
+    1.28
+   ],
+   "focus": [
+    0.5,
+    0.7
+   ],
+   "fog": false
+  },
+  {
+   "name": "copy",
+   "from": 4,
+   "move": [
+    10,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ]
+  },
+  {
+   "name": "loop",
+   "from": 5,
+   "move": [
+    -10,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ]
+  },
+  {
+   "name": "inside",
+   "from": 6,
+   "move": [
+    0,
+    0,
+    1.1,
+    1.26
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ],
+   "fog": false
+  },
+  {
+   "name": "dawn",
+   "from": 7,
+   "move": [
+    0,
+    -10,
+    1.08,
+    1.24
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ]
+  }
+ ],
+ "flash_lines": [],
+ "title": "De boosaardige bosgeest die je in cirkels laat lopen",
+ "description": "In de Slavische volksverhalen waakt de Leshy over het bos en laat hij reizigers verdwalen. Volgens de legende is draai je jas binnenstebuiten de enige uitweg.\n\n#leshy #slavischemythen #rusland #bosgeest #engeverhalen #legendes #foryou #foryoupage",
+ "tags": [
+  "leshy",
+  "slavische folklore",
+  "russische legendes",
+  "bosgeest",
+  "enge verhalen"
+ ],
+ "lang": "nl"
+}

@@ -149,3 +149,6 @@ Each legend gets an English version (YouTube) and a Dutch version (TikTok, id en
 | 143 | 143-la-llorona (+ -nl) | La Llorona, the Weeping Woman (Mexico and Latin America, river ghost folklore, wailing woman in white searching for her lost children) | 2026-12-27 |
 | 144 | 144-bathurst (+ -nl) | The disappearance of Benjamin Bathurst (Perleberg, Prussia/Germany, 25 November 1809, British diplomat vanished at an inn, never found) | 2026-12-27 |
 | 145 | 145-bear-lake-monster (+ -nl) | The Bear Lake Monster (Bear Lake, Utah/Idaho border, USA, 1868 newspaper report by Joseph C. Rich, settler lake serpent) | 2026-12-27 |
+| 146 | 146-leshy (+ -nl) | The Leshy (Russia and Slavic lands, forest-spirit folklore, shoes on the wrong feet, leads travelers astray) | 2026-12-28 |
+| 147 | 147-piltdown (+ -nl) | The Piltdown Man hoax (Piltdown, Sussex, England, announced December 1912, exposed 1953, forger never proven) | 2026-12-28 |
+| 148 | 148-lost-ship-desert (+ -nl) | The Lost Ship of the Desert (Colorado Desert / Salton Sink, California, USA, 1800s prospector legend of a buried galleon) | 2026-12-28 |

@@ -7204,3 +7204,128 @@ def fachwerk(x, y, s=1.0, lit="#f3c555", wall="#cdbf9a", beam="#3a2a1e", roof="#
     g += f'<rect x="-34" y="-150" width="68" height="150" rx="6" fill="#4a3322"/><circle cx="-14" cy="-70" r="6" fill="#e8c04a" stroke="none"/>'
     g += f'<rect x="-30" y="-440" width="60" height="50" fill="{lit}"/><path d="M-30,-415 h60 M0,-440 v50" stroke="{beam}" stroke-width="5"/>'
     return g + '</g>'
+
+
+# ---------------------------------------------------------------- Leshy rig (Slavic forest spirit, backwards shoes, no shadow)
+def leshy(x, y, s=1.0, t=0.0, mode="stand", flip=False, look=(0.0, 0.0), alpha=1.0, k=1.0, bark="#3d4a2c", moss="#6f8a45", beard="#8fb060", eyec="#b4ff7a", peek=1.0):
+    """Rigged, animated Leshy, ~470 tall at k=1, feet at (x, y), faces the camera. Shoes are on the wrong feet (toes point inward/back); he casts no shadow.
+    mode: stand (breathes, sways, looks around) | walk (slow stride) | loom (k grows, arms spread wide, grinning) | beckon (one arm curls 'come here') | laugh (shakes, mouth wide).
+    k scales the whole figure (e.g. 2.2 = pine-tall)."""
+    sn = _m.sin
+    f = -1 if flip else 1
+    lx, ly = look
+    la = ra = 0.0
+    al, el = 12 + sn(t * 1.3) * 4, -14.0
+    ar, er = -12 - sn(t * 1.3) * 4, 14.0
+    bob = sn(t * 1.5) * 4
+    hr = sn(t * 1.0) * 4 + lx * 6
+    mouth = .15
+    lean = sn(t * .8) * 2
+    if mode == "walk":
+        ph = t * 3.6
+        la, ra = sn(ph) * 22, -sn(ph) * 22
+        al, ar = -sn(ph) * 24 + 8, sn(ph) * 24 - 8
+        bob = abs(sn(ph)) * 8
+        lean = 4
+    elif mode == "loom":
+        al, el = 118 + sn(t * 1.4) * 10, -22 + sn(t * 2) * 8
+        ar, er = -118 - sn(t * 1.4 + 1) * 10, 22 - sn(t * 2) * 8
+        mouth = .6 + .3 * abs(sn(t * 2.2)); hr = sn(t * .8) * 5; bob += sn(t * 5) * 3
+    elif mode == "beckon":
+        u = sn(t * 4.2)
+        al, el = 100 + sn(t * 1.1) * 4, 30 + 55 * u
+        mouth = .4 + .2 * abs(sn(t * 1.6))
+    elif mode == "laugh":
+        al, el = 40 + sn(t * 9) * 10, -30
+        ar, er = -40 - sn(t * 9 + 1) * 10, 30
+        mouth = .7 + .3 * abs(sn(t * 9)); bob += sn(t * 9) * 5; hr = sn(t * 9) * 5
+    blink = .1 if (t % 3.7) < .12 else 1.0
+    o = f'<g opacity="{alpha:.2f}" transform="translate({x},{y}) scale({f * s * k},{s * k})" {OUT}>'
+
+    def leg(sg, a):
+        # sg=-1 left leg, +1 right leg; toe points toward the centre-back (wrong way round)
+        toe = -sg
+        return (f'<g transform="translate({sg * 36},{-190 + bob:.1f}) rotate({a:.1f})">'
+                f'<path d="M-24,0 L-20,150 L20,150 L24,0Z" fill="{bark}"/>'
+                f'<path d="M-20,150 L-24,176 L{toe * 70},180 L{toe * 76},152 L20,150Z" fill="#8a3a2a"/>'
+                f'<path d="M{toe * 20},160 L{toe * 28},176 M{toe * 40},158 L{toe * 46},178" stroke-width="4" fill="none"/></g>')
+
+    o += leg(-1, la) + leg(1, ra)
+    o += (f'<g transform="translate({lean:.1f},{bob:.1f})">')
+    # shaggy coat
+    pts = [(-92, -400), (-110, -300), (-100, -220), (-112, -170)]
+    fr = "".join(f"L{-112 + i * 28 + sn(t * 2 + i) * 4:.0f},{-170 + (24 if i % 2 else 0)} " for i in range(9))
+    o += (f'<path d="M-72,-410 Q-120,-300 -112,-176 {fr} L112,-176 Q124,-300 72,-410 Q0,-440 -72,-410Z" fill="{bark}"/>')
+    o += f'<path d="M-76,-340 q20,-30 44,-8 M40,-300 q24,-26 46,0 M-60,-240 q14,-24 36,-4" fill="none" stroke="{moss}" stroke-width="12" stroke-linecap="round"/>'
+    o += '<path d="M-100,-250 L100,-250" stroke="#8a2f2f" stroke-width="22" fill="none"/>'
+
+    def arm(a, e, sg):
+        return (f'<g transform="translate({sg * 82},-380) rotate({a:.1f})"><path d="M-20,0 L-16,96 L16,96 L20,0Z" fill="{bark}"/>'
+                f'<g transform="translate(0,94) rotate({e:.1f})"><path d="M-17,0 L-14,92 L14,92 L17,0Z" fill="{bark}"/>'
+                f'<path d="M-14,92 q-10,24 -4,40 M0,92 q2,28 0,46 M14,92 q10,22 6,38" fill="none" stroke-width="9" stroke-linecap="round"/>'
+                f'<path d="M-14,92 q-10,24 -4,40 M0,92 q2,28 0,46 M14,92 q10,22 6,38" fill="none" stroke="{moss}" stroke-width="4" stroke-linecap="round"/></g></g>')
+
+    o += arm(al, el, -1) + arm(ar, er, 1)
+    # beard to the chest
+    o += (f'<path d="M-70,-440 Q-96,-340 -50,-290 Q-20,-250 0,-270 Q20,-250 50,-290 Q96,-340 70,-440Z" fill="{beard}"/>'
+          f'<path d="M-40,-380 q10,40 4,70 M0,-360 q4,40 0,80 M40,-380 q-10,40 -4,70" stroke-width="4" fill="none" opacity=".6"/>')
+    # head
+    o += f'<g transform="translate(0,-470) rotate({hr:.1f})">'
+    o += (f'<path d="M-52,-30 L-96,-68 L-66,-6Z M52,-30 L96,-68 L66,-6Z" fill="#8aa070"/>'
+          f'<path d="M-30,-62 L-50,-130 L-18,-80 M30,-62 L52,-130 L18,-80" fill="none" stroke="#4a3a22" stroke-width="9" stroke-linecap="round"/>'
+          f'<path d="M-50,-124 q-20,-6 -26,8 q16,8 26,-8 M52,-124 q20,-6 26,8 q-16,8 -26,-8" fill="{moss}" stroke-width="4"/>')
+    o += '<ellipse cx="0" cy="0" rx="62" ry="68" fill="#a8bd8c"/>'
+    o += f'<path d="M-62,-10 Q-64,-70 0,-76 Q64,-70 62,-10 Q40,-40 0,-34 Q-40,-40 -62,-10Z" fill="{moss}" stroke-width="4"/>'
+    for sg, c in ((-1, eyec), (1, "#8fd8ff")):
+        o += (f'<ellipse cx="{sg * 26}" cy="-6" rx="17" ry="{15 * blink:.1f}" fill="#10140c" stroke-width="4"/>'
+              f'<circle cx="{sg * 26 + lx * 4:.1f}" cy="{-6 + ly * 3:.1f}" r="7" fill="{c}" stroke="none"/>')
+    o += '<path d="M-48,-26 L-10,-14 M10,-14 L48,-26" stroke-width="8" fill="none" stroke-linecap="round"/>'
+    o += '<path d="M-6,0 Q-16,24 0,28 Q16,24 6,0" fill="#8aa070" stroke-width="4"/>'
+    o += (f'<path d="M-30,38 Q0,{44 + 30 * mouth:.0f} 30,38 Q0,{40 + 4 * mouth:.0f} -30,38Z" fill="#1a0c10" stroke-width="4"/>'
+          f'<path d="M-14,40 l4,{6 + 10 * mouth:.0f} l5,-{6 + 10 * mouth:.0f} M8,40 l4,{6 + 10 * mouth:.0f} l5,-{6 + 10 * mouth:.0f}" fill="#f2efd6" stroke-width="2"/>')
+    o += '</g></g></g>'
+    return o
+
+
+# ---------------------------------------------------------------- Piltdown skull rig (the forged "missing link")
+def piltdown(x, y, s=1.0, t=0.0, mode="show", flip=False, look=(0.0, 0.0), alpha=1.0, bone="#b89a64", bone2="#8c7040", fur="#c8641e"):
+    """Rigged, animated skull + jaw, ~300 wide, centre of the skull at (x, y). Eyes in the sockets move and blink.
+    mode: show (hovers, bobs, looks around) | slip (jaw loosens, drifts sideways and rattles, skull looks worried) | grin (jaw is an orange ape jaw: chatters and grins, orange fur tufts)."""
+    sn = _m.sin
+    f = -1 if flip else 1
+    lx, ly = look
+    bob = sn(t * 1.3) * 10
+    rot = sn(t * .9) * 4 + lx * 4
+    jy, jx, jr = 0.0, 0.0, 0.0
+    ape = False
+    if mode == "slip":
+        u = .5 + .5 * sn(t * 1.6)
+        jy, jx, jr = 18 + 26 * u, 40 * sn(t * .8), sn(t * 9) * 5 * u
+    elif mode == "grin":
+        ape = True
+        jy = 14 + 22 * abs(sn(t * 5)); jr = sn(t * 5) * 2
+    blink = .15 if (t % 3.2) < .12 else 1.0
+    jc = fur if ape else bone
+    o = f'<g opacity="{alpha:.2f}" transform="translate({x},{y + bob:.1f}) scale({f * s},{s}) rotate({rot:.1f})" {OUT}>'
+    # jaw (behind, drawn first so cranium overlaps)
+    o += f'<g transform="translate({jx:.1f},{jy:.1f}) rotate({jr:.1f},0,110)">'
+    o += (f'<path d="M-96,86 Q-110,150 -60,176 Q0,196 70,176 Q124,150 108,92 Q60,120 0,118 Q-50,120 -96,86Z" fill="{jc}"/>')
+    tc = "#f4f0e0"
+    o += ''.join(f'<path d="M{-70 + i * 28},112 l8,-{18 + (12 if i in (0, 5) else 0)} l8,{18 + (12 if i in (0, 5) else 0)}Z" fill="{tc}" stroke-width="3"/>' for i in range(6))
+    if ape:
+        o += f'<path d="M-70,160 q20,18 40,6 M20,170 q24,12 46,-8" stroke="#8a3a10" stroke-width="6" fill="none" stroke-linecap="round"/>'
+    o += '</g>'
+    # cranium
+    o += f'<path d="M-130,40 Q-150,-110 -10,-150 Q150,-140 140,0 Q130,70 90,100 Q40,90 0,96 Q-60,90 -100,100 Q-130,90 -130,40Z" fill="{bone}"/>'
+    o += f'<path d="M-90,-90 q40,-40 100,-40 M-120,-20 q4,-40 24,-60" fill="none" stroke="{bone2}" stroke-width="8" stroke-linecap="round"/>'
+    o += f'<path d="M20,-120 q30,40 10,70 M-20,-100 l18,30 l-10,20" fill="none" stroke="{bone2}" stroke-width="5"/>'
+    if ape:
+        o += f'<path d="M-110,-40 q-20,-30 -4,-56 M-60,-136 q-6,-28 14,-40 M60,-140 q10,-26 30,-30" fill="none" stroke="{fur}" stroke-width="10" stroke-linecap="round"/>'
+    for sg in (-1, 1):
+        ex = sg * 50 + 10
+        o += (f'<ellipse cx="{ex}" cy="10" rx="34" ry="{36 * blink:.1f}" fill="#14100a"/>'
+              f'<circle cx="{ex + lx * 8:.1f}" cy="{10 + ly * 6:.1f}" r="9" fill="#ffe9a8" stroke="none"/>')
+    o += '<path d="M-14,56 l14,-26 l16,26 q-14,14 -30,0Z" fill="#14100a" stroke-width="4"/>'
+    worry = "M-90,-34 L-20,-24 M40,-24 L110,-40" if mode != "grin" else "M-90,-30 L-20,-40 M40,-40 L110,-26"
+    o += f'<path d="{worry}" fill="none" stroke-width="8" stroke-linecap="round"/>'
+    return o + '</g>'
