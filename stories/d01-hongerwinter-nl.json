@@ -12,8 +12,8 @@
  ],
  "lines": [
   {
-   "say": "Een lucifer gaat aan. Waar sta je nu?",
-   "cap": "Een lucifer|gaat aan.|Waar sta je|nu?",
+   "say": "De wereld draait, en kiest waar jij wordt geboren.",
+   "cap": "De wereld draait,|en kiest waar|jij wordt geboren.",
    "pause": 0.35
   },
   {
@@ -169,16 +169,10 @@
  ],
  "shots": [
   {
-   "scene": "match_close",
+   "scene": "globe",
    "line": 0,
    "frac": 0,
-   "move": "push2"
-  },
-  {
-   "scene": "match_hand",
-   "line": 0,
-   "frac": 0.5,
-   "move": "pull"
+   "move": "push"
   },
   {
    "scene": "city_night",
@@ -187,16 +181,9 @@
    "move": "push"
   },
   {
-   "scene": "match_out",
-   "line": 1,
-   "frac": 0.5,
-   "move": "push2"
-  },
-  {
    "scene": "street_wide",
    "line": 1,
-   "frac": 1.0,
-   "off": 0.4,
+   "frac": 0.75,
    "move": "pull"
   },
   {
@@ -548,7 +535,6 @@
   ]
  ],
  "foley": {
-  "match": 0.35,
   "clink": [
    [
     12,

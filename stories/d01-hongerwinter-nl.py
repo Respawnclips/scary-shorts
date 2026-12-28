@@ -305,3 +305,53 @@ S("final_bulb", bg=wall_plaster(110, 0, 1500, "#262c32", "#303740") + rect(-20, 
   mid=ell(675, 1500, 420, 90, "#3a2c20", INK, 8) + bulb(675, 1400, 1.05),
   glow=bulb_glow(675, 1300, 560, 0.9),
   actor=dict(box=(250, 200, 1100, 1550), fn=lambda ts, t: wrap(sprout(675, 1330, smooth((ts - 0.3) / 3.0) * 1.05) + bulb(675, 1400, 1.05) if ts > 0.0 else "")), focus=(0.5, 0.45))
+
+
+# ================================================================== OPENING v2: the globe spins and picks a place
+_LAND = {
+ "eurasia": [(-10,36),(-9,43),(-4,48),(2,51),(5,53),(8,55),(10,58),(5,62),(15,69),(30,71),(60,69),(80,73),(110,77),(140,72),(170,69),(180,65),(160,58),(142,52),(135,43),(122,38),(122,30),(110,20),(105,10),(100,2),(98,15),(92,22),(80,15),(77,8),(72,20),(60,25),(57,26),(50,30),(48,28),(44,13),(35,30),(30,36),(27,40),(24,38),(20,40),(15,38),(12,44),(3,43),(-2,37)],
+ "africa": [(-17,21),(-10,35),(10,37),(32,31),(43,12),(51,12),(40,-5),(40,-16),(33,-27),(20,-35),(12,-18),(9,4),(-8,5),(-17,14)],
+ "namerica": [(-168,66),(-140,70),(-95,72),(-65,60),(-55,50),(-67,44),(-76,35),(-81,25),(-97,26),(-95,17),(-87,14),(-80,8),(-90,14),(-105,20),(-118,32),(-124,40),(-125,49),(-140,60),(-165,60)],
+ "samerica": [(-80,8),(-62,10),(-50,0),(-35,-6),(-40,-22),(-58,-38),(-66,-55),(-74,-50),(-72,-30),(-70,-18),(-81,-5)],
+ "australia": [(114,-22),(131,-12),(142,-11),(153,-27),(146,-39),(135,-34),(115,-34)],
+ "greenland": [(-55,60),(-20,70),(-20,82),(-60,82),(-72,76)],
+}
+
+
+def _proj(lon, lat, lon0, lat0, R, cx, cy):
+    l, p, l0, p0 = map(math.radians, (lon, lat, lon0, lat0))
+    x = math.cos(p) * math.sin(l - l0)
+    y = math.cos(p0) * math.sin(p) - math.sin(p0) * math.cos(p) * math.cos(l - l0)
+    vis = math.sin(p0) * math.sin(p) + math.cos(p0) * math.cos(p) * math.cos(l - l0)
+    if vis < 0:
+        n = math.hypot(x, y) or 1.0; x, y = x / n, y / n
+    return cx + R * x, cy - R * y, vis > 0
+
+
+def _globe(ts, t, cx=675, cy=900, R=470):
+    k = min(1.0, ts / 2.7); e = 1 - (1 - k) ** 3
+    lon0 = 5 - (1 - e) * 1000
+    lat0 = 52 - (1 - e) * 32
+    body = ell(cx, cy, R + 70, R + 70, "#aab6c0", "none", op=0.07) + ell(cx, cy, R, R, "#243038", INK, 10)
+    land = ""
+    for pts in _LAND.values():
+        pp = [_proj(lo, la, lon0, lat0, R, cx, cy) for lo, la in pts]
+        if any(v for _, _, v in pp):
+            land += poly([(x, y) for x, y, _ in pp], "#707b84", INK, 5)
+    grat = ""
+    for lo in range(-180, 180, 30):
+        seg = [_proj(lo, la, lon0, lat0, R, cx, cy) for la in range(-80, 81, 10)]
+        d = " ".join(f"{'M' if i == 0 else 'L'}{x:.0f},{y:.0f}" for i, (x, y, v) in enumerate(seg) if v)
+        grat += path(d, "none", "#9fb0bc", 2, 0.18) if d else ""
+    cid = uid()
+    shade = f'<defs><radialGradient id="{cid}" cx="0.35" cy="0.3" r="0.8"><stop offset="0.45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.62"/></radialGradient></defs><circle cx="{cx}" cy="{cy}" r="{R}" fill="url(#{cid})"/>'
+    inner = clipped(ell(cx, cy, R, R, "#000", "none"), land + grat) + shade + ell(cx, cy, R, R, "none", INK, 10)
+    pin = ""
+    if ts > 2.5:
+        a = smooth((ts - 2.5) / 0.5); pul = 1 + 0.18 * math.sin(t * 6)
+        pin = radial(cx, cy, 300, AMBER, 0.8 * a, 0.3) + ell(cx, cy, 20 * pul, 20 * pul, AMBER, INK, 5, op=a) + ell(cx, cy, 52 * pul, 52 * pul, "none", AMBER, 5, op=0.7 * a)
+    return wrap(body + inner + pin)
+
+
+S("globe", bg=rect(-20, -20, CW + 40, CH + 40, "#08090c", "none", 0) + speckle(77, 70, 0, 0, CW, CH, "#d8dde2", 0.5, 2, 4),
+  actor=dict(box=(0, 250, CW, 1600), fn=_globe), focus=(0.5, 0.38))
