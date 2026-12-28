@@ -1,0 +1,577 @@
+{
+ "id": "d01-hongerwinter-nl",
+ "title": "Hongerwinter: de tulpenbol die niemand opat",
+ "description": "Amsterdam, winter 1944-45. Een tulpenbol, een moeder en een spelletje dat geen spelletje is. Gebaseerd op ware gebeurtenissen: Hongerwinter, Amsterdam, 1944-45. De familie is verzonnen. #hongerwinter #amsterdam #geschiedenis #oorlog #nederland",
+ "tags": [
+  "hongerwinter",
+  "amsterdam",
+  "geschiedenis",
+  "tweedewereldoorlog",
+  "nederland",
+  "verhaal"
+ ],
+ "lines": [
+  {
+   "say": "Een lucifer gaat aan. Waar sta je nu?",
+   "cap": "Een lucifer|gaat aan.|Waar sta je|nu?",
+   "pause": 0.35
+  },
+  {
+   "say": "Amsterdam. Winter negentien vierenveertig.",
+   "cap": "Amsterdam.|Winter 1944.",
+   "pause": 1.4
+  },
+  {
+   "say": "Je bent zeven, en je moeder geeft je een tulpenbol.",
+   "cap": "Je bent zeven,|en je moeder|geeft je|een tulpenbol.",
+   "pause": 0.3
+  },
+  {
+   "say": "Ze zegt dat het een spelletje is.",
+   "cap": "Ze zegt dat het|een spelletje is.",
+   "pause": 0.6
+  },
+  {
+   "say": "Maar dit is geen spelletje.",
+   "cap": "Maar dit is|geen spelletje.",
+   "pause": 0.45
+  },
+  {
+   "say": "In Amsterdam betekent een tulpenbol: eten.",
+   "cap": "In Amsterdam|betekent een tulpenbol:|eten.",
+   "pause": 0.2
+  },
+  {
+   "say": "De bezetter laat geen voedsel meer de stad in.",
+   "cap": "De bezetter laat|geen voedsel|meer de stad in.",
+   "pause": 0.2
+  },
+  {
+   "say": "Geen gas. Geen licht. Geen warmte.",
+   "cap": "Geen gas.|Geen licht.|Geen warmte.",
+   "pause": 0.3
+  },
+  {
+   "say": "Volwassenen krijgen minder dan zeshonderd calorieën per dag.",
+   "cap": "Volwassenen krijgen|minder dan 600 calorieën|per dag.",
+   "pause": 0.3
+  },
+  {
+   "say": "Je vader loopt dagen naar de boeren.",
+   "cap": "Je vader loopt|dagen naar|de boeren.",
+   "pause": 0.2
+  },
+  {
+   "say": "Hij komt terug met een halve zak suikerbieten.",
+   "cap": "Hij komt terug met|een halve zak|suikerbieten.",
+   "pause": 0.35
+  },
+  {
+   "say": "Elke avond maakt je moeder soep van bollen.",
+   "cap": "Elke avond maakt|je moeder soep|van bollen.",
+   "pause": 0.2
+  },
+  {
+   "say": "Haar kom is steeds leger dan de jouwe.",
+   "cap": "Haar kom is|steeds leger|dan de jouwe.",
+   "pause": 0.4
+  },
+  {
+   "say": "In maart kan ze niet meer opstaan.",
+   "cap": "In maart kan ze|niet meer opstaan.",
+   "pause": 0.4
+  },
+  {
+   "say": "Ze legt een tulpenbol in je hand.",
+   "cap": "Ze legt een tulpenbol|in je hand.",
+   "pause": 0.2
+  },
+  {
+   "say": "Ze sluit je vingers en glimlacht, alsof het nog een spelletje is.",
+   "cap": "Ze sluit je vingers|en glimlacht,|alsof het nog|een spelletje is.",
+   "pause": 0.3
+  },
+  {
+   "say": "Bewaar hem, zegt ze. Voor als het lente is.",
+   "cap": "Bewaar hem,|zegt ze.|Voor als|het lente is.",
+   "pause": 0.55
+  },
+  {
+   "say": "Eind april vliegen er vliegtuigen laag over.",
+   "cap": "Eind april vliegen|er vliegtuigen|laag over.",
+   "pause": 0.2
+  },
+  {
+   "say": "Ze gooien brood naar beneden.",
+   "cap": "Ze gooien brood|naar beneden.",
+   "pause": 0.4
+  },
+  {
+   "say": "Je moeder ziet het niet meer.",
+   "cap": "Je moeder ziet|het niet meer.",
+   "pause": 1.05
+  },
+  {
+   "say": "Jaren gaan voorbij. Je denkt: het is voorbij.",
+   "cap": "Jaren gaan voorbij.|Je denkt:|het is voorbij.",
+   "pause": 0.4
+  },
+  {
+   "say": "Maar dat was pas het begin.",
+   "cap": "Maar dat was|pas het begin.",
+   "pause": 0.45
+  },
+  {
+   "say": "Je bent dertig. Het is lente in Amsterdam.",
+   "cap": "Je bent dertig.|Het is lente|in Amsterdam.",
+   "pause": 0.25
+  },
+  {
+   "say": "Je dochtertje komt binnen. Ze heeft iets gevonden, in een la.",
+   "cap": "Je dochtertje|komt binnen.|Ze heeft iets gevonden,|in een la.",
+   "pause": 0.25
+  },
+  {
+   "say": "Een gedroogde tulpenbol. Ze vraagt: is dit een spelletje?",
+   "cap": "Een gedroogde|tulpenbol.|Ze vraagt:|is dit een spelletje?",
+   "pause": 0.55
+  },
+  {
+   "say": "Je sluit haar vingers om de bol.",
+   "cap": "Je sluit haar vingers|om de bol.",
+   "pause": 0.25
+  },
+  {
+   "say": "En je zegt: bewaar hem.",
+   "cap": "En je zegt:|bewaar hem.",
+   "pause": 0.6
+  },
+  {
+   "say": "En dit is echt gebeurd. Ongeveer twintigduizend mensen overleven die winter niet.",
+   "cap": "En dit is|echt gebeurd.|Ongeveer 20.000 mensen|overleven die winter niet.",
+   "pause": 0.3
+  },
+  {
+   "say": "Wie ongeboren honger leed, krijgt later vaker suikerziekte.",
+   "cap": "Wie ongeboren|honger leed,|krijgt later vaker|suikerziekte.",
+   "pause": 0.3
+  },
+  {
+   "say": "Onderzoekers volgen die generatie nog steeds.",
+   "cap": "Onderzoekers volgen|die generatie|nog steeds.",
+   "pause": 0.4
+  },
+  {
+   "say": "Zoek maar: Hongerwinter.",
+   "cap": "Zoek maar:|Hongerwinter.",
+   "pause": 1.4
+  }
+ ],
+ "shots": [
+  {
+   "scene": "match_close",
+   "line": 0,
+   "frac": 0,
+   "move": "push2"
+  },
+  {
+   "scene": "match_hand",
+   "line": 0,
+   "frac": 0.5,
+   "move": "pull"
+  },
+  {
+   "scene": "city_night",
+   "line": 1,
+   "frac": 0.0,
+   "move": "push"
+  },
+  {
+   "scene": "match_out",
+   "line": 1,
+   "frac": 0.5,
+   "move": "push2"
+  },
+  {
+   "scene": "street_wide",
+   "line": 1,
+   "frac": 1.0,
+   "off": 0.4,
+   "move": "pull"
+  },
+  {
+   "scene": "child_front",
+   "line": 2,
+   "frac": 0,
+   "move": "push"
+  },
+  {
+   "scene": "hands_bulb1",
+   "line": 2,
+   "frac": 0.5,
+   "move": "push2"
+  },
+  {
+   "scene": "mom_smile",
+   "line": 3,
+   "frac": 0,
+   "move": "slideR"
+  },
+  {
+   "scene": "child_smile",
+   "line": 3,
+   "frac": 0.55,
+   "move": "push"
+  },
+  {
+   "scene": "black",
+   "line": 4,
+   "frac": 0,
+   "off": -0.12
+  },
+  {
+   "scene": "mom_eyes",
+   "line": 4,
+   "frac": 0,
+   "move": "fast"
+  },
+  {
+   "scene": "bulb_table",
+   "line": 5,
+   "frac": 0,
+   "move": "push"
+  },
+  {
+   "scene": "market_empty",
+   "line": 5,
+   "frac": 0.6,
+   "move": "slideL"
+  },
+  {
+   "scene": "checkpoint",
+   "line": 6,
+   "frac": 0,
+   "move": "pull2"
+  },
+  {
+   "scene": "stove_cold",
+   "line": 7,
+   "frac": 0,
+   "move": "push"
+  },
+  {
+   "scene": "lamp_dark",
+   "line": 7,
+   "frac": 0.38,
+   "move": "pull"
+  },
+  {
+   "scene": "frost_window",
+   "line": 7,
+   "frac": 0.7,
+   "move": "push2"
+  },
+  {
+   "scene": "ration_card",
+   "line": 8,
+   "frac": 0,
+   "move": "slideR"
+  },
+  {
+   "scene": "plate_slice",
+   "line": 8,
+   "frac": 0.55,
+   "move": "push"
+  },
+  {
+   "scene": "road_wide",
+   "line": 9,
+   "frac": 0,
+   "move": "pull"
+  },
+  {
+   "scene": "father_back",
+   "line": 9,
+   "frac": 0.5,
+   "move": "push2"
+  },
+  {
+   "scene": "door_silhouette",
+   "line": 10,
+   "frac": 0,
+   "move": "push"
+  },
+  {
+   "scene": "sack_beets",
+   "line": 10,
+   "frac": 0.5,
+   "move": "slideL"
+  },
+  {
+   "scene": "mom_back_pot",
+   "line": 11,
+   "frac": 0,
+   "move": "push2"
+  },
+  {
+   "scene": "pot_top",
+   "line": 11,
+   "frac": 0.5,
+   "move": "pull"
+  },
+  {
+   "scene": "bowls_top",
+   "line": 12,
+   "frac": 0,
+   "move": "push"
+  },
+  {
+   "scene": "mom_sad",
+   "line": 12,
+   "frac": 0.6,
+   "move": "push"
+  },
+  {
+   "scene": "bed_wide",
+   "line": 13,
+   "frac": 0,
+   "move": "pull2"
+  },
+  {
+   "scene": "bed_hand",
+   "line": 13,
+   "frac": 0.55,
+   "move": "push2"
+  },
+  {
+   "scene": "hands_bulb2",
+   "line": 14,
+   "frac": 0,
+   "move": "push"
+  },
+  {
+   "scene": "fingers_close",
+   "line": 15,
+   "frac": 0,
+   "move": "push"
+  },
+  {
+   "scene": "mom_weak",
+   "line": 15,
+   "frac": 0.45,
+   "move": "slideL"
+  },
+  {
+   "scene": "child_scared",
+   "line": 15,
+   "frac": 0.78,
+   "move": "fast"
+  },
+  {
+   "scene": "mom_whisper",
+   "line": 16,
+   "frac": 0,
+   "move": "push"
+  },
+  {
+   "scene": "window_snow",
+   "line": 16,
+   "frac": 0.55,
+   "move": "pull"
+  },
+  {
+   "scene": "rooftops_sky",
+   "line": 17,
+   "frac": 0,
+   "move": "push"
+  },
+  {
+   "scene": "child_up",
+   "line": 17,
+   "frac": 0.5,
+   "move": "push2"
+  },
+  {
+   "scene": "bread_fall",
+   "line": 18,
+   "frac": 0,
+   "move": "pull"
+  },
+  {
+   "scene": "bed_still",
+   "line": 19,
+   "frac": 0,
+   "move": "push"
+  },
+  {
+   "scene": "black",
+   "line": 19,
+   "frac": 1.0
+  },
+  {
+   "scene": "years",
+   "line": 20,
+   "frac": 0,
+   "move": "hold"
+  },
+  {
+   "scene": "grown_back",
+   "line": 20,
+   "frac": 0.55,
+   "move": "push"
+  },
+  {
+   "scene": "black",
+   "line": 21,
+   "frac": 0,
+   "off": -0.12
+  },
+  {
+   "scene": "grown_front",
+   "line": 21,
+   "frac": 0,
+   "move": "fast"
+  },
+  {
+   "scene": "street_spring",
+   "line": 22,
+   "frac": 0,
+   "move": "pull"
+  },
+  {
+   "scene": "door_daughter",
+   "line": 23,
+   "frac": 0,
+   "move": "push2"
+  },
+  {
+   "scene": "daughter_front",
+   "line": 23,
+   "frac": 0.35,
+   "move": "slideR"
+  },
+  {
+   "scene": "drawer",
+   "line": 23,
+   "frac": 0.75,
+   "move": "push"
+  },
+  {
+   "scene": "hands_bulb3",
+   "line": 24,
+   "frac": 0,
+   "move": "pull"
+  },
+  {
+   "scene": "daughter_ask",
+   "line": 24,
+   "frac": 0.45,
+   "move": "push"
+  },
+  {
+   "scene": "fingers_close2",
+   "line": 25,
+   "frac": 0,
+   "move": "push"
+  },
+  {
+   "scene": "grown_whisper",
+   "line": 26,
+   "frac": 0,
+   "move": "push2"
+  },
+  {
+   "scene": "black",
+   "line": 27,
+   "frac": 0,
+   "off": -0.12
+  },
+  {
+   "scene": "winter_wide",
+   "line": 27,
+   "frac": 0,
+   "move": "pull2"
+  },
+  {
+   "scene": "windows_grid",
+   "line": 27,
+   "frac": 0.5,
+   "move": "push"
+  },
+  {
+   "scene": "belly_bulb",
+   "line": 28,
+   "frac": 0,
+   "move": "slideL"
+  },
+  {
+   "scene": "sugar_bowl",
+   "line": 28,
+   "frac": 0.5,
+   "move": "push2"
+  },
+  {
+   "scene": "folder",
+   "line": 29,
+   "frac": 0,
+   "move": "push"
+  },
+  {
+   "scene": "street_wide",
+   "line": 29,
+   "frac": 0.6,
+   "move": "pull"
+  },
+  {
+   "scene": "final_bulb",
+   "line": 30,
+   "frac": 0,
+   "move": "push"
+  }
+ ],
+ "hits": [
+  [
+   4,
+   0.0
+  ],
+  [
+   19,
+   1.0
+  ],
+  [
+   21,
+   0.0
+  ],
+  [
+   27,
+   0.0
+  ]
+ ],
+ "foley": {
+  "match": 0.35,
+  "clink": [
+   [
+    12,
+    0.55
+   ]
+  ],
+  "steps": [
+   [
+    9,
+    0.1,
+    5
+   ]
+  ],
+  "planes": [
+   [
+    17,
+    0.0,
+    3.0
+   ]
+  ]
+ },
+ "drone_from": [
+  1,
+  1.0
+ ]
+}
