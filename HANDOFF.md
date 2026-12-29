@@ -17,7 +17,7 @@ Doel van Aimane: de TikToks (NL, Lucas-stem) en YouTube Shorts (EN) automatisch 
 ## Plan
 1. Script `poster/youtube_post.py`: leest `poster/queue.json` (video, titel, beschrijving, tijdstip) en uploadt via YouTube Data API (OAuth, token lokaal bewaren, NIET in git).
 2. Draait op de laptop (Taakplanner/cron) of op de Raspberry Pi (WireGuard, 2 GB, externe schijf 1 TB). Laptop moet dan aan staan om te posten; de Pi staat altijd aan.
-3. TikTok: eigen ontwikkelaarsapp aanvragen (Content Posting API + audit). Tot goedkeuring: de overgebleven Metricool-posts alleen voor TikTok gebruiken (ca. 1/dag).
+3. TikTok: via Buffer (gratis) vanaf de Pi, zie `tiktok_poster/README.md`. Een eigen TikTok-app wordt voor persoonlijk gebruik niet goedgekeurd.
 4. Cloud-taak aanpassen: schrijft alleen nog video + `queue.json` naar GitHub; het script op laptop/Pi doet het posten.
 
 ## Hardware van Aimane
