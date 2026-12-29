@@ -1,0 +1,129 @@
+{
+ "id": "149-ozark-howler",
+ "legend": "The Ozark Howler (Ozark Mountains, Arkansas and Missouri, USA, horned glowing-eyed beast of mountain folklore)",
+ "lines": [
+  "Something howls in the Ozark hills, and it is not a wolf.",
+  "Mountain folk have whispered about the Ozark Howler for generations.",
+  "They say it is big as a bear, with the horns of a bull.",
+  "Its eyes glow red in the dark, and it moves without a sound.",
+  "One foggy night, a lone hunter hears its howl.",
+  "He lifts his lantern, and two glowing eyes stare back.",
+  "He runs, but the howl comes from every side.",
+  "By dawn the woods are silent, with only huge tracks in the mud.",
+  "Some say it is a bear, or just the wind.",
+  "Would you stay in those woods after dark?"
+ ],
+ "scenes": [
+  {
+   "name": "ridge",
+   "from": 0,
+   "move": [
+    -12,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.62
+   ]
+  },
+  {
+   "name": "face",
+   "from": 2,
+   "move": [
+    0,
+    0,
+    1.1,
+    1.28
+   ],
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "fog": false
+  },
+  {
+   "name": "walk",
+   "from": 4,
+   "move": [
+    10,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.4,
+    0.75
+   ]
+  },
+  {
+   "name": "stare",
+   "from": 5,
+   "move": [
+    0,
+    0,
+    1.1,
+    1.28
+   ],
+   "focus": [
+    0.45,
+    0.7
+   ]
+  },
+  {
+   "name": "chase",
+   "from": 6,
+   "move": [
+    -10,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ],
+   "rain": false
+  },
+  {
+   "name": "tracks",
+   "from": 7,
+   "move": [
+    0,
+    -10,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "name": "end",
+   "from": 8,
+   "move": [
+    0,
+    -8,
+    1.1,
+    1.26
+   ],
+   "focus": [
+    0.5,
+    0.6
+   ]
+  }
+ ],
+ "flash_lines": [],
+ "title": "The Horned Beast That Howls in the Ozark Mountains #shorts",
+ "description": "Deep in the Ozarks, mountain folk tell of a horned, red-eyed beast that howls in the fog. The legend of the Ozark Howler.\n\n#ozarkhowler #ozarks #cryptid #legends #scarystories #folklore",
+ "tags": [
+  "ozark howler",
+  "ozark mountains",
+  "cryptid",
+  "american legends",
+  "folklore",
+  "shorts"
+ ]
+}

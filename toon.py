@@ -7329,3 +7329,162 @@ def piltdown(x, y, s=1.0, t=0.0, mode="show", flip=False, look=(0.0, 0.0), alpha
     worry = "M-90,-34 L-20,-24 M40,-24 L110,-40" if mode != "grin" else "M-90,-30 L-20,-40 M40,-40 L110,-26"
     o += f'<path d="{worry}" fill="none" stroke-width="8" stroke-linecap="round"/>'
     return o + '</g>'
+
+
+# ---------------------------------------------------------------- 149 Ozark Howler / 150 Lustig / 151 Churel
+def howler(x, y, s=1.0, t=0.0, mode="walk", flip=False, look=(0.0, 0.0), alpha=1.0, fur="#3a3128", fur2="#6b5a46", eyec="#ff3b2a"):
+    """Rigged, animated Ozark Howler (shaggy bear-bodied beast with bull horns and glowing red eyes), faces RIGHT, paws at (x, y).
+    mode: walk | prowl (low head, slow stalk) | howl (rears up, head back, mouth open) | face (head only, centred at x, y)."""
+    sn = _m.sin
+    f = -1 if flip else 1
+    lx, ly = look
+    howl, prowl = mode == "howl", mode == "prowl"
+    blink = .1 if (t % 3.9) < .12 else 1.0
+    mo = (.55 + .45 * sn(t * 2.3)) if howl else (.08 if mode == "face" else 0.0)
+
+    def head(rot=0.0):
+        h = f'<g transform="rotate({rot + sn(t * 1.1) * 3:.1f})">'
+        for d in (-1, 1):
+            h += f'<path d="M{d * 64},-66 Q{d * 160},-70 {d * 148},-214 Q{d * 118},-140 {d * 44},-104Z" fill="#d9d0b8"/>'
+            h += f'<path d="M{d * 78},-80 Q{d * 118},-90 {d * 132},-150" fill="none" stroke="#a89c80" stroke-width="5"/>'
+            h += f'<path d="M{d * 70},-70 L{d * 100},-124 L{d * 36},-100Z" fill="{fur}"/>'
+        h += (f'<path d="M-96,-10 Q-112,-104 0,-108 Q112,-104 96,-10 L120,30 L82,38 L94,68 Q50,104 0,104 Q-50,104 -94,68 L-82,38 L-120,30Z" fill="{fur}"/>'
+              f'<path d="M-30,-104 L-18,-60 M0,-108 V-56 M30,-104 L18,-60" stroke="{fur2}" stroke-width="7" fill="none"/>')
+        ey = 20 if howl else 28
+        for ex in (-44, 44):
+            h += (f'<circle cx="{ex}" cy="-18" r="52" fill="{eyec}" opacity=".28" stroke="none"/>'
+                  f'<ellipse cx="{ex}" cy="-18" rx="25" ry="{ey * blink:.1f}" fill="{eyec}"/>'
+                  f'<ellipse cx="{ex + lx * 8:.1f}" cy="{-18 + ly * 6:.1f}" rx="5" ry="{ey * .85 * blink:.1f}" fill="#160604" stroke="none"/>')
+        h += f'<ellipse cx="0" cy="44" rx="54" ry="42" fill="{fur2}" stroke="none"/><path d="M-20,20 L20,20 L0,40Z" fill="#14100c" stroke-width="4"/>'
+        if mo > .12:
+            h += (f'<path d="M-44,50 Q0,40 44,50 Q34,{60 + 70 * mo:.0f} 0,{64 + 76 * mo:.0f} Q-34,{60 + 70 * mo:.0f} -44,50Z" fill="#3a0a10"/>'
+                  '<path d="M-34,52 l5,22 l9,-20 M34,52 l-5,22 l-9,-20" fill="#f4f0e0" stroke-width="3"/>')
+        else:
+            h += '<path d="M0,40 v10 M0,50 q-14,14 -34,4 M0,50 q14,14 34,4" fill="none" stroke-width="5"/><path d="M-26,62 l4,16 l8,-14 M26,62 l-4,16 l-8,-14" fill="#f4f0e0" stroke-width="3"/>'
+        return h + '</g>'
+
+    o = f'<g transform="translate({x},{y}) scale({f * s},{s})" {OUT} opacity="{alpha}">'
+    if mode == "face":
+        return o + f'<g transform="translate(0,{sn(t * 1.5) * 5:.1f})">{head()}</g></g>'
+    ph = t * (2.4 if prowl else 3.6)
+    amp = 12 if prowl else 18
+
+    def leg(px, off, c):
+        a = sn(ph + off) * (4 if howl else amp)
+        k = max(0, sn(ph + off + 1.6)) * (2 if howl else 20)
+        return (f'<g transform="translate({px},-150) rotate({a:.1f})"><path d="M-34,-10 L-24,84 L24,84 L34,-10Z" fill="{c}"/>'
+                f'<g transform="translate(0,80) rotate({k:.1f})"><path d="M-24,-2 L-20,62 Q-32,70 -34,76 L38,76 Q34,64 20,62 L24,-2Z" fill="{c}"/>'
+                '<path d="M-16,76 v-12 M2,76 v-12 M20,76 v-12" fill="none" stroke-width="3"/></g></g>')
+
+    bob = -abs(sn(ph)) * (3 if prowl else 6) if mode != "howl" else sn(t * 1.6) * 2
+    o += f'<g transform="translate(0,{bob:.1f})">'
+    o += (f'<path d="M-190,-190 Q-230,-170 -250,-110 Q-216,-130 -196,-150Z" fill="{fur}"/>')  # tail tuft
+    o += leg(-130, _m.pi, "#241e18") + leg(100, _m.pi * 1.5, "#241e18")
+    rear = -16 if howl else 0
+    o += f'<g transform="rotate({rear} -120 -150)">'
+    o += (f'<path d="M-200,-200 Q-210,-310 -90,-318 Q40,-350 130,-320 Q210,-290 190,-210 Q120,-120 -20,-136 Q-170,-120 -200,-200Z" fill="{fur}"/>'
+          f'<path d="M-170,-290 l14,-40 l18,36 l22,-44 l16,40 l24,-46 l14,42 l26,-40 l12,36 l22,-30" fill="{fur}"/>')
+    o += leg(-92, 0, fur) + leg(130, _m.pi * .5, fur)
+    hy = -300 + (50 if prowl else 0)
+    hx = 196
+    hr = -42 if howl else (10 if prowl else 0)
+    o += f'<g transform="translate({hx},{hy + sn(ph) * 3:.0f}) scale(.92)">{head(hr)}</g>'
+    return o + '</g></g></g>'
+
+
+def churel(x, y, s=1.0, t=0.0, mode="stand", flip=False, look=(0.0, 0.0), true=0.0, alpha=1.0, sari="#7a2448", hair="#0b0b12", skin="#e0c4a8"):
+    """Rigged, animated Churel (ghost of South Asian village folklore): a graceful woman in a sari whose FEET POINT BACKWARDS.
+    mode: stand | walk (glides, feet backwards) | beckon (arm waves her over) | reach. true=0..1 fades her lovely face into the true one (red eyes, fangs, hair flaring)."""
+    sn = _m.sin
+    f = -1 if flip else 1
+    lx, ly = look
+    walk = mode == "walk"
+    ph = t * 3.6
+    bob = (-abs(sn(ph)) * 7) if walk else sn(t * 1.6) * 4
+    blink = .1 if (t % 3.4) < .12 else 1.0
+    o = f'<g transform="translate({x},{y}) scale({f * s},{s})" {OUT} opacity="{alpha}">'
+    # feet: toes point BACK (-x) while she faces +x
+    for off, sg in ((0, 1), (_m.pi, -1)):
+        lift = max(0, sn(ph + off)) * 18 if walk else 0
+        fx = (sn(ph + off) * 34) if walk else sg * 22
+        o += (f'<g transform="translate({fx:.1f},{-lift:.1f})"><path d="M-6,-20 Q-70,-24 -86,-4 Q-86,6 -60,6 L20,6 Q34,0 30,-20Z" fill="{skin}"/>'
+              '<path d="M-86,-4 Q-90,-10 -80,-14 M-64,6 v-14" fill="none" stroke-width="3"/>'
+              '<path d="M-4,-30 H28 V-12 H-4Z" fill="#c8a888" stroke="none"/></g>')
+    o += f'<g transform="translate(0,{bob:.1f})">'
+    sw = sn(t * 1.3) * 3
+    # hair behind
+    spread = 1 + .5 * true
+    o += (f'<path d="M-62,-420 Q{-120 * spread},-250 {-96 * spread},-60 Q-30,-120 0,-120 Q30,-120 {96 * spread},-60 Q{120 * spread},-250 62,-420Z" fill="{hair}"/>')
+    # sari
+    o += (f'<path d="M-62,-300 Q-100,-150 -84,-22 L84,-22 Q100,-150 62,-300 Q0,-330 -62,-300Z" fill="{sari}"/>'
+          f'<path d="M-62,-300 Q-20,-250 60,-170 L66,-120 Q-10,-190 -70,-250Z" fill="#c8a24a" stroke-width="4"/>'
+          f'<path d="M-84,-60 Q-30,-40 0,-52 Q40,-40 84,-60" fill="none" stroke="#c8a24a" stroke-width="7"/>')
+    # arms
+    if mode == "beckon":
+        ar, er = -125 + sn(t * 1.2) * 4, -20 + sn(t * 5) * 34
+    elif mode == "reach":
+        ar, er = -95, -8
+    else:
+        ar, er = -6 + sn(t * 1.4) * 3, -10
+    o += (f'<g transform="translate(-58,-296) rotate({6 + sw:.1f})"><path d="M-14,0 Q-20,60 -12,110 L14,110 Q20,60 14,0Z" fill="{skin}"/><circle cy="116" r="15" fill="{skin}"/></g>')
+    o += (f'<g transform="translate(58,-296) rotate({ar:.1f})"><path d="M-14,0 Q-20,60 -12,100 L14,100 Q20,60 14,0Z" fill="{skin}"/>'
+          f'<g transform="translate(0,100) rotate({er:.1f})"><path d="M-12,0 Q-15,40 -10,80 L12,80 Q16,40 12,0Z" fill="{skin}"/><circle cy="86" r="15" fill="{skin}"/></g></g>')
+    # head
+    o += f'<g transform="translate(0,-352) rotate({sn(t * .9) * 4 + lx * 5:.1f})">'
+    o += (f'<path d="M-50,-22 Q-62,-92 0,-96 Q62,-92 50,-22 Q40,50 0,64 Q-40,50 -50,-22Z" fill="{skin}"/>'
+          f'<path d="M-52,-30 Q-60,-98 0,-100 Q60,-98 52,-30 Q30,-70 0,-66 Q-30,-70 -52,-30Z" fill="{hair}"/>')
+    ec = "#ff2a2a" if true > .5 else "#2a1a14"
+    ey = (14 + 8 * true) * blink
+    for ex in (-22, 22):
+        if true > .5:
+            o += f'<circle cx="{ex}" cy="-10" r="26" fill="#ff2a2a" opacity=".3" stroke="none"/>'
+        o += f'<ellipse cx="{ex}" cy="-10" rx="11" ry="{ey:.1f}" fill="#f4eee0" stroke-width="3"/><circle cx="{ex + lx * 4:.1f}" cy="{-10 + ly * 3:.1f}" r="{6 + 2 * true:.1f}" fill="{ec}" stroke="none"/>'
+    o += '<path d="M-3,0 L-6,16 L3,16" fill="none" stroke-width="3"/>'
+    if true > .5:
+        o += ('<path d="M-24,30 Q0,22 24,30 Q18,56 0,60 Q-18,56 -24,30Z" fill="#3a0a10"/>'
+              '<path d="M-16,32 l4,16 l7,-14 M16,32 l-4,16 l-7,14" fill="#f4f0e0" stroke-width="3"/>')
+    else:
+        o += '<path d="M-14,32 Q0,42 14,32" fill="none" stroke="#a8404a" stroke-width="5"/>'
+    o += '<circle cx="0" cy="-44" r="5" fill="#c8303a" stroke="none"/></g></g></g>'
+    return o
+
+
+def eiffel(x, y, h=1500, col="#2a2c36", lit="#e8c870"):
+    """Iron lattice tower, centred on x, base at y, height h."""
+    w = h * .38
+    g = f'<g transform="translate({x},{y})" {OUT}>'
+    g += (f'<path d="M{-w / 2},0 Q{-w * .2},{-h * .35} {-w * .09},{-h * .62} L{-w * .03},{-h} L{w * .03},{-h} L{w * .09},{-h * .62} Q{w * .2},{-h * .35} {w / 2},0 '
+          f'L{w * .36},0 Q{w * .16},{-h * .3} 0,{-h * .3} Q{-w * .16},{-h * .3} {-w * .36},0Z" fill="{col}"/>')
+    for fy, fw in ((.3, .2), (.62, .1)):
+        g += f'<rect x="{-w * fw:.0f}" y="{-h * fy - 20:.0f}" width="{w * fw * 2:.0f}" height="32" fill="{col}"/>'
+    for k in range(7):
+        yy = -h * (.36 + k * .09)
+        ww = w * (.14 - k * .016)
+        g += f'<path d="M{-ww:.0f},{yy:.0f} L{ww:.0f},{yy - h * .09:.0f} M{ww:.0f},{yy:.0f} L{-ww:.0f},{yy - h * .09:.0f}" stroke="#14151c" stroke-width="5" fill="none"/>'
+    g += f'<circle cx="0" cy="{-h - 14}" r="10" fill="{lit}" stroke="none"/>'
+    return g + '</g>'
+
+
+def parisline(y, col="#1d2234", seed=4, lit="#e8c870", step=210):
+    """Row of grey Paris apartment blocks with mansard roofs and lit windows."""
+    r = random.Random(seed); g = f'<g {OUT}>'
+    x = -60
+    while x < 1400:
+        h = r.randint(420, 640); w = step - 8
+        g += f'<rect x="{x}" y="{y - h}" width="{w}" height="{h + 200}" fill="{col}"/><path d="M{x - 8},{y - h} L{x + 30},{y - h - 70} H{x + w - 30} L{x + w + 8},{y - h}Z" fill="#14182a"/>'
+        for wy in range(y - h + 60, y - 40, 110):
+            for wx in (x + 34, x + 112):
+                on = r.random() < .45
+                g += f'<rect x="{wx}" y="{wy}" width="46" height="66" fill="{lit if on else "#101524"}" stroke-width="4"/>'
+        x += step
+    return g + '</g>'
+
+
+def gaslamp(x, y, s=1.0, lit="#ffd88a"):
+    return (f'<g transform="translate({x},{y}) scale({s})" {OUT}><path d="M-16,0 L-9,-330 H9 L16,0Z" fill="#1a1c24"/><path d="M-30,-330 H30 L38,-400 H-38Z" fill="#232733"/>'
+            f'<path d="M-24,-396 H24 L0,-440Z" fill="#14161c"/><rect x="-18" y="-390" width="36" height="52" fill="{lit}" stroke-width="3"/></g>' + glow(x, y - 370 * s, 220 * s, lit, .35))
+
+
+def cash(x, y, s=1.0, rot=0.0):
+    return (f'<g transform="translate({x},{y}) rotate({rot}) scale({s})" {OUT}><rect x="-60" y="-34" width="120" height="68" rx="4" fill="#8aa876"/>'
+            '<rect x="-60" y="-12" width="120" height="14" fill="#b6caa0" stroke="none"/><circle r="14" fill="#6a8a58" stroke-width="4"/></g>')

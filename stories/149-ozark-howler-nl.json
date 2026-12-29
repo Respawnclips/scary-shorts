@@ -1,0 +1,130 @@
+{
+ "id": "149-ozark-howler-nl",
+ "legend": "De Ozark Howler (Ozarkgebergte, Arkansas en Missouri, VS, bergfolklore)",
+ "lines": [
+  "Iets huilt in de heuvels van de Ozarks, en het is geen wolf.",
+  "Bergbewoners fluisteren al generaties lang over de Ozark Howler.",
+  "Hij is zo groot als een beer, met de hoorns van een stier.",
+  "Zijn ogen gloeien rood in het donker, en hij beweegt zonder geluid.",
+  "Op een mistige nacht hoort een eenzame jager zijn gehuil.",
+  "Hij tilt zijn lantaarn op, en twee gloeiende ogen staren terug.",
+  "Hij rent weg, maar het gehuil komt van alle kanten.",
+  "Bij zonsopgang is het bos stil, met alleen enorme sporen in de modder.",
+  "Sommigen zeggen dat het een beer is, of gewoon de wind.",
+  "Zou jij na zonsondergang in die bossen blijven?"
+ ],
+ "scenes": [
+  {
+   "name": "ridge",
+   "from": 0,
+   "move": [
+    -12,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.62
+   ]
+  },
+  {
+   "name": "face",
+   "from": 2,
+   "move": [
+    0,
+    0,
+    1.1,
+    1.28
+   ],
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "fog": false
+  },
+  {
+   "name": "walk",
+   "from": 4,
+   "move": [
+    10,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.4,
+    0.75
+   ]
+  },
+  {
+   "name": "stare",
+   "from": 5,
+   "move": [
+    0,
+    0,
+    1.1,
+    1.28
+   ],
+   "focus": [
+    0.45,
+    0.7
+   ]
+  },
+  {
+   "name": "chase",
+   "from": 6,
+   "move": [
+    -10,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ],
+   "rain": false
+  },
+  {
+   "name": "tracks",
+   "from": 7,
+   "move": [
+    0,
+    -10,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "name": "end",
+   "from": 8,
+   "move": [
+    0,
+    -8,
+    1.1,
+    1.26
+   ],
+   "focus": [
+    0.5,
+    0.6
+   ]
+  }
+ ],
+ "flash_lines": [],
+ "title": "Het gehoornde beest dat huilt in de Ozarks",
+ "description": "Diep in de Ozarks vertellen bergbewoners over een gehoornd beest met rode ogen dat huilt in de mist. De legende van de Ozark Howler.\n\n#ozarkhowler #ozarks #engeverhalen #legendes #cryptid #foryou #foryoupage",
+ "tags": [
+  "ozark howler",
+  "ozarks",
+  "enge verhalen",
+  "legendes",
+  "cryptid",
+  "griezelverhaal"
+ ],
+ "lang": "nl"
+}

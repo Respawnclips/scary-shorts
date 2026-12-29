@@ -152,6 +152,9 @@ Each legend gets an English version (YouTube) and a Dutch version (TikTok, id en
 | 146 | 146-leshy (+ -nl) | The Leshy (Russia and Slavic lands, forest-spirit folklore, shoes on the wrong feet, leads travelers astray) | 2026-12-28 |
 | 147 | 147-piltdown (+ -nl) | The Piltdown Man hoax (Piltdown, Sussex, England, announced December 1912, exposed 1953, forger never proven) | 2026-12-28 |
 | 148 | 148-lost-ship-desert (+ -nl) | The Lost Ship of the Desert (Colorado Desert / Salton Sink, California, USA, 1800s prospector legend of a buried galleon) | 2026-12-28 |
+| 149 | 149-ozark-howler (+ -nl) | The Ozark Howler (Ozark Mountains, Arkansas and Missouri, USA, horned red-eyed beast of mountain folklore) | 2026-12-29 |
+| 150 | 150-lustig-eiffel (+ -nl) | Victor Lustig sells the Eiffel Tower (Paris, France, 1925, historical con) | 2026-12-29 |
+| 151 | 151-churel (+ -nl) | The Churel (India and Pakistan, village ghost folklore, backwards feet, banyan tree) | 2026-12-29 |
 
 ## Docu series (NL, dark-documentary style, make_docu.py)
 | id | story | made |

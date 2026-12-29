@@ -1,0 +1,130 @@
+{
+ "id": "150-lustig-eiffel-nl",
+ "legend": "Victor Lustig, de man die de Eiffeltoren verkocht (Parijs, 1925)",
+ "lines": [
+  "In negentien vijfentwintig verkocht één man de Eiffeltoren. Twee keer.",
+  "Hij heette Victor Lustig, een gladde oplichter in Parijs.",
+  "Hij las dat de toren te duur werd om te onderhouden.",
+  "Dus nodigde hij zes schroothandelaren uit in een chic hotel.",
+  "Als overheidsambtenaar vertelde hij dat de toren in het geheim gesloopt moest worden.",
+  "Eén handelaar wilde er zo graag bij zijn dat hij de prijs betaalde, en nog steekpenningen erbovenop.",
+  "Lustig griste het geld mee en nam de trein naar Wenen.",
+  "De beschaamde koper vertelde het nooit aan de politie.",
+  "Dus kwam Lustig terug naar Parijs en probeerde het opnieuw.",
+  "Zou jij erin getrapt zijn?"
+ ],
+ "scenes": [
+  {
+   "name": "tower",
+   "from": 0,
+   "move": [
+    -10,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.6
+   ]
+  },
+  {
+   "name": "street",
+   "from": 1,
+   "move": [
+    12,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ]
+  },
+  {
+   "name": "hotel",
+   "from": 3,
+   "move": [
+    0,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.7
+   ],
+   "fog": false
+  },
+  {
+   "name": "deal",
+   "from": 5,
+   "move": [
+    0,
+    0,
+    1.1,
+    1.26
+   ],
+   "focus": [
+    0.5,
+    0.7
+   ],
+   "fog": false
+  },
+  {
+   "name": "flee",
+   "from": 6,
+   "move": [
+    -10,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ]
+  },
+  {
+   "name": "shame",
+   "from": 7,
+   "move": [
+    0,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ]
+  },
+  {
+   "name": "again",
+   "from": 8,
+   "move": [
+    0,
+    -10,
+    1.08,
+    1.24
+   ],
+   "focus": [
+    0.5,
+    0.65
+   ]
+  }
+ ],
+ "flash_lines": [],
+ "title": "De oplichter die de Eiffeltoren verkocht",
+ "description": "In negentien vijfentwintig overtuigde Victor Lustig een schroothandelaar dat de Eiffeltoren te koop was. Een waargebeurd verhaal.\n\n#eiffeltoren #parijs #waargebeurd #oplichter #geschiedenis #foryou #foryoupage",
+ "tags": [
+  "victor lustig",
+  "eiffeltoren",
+  "parijs",
+  "oplichter",
+  "waargebeurd",
+  "geschiedenis"
+ ],
+ "lang": "nl"
+}

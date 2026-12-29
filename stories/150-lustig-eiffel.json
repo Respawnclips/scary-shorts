@@ -1,0 +1,129 @@
+{
+ "id": "150-lustig-eiffel",
+ "legend": "Victor Lustig, the man who sold the Eiffel Tower (Paris, France, 1925, historical con)",
+ "lines": [
+  "In 1925, one man sold the Eiffel Tower. Twice.",
+  "His name was Victor Lustig, a smooth con man in Paris.",
+  "He read that the tower was getting too costly to repair.",
+  "So he invited six scrap metal dealers to a fancy hotel.",
+  "Posing as a government official, he said the tower must be torn down in secret.",
+  "One dealer wanted in so badly that he paid the price, and a bribe on top.",
+  "Lustig grabbed the cash and caught a train to Vienna.",
+  "The embarrassed buyer never told the police.",
+  "So Lustig came back to Paris and tried it all over again.",
+  "Would you have fallen for it?"
+ ],
+ "scenes": [
+  {
+   "name": "tower",
+   "from": 0,
+   "move": [
+    -10,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.6
+   ]
+  },
+  {
+   "name": "street",
+   "from": 1,
+   "move": [
+    12,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ]
+  },
+  {
+   "name": "hotel",
+   "from": 3,
+   "move": [
+    0,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.7
+   ],
+   "fog": false
+  },
+  {
+   "name": "deal",
+   "from": 5,
+   "move": [
+    0,
+    0,
+    1.1,
+    1.26
+   ],
+   "focus": [
+    0.5,
+    0.7
+   ],
+   "fog": false
+  },
+  {
+   "name": "flee",
+   "from": 6,
+   "move": [
+    -10,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ]
+  },
+  {
+   "name": "shame",
+   "from": 7,
+   "move": [
+    0,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ]
+  },
+  {
+   "name": "again",
+   "from": 8,
+   "move": [
+    0,
+    -10,
+    1.08,
+    1.24
+   ],
+   "focus": [
+    0.5,
+    0.65
+   ]
+  }
+ ],
+ "flash_lines": [],
+ "title": "The Con Man Who Sold the Eiffel Tower #shorts",
+ "description": "In 1925 Victor Lustig convinced a scrap dealer that the Eiffel Tower was for sale. A true story of the boldest con in history.\n\n#eiffeltower #paris #truestory #conman #history #mystery",
+ "tags": [
+  "victor lustig",
+  "eiffel tower",
+  "paris 1925",
+  "con man",
+  "true story",
+  "shorts"
+ ]
+}

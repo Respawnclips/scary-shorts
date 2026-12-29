@@ -1,0 +1,132 @@
+{
+ "id": "151-churel-nl",
+ "legend": "De Churel (India, dorpsspook met achterstevoren voeten)",
+ "lines": [
+  "Als een mooie vrouw 's nachts alleen loopt, kijk dan naar haar voeten.",
+  "In dorpen door heel India vertellen ze over de Churel.",
+  "Volgens de legende is zij de rusteloze geest van een vrouw die vol verdriet stierf.",
+  "Ze wacht bij de oude banyanboom en roept zachtjes naar reizigers.",
+  "Een jonge man volgt de stem, en dan ziet hij het.",
+  "Haar voeten staan achterstevoren, met de hielen voorop.",
+  "Dan verandert haar gezicht, en wordt de nacht ijskoud.",
+  "Oude dorpelingen leggen ijzer bij de deur en strooien mosterdzaadjes om haar weg te houden.",
+  "De reiziger rende naar huis en keek nooit meer om.",
+  "Zou jij de stem volgen?"
+ ],
+ "scenes": [
+  {
+   "name": "road",
+   "from": 0,
+   "move": [
+    -12,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ]
+  },
+  {
+   "name": "spirit",
+   "from": 2,
+   "move": [
+    8,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.7
+   ]
+  },
+  {
+   "name": "banyan",
+   "from": 3,
+   "move": [
+    0,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.7
+   ]
+  },
+  {
+   "name": "feet",
+   "from": 5,
+   "move": [
+    0,
+    0,
+    1.1,
+    1.28
+   ],
+   "focus": [
+    0.5,
+    0.85
+   ],
+   "fog": false
+  },
+  {
+   "name": "face",
+   "from": 6,
+   "move": [
+    0,
+    0,
+    1.1,
+    1.28
+   ],
+   "focus": [
+    0.5,
+    0.55
+   ],
+   "fog": false
+  },
+  {
+   "name": "run",
+   "from": 7,
+   "move": [
+    -10,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ]
+  },
+  {
+   "name": "end",
+   "from": 9,
+   "move": [
+    0,
+    -8,
+    1.1,
+    1.26
+   ],
+   "focus": [
+    0.5,
+    0.65
+   ]
+  }
+ ],
+ "flash_lines": [
+  6
+ ],
+ "title": "Het mooie spook met achterstevoren voeten",
+ "description": "In de Indiase dorpsfolklore lokt de Churel reizigers in de nacht, maar haar voeten staan achterstevoren. Zou jij haar stem volgen?\n\n#churel #india #engeverhalen #spookverhaal #legendes #foryou #foryoupage",
+ "tags": [
+  "churel",
+  "indiase folklore",
+  "spookverhaal",
+  "enge verhalen",
+  "legendes",
+  "griezelverhaal"
+ ],
+ "lang": "nl"
+}

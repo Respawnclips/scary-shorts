@@ -1,0 +1,131 @@
+{
+ "id": "151-churel",
+ "legend": "The Churel (India and Pakistan, village ghost folklore, woman whose feet point backwards)",
+ "lines": [
+  "If a lovely woman walks alone at night, look at her feet.",
+  "In villages across India, they tell of the Churel.",
+  "Legend says she is the restless spirit of a woman who died full of sorrow.",
+  "She waits by the old banyan tree, calling softly to travelers.",
+  "One young man follows the voice, and that is when he sees it.",
+  "Her feet are turned backwards, heels at the front.",
+  "Then her face changes, and the night turns cold.",
+  "Old villagers keep iron by the door and scatter mustard seeds to keep her away.",
+  "The traveler ran home and never looked back.",
+  "Would you follow the voice?"
+ ],
+ "scenes": [
+  {
+   "name": "road",
+   "from": 0,
+   "move": [
+    -12,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ]
+  },
+  {
+   "name": "spirit",
+   "from": 2,
+   "move": [
+    8,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.7
+   ]
+  },
+  {
+   "name": "banyan",
+   "from": 3,
+   "move": [
+    0,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.7
+   ]
+  },
+  {
+   "name": "feet",
+   "from": 5,
+   "move": [
+    0,
+    0,
+    1.1,
+    1.28
+   ],
+   "focus": [
+    0.5,
+    0.85
+   ],
+   "fog": false
+  },
+  {
+   "name": "face",
+   "from": 6,
+   "move": [
+    0,
+    0,
+    1.1,
+    1.28
+   ],
+   "focus": [
+    0.5,
+    0.55
+   ],
+   "fog": false
+  },
+  {
+   "name": "run",
+   "from": 7,
+   "move": [
+    -10,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ]
+  },
+  {
+   "name": "end",
+   "from": 9,
+   "move": [
+    0,
+    -8,
+    1.1,
+    1.26
+   ],
+   "focus": [
+    0.5,
+    0.65
+   ]
+  }
+ ],
+ "flash_lines": [
+  6
+ ],
+ "title": "The Beautiful Ghost With Backwards Feet #shorts",
+ "description": "In Indian village folklore, the Churel lures travelers at night, but her feet point backwards. Would you follow her voice?\n\n#churel #india #folklore #ghost #legends #scarystories",
+ "tags": [
+  "churel",
+  "indian folklore",
+  "backwards feet",
+  "ghost legend",
+  "scary stories",
+  "shorts"
+ ]
+}
