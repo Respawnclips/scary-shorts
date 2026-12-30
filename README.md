@@ -18,6 +18,10 @@ Both are skeletons made of nested transforms; copy their pattern for any new cre
 Keep `box` as small as the character's movement allows (render cost). Per scene you can also set `"focus": [fx, fy]` (where the
 close-up shots look, 0-1) and `"fog": false` (for interiors / extreme close-ups). See stories/005-phantom-clowns.py.
 
+## Optional per story
+- `"tail": 2.0` in the JSON adds seconds after the last line. `SFX(n, sr, starts, times)` in the scenes file returns `n` samples of
+  extra sound (starts = scene starts, times = (start, end) of every line). See stories/el-silbon-v2.py.
+
 ## Picture quality rules (these win over older instructions)
 - Captions sit at 70% of the height, 1-3 words at a time. Keep faces in the upper half of the shot, never behind the caption.
   `--preview` shows the wide shot and the close-up of every scene exactly as in the video: check both.

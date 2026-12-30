@@ -354,7 +354,9 @@ def main():
         for i, tl in enumerate(tiles): sheet.paste(tl, (360 * (i % 4), 640 * (i // 4)))
         sheet.save(f"{work}/sheet.jpg", quality=85); print("sheet:", f"{work}/sheet.jpg"); return
 
-    voice, times = narrate(lines, story.get("lang", "en"), f"{HERE}/tts/{sid}"); D = len(voice) / SR
+    voice, times = narrate(lines, story.get("lang", "en"), f"{HERE}/tts/{sid}")
+    if story.get("tail"): voice = np.concatenate([voice, np.zeros(int(story["tail"] * SR), np.float32)])      # extra seconds after the last line
+    D = len(voice) / SR
     if D > 59: sys.exit(f"Too long for a Short: {D:.1f}s - trim lines.")
     starts = [0.0 if i == 0 else times[sc["from"]][0] - 0.12 for i, sc in enumerate(plan)]
     ends = starts[1:] + [D]
@@ -369,6 +371,7 @@ def main():
         mix = voice * 0.95 + sport_audio(voice, seed, starts[1:], crowd, cheers)
     else:
         mix = voice * 0.95 + ambience(len(voice), seed, flashes, starts[1:], rain_spans) + dread(voice, starts[1:], seed) + music(voice, seed)
+    if hasattr(mod, "SFX"): mix = mix + mod.SFX(len(voice), SR, starts, times)                                   # story's own sounds (whistle, chains, ...)
     mix /= max(1.0, np.max(np.abs(mix)) / 0.97)
     sf.write(f"{work}/audio.wav", mix, SR)
 

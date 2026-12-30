@@ -1,0 +1,159 @@
+{
+ "id": "el-silbon-v2-nl",
+ "lang": "nl",
+ "legend": "El Silbon, de Fluiter (llanos van Venezuela), nieuwe versie van 124",
+ "lines": [
+  "Hoor je dit gefluit heel dichtbij? Dan ben je veilig.",
+  "Klinkt het ver weg, dan staat hij vlak achter je.",
+  "Op de vlaktes van Venezuela noemen ze hem El Silbón, de Fluiter.",
+  "Volgens de legende was hij een verwende zoon, die zijn eigen vader doodde.",
+  "Zijn opa strafte hem met de zweep, en stuurde twee hongerige honden op hem af.",
+  "Daarna sprak hij een vloek uit. Draag de botten van je vader, voor altijd.",
+  "Sindsdien sjouwt hij die zak door de nacht, zo lang als een boom.",
+  "Hij zoekt dronken mannen, die alleen naar huis lopen.",
+  "Alleen een blaffende hond jaagt hem weg, zeggen ze.",
+  "Dus luister goed. Klinkt het gefluit nu dichtbij, of ver weg?"
+ ],
+ "scenes": [
+  {
+   "name": "hook",
+   "from": 0,
+   "move": [
+    15,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.54,
+    0.68
+   ]
+  },
+  {
+   "name": "name",
+   "from": 2,
+   "move": [
+    -12,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.51,
+    0.6
+   ]
+  },
+  {
+   "name": "son",
+   "from": 3,
+   "move": [
+    15,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.45,
+    0.72
+   ]
+  },
+  {
+   "name": "whip",
+   "from": 4,
+   "move": [
+    -15,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.45,
+    0.75
+   ]
+  },
+  {
+   "name": "curse",
+   "from": 5,
+   "move": [
+    15,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.6
+   ]
+  },
+  {
+   "name": "wander",
+   "from": 6,
+   "move": [
+    20,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.6
+   ]
+  },
+  {
+   "name": "drunk",
+   "from": 7,
+   "move": [
+    -15,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.42,
+    0.65
+   ]
+  },
+  {
+   "name": "bark",
+   "from": 8,
+   "move": [
+    15,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.58,
+    0.68
+   ]
+  },
+  {
+   "name": "face",
+   "from": 9,
+   "move": [
+    0,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.51,
+    0.8
+   ],
+   "fog": false
+  }
+ ],
+ "flash_lines": [
+  5
+ ],
+ "tail": 2.6,
+ "title": "Hoor je hem dichtbij? Dan ben je veilig 💀 El Silbón",
+ "description": "In de llanos van Venezuela vertellen ze over El Silbón, de Fluiter. Klinkt zijn gefluit ver weg, dan staat hij vlak achter je.\n\n#elsilbon #venezuela #engeverhalen #legendes #griezelverhaal #foryou #foryoupage",
+ "tags": [
+  "el silbon",
+  "venezuela",
+  "enge verhalen",
+  "legendes",
+  "griezelverhaal"
+ ]
+}
