@@ -5,12 +5,13 @@ Commands:
   setup            one-time: asks for the Buffer API key and finds the TikTok channel
   run [--dry-run]  cron entry point: keeps the next Dutch videos scheduled in Buffer (10:00 / 15:00 / 20:30 Europe/Amsterdam)
   status           shows config, what is scheduled and how much is waiting (no API calls)
+  requeue          puts videos that you deleted in Buffer before they went online back in the queue
   retry <id>       puts a video that failed on TikTok back in the queue, e.g. `retry 085-black-bart-nl`
 
 Buffer publishes at the scheduled time by itself, so the Pi may be off for up to three days without missing a slot.
 The API key lives in tiktok_poster/.buffer.json (NOT in git). Only needs `requests`.
 """
-import argparse, base64, fcntl, getpass, json, os, re, sys, time
+import argparse, base64, fcntl, getpass, json, os, re, subprocess, sys, time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -27,6 +28,7 @@ SLOTS = [(10, 0), (15, 0), (20, 30)]
 API = "https://api.buffer.com"
 UPLOADS = "https://uploads.buffer.com/uploads"
 START_ID = 85                    # 085 is the first video that Metricool refused (7 Dec 2026)
+NEW_STYLE = "2026-12-30T14:13:00+01:00"   # only videos rendered after this go out: that is when the new picture style arrived (PR 3)
 AHEAD = 9                        # videos kept scheduled; Buffer's free plan allows 10 per channel
 LEAD = timedelta(minutes=15)     # never schedule closer to now than this
 MAX_TAGS = 5                     # Buffer refuses TikTok posts with more hashtags
@@ -109,7 +111,21 @@ def create_post(cfg, text, asset, due):
 
 
 # ------------------------------------------------------------------ queue / slots / caption
+def new_style():
+    """Names of the videos that were committed since the new picture style arrived."""
+    r = subprocess.run(["git", "-C", str(REPO), "log", f"--since={NEW_STYLE}", "--name-only", "--format=", "--", "videos"], capture_output=True, text=True)
+    if r.returncode:
+        sys.exit(f"git log failed: {r.stderr.strip()}")
+    return {Path(n).stem for n in r.stdout.splitlines() if n}
+
+
 def queue(cfg, posted):
+    """Videos that may be scheduled now."""
+    ready = new_style()
+    return [v for v in waiting(cfg, posted) if v in ready]
+
+
+def waiting(cfg, posted):
     out = []
     for p in sorted((REPO / "videos").glob("*-nl.mp4")):
         m = re.match(r"(\d+)-", p.stem)
@@ -244,8 +260,25 @@ def cmd_status(a):
         due = parse(p["due"]).astimezone(TZ)
         if p.get("failed") or due > now:
             print(f"  {due:%a %d %b %H:%M}  {vid}{'  FAILED' if p.get('failed') else ''}")
-    q = queue(cfg, posted)
-    print(f"waiting: {len(q)} videos" + (f", first {q[0]}" if q else ""))
+    q, w = queue(cfg, posted), waiting(cfg, posted)
+    print(f"ready to schedule: {len(q)} videos" + (f", first {q[0]}" if q else ""))
+    print(f"still in the old style, held back: {len(w) - len(q)}")
+
+
+def cmd_requeue(a):
+    cfg, state = load(CFG, {}), load_state()
+    if not cfg.get("api_key"):
+        sys.exit("Not set up yet.")
+    remote = fetch_posts(cfg)
+    ids, titles = {p["id"] for p in remote}, {title_of(p["text"]) for p in remote}
+    for vid, p in list(state["posted"].items()):
+        if p["post_id"] in ids or title_of(caption(vid)) in titles:
+            print(f"  still in Buffer or already online, left alone: {vid}")
+        else:
+            del state["posted"][vid]
+            print(f"  back in the queue: {vid}")
+    state["pause_until"] = 0
+    save(STATE, state)
 
 
 def cmd_retry(a):
@@ -263,6 +296,7 @@ if __name__ == "__main__":
     sp.add_parser("setup").set_defaults(f=cmd_setup)
     r = sp.add_parser("run"); r.add_argument("--dry-run", action="store_true"); r.set_defaults(f=cmd_run)
     sp.add_parser("status").set_defaults(f=cmd_status)
+    sp.add_parser("requeue").set_defaults(f=cmd_requeue)
     t = sp.add_parser("retry"); t.add_argument("id"); t.set_defaults(f=cmd_retry)
     a = ap.parse_args()
     try:
