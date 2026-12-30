@@ -5,6 +5,9 @@ Usage: python3 make_short.py stories/<id>.json [--preview]
 Needs next to the JSON: stories/<id>.py exporting SCENES (see toon.py for the drawing helpers).
 Output: videos/<id>.mp4 (1080x1920, 30fps, H.264 + AAC). --preview writes work/<id>/sheet.jpg only.
 
+--sound-only: the voice in tts/<id>/ changed but the picture is fine. Fits every new line to the length of the old one (tts/<id>/times.json,
+written by a full render) and replaces only the sound of videos/<id>.mp4. Stops when a line differs too much: then do a full render.
+
 Story JSON: id, lang ("en" or "nl", default "en"), lines[],
 scenes[{name, from (first line index), move [dx, dy, zoom0, zoom1], rain}],
 flash_lines[] (lines that get lightning + thunder).
@@ -85,6 +88,20 @@ def narrate(lines, lang="en", tts_dir=None):
         chunks += [s, np.zeros(int(GAP * SR), np.float32)]
         t += d + GAP
     return np.concatenate(chunks + [np.zeros(int(0.9 * SR), np.float32)]), times
+
+
+def refit(tts_dir, times):
+    """New voice lines squeezed or stretched (pitch stays) into the time slots of the old ones."""
+    out = np.zeros(int(round((times[-1][1] + GAP + 0.9) * SR)), np.float32); far = []
+    for i, (s, (a, b)) in enumerate(zip(_load_pre(tts_dir, len(times)), times)):
+        loud = np.where(np.abs(s) > 0.01 * np.max(np.abs(s)))[0]
+        s = s[max(0, loud[0] - int(.03 * SR)):loud[-1] + int(.08 * SR)]; q = len(s) / SR / (b - a)
+        if not 0.85 <= q <= 1.18: far.append(f"line {i}: {q:.2f}x the old length")
+        r = subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-af", f"atempo={min(2, max(.5, q)):.4f}",
+                            "-f", "f32le", "-"], input=s.tobytes(), stdout=subprocess.PIPE, check=True).stdout
+        s = _fx(np.frombuffer(r, np.float32)); j = int(a * SR); s = s[:len(out) - j]; out[j:j + len(s)] += s
+    if far: sys.exit("The new voice does not fit the old picture, do a full render.\n" + "\n".join(far))
+    return out
 
 
 def music(voice, seed):
@@ -339,7 +356,8 @@ def main():
     work = f"{HERE}/work/{sid}"; os.makedirs(work, exist_ok=True); os.makedirs(f"{HERE}/videos", exist_ok=True)
     spec = importlib.util.spec_from_file_location("scenes", src[:-5] + ".py")
     mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
-    layers = look.render_static(mod.SCENES)
+    sound_only = "--sound-only" in sys.argv; times_file = f"{HERE}/tts/{sid}/times.json"
+    layers = None if sound_only else look.render_static(mod.SCENES)
     plan = story["scenes"]
     fog = make_fog(seed)
 
@@ -354,7 +372,12 @@ def main():
         for i, tl in enumerate(tiles): sheet.paste(tl, (360 * (i % 4), 640 * (i // 4)))
         sheet.save(f"{work}/sheet.jpg", quality=85); print("sheet:", f"{work}/sheet.jpg"); return
 
-    voice, times = narrate(lines, story.get("lang", "en"), f"{HERE}/tts/{sid}"); D = len(voice) / SR
+    if sound_only:
+        times = [tuple(x) for x in json.load(open(times_file))]; voice = refit(f"{HERE}/tts/{sid}", times)
+    else:
+        voice, times = narrate(lines, story.get("lang", "en"), f"{HERE}/tts/{sid}")
+        if os.path.isdir(f"{HERE}/tts/{sid}"): json.dump([[round(a, 4), round(b, 4)] for a, b in times], open(times_file, "w"))
+    D = len(voice) / SR
     if D > 59: sys.exit(f"Too long for a Short: {D:.1f}s - trim lines.")
     starts = [0.0 if i == 0 else times[sc["from"]][0] - 0.12 for i, sc in enumerate(plan)]
     ends = starts[1:] + [D]
@@ -371,6 +394,12 @@ def main():
         mix = voice * 0.95 + ambience(len(voice), seed, flashes, starts[1:], rain_spans) + dread(voice, starts[1:], seed) + music(voice, seed)
     mix /= max(1.0, np.max(np.abs(mix)) / 0.97)
     sf.write(f"{work}/audio.wav", mix, SR)
+
+    if sound_only:
+        out = f"{HERE}/videos/{sid}"
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", f"{out}.mp4", "-i", f"{work}/audio.wav", "-map", "0:v", "-map", "1:a", "-c:v", "copy",
+                        "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "48000", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", f"{out}.tmp.mp4"], check=True)
+        os.replace(f"{out}.tmp.mp4", f"{out}.mp4"); print(f"new sound: videos/{sid}.mp4  ({D:.1f}s)"); return
 
     words = []                                              # (start, end, WORD, accent)
     for line, (a, b) in zip(lines, times):

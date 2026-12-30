@@ -7,6 +7,7 @@ Daily animated folklore Shorts.
 - `look.py` – picture engine: camera, light, shading, bloom, colour grade, captions (automatic for every story)
 - `stories/<id>.json` + `stories/<id>.py` – script and scenes for one story
 - `make_short.py stories/<id>.json` – renders `videos/<id>.mp4` (`--preview` writes a contact sheet to `work/<id>/sheet.jpg`)
+- `make_short.py stories/<id>.json --sound-only` – new voice files in `tts/<id>/`, same picture: replaces only the sound (seconds instead of minutes)
 - `USED.md` – legends already used
 
 ## Animated characters ("actor" scenes)
