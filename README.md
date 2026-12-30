@@ -20,7 +20,7 @@ Keep `box` as small as the character's movement allows (render cost). Per scene 
 close-up shots look, 0-1) and `"fog": false` (for interiors / extreme close-ups). See stories/005-phantom-clowns.py.
 
 ## Picture quality rules (these win over older instructions)
-- Captions sit at 70% of the height, 1-3 words at a time. Keep faces in the upper half of the shot, never behind the caption.
+- Captions sit at 70% of the height, 1-3 words at a time. Keep faces in the upper half of the shot, never behind the caption. For small figures the caption moves up by itself; if a face is still covered, set `"cap": 0.5` on that scene in the story JSON.
   `--preview` shows the wide shot and the close-up of every scene exactly as in the video: check both.
 - The engine gives shading, rim light, bloom, depth of field and paper texture by itself. The light comes from the scene's `glow` layer:
   give every scene one clear light source (moon, lamp, window, fire) on one side of the character.

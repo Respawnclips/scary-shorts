@@ -370,7 +370,7 @@ class Renderer:
     """rng-seeded, picklable-by-fork state for one video. frame(t) -> uint8 BGR array."""
     def __init__(self, scenes, plan, static, starts, ends, D, words, flashes, seed, rain, fog, sport=False, accent=set(), draw_caps=True):
         self.__dict__.update(scenes=scenes, plan=plan, static=static, starts=starts, ends=ends, D=D, flashes=flashes, sport=sport, draw_caps=draw_caps)
-        self.groups = phrases(words); self.actor = None
+        self.groups = phrases(words); self.actor = None; self.caps = {}
         r = np.random.default_rng(seed + 5)
         self.motes = [(r.random() * W, r.random() * H, r.uniform(-12, 12), r.uniform(-24, -6), soft_dot(r.choice([1.6, 2.2, 3, 7])), r.random() * 6.28) for _ in range(26)]
         self.grain = [cv2.resize(r.standard_normal((H // 2, W // 2)).astype(np.float32), (W, H), interpolation=cv2.INTER_LINEAR)[..., None] * np.float32(.004) for _ in range(4)]
@@ -406,14 +406,31 @@ class Renderer:
             if 0 <= d < .6: v = max(v, np.exp(-d / .12) * (1 if d < .07 or d > .14 else .35))
         return v
 
-    def frame(self, t):
-        si = max(i for i, s in enumerate(self.starts) if s <= t); sc = self.plan[si]; nm = sc["name"]; L = self.static[nm]
-        k, p = self.shot(t, si); p = p * p * (3 - 2 * p)
-        cxn, cyn, z, ddx, ddy = camera(sc, k, p, t); cw, ch = CW / z, CH / z * (H / W) / (CH / CW); pan = (p - .5) * 2
+    def window(self, si, k, p, t):
+        """Crop window of the camera: (cx0, cy0, cw, ch, ddx, ddy)."""
+        sc = self.plan[si]; L = self.static[sc["name"]]
+        cxn, cyn, z, ddx, ddy = camera(sc, k, p, t); cw, ch = CW / z, CH / z
         cx0 = min(max(cxn - cw / 2, 0), CW - cw); cy0 = min(max(cyn - ch / 2, 0), CH - ch)
         if L.get("top") is not None:                                                             # keep the head between 20% and 46% of the picture
             hd = (L["top"] + min(.2 * L["height"], 300) - cy0) / ch
             cy0 = min(max(cy0 + (max(0, hd - .46) + max(-.10, min(0, hd - .20))) * ch, 0), CH - ch)
+        return cx0, cy0, cw, ch, ddx, ddy
+
+    def cap_y(self, si, k):
+        """Caption height for a whole shot: moves up when a small or low figure has its face behind the usual spot."""
+        if (si, k) not in self.caps:
+            sc = self.plan[si]; L = self.static[sc["name"]]; y = sc.get("cap", CAP_Y)
+            if "cap" not in sc and L.get("top") is not None:
+                _, cy0, _, ch, _, _ = self.window(si, k, .5, 0)
+                face = (L["top"] + min(.15 * L["height"], 230) - cy0) / ch
+                if .61 < face < .80: y = min(.50, (L["top"] - cy0) / ch - .06)
+            self.caps[si, k] = y
+        return self.caps[si, k]
+
+    def frame(self, t):
+        si = max(i for i, s in enumerate(self.starts) if s <= t); sc = self.plan[si]; nm = sc["name"]; L = self.static[nm]
+        k, p = self.shot(t, si); p = p * p * (3 - 2 * p)
+        cx0, cy0, cw, ch, ddx, ddy = self.window(si, k, p, t); pan = (p - .5) * 2
         def crop(name):
             dp = DEPTH[name]
             return (min(max(cx0 + ddx * pan * dp, 0), CW - cw), min(max(cy0 + ddy * pan * dp, 0), CH - ch), cw, ch)
@@ -455,5 +472,5 @@ class Renderer:
                     age = t - g[0][0]
                     if age < .1:
                         q = .86 + .14 * age / .1; im = im.resize((int(im.width * q), int(im.height * q)), Image.BILINEAR)
-                    paste(out, im, W / 2, H * CAP_Y); break
+                    paste(out, im, W / 2, H * self.cap_y(si, k)); break
         return out
