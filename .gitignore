@@ -3,3 +3,7 @@ voices
 voices/
 __pycache__/
 *.tmp.mp4
+netgeclipt/.buffer.json
+netgeclipt/.buffer.lock
+netgeclipt/buffer_posted.json
+netgeclipt/.buffer.json.tmp
