@@ -1,2 +1,5 @@
 .tiktok.json
 posted.json
+.buffer.json*
+.buffer.lock
+buffer_posted.json*

@@ -1,31 +1,35 @@
-# TikTok auto-poster (free, Raspberry Pi)
+# TikToks automatisch plaatsen (gratis, Raspberry Pi)
 
-Posts the Dutch videos (`videos/<id>-nl.mp4`) to TikTok at 10:00, 15:00 and 20:30 (Europe/Amsterdam), in id order, using the
-title and hashtags from `stories/<id>-nl.json`. Same idea as the YouTube poster. Does not touch `poster/`.
+De Pi zet de Nederlandse video's (`videos/<id>-nl.mp4`) klaar in Buffer en Buffer plaatst ze openbaar op TikTok, elke dag om
+10:00, 15:00 en 20:30. Titel en hashtags komen uit `stories/<id>-nl.json`. `poster/` (YouTube) blijft ongemoeid.
 
-## One-time setup
-1. Go to https://developers.tiktok.com, log in with the TikTok account, **Manage apps → Create app** (type: Web).
-2. Add products **Login Kit** and **Content Posting API** (enable **Direct Post**). Scopes: `user.info.basic`, `video.publish`.
-3. Redirect URI: `https://respawnclips.github.io/scary-shorts/callback/` (page is in `docs/callback/`; enable GitHub Pages with source `main` / `docs`). It only has to match exactly;
-   the page may show an error, you just copy the address afterwards. Add your own TikTok account as a **Target user** (sandbox/test user) while the app is unaudited.
-4. App review: TikTok wants an app name, icon, description, a Terms and Privacy URL (a simple GitHub Pages page is fine) and a demo video of the flow.
-   Submit it for review (needs the Content Posting API "Direct Post" audit). Weeks. Until then posts can only be **private** (`SELF_ONLY`).
-5. On the Pi:
+Er staan steeds 9 video's klaar, dus de Pi mag tot drie dagen uit staan. Het begint bij 085 (Black Bart), de eerste die
+Metricool op 7 december weigerde.
+
+## Eenmalig instellen
+1. Maak een gratis account op https://buffer.com en koppel daar je TikTok-account.
+2. Maak een sleutel: https://publish.buffer.com/settings/api → **Personal Access** → **+ New Key**. Laat alle vinkjes staan en
+   kies **1 year** (standaard is 30 dagen, dan stopt het plaatsen na een maand).
+3. Op de Pi:
    ```
    cd ~/scary-shorts && git pull
    pip3 install requests --break-system-packages
-   python3 tiktok_poster/tiktok_post.py auth      # asks client key, secret, redirect URI, then does the login
-   python3 tiktok_poster/tiktok_post.py status
-   python3 tiktok_poster/tiktok_post.py run --dry-run
+   python3 tiktok_poster/buffer_post.py setup          # plak de sleutel
+   python3 tiktok_poster/buffer_post.py run --dry-run  # laat zien wat er ingepland wordt
+   python3 tiktok_poster/buffer_post.py run            # plant echt in
    crontab -e   →   */10 * * * * /home/pi/scary-shorts/tiktok_poster/run.sh >> /home/pi/tiktok_post.log 2>&1
    ```
+   Pas `/home/pi` aan als je gebruikersnaam op de Pi anders is.
+4. Haal TikTok uit de dagelijkse Metricool-planning, anders verschijnen video's dubbel zodra het Metricool-tegoed is ververst.
 
-## Before and after the audit
-- Unaudited: videos arrive in your TikTok as **private**. Open TikTok, tap the video, set it to public (one tap each).
-- After approval: put `"privacy": "PUBLIC_TO_EVERYONE"` in `tiktok_poster/.tiktok.json`. Fully automatic from then on.
-- `"start_id"` (default 107) is the first video that may be posted. `"is_aigc": false` keeps the AI label off, as before.
+## Handig om te weten
+- `status` laat zien wat er klaarstaat en hoeveel er wacht. Aanpassen of weghalen doe je in Buffer.
+- Mislukt een video op TikTok, dan staat dat in het log en in `status`. `retry <id>` probeert hem opnieuw.
+- Na een fout wacht het script drie uur, omdat gratis Buffer 1000 verzoeken per 30 dagen toestaat.
+- Buffer staat 5 hashtags toe op TikTok: het script houdt de eerste vier en `#foryou`.
+- In `.buffer.json` kun je `"start_id"` (eerste video) en `"ahead"` (aantal vooruit, hoogstens 10) zetten.
 
-## Notes
-- Remove the three Metricool TikTok posts of 15 Dec if you do not want duplicates once this runs.
-- A slot more than 3 hours late is skipped, so the Pi never posts a pile-up after being offline.
-- Tokens: access token 24 h (refreshed automatically), refresh token 365 days (then run `auth` again).
+## Waarom niet rechtstreeks via TikTok
+`tiktok_post.py` gebruikt een eigen TikTok-app. Zonder goedkeuring plaatst die alleen privé, en TikTok keurt apps voor
+[privé- of persoonlijk gebruik](https://developers.tiktok.com/docs/en/app-review-guidelines) en
+[hulpmiddelen voor je eigen account](https://developers.tiktok.com/docs/en/content-sharing-guidelines) niet goed. `run.sh` gebruikt het script niet meer.
