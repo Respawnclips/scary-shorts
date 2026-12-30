@@ -24,6 +24,7 @@ close-up shots look, 0-1) and `"fog": false` (for interiors / extreme close-ups)
   `--preview` shows the wide shot and the close-up of every scene exactly as in the video: check both.
 - The engine gives shading, rim light, bloom, depth of field and paper texture by itself. The light comes from the scene's `glow` layer:
   give every scene one clear light source (moon, lamp, window, fire) on one side of the character.
+- New creatures go in `beasts.py` (add the name to `__all__`). Build them with its helpers: `sh()` (shaded shape with fur, scale or bark texture), `fur()`, `limb()`, `eye()`, `teeth()`, `hand()`, `gface()`, `folds()`. The animals and monsters there are the quality bar.
 - New rigs must be as detailed as `human()` and `kuchisake()` in toon.py. Copy how they do it:
   - a shaped head (forehead, cheeks, chin), never a plain circle or oval; heads a bit bigger than life
   - eyes with white, iris, pupil, light dot and a thick upper lid; eyebrows, nose, shadow under the eyes

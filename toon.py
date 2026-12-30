@@ -7680,3 +7680,7 @@ def busco(x, y, s=1.0, t=0.0, mode="swim", flip=False, look=(0.0, 0.0), alpha=1.
     o += '</g>'
     o += (f'<path d="M-420,16 q60,-16 120,0 t120,0 t120,0 t120,0 t120,0 t120,0 t120,0" fill="none" stroke="#bcd4e8" stroke-width="6" opacity="{.5 + .3 * sn(t * 2):.2f}"/>')
     return o + '</g>'
+
+
+# Second-generation creature rigs (same names and signatures) replace the older ones above.
+from beasts import *
