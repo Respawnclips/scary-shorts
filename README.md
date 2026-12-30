@@ -4,6 +4,7 @@ Daily animated folklore Shorts.
 
 - `setup.sh` – installs the voice model and packages
 - `toon.py` – cartoon drawing helpers (SVG)
+- `look.py` – picture engine: camera, light, shading, bloom, colour grade, captions (automatic for every story)
 - `stories/<id>.json` + `stories/<id>.py` – script and scenes for one story
 - `make_short.py stories/<id>.json` – renders `videos/<id>.mp4` (`--preview` writes a contact sheet to `work/<id>/sheet.jpg`)
 - `USED.md` – legends already used
@@ -16,3 +17,20 @@ Rigs live in toon.py: `human(...)` (stand/walk/run/scared/reach/point, expressio
 Both are skeletons made of nested transforms; copy their pattern for any new creature (ghost, beast, witch...).
 Keep `box` as small as the character's movement allows (render cost). Per scene you can also set `"focus": [fx, fy]` (where the
 close-up shots look, 0-1) and `"fog": false` (for interiors / extreme close-ups). See stories/005-phantom-clowns.py.
+
+## Picture quality rules (these win over older instructions)
+- Captions sit at 70% of the height, 1-3 words at a time. Keep faces in the upper half of the shot, never behind the caption.
+  `--preview` shows the wide shot and the close-up of every scene exactly as in the video: check both.
+- The engine gives shading, rim light, bloom, depth of field and paper texture by itself. The light comes from the scene's `glow` layer:
+  give every scene one clear light source (moon, lamp, window, fire) on one side of the character.
+- New rigs must be as detailed as `human()` and `kuchisake()` in toon.py. Copy how they do it:
+  - a shaped head (forehead, cheeks, chin), never a plain circle or oval; heads a bit bigger than life
+  - eyes with white, iris, pupil, light dot and a thick upper lid; eyebrows, nose, shadow under the eyes
+  - hands with fingers, shoes with soles, joints that overlap in round caps
+  - clothes or fur with folds, buttons, seams or tufts, and a darker side (`tint(col, -.3)`) plus one light streak (`tint(col, .2)`)
+  - a soft shadow ellipse on the ground under the feet
+  - body parts connect: no floating heads or limbs
+- Backgrounds: at least three depths (sky, far silhouettes, near place) with details that belong to that country and time.
+  Wrap big flat shapes in `texture(...)`. Do not reuse one background for more than two scenes of a story.
+- `JOBS=1 python3 make_short.py ...` limits the render to one worker (default: one per CPU core). A 40 s Short needs roughly 13 CPU minutes and 3-7 GB of memory,
+  so render one video at a time.
