@@ -141,7 +141,8 @@ def render_static(scenes):
                 x0, y0, x1, y1 = actor_box(act)
                 pg.set_content(PAGE.format(SVG.format(w=CW // 5, h=CH // 5, body=act["fn"](1.8, 1.8))))
                 al = _decode(pg.screenshot(omit_background=True, clip=dict(x=0, y=0, width=CW // 5, height=CH // 5)))[..., 3]
-                al[:max(0, y0 // 5)] = 0; ys = np.where((al > .6).any(1))[0]
+                al[:max(0, y0 // 5)] = 0
+                ys = np.where((al > .6).sum(1) >= 11)[0]                 # at least 55 units wide: loose snow, sparks and notes are not a head
                 if len(ys): out[name]["top"], out[name]["height"] = float(ys[0] * 5), float((ys[-1] - ys[0]) * 5)
         b.close()
     return out
@@ -412,7 +413,7 @@ class Renderer:
         cx0 = min(max(cxn - cw / 2, 0), CW - cw); cy0 = min(max(cyn - ch / 2, 0), CH - ch)
         if L.get("top") is not None:                                                             # keep the head between 20% and 46% of the picture
             hd = (L["top"] + min(.2 * L["height"], 300) - cy0) / ch
-            cy0 = min(max(cy0 + (max(0, hd - .46) + min(0, hd - .20)) * ch, 0), CH - ch)
+            cy0 = min(max(cy0 + (max(0, hd - .46) + max(-.10, min(0, hd - .20))) * ch, 0), CH - ch)
         def crop(name):
             dp = DEPTH[name]
             return (min(max(cx0 + ddx * pan * dp, 0), CW - cw), min(max(cy0 + ddy * pan * dp, 0), CH - ch), cw, ch)
