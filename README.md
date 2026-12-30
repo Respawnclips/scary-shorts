@@ -32,5 +32,5 @@ close-up shots look, 0-1) and `"fog": false` (for interiors / extreme close-ups)
   - body parts connect: no floating heads or limbs
 - Backgrounds: at least three depths (sky, far silhouettes, near place) with details that belong to that country and time.
   Wrap big flat shapes in `texture(...)`. Do not reuse one background for more than two scenes of a story.
-- `JOBS=1 python3 make_short.py ...` limits the render to one worker (default: one per CPU core). A 40 s Short needs roughly 13 CPU minutes and 3-7 GB of memory,
+- `JOBS=1 python3 make_short.py ...` limits the render to one worker (default: one per CPU core). A 40 s Short needs roughly 10 CPU minutes and 3-6 GB of memory,
   so render one video at a time.

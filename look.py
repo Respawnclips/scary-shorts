@@ -12,6 +12,13 @@ import numpy as np
 import cv2
 from PIL import Image, ImageDraw, ImageFont
 
+try:
+    import numba                            # optional: same picture, about twice as fast
+    _fast = numba.njit(fastmath=True, cache=True, nogil=True)
+except Exception:
+    numba = None
+    _fast = lambda f: f
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 W, H = 1080, 1920
 CW, CH = 1350, 2400
@@ -27,7 +34,66 @@ PAGE = '<html><body style="margin:0;background:transparent;overflow:hidden">{}</
 def actor_box(actor):
     """The story's box with some extra room: figures are a bit taller than when the older stories were written."""
     x0, y0, x1, y1 = actor["box"]
-    return max(0, x0 - 50), max(0, y0 - 130), min(CW, x1 + 50), y1
+    return max(0, x0 - 50), max(0, y0 - 300), min(CW, x1 + 50), y1
+
+
+# ---------------- per-pixel loops (only used when numba is there; the numpy versions stand next to every call) ----------------
+@_fast
+def _k_over(dst, src, lr, use_lit, halo, use_halo):
+    for y in range(dst.shape[0]):
+        for x in range(dst.shape[1]):
+            q = 1 - src[y, x, 3]
+            if use_halo: q *= 1 - np.float32(.30) * halo[y, x]
+            if use_lit:
+                dst[y, x, 0] = dst[y, x, 0] * q + src[y, x, 0] * lr[y, x, 0]
+                dst[y, x, 1] = dst[y, x, 1] * q + src[y, x, 1] * lr[y, x, 1]
+                dst[y, x, 2] = dst[y, x, 2] * q + src[y, x, 2] * lr[y, x, 2]
+            else:
+                for c in range(3): dst[y, x, c] = dst[y, x, c] * q + src[y, x, c]
+
+
+@_fast
+def _k_glow(dst, g):
+    for y in range(dst.shape[0]):
+        for x in range(dst.shape[1]):
+            q = 1 - g[y, x, 3] * np.float32(.6)
+            for c in range(3): dst[y, x, c] = dst[y, x, c] * q + g[y, x, c] * np.float32(.85)
+
+
+@_fast
+def _k_shade(img, a, d1, d2, rim, c0, c1, c2, amount):
+    dk, lt, r = np.float32(.55 * amount), np.float32(.18 * amount), np.float32(.75 * amount)
+    for y in range(img.shape[0]):
+        for x in range(img.shape[1]):
+            if img[y, x, 3] == 0: continue
+            d = d1[y, x] - d2[y, x]
+            m = 1 - dk * d if d > 0 else 1 - lt * d
+            e = rim[y, x] * a[y, x] * r
+            img[y, x, 0] = img[y, x, 0] * m + e * c0
+            img[y, x, 1] = img[y, x, 1] * m + e * c1
+            img[y, x, 2] = img[y, x, 2] * m + e * c2
+
+
+@_fast
+def _k_grade1(img, bloom, k, vig):
+    for y in range(img.shape[0]):
+        for x in range(img.shape[1]):
+            for c in range(3): img[y, x, c] = min(max((img[y, x, c] + bloom[y, x, c] * k) * vig[y, x, 0], np.float32(0)), np.float32(1))
+
+
+@_fast
+def _k_grade2(img, grain, f, out):
+    sc = (np.float32(.022), np.float32(.008), np.float32(-.006)); hc = (np.float32(-.03), np.float32(.006), np.float32(.02))
+    one, zero = np.float32(1), np.float32(0)
+    for y in range(img.shape[0]):
+        for x in range(img.shape[1]):
+            g = np.float32(.114) * img[y, x, 0] + np.float32(.587) * img[y, x, 1] + np.float32(.299) * img[y, x, 2]
+            s = min(max(one - g * np.float32(2.2), zero), one); h = min(max(g * np.float32(1.8) - np.float32(.8), zero), one)
+            for c in range(3):
+                v = g + (img[y, x, c] - g) * np.float32(1.14) + s * sc[c] + h * hc[c]
+                v = min(max(v, zero), one)
+                v = v * np.float32(.75) + v * v * (3 - 2 * v) * np.float32(.25)
+                out[y, x, c] = np.uint8(min(max((v + grain[y, x, 0]) * f, zero), one) * 255)
 
 
 def _decode(png):
@@ -47,8 +113,17 @@ def paper_texture(w, h):
     return np.clip(1 + m, .75, 1.25)[..., None]
 
 
+def pack(a):
+    """Layers are kept as 16-bit whole numbers: half the memory of float32, no visible loss."""
+    return (np.clip(a, 0, 1) * 65535 + .5).astype(np.uint16)
+
+
+def unpack(a):
+    return a.astype(np.float32) / 65535
+
+
 def render_static(scenes):
-    """{scene: {layer: premultiplied float32 BGRA at SS scale, or None when empty}}"""
+    """{scene: {layer: premultiplied BGRA at SS scale (see pack), or None when empty}}"""
     from playwright.sync_api import sync_playwright
     out = {}; paper = paper_texture(int(CW * SS), int(CH * SS))
     with sync_playwright() as p:
@@ -58,8 +133,9 @@ def render_static(scenes):
             for L in ("bg", "mid", "glow", "fg"):
                 if not layers.get(L): out[name][L] = None; continue
                 pg.set_content(PAGE.format(SVG.format(w=int(CW * SS), h=int(CH * SS), body=layers[L])))
-                a = out[name][L] = _decode(pg.screenshot(omit_background=True))
+                a = _decode(pg.screenshot(omit_background=True))
                 if L != "glow": a[..., :3] *= paper
+                out[name][L] = pack(a[..., :3] if L == "bg" else a); del a
             act = layers.get("actor")                                # where is the character? (used to keep heads clear of the caption)
             if act:
                 x0, y0, x1, y1 = actor_box(act)
@@ -99,7 +175,7 @@ class Actor:
 def crop_layer(a, crop):
     ox, oy, cw, ch = crop; q = a.shape[1] / CW                    # q = pixels per canvas unit (blurred copies are stored smaller)
     M = np.float32([[cw * q / W, 0, ox * q], [0, ch * q / H, oy * q]])
-    return cv2.warpAffine(a, M, (W, H), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REPLICATE)
+    return unpack(cv2.warpAffine(a, M, (W, H), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REPLICATE))
 
 
 def blur(a, s, k=4):
@@ -118,7 +194,12 @@ def shade(img, z, light, rim_col, amount=1.0):
     a = np.clip(img[..., 3] * 2 - 1, 0, 1)                        # soft shadows (half transparent) take no part
     lx, ly = light
     soft = blur(a, 26 * z)
-    d = _shift(soft, lx * 22 * z, ly * 22 * z) - _shift(soft, -lx * 22 * z, -ly * 22 * z)      # + = lit edge ... - = shadow edge
+    d1, d2 = _shift(soft, lx * 22 * z, ly * 22 * z), _shift(soft, -lx * 22 * z, -ly * 22 * z)
+    if numba:
+        k = 5.0 * z; rim = cv2.GaussianBlur(cv2.max(cv2.subtract(a, _shift(a, -lx * k, -ly * k)), 0), (0, 0), 1.4 * z)
+        _k_shade(img, a, d1, d2, rim, *(np.float32(c) for c in rim_col), amount)
+        return img
+    d = d1 - d2                                                                                # + = lit edge ... - = shadow edge
     m = 1 - .55 * amount * np.clip(d, 0, 1) + .18 * amount * np.clip(-d, 0, 1)
     img[..., :3] *= m[..., None]
     k = 5.0 * z
@@ -133,7 +214,17 @@ def soften(a, s):
     return cv2.GaussianBlur(cv2.resize(a, None, fx=.5, fy=.5, interpolation=cv2.INTER_AREA), (0, 0), s)
 
 
-def over(dst, src):
+_NO = np.zeros((1, 1, 3), np.float32), np.zeros((1, 1), np.float32)
+
+
+def over(dst, src, lit=None, halo=None):
+    """Put src on dst. lit = light map for src, halo = darkening of dst around src."""
+    if numba:
+        l = _NO[0] if lit is None else lit
+        _k_over(dst, src, l, lit is not None, _NO[1] if halo is None else halo, halo is not None)
+        return dst
+    if halo is not None: dst *= 1 - .30 * halo[..., None]
+    if lit is not None: src[..., :3] *= lit
     dst *= 1 - src[..., 3:]
     dst += src[..., :3]
     return dst
@@ -149,15 +240,22 @@ _r = np.clip(((_xx - W / 2) / (W * .80)) ** 2 + ((_yy - H * .48) / (H * .66)) **
 
 
 def make_vig(strength):
-    return (1 - strength * _r ** 1.5)[..., None]
+    return (1 - strength * _r ** 1.5)[..., None].astype(np.float32)
 
 
-def grade(img, vig):
+def grade(img, vig, grain, f):
+    """Linear float picture -> finished uint8 frame."""
     bright = min(1.0, max(0.0, (float(cv2.mean(img)[1]) - .16) / .3))                            # 0 = night scene, 1 = white room: no extra light needed
     small = cv2.resize(img, (W // 4, H // 4), interpolation=cv2.INTER_LINEAR)                    # bloom
     lum = small.max(2, keepdims=True)
     b = cv2.GaussianBlur(small * np.clip((lum - .55) / .35, 0, 1), (0, 0), 14)
-    img += cv2.resize(b, (W, H), interpolation=cv2.INTER_LINEAR) * (.45 - .37 * bright)
+    b = cv2.resize(b, (W, H), interpolation=cv2.INTER_LINEAR)
+    if numba:
+        _k_grade1(img, b, np.float32(.45 - .37 * bright), vig)
+        out = np.empty((H, W, 3), np.uint8)
+        _k_grade2(cv2.pow(img, .84 + .22 * bright), grain, np.float32(f), out)
+        return out
+    img += b * (.45 - .37 * bright)
     img *= vig
     np.clip(img, 0, 1, out=img)
     img = cv2.pow(img, .84 + .22 * bright)                                                    # lift the dark scenes for phone screens
@@ -165,7 +263,8 @@ def grade(img, vig):
     img = g[..., None] + (img - g[..., None]) * 1.14                                              # a bit more colour
     s = np.clip(1 - g * 2.2, 0, 1)[..., None]; h = np.clip(g * 1.8 - .8, 0, 1)[..., None]
     img += s * np.float32([.022, .008, -.006]) + h * np.float32([-.03, .006, .02])                # cool shadows, warm lights (BGR)
-    return np.clip(_curve(np.clip(img, 0, 1)), 0, 1)
+    img = (_curve(np.clip(img, 0, 1)) + grain) * f
+    return (np.clip(img, 0, 1) * 255).astype(np.uint8)
 
 
 def soft_dot(r):
@@ -273,15 +372,15 @@ class Renderer:
         self.groups = phrases(words); self.actor = None
         r = np.random.default_rng(seed + 5)
         self.motes = [(r.random() * W, r.random() * H, r.uniform(-12, 12), r.uniform(-24, -6), soft_dot(r.choice([1.6, 2.2, 3, 7])), r.random() * 6.28) for _ in range(26)]
-        self.grain = [cv2.resize(r.standard_normal((H // 2, W // 2)).astype(np.float32), (W, H), interpolation=cv2.INTER_LINEAR)[..., None] * .004 for _ in range(4)]
+        self.grain = [cv2.resize(r.standard_normal((H // 2, W // 2)).astype(np.float32), (W, H), interpolation=cv2.INTER_LINEAR)[..., None] * np.float32(.004) for _ in range(4)]
         self.vig = make_vig(.30 if sport else .62)
         self.rain = None if rain is None else np.asarray(rain, np.float32) / 255
         f, self.fogP = fog; self.fog = np.asarray(f, np.float32) / 255
         self.light = {}
         for sc in plan:                                              # light direction + colour come from the scene's glow layer
             g = static[sc["name"]]["glow"]; lx, col = -.7, np.float32([.95, .85, .75])
-            if g is not None and g[..., 3].max() > .05:
-                s = cv2.resize(g, (54, 96), interpolation=cv2.INTER_AREA); m = s[..., 3]
+            if g is not None and g[..., 3].max() > .05 * 65535:
+                s = unpack(cv2.resize(g, (54, 96), interpolation=cv2.INTER_AREA)); m = s[..., 3]
                 cxg = (m * np.arange(54)).sum() / m.sum() / 54; lx = np.clip((cxg - sc.get("focus", (.5, .6))[0]) * 5, -.8, .8)
                 if abs(lx) < .3: lx = -.45 if lx <= 0 else .45
                 c = s[..., :3].sum((0, 1)) / m.sum(); col = .45 * col + .55 * c / max(c.max(), .01)
@@ -289,8 +388,7 @@ class Renderer:
             if sc["name"] in self.light: continue
             self.light[sc["name"]] = (light, col)
             L = static[sc["name"]]                                      # everything that never changes is prepared once, not per frame
-            if L["bg"] is not None: L["bg"] = L["bg"][..., :3].copy()
-            if L["mid"] is not None: L["mid"] = shade(L["mid"], SS, light, col * .5, .7)
+            if L["mid"] is not None: L["mid"] = pack(shade(unpack(L["mid"]), SS, light, col * .5, .7))
             if scenes[sc["name"]].get("actor"):                          # depth of field for the close-ups
                 for n, sg in (("bg", 2.4), ("mid", 1.0), ("fg", 3.0)):
                     if L[n] is not None: L[n + "_soft"] = soften(L[n], sg)
@@ -320,21 +418,18 @@ class Renderer:
             return (min(max(cx0 + ddx * pan * dp, 0), CW - cw), min(max(cy0 + ddy * pan * dp, 0), CH - ch), cw, ch)
         light, rim = self.light[nm]; act = self.scenes[nm].get("actor"); zz = W / cw; soft = "_soft" if act and k % 2 else ""
         fa = self.flash(t); fl = .8 + .14 * np.sin(t * 9) + .06 * np.sin(t * 23 + 1)
-        glow = None if L["glow"] is None else crop_layer(L["glow"], crop("glow")) * fl
-        lit = None if glow is None else 1 + blur(glow[..., :3], 60, 8) * .9                       # lamps light what stands near them
+        glow = None if L["glow"] is None else crop_layer(L["glow"], crop("glow")) * np.float32(fl)
+        lit = None if glow is None else 1 + blur(glow[..., :3], 60, 8) * np.float32(.6)                       # lamps light what stands near them
         img = np.zeros((H, W, 3), np.float32) if L["bg"] is None else crop_layer(L["bg" + soft], crop("bg"))
         if L["mid"] is not None:
             m = crop_layer(L["mid" + soft], crop("mid"))
-            if lit is not None: m[..., :3] *= lit
-            over(img, m)
+            over(img, m, lit)
         if act:
             if self.actor is None: self.actor = Actor()
             a = shade(self.actor.draw(act, t - self.starts[si], t, crop("mid")), zz, light, rim * (1 + 2 * fa))
-            halo = blur(a[..., 3], 34, 8)[..., None]                                              # lift the figure off the background
-            img = img * (1 - .30 * halo)
-            if lit is not None: a[..., :3] *= lit
-            over(img, a)
-        if glow is not None: img = img * (1 - glow[..., 3:] * .6) + glow[..., :3] * .85
+            over(img, a, lit, blur(a[..., 3], 34, 8))                                             # the halo lifts the figure off the background
+        if glow is not None and numba: _k_glow(img, glow)
+        elif glow is not None: img = img * (1 - glow[..., 3:] * .6) + glow[..., :3] * .85
         if L["fg"] is not None:
             f = crop_layer(L["fg" + soft], crop("fg"))
             over(img, f)
@@ -349,10 +444,8 @@ class Renderer:
             ry = H - int(t * 1700) % H; r = self.rain[ry:ry + H]; al = r[..., 3:] * .8
             img = img * (1 - al) + r[..., 2::-1] * al
         if fa > .02: img = img + (np.float32([1, .93, .92]) - img) * min(.5, fa)
-        img = grade(img.astype(np.float32), self.vig)
-        f = min(1, (self.D - t) / .6)                                                              # no fade-in: the first frame has to catch the eye
-        img = (img + self.grain[int(t * 15) % 4]) * max(0, f)
-        out = (np.clip(img, 0, 1) * 255).astype(np.uint8)
+        f = max(0, min(1, (self.D - t) / .6))                                                              # no fade-in: the first frame has to catch the eye
+        out = grade(img.astype(np.float32), self.vig, self.grain[int(t * 15) % 4], f)
         if self.draw_caps:
             for g in self.groups:
                 if g[0][0] <= t < g[-1][1]:
