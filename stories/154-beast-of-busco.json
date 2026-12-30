@@ -1,0 +1,146 @@
+{
+ "id": "154-beast-of-busco",
+ "legend": "The Beast of Busco (Churubusco, Indiana, USA, 1948-49, giant turtle legend)",
+ "lines": [
+  "Indiana, 1948. Two fishermen swear something huge lives in a small lake.",
+  "A giant turtle, they say, weighing five hundred pounds.",
+  "The farmer who owned the land had told the same tale years before.",
+  "The news hits the wires, and crowds flood the little town of Churubusco.",
+  "Police are called to direct the traffic.",
+  "Men pump the lake nearly dry, hoping to catch the beast.",
+  "Then the dam breaks, and the water floods back in.",
+  "Nobody ever caught it. They named it Oscar anyway.",
+  "Today the town still holds a Turtle Days festival every June.",
+  "Is something still down there?"
+ ],
+ "scenes": [
+  {
+   "name": "lake",
+   "from": 0,
+   "move": [
+    -20,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.55,
+    0.65
+   ]
+  },
+  {
+   "name": "turtle",
+   "from": 1,
+   "move": [
+    0,
+    -10,
+    1.0,
+    1.12
+   ],
+   "focus": [
+    0.55,
+    0.55
+   ],
+   "fog": false
+  },
+  {
+   "name": "farm",
+   "from": 2,
+   "move": [
+    20,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "name": "crowd",
+   "from": 3,
+   "move": [
+    -20,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "name": "pump",
+   "from": 5,
+   "move": [
+    15,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.78
+   ]
+  },
+  {
+   "name": "flood",
+   "from": 6,
+   "move": [
+    0,
+    0,
+    1.08,
+    1.25
+   ],
+   "focus": [
+    0.5,
+    0.65
+   ]
+  },
+  {
+   "name": "fest",
+   "from": 8,
+   "move": [
+    -15,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "name": "end",
+   "from": 9,
+   "move": [
+    0,
+    0,
+    1.0,
+    1.1
+   ],
+   "focus": [
+    0.55,
+    0.55
+   ],
+   "fog": false
+  }
+ ],
+ "flash_lines": [
+  6
+ ],
+ "title": "The Giant Turtle of Indiana That Nobody Could Catch 🐢😨 #shorts",
+ "description": "In 1948 fishermen in Indiana reported a 500-pound turtle in a small lake. The hunt made national news but the beast was never caught. This is the legend of the Beast of Busco.\n\n#scarystories #cryptid #indiana #legends #creepy #shorts",
+ "tags": [
+  "beastofbusco",
+  "cryptid",
+  "indiana",
+  "turtle",
+  "legends",
+  "creepy",
+  "shorts"
+ ]
+}

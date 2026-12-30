@@ -1,0 +1,132 @@
+{
+ "id": "152-kuchisake-onna",
+ "legend": "Kuchisake-onna, the Slit-Mouthed Woman (Japan, urban legend and 1979 rumour panic)",
+ "lines": [
+  "Japan, 1979. Children suddenly refuse to walk home alone.",
+  "Rumours spread of a woman in a white mask.",
+  "Legend says she waits on quiet streets at dusk.",
+  "She steps out and asks one question. Am I pretty?",
+  "Then she slowly lowers her mask.",
+  "Her smile is stretched almost ear to ear. Even now? she asks.",
+  "Parents walked their children home in groups.",
+  "They say you should call her looks average, and she gets confused.",
+  "Or hand her hard candy, and she stops to look at it.",
+  "So when a stranger asks you a question, how would you answer?"
+ ],
+ "scenes": [
+  {
+   "name": "school",
+   "from": 0,
+   "move": [
+    -20,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "name": "street",
+   "from": 1,
+   "move": [
+    20,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.45,
+    0.75
+   ]
+  },
+  {
+   "name": "ask",
+   "from": 3,
+   "move": [
+    0,
+    10,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.55,
+    0.75
+   ]
+  },
+  {
+   "name": "mask",
+   "from": 4,
+   "move": [
+    0,
+    0,
+    1.0,
+    1.1
+   ],
+   "focus": [
+    0.5,
+    0.55
+   ],
+   "fog": false
+  },
+  {
+   "name": "group",
+   "from": 6,
+   "move": [
+    -25,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "name": "candy",
+   "from": 7,
+   "move": [
+    15,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.78
+   ]
+  },
+  {
+   "name": "end",
+   "from": 9,
+   "move": [
+    0,
+    0,
+    1.0,
+    1.08
+   ],
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "fog": false
+  }
+ ],
+ "flash_lines": [
+  5
+ ],
+ "title": "The Woman in the Mask Who Made Japan Afraid to Walk Home 😷😨 #shorts",
+ "description": "In 1979, rumours of a woman in a white mask asking 'Am I pretty?' spread across Japan. This is the legend of Kuchisake-onna.\n\n#scarystories #creepy #japan #urbanlegend #horror #shorts",
+ "tags": [
+  "scarystories",
+  "kuchisakeonna",
+  "japan",
+  "urbanlegend",
+  "horror",
+  "creepy",
+  "shorts"
+ ]
+}

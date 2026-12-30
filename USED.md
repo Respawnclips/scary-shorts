@@ -155,6 +155,9 @@ Each legend gets an English version (YouTube) and a Dutch version (TikTok, id en
 | 149 | 149-ozark-howler (+ -nl) | The Ozark Howler (Ozark Mountains, Arkansas and Missouri, USA, horned red-eyed beast of mountain folklore) | 2026-12-29 |
 | 150 | 150-lustig-eiffel (+ -nl) | Victor Lustig sells the Eiffel Tower (Paris, France, 1925, historical con) | 2026-12-29 |
 | 151 | 151-churel (+ -nl) | The Churel (India and Pakistan, village ghost folklore, backwards feet, banyan tree) | 2026-12-29 |
+| 152 | 152-kuchisake-onna (+ -nl) | Kuchisake-onna, the Slit-Mouthed Woman (Japan, urban legend and 1979 rumour panic, white mask, "Am I pretty?") | 2026-12-30 |
+| 153 | 153-princess-caraboo (+ -nl) | Princess Caraboo (Almondsbury near Bristol, England, April 1817, famous impostor hoax) | 2026-12-30 |
+| 154 | 154-beast-of-busco (+ -nl) | The Beast of Busco (Churubusco, Indiana, USA, 1948-49, giant snapping turtle legend) | 2026-12-30 |
 
 ## Docu series (NL, dark-documentary style, make_docu.py)
 | id | story | made |

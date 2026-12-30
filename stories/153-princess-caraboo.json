@@ -1,0 +1,132 @@
+{
+ "id": "153-princess-caraboo",
+ "legend": "Princess Caraboo (Almondsbury near Bristol, England, April 1817, famous hoax)",
+ "lines": [
+  "England, 1817. A girl in a turban is found wandering a village lane at night.",
+  "She speaks a language nobody knows.",
+  "A kind lady takes her in and calls her Princess Caraboo.",
+  "She claims to come from a faraway island.",
+  "She eats only rice, prays on the roof, and fences with a wooden sword.",
+  "A sailor even claims he can translate her words.",
+  "Then a landlady sees her face in a newspaper.",
+  "She is no princess. She is a servant girl named Mary, from Devon.",
+  "But for weeks, she fooled the whole town.",
+  "Would you have believed her?"
+ ],
+ "scenes": [
+  {
+   "name": "lane",
+   "from": 0,
+   "move": [
+    -25,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "name": "hall",
+   "from": 2,
+   "move": [
+    20,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ],
+   "fog": false
+  },
+  {
+   "name": "island",
+   "from": 3,
+   "move": [
+    0,
+    10,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.7
+   ],
+   "fog": false
+  },
+  {
+   "name": "roof",
+   "from": 4,
+   "move": [
+    0,
+    -15,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.62
+   ]
+  },
+  {
+   "name": "sailor",
+   "from": 5,
+   "move": [
+    15,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.55,
+    0.75
+   ],
+   "fog": false
+  },
+  {
+   "name": "news",
+   "from": 6,
+   "move": [
+    -15,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.72
+   ],
+   "fog": false
+  },
+  {
+   "name": "ship",
+   "from": 8,
+   "move": [
+    0,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.7
+   ]
+  }
+ ],
+ "flash_lines": [],
+ "title": "The Princess Who Fooled a Whole Town... and Never Existed 👑😮 #shorts",
+ "description": "In 1817 a mysterious girl in a turban appeared near Bristol and convinced everyone she was a princess from a faraway island. This is the story of Princess Caraboo.\n\n#scarystories #mystery #history #hoax #legends #shorts",
+ "tags": [
+  "princesscaraboo",
+  "hoax",
+  "mystery",
+  "history",
+  "bristol",
+  "legends",
+  "shorts"
+ ]
+}

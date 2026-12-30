@@ -1,0 +1,132 @@
+{
+ "id": "152-kuchisake-onna-nl",
+ "legend": "Kuchisake-onna, de vrouw met de gespleten mond (Japan, stadslegende, geruchtenpaniek 1979)",
+ "lines": [
+  "Japan, negentienhonderdnegenenzeventig. Kinderen durven ineens niet meer alleen naar huis te lopen.",
+  "Er gaan geruchten over een vrouw met een wit mondkapje.",
+  "Volgens de legende wacht ze in stille straten, als het schemert.",
+  "Ze stapt naar voren en stelt één vraag. Ben ik mooi?",
+  "Dan trekt ze langzaam haar mondkapje naar beneden.",
+  "Haar glimlach loopt bijna van oor tot oor. En nu? vraagt ze.",
+  "Ouders brachten hun kinderen in groepjes naar huis.",
+  "Ze zeggen dat je haar uiterlijk gewoon moet noemen, dan raakt ze in de war.",
+  "Of geef haar een snoepje, dan blijft ze ernaar kijken.",
+  "Dus als een vreemde jou iets vraagt, wat zou jij antwoorden?"
+ ],
+ "scenes": [
+  {
+   "name": "school",
+   "from": 0,
+   "move": [
+    -20,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "name": "street",
+   "from": 1,
+   "move": [
+    20,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.45,
+    0.75
+   ]
+  },
+  {
+   "name": "ask",
+   "from": 3,
+   "move": [
+    0,
+    10,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.55,
+    0.75
+   ]
+  },
+  {
+   "name": "mask",
+   "from": 4,
+   "move": [
+    0,
+    0,
+    1.0,
+    1.1
+   ],
+   "focus": [
+    0.5,
+    0.55
+   ],
+   "fog": false
+  },
+  {
+   "name": "group",
+   "from": 6,
+   "move": [
+    -25,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "name": "candy",
+   "from": 7,
+   "move": [
+    15,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.78
+   ]
+  },
+  {
+   "name": "end",
+   "from": 9,
+   "move": [
+    0,
+    0,
+    1.0,
+    1.08
+   ],
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "fog": false
+  }
+ ],
+ "flash_lines": [
+  5
+ ],
+ "title": "De vrouw met het mondkapje die heel Japan bang maakte 😷",
+ "description": "In 1979 gingen in heel Japan geruchten rond over een vrouw met een wit mondkapje die vraagt: ben ik mooi? Dit is de legende van Kuchisake-onna.\n\n#kuchisakeonna #japan #engeverhalen #stadslegende #griezelverhaal #foryou #foryoupage",
+ "tags": [
+  "kuchisake-onna",
+  "japan",
+  "stadslegende",
+  "enge verhalen",
+  "griezelverhaal",
+  "legendes"
+ ],
+ "lang": "nl"
+}

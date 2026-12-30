@@ -1,0 +1,146 @@
+{
+ "id": "154-beast-of-busco-nl",
+ "legend": "Het Beest van Busco (Churubusco, Indiana, VS, 1948-49, legende van een reuzenschildpad)",
+ "lines": [
+  "Indiana, negentienhonderdachtenveertig. Twee vissers zweren dat er iets enorms in een klein meer woont.",
+  "Een reuzenschildpad, zeggen ze, van meer dan tweehonderd kilo.",
+  "De boer van het land had jaren eerder hetzelfde verhaal verteld.",
+  "Het nieuws gaat het hele land over, en het stadje Churubusco loopt vol.",
+  "De politie moet het verkeer regelen.",
+  "Mannen pompen het meer bijna leeg, in de hoop het beest te vangen.",
+  "Dan breekt de dam, en stroomt het water terug.",
+  "Niemand ving hem ooit. Ze noemden hem toch Oscar.",
+  "Vandaag houdt het stadje elke juni nog steeds het Turtle Days-festival.",
+  "Zit daar nog iets in het water?"
+ ],
+ "scenes": [
+  {
+   "name": "lake",
+   "from": 0,
+   "move": [
+    -20,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.55,
+    0.65
+   ]
+  },
+  {
+   "name": "turtle",
+   "from": 1,
+   "move": [
+    0,
+    -10,
+    1.0,
+    1.12
+   ],
+   "focus": [
+    0.55,
+    0.55
+   ],
+   "fog": false
+  },
+  {
+   "name": "farm",
+   "from": 2,
+   "move": [
+    20,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "name": "crowd",
+   "from": 3,
+   "move": [
+    -20,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "name": "pump",
+   "from": 5,
+   "move": [
+    15,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.78
+   ]
+  },
+  {
+   "name": "flood",
+   "from": 6,
+   "move": [
+    0,
+    0,
+    1.08,
+    1.25
+   ],
+   "focus": [
+    0.5,
+    0.65
+   ]
+  },
+  {
+   "name": "fest",
+   "from": 8,
+   "move": [
+    -15,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "name": "end",
+   "from": 9,
+   "move": [
+    0,
+    0,
+    1.0,
+    1.1
+   ],
+   "focus": [
+    0.55,
+    0.55
+   ],
+   "fog": false
+  }
+ ],
+ "flash_lines": [
+  6
+ ],
+ "title": "De reuzenschildpad van Indiana die niemand kon vangen",
+ "description": "In 1948 zagen vissers in Indiana een schildpad van meer dan tweehonderd kilo in een klein meer. De jacht werd landelijk nieuws, maar het beest werd nooit gevangen. Dit is de legende van het Beest van Busco.\n\n#beastofbusco #indiana #cryptid #engeverhalen #legendes #foryou #foryoupage",
+ "tags": [
+  "beast of busco",
+  "indiana",
+  "schildpad",
+  "cryptide",
+  "legendes",
+  "enge verhalen"
+ ],
+ "lang": "nl"
+}

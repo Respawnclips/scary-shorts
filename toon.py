@@ -7488,3 +7488,111 @@ def gaslamp(x, y, s=1.0, lit="#ffd88a"):
 def cash(x, y, s=1.0, rot=0.0):
     return (f'<g transform="translate({x},{y}) rotate({rot}) scale({s})" {OUT}><rect x="-60" y="-34" width="120" height="68" rx="4" fill="#8aa876"/>'
             '<rect x="-60" y="-12" width="120" height="14" fill="#b6caa0" stroke="none"/><circle r="14" fill="#6a8a58" stroke-width="4"/></g>')
+
+
+# ---------------------------------------------------------------- 152 Kuchisake-onna and 154 Beast of Busco rigs
+def kuchisake(x, y, s=1.0, t=0.0, mode="stand", flip=False, look=(0.0, 0.0), reveal=0.0, alpha=1.0, coat="#c8c0b0", hair="#0b0b12", skin="#e8d8c8", scissors=True, tilt=0.0):
+    """Rigged Kuchisake-onna (Japanese urban legend): tall woman in a long coat and white surgical mask, huge scissors.
+    Faces +x, feet at (x, y). mode: stand | walk | beckon | reach (arm out). reveal=0..1 lowers the mask and shows a wide, stretched cartoon smile."""
+    sn = _m.sin
+    f = -1 if flip else 1
+    lx, ly = look
+    walk = mode == "walk"
+    ph = t * 3.4
+    bob = (-abs(sn(ph)) * 6) if walk else sn(t * 1.5) * 3
+    blink = .1 if (t % 3.7) < .12 else 1.0
+    o = f'<g transform="translate({x},{y}) scale({f * s},{s})" {OUT} opacity="{alpha}">'
+    for off in (0, _m.pi):
+        lift = max(0, sn(ph + off)) * 16 if walk else 0
+        fx = (sn(ph + off) * 30) if walk else (14 if off == 0 else -14)
+        o += (f'<g transform="translate({fx:.1f},{-lift:.1f})"><path d="M-14,-120 L-10,-14 Q-34,-6 -34,4 L26,4 Q28,-8 12,-14 L14,-120Z" fill="#1c1a22"/></g>')
+    o += f'<g transform="translate(0,{bob:.1f})">'
+    sw = sn(t * 1.3) * 3 + (sn(ph) * 6 if walk else 0)
+    o += f'<path d="M-66,-420 Q-100,-230 -84,-80 Q0,-60 84,-80 Q100,-230 66,-420Z" fill="{hair}"/>'
+    o += (f'<path d="M-58,-330 Q-96,-200 -84,-66 L84,-66 Q96,-200 58,-330 Q0,-352 -58,-330Z" fill="{coat}"/>'
+          f'<path d="M0,-330 V-66 M-8,-250 h16 M-8,-190 h16 M-8,-130 h16" fill="none" stroke-width="4"/>'
+          f'<path d="M-58,-330 L0,-290 L58,-330" fill="none" stroke-width="5"/>')
+    o += f'<g transform="translate(-54,-322) rotate({6 + sw:.1f})"><path d="M-14,0 Q-20,60 -12,120 L14,120 Q20,60 14,0Z" fill="{coat}"/><circle cy="126" r="15" fill="{skin}"/></g>'
+    if mode == "beckon":
+        ar, er = -120 + sn(t * 1.2) * 4, -20 + sn(t * 5) * 34
+    elif mode == "reach":
+        ar, er = -96, -6
+    else:
+        ar, er = -8 + sn(t * 1.4) * 3, -14
+    sc = ''
+    if scissors:
+        sc = ('<g transform="translate(0,96) rotate(-10)"><path d="M-6,0 L-10,-96 L0,-150 L10,-96 L6,0Z" fill="#c9ced8" stroke-width="4"/>'
+              '<path d="M0,-150 L0,-20" stroke="#8c93a4" stroke-width="3" fill="none"/>'
+              '<ellipse cx="-16" cy="20" rx="14" ry="20" fill="none" stroke="#e8e2d0" stroke-width="7"/><ellipse cx="16" cy="20" rx="14" ry="20" fill="none" stroke="#e8e2d0" stroke-width="7"/></g>')
+    o += (f'<g transform="translate(54,-322) rotate({ar:.1f})"><path d="M-14,0 Q-20,60 -12,100 L14,100 Q20,60 14,0Z" fill="{coat}"/>'
+          f'<g transform="translate(0,100) rotate({er:.1f})"><path d="M-12,0 Q-15,40 -10,80 L12,80 Q16,40 12,0Z" fill="{coat}"/><circle cy="86" r="15" fill="{skin}"/>{sc}</g></g>')
+    o += f'<g transform="translate(0,-372) rotate({sn(t * .9) * 3 + lx * 5 + tilt:.1f})">'
+    o += (f'<path d="M-50,-22 Q-62,-92 0,-96 Q62,-92 50,-22 Q40,48 0,62 Q-40,48 -50,-22Z" fill="{skin}"/>'
+          f'<path d="M-54,-26 Q-62,-100 0,-102 Q62,-100 54,-26 Q30,-74 0,-70 Q-30,-74 -54,-26Z" fill="{hair}"/>')
+    ey = 13 * blink
+    for ex in (-22, 22):
+        o += f'<ellipse cx="{ex}" cy="-10" rx="11" ry="{ey:.1f}" fill="#f4eee0" stroke-width="3"/><circle cx="{ex + lx * 4:.1f}" cy="{-10 + ly * 3:.1f}" r="6" fill="#1a1010" stroke="none"/>'
+    o += '<path d="M-34,-26 Q-22,-34 -10,-28 M34,-26 Q22,-34 10,-28" fill="none" stroke-width="4"/>'
+    if reveal > .02:
+        w = 38 + 26 * reveal
+        o += (f'<path d="M{-w},18 Q0,{22 + 54 * reveal:.0f} {w},18 Q0,{20 + 22 * reveal:.0f} {-w},18Z" fill="#3a0a10" stroke-width="5"/>'
+              f'<path d="M{-w + 6},20 l5,{10 * reveal + 4:.0f} l7,-8 M{w - 6},20 l-5,{10 * reveal + 4:.0f} l-7,-8" fill="none" stroke="#f4f0e0" stroke-width="3"/>')
+    mk = 1 - reveal
+    if mk > .02:
+        o += (f'<g transform="translate(0,{(1 - mk) * 70:.1f}) rotate({(1 - mk) * -20:.1f})"><path d="M-50,6 Q0,-4 50,6 Q44,50 0,62 Q-44,50 -50,6Z" fill="#f2f4f6"/>'
+              f'<path d="M-50,10 L-72,-4 M50,10 L72,-4" fill="none" stroke-width="3"/><path d="M-36,22 Q0,28 36,22 M-32,36 Q0,42 32,36" fill="none" stroke="#c4c8d0" stroke-width="3"/></g>')
+    o += '</g></g></g>'
+    return o
+
+
+def busco(x, y, s=1.0, t=0.0, mode="swim", flip=False, look=(0.0, 0.0), alpha=1.0, rise=1.0, shell="#4c5a3a", shell2="#6e7c50", skin="#59634a", eyec="#ffe27a", mouth=0.0):
+    """Rigged Beast of Busco (giant snapping turtle, side view, faces +x, shell waterline/feet at (x, y), ~700 wide).
+    mode: swim (shell hump + head sticking up, bobbing in water; rise=0..1 how far it is above water) | walk (plods on land, legs move) | face (huge head, centred at x, y)."""
+    sn = _m.sin
+    f = -1 if flip else 1
+    lx, ly = look
+    blink = .1 if (t % 4.1) < .14 else 1.0
+    mo = max(mouth, .1 + .08 * sn(t * 1.3))
+
+    def head(rot=0.0, sc=1.0):
+        h = f'<g transform="rotate({rot + sn(t * 1.0) * 2:.1f}) scale({sc})">'
+        h += (f'<path d="M-70,-50 Q-60,-96 10,-92 Q96,-90 130,-30 Q144,0 118,{14 + 40 * mo:.0f} Q50,{30 + 52 * mo:.0f} -50,{40 + 20 * mo:.0f} Q-90,20 -70,-50Z" fill="{skin}"/>'
+              f'<path d="M126,-24 Q150,-10 130,{10 + 30 * mo:.0f}" fill="none" stroke-width="5"/>'
+              f'<path d="M-60,-30 q40,-30 90,-14 M-40,0 q30,10 70,0" fill="none" stroke="{shell}" stroke-width="5"/>'
+              f'<circle cx="52" cy="-46" r="24" fill="{eyec}" opacity=".3" stroke="none"/><ellipse cx="52" cy="-46" rx="13" ry="{13 * blink:.1f}" fill="{eyec}" stroke-width="4"/>'
+              f'<ellipse cx="{52 + lx * 5:.1f}" cy="{-46 + ly * 4:.1f}" rx="4" ry="{9 * blink:.1f}" fill="#120a04" stroke="none"/>')
+        if mo > .2:
+            h += f'<path d="M-30,{36 + 18 * mo:.0f} Q50,{52 + 30 * mo:.0f} 116,{18 + 30 * mo:.0f} Q60,{40 + 24 * mo:.0f} -30,{36 + 18 * mo:.0f}Z" fill="#3a0a10" stroke-width="4"/>'
+        return h + '</g>'
+
+    o = f'<g transform="translate({x},{y}) scale({f * s},{s})" {OUT} opacity="{alpha}">'
+    if mode == "face":
+        return o + f'<g transform="translate(0,{sn(t * 1.4) * 5:.1f}) scale(1.0)">{head(0, 2.4)}</g></g>'
+    walk = mode == "walk"
+    ph = t * 2.2
+    if walk:
+        bob = -abs(sn(ph)) * 5
+        for px, off in ((-190, 0), (150, _m.pi)):
+            a = sn(ph + off) * 18
+            o += f'<g transform="translate({px},-80) rotate({a:.1f})"><path d="M-44,-30 Q-60,50 -50,84 L50,84 Q58,50 44,-30Z" fill="{skin}"/><path d="M-34,84 v-14 M0,84 v-14 M34,84 v-14" fill="none" stroke-width="4"/></g>'
+        o += f'<g transform="translate(0,{bob:.1f})">'
+        o += f'<path d="M-330,-110 Q-390,-100 -380,-60 Q-330,-70 -300,-100Z" fill="{skin}"/><path d="M-340,-104 l-20,-34 l30,10 l8,-36 l16,36" fill="{shell}"/>'
+        for px, off in ((-120, _m.pi), (230, 0)):
+            a = sn(ph + off) * 18
+            o += f'<g transform="translate({px},-80) rotate({a:.1f})"><path d="M-44,-30 Q-60,50 -50,84 L50,84 Q58,50 44,-30Z" fill="{skin}"/><path d="M-34,84 v-14 M0,84 v-14 M34,84 v-14" fill="none" stroke-width="4"/></g>'
+        o += (f'<path d="M-340,-80 Q-340,-380 -20,-400 Q300,-390 330,-110 Q330,-60 270,-60 L-290,-60 Q-340,-60 -340,-80Z" fill="{shell}"/>'
+              f'<path d="M-250,-330 Q-80,-360 -40,-190 Q-170,-170 -300,-200Z M-20,-380 Q140,-350 130,-200 Q40,-170 -30,-190Z M160,-340 Q280,-300 290,-160 Q210,-180 140,-200Z" fill="{shell2}" stroke-width="4"/>')
+        hy = -170 + sn(ph * .5) * 6
+        o += f'<g transform="translate(330,{hy:.0f}) scale(.62)">{head(-6 + sn(ph) * 5)}</g></g></g>'
+        return o
+    # swimming in water: only shell top + head visible; draw ripples around
+    bobw = sn(t * 1.3) * 5
+    r = rise
+    o += f'<g transform="translate(0,{bobw:.1f})">'
+    o += (f'<path d="M-330,{60 - 170 * r + 170:.0f} Q-300,{-300 * r:.0f} -20,{-330 * r:.0f} Q280,{-300 * r:.0f} 330,{60:.0f}Z" fill="{shell}"/>'
+          f'<path d="M-200,{-230 * r:.0f} Q-60,{-300 * r:.0f} 40,{-240 * r:.0f} Q-40,{-180 * r:.0f} -190,{-170 * r:.0f}Z M80,{-250 * r:.0f} Q190,{-240 * r:.0f} 230,{-160 * r:.0f} Q150,{-140 * r:.0f} 70,{-170 * r:.0f}Z" fill="{shell2}" stroke-width="4"/>')
+    if r > .3:
+        o += f'<g transform="translate(330,{-60 - 140 * r:.0f}) scale(.62)">{head(-10 + sn(t * .8) * 6)}</g>'
+    o += '</g>'
+    o += (f'<path d="M-420,16 q60,-16 120,0 t120,0 t120,0 t120,0 t120,0 t120,0 t120,0" fill="none" stroke="#bcd4e8" stroke-width="6" opacity="{.5 + .3 * sn(t * 2):.2f}"/>')
+    return o + '</g>'
