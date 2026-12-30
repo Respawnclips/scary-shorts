@@ -74,6 +74,7 @@
   },
   {
    "name": "rage",
+   "cap": 0.5,
    "from": 5,
    "move": [
     0,
