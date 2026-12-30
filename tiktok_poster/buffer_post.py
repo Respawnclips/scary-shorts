@@ -31,7 +31,7 @@ AHEAD = 9                        # videos kept scheduled; Buffer's free plan all
 LEAD = timedelta(minutes=15)     # never schedule closer to now than this
 MAX_TAGS = 5                     # Buffer refuses TikTok posts with more hashtags
 MAX_UPLOAD = 100 * 1000 * 1000   # Buffer's limit for an upload in one request
-FAIL_PAUSE = 3 * 3600            # after an error; the free plan allows 1000 API requests per 30 days
+PAUSE = 3 * 3600                 # after an error, or when Buffer has no room; the free plan allows 1000 API requests per 30 days
 
 
 class BufferError(Exception):
@@ -189,16 +189,19 @@ def cmd_run(a):
     if not queue(cfg, posted) or sum(parse(p["due"]) > now for p in posted.values()) >= ahead:
         return log("nothing to do") if a.dry_run else None
     try:
-        fill(cfg, state, now, ahead, a.dry_run)
+        if not fill(cfg, state, now, ahead, a.dry_run) and not a.dry_run:
+            state["pause_until"] = time.time() + PAUSE      # e.g. own posts fill the Buffer queue: do not ask again every 10 minutes
+            save(STATE, state)
     except (BufferError, requests.RequestException) as e:
         log("ERROR", e)
         if not a.dry_run:
-            state["pause_until"] = time.time() + FAIL_PAUSE
+            state["pause_until"] = time.time() + PAUSE
             save(STATE, state)
         sys.exit(1)
 
 
 def fill(cfg, state, now, ahead, dry):
+    """Returns how many videos were scheduled."""
     posted = state["posted"]
     remote = fetch_posts(cfg)
     by_id = {p["id"]: p for p in remote}
@@ -221,7 +224,8 @@ def fill(cfg, state, now, ahead, dry):
         save(STATE, state)
     room = ahead - sum(parse(p["dueAt"]) > now for p in live)
     slots = free_slots(now, [parse(p["dueAt"]) for p in live])
-    for vid in todo[:max(room, 0)]:
+    batch = todo[:max(room, 0)]
+    for vid in batch:
         due, text = next(slots), caption(vid)
         if dry:
             log(f"would schedule {vid} at {due:%a %d %b %H:%M}: {text!r}")
@@ -230,6 +234,7 @@ def fill(cfg, state, now, ahead, dry):
         posted[vid] = {"post_id": post_id, "due": due.isoformat()}
         save(STATE, state)
         log(f"scheduled {vid} at {due:%a %d %b %H:%M}")
+    return len(batch)
 
 
 def cmd_status(a):
