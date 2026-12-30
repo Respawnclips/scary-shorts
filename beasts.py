@@ -4,7 +4,7 @@ import math as _m, random
 from functools import lru_cache
 from toon import tint, uid, OUT, glow
 
-__all__ = ["nun", "tailypo", "okiku", "tarasque", "cadejo", "tentacle", "kraken_head", "squid", "mari", "longneck", "lizardman", "ghoula", "yulecat", "thunderbird", "vetala", "sealskin", "seal", "hidebehind", "domovoi", "blackbeard", "yeti", "fireball", "soucouyant", "horseman", "fairy", "kasha"]
+__all__ = ["nun", "tailypo", "okiku", "tarasque", "cadejo", "tentacle", "kraken_head", "squid", "mari", "longneck", "lizardman", "ghoula", "yulecat", "thunderbird", "vetala", "sealskin", "seal", "hidebehind", "domovoi", "blackbeard", "yeti", "fireball", "soucouyant", "horseman", "fairy", "kasha", "scratcher", "piasa", "sombreron", "tokoloshe", "jackalope", "hoopsnake", "wildman", "dokkaebi", "llorona", "bearlake", "leshy", "piltdown", "howler", "churel", "busco"]
 
 ND = 'stroke="none"'
 sn, cs = _m.sin, _m.cos
@@ -663,7 +663,7 @@ def _catbody(x, y, s, t, mode, f, head, c, c2, dark, tailf=None, mane=None, stri
     if mode == "head": return o + f'<g transform="translate(0,{sn(t * 1.6) * 8:.1f})">{head}</g></g>'
     tl = sn(t * 2.2) * 40
     if mode == "sit":
-        o += shadow(250, 22) + sh(f"M-80,-44 Q-280,-20 {-292 + tl:.0f},-190 Q{-306 + tl:.0f},-294 {-240 + tl:.0f},-312 Q{-196 + tl:.0f},-300 {-224 + tl:.0f},-250 Q{-236 + tl:.0f},-170 -190,-128 Q-140,-96 -60,-114Z", c, sx=10, extra="" if not stripes else ln(f"M{-300 + tl:.0f},-230 h70 M{-292 + tl:.0f},-180 h70 M-250,-110 l50,-30", stripes, 13))
+        o += shadow(250, 22) + ("" if tailf else sh(f"M-80,-44 Q-280,-20 {-292 + tl:.0f},-190 Q{-306 + tl:.0f},-294 {-240 + tl:.0f},-312 Q{-196 + tl:.0f},-300 {-224 + tl:.0f},-250 Q{-236 + tl:.0f},-170 -190,-128 Q-140,-96 -60,-114Z", c, sx=10, extra="" if not stripes else ln(f"M{-300 + tl:.0f},-230 h70 M{-292 + tl:.0f},-180 h70 M-250,-110 l50,-30", stripes, 13)))
         o += sh(fur(((-160, 4), (-182, -80), (-140, -210), (-50, -300), (50, -320), (140, -270), (164, -150), (150, 4), (0, 14)), 20, 32, 77), c, "fur", (-170, -310, 160, 0), 77, 7, sx=26, extra=(ln("M-120,-220 Q-90,-190 -96,-150 M-150,-150 Q-116,-130 -120,-90 M-166,-84 Q-130,-70 -130,-36", stripes, 13) if stripes else "") + ln("M-70,0 Q-150,-20 -110,-130 Q-90,-170 -40,-180", tint(c, -.6), 6))
         o += sh(fur(((-30, -280), (50, -300), (126, -270), (110, -190), (50, -120), (-12, -190)), 20, 26, 78), c2, "fur", (-20, -290, 116, -140), 78, 5, sx=10)
         for px in (4, 100): o += f'<g transform="translate({px},0)">' + f'<g transform="translate(0,-164)">{sh(flimb(150, 38, 30, 10, 79), c, "fur", (-38, 0, 38, 150), 79, 6, sx=14)}</g>' + f'<g transform="translate(-4,-20)">{_bigpaw(c, 1.05)}</g></g>'
@@ -1094,7 +1094,501 @@ def kasha(x, y, s=1.0, t=0.0, mode="walk", flip=False, look=(0.0, 0.0), eyec="#f
         return o
     if mode == "face": return _catbody(x, y, s * k, t, "head", -1 if flip else 1, H, c, c2, dark)
     f = -1 if flip else 1
-    if mode == "sit": return f'<g transform="translate({x},{y}) scale({f * s},{s})" {OUT}>{tails(-70, -60)}</g>' + _catbody(x, y, s * k, t, "sit", f, H, c, c2, dark, stripes=ST)
+    if mode == "sit": return f'<g transform="translate({x},{y}) scale({f * s},{s})" {OUT}>{tails(-70, -60)}</g>' + _catbody(x, y, s * k, t, "sit", f, H, c, c2, dark, lambda tl: "", stripes=ST)
     man = None
     if hi: man = sh("M-220,-330 L-226,-420 L-180,-380 L-160,-470 L-112,-400 L-80,-490 L-34,-410 L6,-500 L44,-412 L92,-490 L120,-400 L180,-460 L190,-360 Q0,-420 -220,-330Z", c, w=6, extra=ln("M-190,-380 l-20,-24 M-130,-404 l-22,-40 M-50,-414 l-24,-46 M30,-420 l-20,-50 M110,-414 l-14,-46", ST, 7))
     return _catbody(x, y, s * k, t * (1.6 if hi else 1), "walk", f, H, c, c2, dark, lambda tl: f'<g transform="scale({1 / k:.3f})">{tails(-160, -230)}</g>', man, ST)
+
+
+# ------------------------------------------------------------------ Cock Lane ghost
+def scratcher(x, y, s=1.0, t=0.0, mode="float", flip=False, look=(0.0, 0.0), alpha=.85, shroud="#cfd6e4", glowc="#bfe8ff"):
+    """Spirit in a long shroud and a frilled nightcap, ~520 tall, hem at (x, y), floats. mode: float | scratch (at a wall to the right) | loom | face (head only)."""
+    f = -1 if flip else 1; hov = -26 - sn(t * 1.4) * 14; lean = sn(t) * 3; bl = .15 if (t % 3.5) < .14 else 1.0; SK = "#c3cbd2"; SD = tint(shroud, -.45)
+    if mode == "scratch": a1, e1 = -78 + sn(t * 15) * 9, 22 + sn(t * 15 + 1) * 16; a2, e2 = 14 + sn(t * 1.5) * 6, -12; lean = 5
+    elif mode == "loom": a1, e1, a2, e2 = -86 + sn(t * 2.4) * 8, 6, 86 - sn(t * 2.1) * 8, -6; lean = -6 + sn(t * 2.5) * 3
+    else: a1, e1 = -16 - sn(t * 1.3) * 7, 14 + sn(t * 1.7) * 8; a2, e2 = 16 + sn(t * 1.2 + 1) * 7, -14 - sn(t * 1.6) * 8
+
+    def arm(a, e, th):
+        return (f'<g transform="rotate({a:.1f})"><g transform="translate(0,106) rotate({e:.1f})"><g transform="translate(0,82)">{hand(SK, th, "#3a3f4c", 1.25, 8)}</g>'
+                + sh(f"M-16,-8 Q-26,40 -34,76 L-20,92 L-10,78 L2,98 L12,78 L24,90 L34,72 Q26,40 16,-8 Q0,-18 -16,-8Z", shroud, w=5, sx=8, extra=folds(((-4, 0, -12, 84, 5), (8, 4, 14, 84, 5)), shroud)) + f'</g>{sh(limbd(110, 23, 17, 1.15), shroud, w=5, sx=9)}</g>')
+
+    def head():
+        fr = "".join(f'<circle cx="{cs(q) * 64:.0f}" cy="{-26 + sn(q) * 68:.0f}" r="13" fill="{shroud}" stroke-width="4"/>' for q in (_m.pi * (1.0 + i / 10) for i in range(-1, 12)))
+        h = f'<g transform="rotate({sn(t * .7) * 4 + lx_ * 4:.1f})">' + ln("M-44,30 Q-60,70 -48,116 M44,30 Q60,70 50,112 M-36,34 Q-46,70 -34,100", "#8a909c", 6) + fr
+        h += '<g transform="translate(0,-8) scale(1.24,1.2)">' + gface(SK, t, look, bl, "sunk", glowc, "open", .45 + .3 * sn(t * 2), "#8a909c") + '</g>'
+        h += sh("M-60,-28 Q-84,-128 0,-138 Q84,-128 60,-28 Q48,-72 0,-74 Q-48,-72 -60,-28Z", shroud, w=5.5, sx=10, extra=folds(((-20, -130, -44, -50, 7), (14, -130, 34, -58, 7)), shroud) + ln("M-60,-44 Q-46,-88 0,-90 Q46,-88 60,-44", "#6a86b0", 6))
+        return h + f'<path d="M-6,82 Q-44,64 -40,90 Q-34,106 -4,88 Q30,108 40,90 Q42,64 6,82Z" fill="{shroud}" stroke-width="4"/><path d="M-4,88 L-16,124 L-4,118 M6,88 L18,120 L24,112" fill="none" stroke="{INK}" stroke-width="9"/><path d="M-4,88 L-16,124 M6,88 L18,120" stroke="{shroud}" stroke-width="4"/></g>'
+    lx_ = look[0]; o = f'<g transform="translate({x},{y}) scale({f * s},{s})" {OUT}>'
+    if mode == "face": return o + f'<g opacity="{alpha}">{halo(0, 0, 220, glowc)}{head()}</g></g>'
+    w = sn(t * 2.2) * 22; o += f'<g opacity="{alpha}" transform="translate(0,{hov:.1f})">' + halo(0, -300, 380, glowc, .3)
+    o += sh(f"M-60,-336 Q-124,-160 {-150 + w:.0f},-6" + hem(150 + int(w), -6, t, 7, 16, 40) + " Q124,-160 60,-336Z", shroud, sx=20, extra=folds(((-34, -320, -104 + w, 10, 12), (-12, -310, -44 + w, 10, 12), (12, -310, 22 + w, 10, 13), (36, -320, 96 + w, 10, 12)), shroud)) + '<g opacity=".8">' + "".join(ln(f"M{a},{b} q14,10 26,2 m-22,-2 v10 m10,-7 v10 m9,-10 v8", SD, 3.5) for a, b in ((-70, -120), (30, -190))) + '</g>'
+    o += f'<g transform="translate(0,-330) rotate({lean:.1f})"><g transform="translate(-54,-120)">{arm(a2, e2, -1)}</g>' + sh("M-58,14 Q-60,-60 -66,-110 Q-60,-150 0,-156 Q60,-150 66,-110 Q60,-60 58,14 Q0,28 -58,14Z", shroud, sx=16, extra=folds(((-34, -130, -28, 20, 8), (30, -130, 24, 20, 8)), shroud) + ln("M0,-110 V10", SD, 4) + "".join(f'<circle cx="0" cy="{-90 + i * 30}" r="4.5" fill="#f4f6fa" stroke="{INK}" stroke-width="2.5"/>' for i in range(3)))
+    return o + f'<g transform="translate(0,-196)">{head()}</g><g transform="translate(54,-120)">{arm(a1, e1, 1)}</g></g></g></g>'
+
+
+# ------------------------------------------------------------------ Piasa
+def piasa(x, y, s=1.0, t=0.0, mode="fly", flip=False, look=(0.0, 0.0), col="#2f6b5a", col2="#a83a2c", eyec="#ff3a2a"):
+    """Winged horned river monster, scaly, long tail, faces RIGHT. mode: fly (body centre at (x, y)) | perch (claws at (x, y), ~520 tall) | roar | face (head only)."""
+    f = -1 if flip else 1; lx, ly = look; bl = .1 if (t % 3.1) < .12 else 1.0; roar = mode == "roar"; mo = (.6 + .4 * sn(t * 6)) if roar else 0.0; HN = "#d8cba4"; YL = "#d8a84a"; dk = tint(col, -.45)
+
+    def head(sc):
+        h = f'<g transform="scale({sc}) rotate({sn(t * 1.2) * 4 + lx * 4:.1f})">'
+        for g in (-1, 1): h += f'<g transform="scale({g},1)">' + sh("M30,-84 Q74,-116 88,-150 Q104,-190 86,-236 Q142,-190 130,-130 Q116,-80 62,-56Z", HN, w=6, sx=6, sy=8, extra=ln("M52,-100 Q72,-88 80,-66 M80,-128 Q102,-114 110,-92 M94,-156 Q118,-146 130,-124 M98,-186 Q118,-182 130,-164", tint(HN, -.5), 5) ) + ln("M54,-98 Q74,-116 86,-90 M96,-160 Q112,-160 122,-146", tint(HN, -.6), 0) + sh("M70,-50 Q104,-74 130,-66 Q122,-34 78,-18Z", col, w=5, extra=f'<path d="M80,-46 Q104,-60 118,-58 Q108,-38 84,-28Z" fill="{col2}"/>') + '</g>'
+        # mane / beard
+        h += sh(fur(((-88, -30), (-60, -100), (0, -122), (60, -100), (88, -30), (90, 40), (44, 96), (0, 128), (-44, 96), (-90, 40)), 22, 30, 131), col2, "fur", (-90, -110, 90, 120), 131, 6, sx=14)
+        h += "".join(f'<path transform="translate({a},{b}) rotate({r})" d="M-14,16 Q-10,-18 2,-46 Q14,-14 14,16Z" fill="{c}" stroke-width="5"/>' for a, b, r, c in ((-30, -98, -18, YL), (30, -98, 18, YL), (0, -106, 0, col2)))
+        h += sh("M-74,-24 Q-82,-92 -30,-100 Q0,-92 30,-100 Q82,-92 74,-24 Q72,10 50,30 L44,58 Q0,76 -44,58 L-50,30 Q-72,10 -74,-24Z", col, "scale", (-80, -100, 80, 70), 132, 6, sx=14, extra=f'<path d="M-12,-104 L-16,-30 Q-34,10 -26,60 H26 Q34,10 16,-30 L12,-104Z" fill="{YL}" opacity=".85"/>' + ln("M-50,-88 q8,20 -4,34 M50,-88 q-8,20 4,34 M-10,-70 h20 M-12,-52 h24", dk, 5))
+        for ex in (-40, 40): h += eye(ex, -34, 24, eyec, look, bl, True, 20, .5)
+        for g in (-1, 1): h += sh(f"M{g * 6},-40 Q{g * 24},-66 {g * 70},-72 Q{g * 78},-60 {g * 62},-54 Q{g * 32},-50 {g * 12},-24Z", dk, w=5, sx=3, sy=4)
+        h += sh("M-28,10 Q-30,-10 0,-10 Q30,-10 28,10 Q16,24 0,22 Q-16,24 -28,10Z", tint(col, .12), w=5, sx=5, sy=6) + '<path d="M-16,6 q6,-8 10,2 q-4,8 -10,-2Z M16,6 q-6,-8 -10,2 q4,8 10,-2Z" fill="#0a0808" stroke-width="3"/>'
+        if mo > .05: h += f'<path d="M-46,28 Q0,18 46,28 Q48,{52 + 48 * mo:.0f} 0,{58 + 54 * mo:.0f} Q-48,{52 + 48 * mo:.0f} -46,28Z" fill="#3a0a10" stroke-width="5.5"/><path d="M-22,{54 + 50 * mo:.0f} Q0,{40 + 20 * mo:.0f} 22,{54 + 50 * mo:.0f}Z" fill="#c8505a" {ND}/>' + teeth(((-34, 28, 1.6), (-18, 25, .8), (-6, 24, .7), (6, 24, .7), (18, 25, .8), (34, 28, 1.6)), 22) + teeth(((-28, 50 + 46 * mo, 1.2), (28, 50 + 46 * mo, 1.2)), -20)
+        else: h += ln("M-48,30 Q-20,46 0,38 Q20,46 48,30", INK, 6) + teeth(((-32, 37, 1.3), (-14, 41, .7), (14, 41, .7), (32, 37, 1.3)), 17)
+        for g in (-1, 1):
+            for k, q in enumerate((-8, 14)): m = f"M{g * 52},{22 + q * .5:.0f} Q{g * 120},{10 + q * 2:.0f} {g * 170},{40 + q * 2 + sn(t * 3 + k) * 8:.0f}"; h += ln(m, INK, 10) + ln(m, YL, 5)
+        return h + '</g>'
+    o = f'<g transform="translate({x},{y}) scale({f * s},{s})" {OUT}>'
+    if mode == "face": return o + f'<g transform="translate(0,{sn(t * 1.5) * 6:.1f})">{head(1.3)}</g></g>'
+    fly = mode == "fly"; q = sn(t * 1.6)
+    kf = (.15 + .85 * sn(t * 5 - .5)) if fly else (.55 + .5 * q if roar else .32 + .08 * sn(t * 1.3)); kn = (.15 + .85 * sn(t * 5)) if fly else (.6 + .55 * sn(t * 1.6 + .4) if roar else .38 + .08 * sn(t * 1.3 + .5))
+    bob = sn(t * 5 + 1.2) * 14 if fly else sn(t * 1.8) * 3; tilt = sn(t * 5 + 1.2) * 4 if fly else 0
+
+    def wing(k, dim):
+        c, c2, c3 = (tint(col, -.35), tint(col2, -.35), tint(YL, -.4)) if dim else (col, col2, YL); w = ""
+        tips = [(-52, -318), (-112, -330), (-172, -316), (-226, -282), (-264, -232), (-278, -172), (-258, -112), (-206, -66)]
+        for i, (a, b) in enumerate(tips):                                          # long feathers, painted like the rock mural
+            b *= k; bx, by = -12 - i * 14, (-150 + i * 18) * k; L = _m.hypot(a - bx, b - by) + 1e-3; nx, ny = -(b - by) / L * 21, (a - bx) / L * 21
+            w += sh(f"M{bx + nx:.0f},{by + ny:.0f} Q{(a + bx) / 2 + nx * 1.5:.0f},{(b + by) / 2 + ny * 1.5:.0f} {a:.0f},{b:.0f} Q{(a + bx) / 2 - nx * 1.5:.0f},{(b + by) / 2 - ny * 1.5:.0f} {bx - nx:.0f},{by - ny:.0f}Z", (c2, c3, c)[i % 3], w=5, sx=5, extra=ln(f"M{bx:.0f},{by:.0f} L{a * .9 + bx * .1:.0f},{b * .9 + by * .1:.0f}", tint(c2, -.5), 4))
+        for i in range(6): a, b = -40 - i * 26, (-190 + i * 22) * k; w += f'<ellipse cx="{a}" cy="{b:.0f}" rx="24" ry="{max(9, 34 * abs(k)):.0f}" fill="{(c, c2)[i % 2]}" stroke-width="5" transform="rotate(-28 {a} {b:.0f})"/>'
+        w += sh(f"M24,24 Q30,{-100 * k:.0f} -20,{-214 * k:.0f} Q-60,{-226 * k:.0f} -66,{-190 * k:.0f} Q-70,{-80 * k:.0f} -60,20 Q-20,44 24,24Z", c, "scale", (-70, -210, 30, 40), 133, 6, sx=10)
+        return f'<g transform="translate(-10,-62)">{w}</g>'
+    o += (shadow(150, 16) if not fly else "") + f'<g transform="translate(0,{(0 if fly else -200) + bob:.1f}) rotate({tilt:.1f})">'
+    sw = sn(t * (5 if fly else 1.6) - 1) * 40; ex, ey = -410 + sw * .3, 40 + sw
+    o += sh(f"M-110,-10 Q-270,{44 + sw * .6:.0f} {ex:.0f},{ey - 12:.0f} L{ex:.0f},{ey + 12:.0f} Q-270,{112 + sw * .6:.0f} -110,86Z", col, sx=4, sy=12, extra="".join(f'<path d="M{-160 - i * 50},{-20 + i * 6 + sw * .3:.0f} l24,0 l-8,150 l-24,0Z" fill="{(col2, YL)[i % 2]}" opacity=".9"/>' for i in range(5)))
+    o += sh(f"M{ex + 14:.0f},{ey - 12:.0f} Q{ex - 20:.0f},{ey - 60:.0f} {ex - 104:.0f},{ey - 66:.0f} Q{ex - 66:.0f},{ey - 22:.0f} {ex - 112:.0f},{ey:.0f} Q{ex - 66:.0f},{ey + 22:.0f} {ex - 104:.0f},{ey + 66:.0f} Q{ex - 20:.0f},{ey + 60:.0f} {ex + 14:.0f},{ey + 12:.0f}Z", col2, w=5.5, sx=4, extra=ln(f"M{ex:.0f},{ey:.0f} L{ex - 80:.0f},{ey:.0f} M{ex:.0f},{ey - 8:.0f} L{ex - 76:.0f},{ey - 50:.0f} M{ex:.0f},{ey + 8:.0f} L{ex - 76:.0f},{ey + 50:.0f}", YL, 5)) + wing(kf, True)
+    tal = "".join(f'<g transform="rotate({a})">' + '<path d="M-6,36 Q-4,56 4,66 Q12,54 8,34Z" fill="' + HN + '" stroke-width="3.5"/>' + f'<path d="M-9,0 L-8,38 Q0,46 9,38 L10,0Z" fill="{YL}" stroke-width="4.5"/>' + ln("M-6,16 h13 M-6,28 h13", tint(YL, -.5), 3) + '</g>' for a in ((60, 20, -18, -56) if fly else (74, 30, -30, -74)))
+    for i, px in enumerate((-46, 52)):
+        o += f'<g transform="translate({px},56) rotate({(40 + i * 8 + sn(t * 5) * 6) if fly else 0:.0f}) scale({.75 if fly else 1})">' + f'<g transform="translate(0,122)">{tal}</g>' + sh("M-13,70 L-11,126 H11 L13,70Z", YL, w=5, sx=5, extra=ln("M-12,88 h24 M-12,104 h24", tint(YL, -.5), 3)) + sh(fur(((-34, -30), (30, -30), (30, 40), (14, 88), (-16, 88), (-32, 40)), 8, 20, 134), col, "scale", (-34, -30, 34, 80), 134, 5.5, sx=10) + '</g>'
+    o += sh("M-176,10 Q-140,-90 0,-98 Q110,-98 156,-40 Q176,30 122,84 Q0,122 -122,84 Q-190,64 -176,10Z", col, "scale", (-176, -98, 160, 110), 135, 7, sx=14, sy=20, extra=f'<path d="M-120,64 Q0,110 150,20 L150,140 H-140Z" fill="{YL}"/>' + ln("M-70,84 q6,16 2,34 M-30,90 q6,16 2,34 M12,90 q6,16 2,34 M54,82 q8,14 4,34 M92,64 q8,16 6,34", col2, 7))
+    o += sh("M80,-50 Q150,-100 150,-180 L236,-166 Q236,-50 150,40Z", col, "scale", (80, -180, 236, 30), 136, 6.5, sx=12, extra=f'<path d="M150,50 Q226,-50 218,-170 L250,-166 Q250,-40 170,50Z" fill="{YL}"/>') + "".join(f'<path d="M{a},{b} q-34,-14 -44,-44 q30,2 56,22Z" fill="{col2}" stroke-width="5"/>' for a, b in ((104, -56), (134, -94), (150, -140)))
+    return o + f'<g transform="translate(205,{-215 + sn(t * 1.1) * 4:.1f})">{head(.86)}</g>{wing(kn, False)}</g></g>'
+
+
+# ------------------------------------------------------------------ El Sombreron
+def sombreron(x, y, s=1.0, t=0.0, mode="walk", flip=False, look=(0.0, 0.0), suit="#20202c", trim="#c8ccd8", skin="#d8b48a"):
+    """Tiny man in black with a huge hat, silver buttons and a guitar, ~330 tall incl. hat, feet at (x, y), faces RIGHT. mode: walk | play | braid | flee."""
+    f = -1 if flip else 1; lx, ly = look; W = mode == "walk"; F = mode == "flee"; ph = t * (5.2 if W else 10); bob = lean = la = ra = lk = rk = 0.0; suit = "#20202c" if suit == "#15151c" else suit
+    if W or F: am = 26 if W else 44; la, ra = sn(ph) * am, -sn(ph) * am; lk, rk = max(0, sn(ph + 1.3)) * 30, max(0, sn(ph + 1.3 + _m.pi)) * 30; bob = -abs(sn(ph)) * (6 if W else 12); lean = 3 if W else 13
+    elif mode == "play": bob = sn(t * 2.4) * 3; lean = sn(t * 1.6) * 4
+    elif mode == "braid": bob = sn(t * 2) * 2; lean = 6 + sn(t * 1.4) * 2
+    bl = .1 if (t % 3.4) < .12 else 1.0; BT = lambda a, b, r=4.5: f'<circle cx="{a}" cy="{b}" r="{r}" fill="{trim}" stroke-width="2.5"/><circle cx="{a - 1.2}" cy="{b - 1.4}" r="{r * .35:.1f}" fill="#fff" {ND}/>'
+
+    def leg(g, a, k):
+        return (f'<g transform="translate({g * 13},-104) rotate({a:.1f})"><g transform="translate(0,52) rotate({k:.1f})">' + sh("M-13,30 L11,30 L12,40 Q34,42 36,53 L-13,53Z", "#0c0c12", w=4.5, sx=5, lt=.7) + '<path d="M-14,48 h-9 M-23,42 l0,12 M-28,48 h10" stroke="' + trim + '" stroke-width="3"/>' + sh("M-11,-6 L-16,38 Q0,46 17,38 L11,-6Z", suit, w=4.5, sx=5) + BT(6, 6, 3) + BT(8, 18, 3) + BT(9, 30, 3) + '</g>' + sh(limbd(54, 14, 11, 1.05), suit, w=4.5, sx=6) + BT(8, 14, 3) + BT(8, 28, 3) + BT(8, 42, 3) + '</g>')
+
+    def guitar(gx, gy, r, k=1.0):
+        g = f'<g transform="translate({gx},{gy}) rotate({r:.1f}) scale({k})"><path d="M-9,-66 L-8,-138 H4 L5,-66Z" fill="#4a2c18" stroke-width="4"/><path d="M-13,-160 L9,-160 L6,-136 L-10,-136Z" fill="#6a3a1c" stroke-width="4"/>' + "".join(f'<circle cx="{q}" cy="{b}" r="3.5" fill="{trim}" stroke-width="2"/>' for q in (-15, 11) for b in (-154, -145))
+        g += sh("M-14,-72 Q-38,-72 -36,-50 Q-34,-40 -40,-32 Q-52,-14 -44,4 Q-30,18 -2,18 Q26,18 40,4 Q48,-14 36,-32 Q30,-40 32,-50 Q34,-72 10,-72Z", "#a85a28", w=5, sx=7, extra='<path d="M-14,-66 Q-30,-66 -28,-50 Q-27,-38 -34,-28 Q-42,-12 -36,0 Q-24,10 -2,10" fill="none" stroke="#e0a050" stroke-width="3"/>')
+        return g + '<circle cx="-2" cy="-30" r="12" fill="#1a0e08" stroke="#e0c070" stroke-width="4"/><path d="M-14,0 h24" stroke-width="7"/>' + "".join(ln(f"M{-7 + i * 3.4:.1f},-134 V0", "#e8e4d4", 1.3) for i in range(4)) + ln("M-8,-84 h12 M-8,-98 h12 M-8,-112 h12 M-8,-124 h12", trim, 2) + '</g>'
+
+    def arm(px, a, e, th=1):
+        return (f'<g transform="translate({px},-112) rotate({a:.1f})"><g transform="translate(0,42) rotate({e:.1f})"><g transform="translate(0,38)">{hand(skin, th, None, .62, 3)}</g><path d="M-11,32 h22 v8 h-22Z" fill="#ece8dc" stroke-width="3"/>{sh("M-10,-5 L-13,34 Q0,40 13,34 L10,-5 Q0,-12 -10,-5Z", suit, w=4.5, sx=5)}{BT(-6, 28, 2.6)}{BT(2, 30, 2.6)}</g>{sh(limbd(44, 14, 10, 1.1), suit, w=4.5, sx=6)}<path d="M-14,-4 Q-12,-15 0,-16 Q12,-15 14,-4" fill="none" stroke="{trim}" stroke-width="4"/></g>')
+    o = f'<g transform="translate({x},{y}) scale({f * s},{s})" {OUT}>{shadow(48, 8)}<g transform="translate(0,{bob:.1f})">{leg(-1, la, lk)}{leg(1, ra, rk)}<g transform="translate(0,-100) rotate({lean:.1f})">'
+    if W or F: o += guitar(-14, -82, -34 + sn(ph) * 6)
+    A = {"play": (-118 + sn(t * 1.4) * 4, -10), "braid": (-150 + sn(t * 6) * 18, -28 + sn(t * 7) * 24), "flee": (ra * 1.2, -50)}.get(mode, (ra * .9, -14)); B = {"play": (-14 + sn(t * 11) * 9, 62 + sn(t * 11 + 1) * 12), "braid": (-135 + sn(t * 6 + 1.5) * 18, -34 + sn(t * 7 + 1) * 24), "flee": (-165 + sn(t * 12) * 6, -70)}.get(mode, (la * .9, -14))
+    if mode != "play": o += arm(-26, *A, -1)
+    o += sh("M-28,8 Q-24,-50 -32,-96 Q-32,-122 0,-126 Q34,-122 34,-96 Q26,-50 29,8 Q0,16 -28,8Z", suit, w=5, sx=8, extra='<path d="M-10,-128 L1,-30 L12,-128Z" fill="#ece8dc"/>') + f'<path d="M-29,-4 Q0,4 30,-4 L30,8 Q0,16 -29,8Z" fill="#a8242e" stroke-width="4"/><path d="M-13,-122 Q-20,-60 -8,0 M15,-122 Q22,-60 10,0" fill="none" stroke="{trim}" stroke-width="4"/>' + "".join(BT(-16, -90 + i * 22) + BT(18, -90 + i * 22) for i in range(4)) + '<path d="M1,-112 Q-20,-124 -20,-108 Q-18,-98 1,-108 Q22,-98 24,-108 Q22,-124 1,-112Z" fill="#a8242e" stroke-width="3.5"/>'
+    if mode == "play": o += arm(-26, -60 + sn(t * 1.4) * 4, -62, -1).replace("translate(-26,-112)", "translate(24,-112)", 1) + guitar(8, -46, 76 + sn(t * 1.6) * 3, 1.05)
+    hr = sn(t * 1.2) * 3 + lx * 4 + (sn(t * 2.4) * 5 - 4 if mode == "play" else 0)
+    o += f'<g transform="translate(1,-136) rotate({hr:.1f})"><path d="M-30,-14 Q-38,14 -28,22 L-20,8Z M30,-14 Q38,14 28,22 L20,8Z" fill="#17131a" stroke-width="4"/><g transform="translate(0,-9) scale(.68)">' + gface(skin, t, look, bl, "live", "#5a1a14", "open" if F else "line", .7, "#17131a", hollow=False, mean=-8 if F else 16) + '</g>'
+    if not F: o += '<path d="M-13,12 Q1,25 15,12 Q1,17 -13,12Z" fill="#efe6c8" stroke-width="3"/>'
+    o += '<path d="M0,4 Q-9,1 -15,8 Q-22,12 -25,4 Q-23,17 -13,14 Q-5,13 0,8 Q5,13 13,14 Q23,17 25,4 Q22,12 15,8 Q9,1 0,4Z" fill="#17131a" stroke-width="2.5"/><path d="M-4,28 L0,44 L5,28Z" fill="#17131a" stroke-width="2.5"/><path d="M-44,-34 Q0,-14 44,-34 L38,-20 Q0,-2 -38,-20Z" fill="#000" opacity=".4" ' + ND + '/>'
+    HT = "#17171f"; o += f'<g transform="translate(0,-60) rotate({sn(t * 3) * 2 if F else 0:.1f})">' + sh("M-34,4 Q-36,-46 -18,-90 Q-8,-102 0,-92 Q8,-102 18,-90 Q36,-46 34,4Z", HT, w=5, sx=8, lt=.6, extra=ln("M0,-90 V-20", "#05050a", 5) + ln("M-20,-70 q8,10 0,20 q-8,10 0,20 M20,-70 q-8,10 0,20 q8,10 0,20", trim, 3))
+    o += sh("M-152,-12 Q-158,-26 -140,-24 Q-80,2 0,2 Q80,2 140,-24 Q158,-26 152,-12 Q130,26 0,28 Q-130,26 -152,-12Z", HT, w=5, sx=4, sy=10, lt=.6, extra=ln("M-140,-12 Q-90,16 0,18 Q90,16 140,-12", trim, 3.5) + "".join(f'<circle cx="{a}" cy="{12 - a * a * .0012:.0f}" r="3.4" fill="{trim}"/>' for a in range(-110, 111, 22))) + f'<path d="M-35,-8 Q0,6 35,-8 L35,4 Q0,18 -35,4Z" fill="{trim}" stroke-width="4"/>' + "".join(f'<path d="M{a},{3 - abs(a) * .1:.0f} l5,-5 l5,5 l-5,5Z" fill="#a8242e" stroke-width="1.5"/>' for a in (-26, -5, 16)) + '</g></g>'
+    return o + arm(26, *B) + '</g></g></g>'
+
+
+# ------------------------------------------------------------------ Tokoloshe
+def tokoloshe(x, y, s=1.0, t=0.0, mode="walk", flip=False, look=(0.0, 0.0), alpha=1.0, k=0.0, eyec="#ffe04a", **kw):
+    """Hairy dwarf spirit with long arms and big ears, ~290 tall, feet at (x, y), faces RIGHT. mode: walk | creep | run | stand | swallow (k 0..1) | whisper | jump | peek."""
+    c, c2 = kw.get("fur", "#4e4338"), kw.get("fur2", "#a08a6e"); f = -1 if flip else 1; lx, ly = look; ph = t * {"walk": 6.5, "creep": 4.2, "run": 11.0}.get(mode, 0); bob = lean = la = ra = lk = rk = 0.0; al, el = 12 + sn(t * 1.5) * 3, -10.0; ar, er = -12 - sn(t * 1.5) * 3, 10.0; mo = .15; e = 0
+    if mode in ("walk", "creep", "run"):
+        i = ("walk", "creep", "run").index(mode); am = (30, 22, 46)[i]; la, ra = sn(ph) * am, -sn(ph) * am; lk, rk = max(0, sn(ph + 1.3)) * 36, max(0, sn(ph + 1.3 + _m.pi)) * 36; bob = -abs(sn(ph)) * (8, 4, 14)[i]; lean = (8, 24, 18)[i]
+        if i == 1: al, el, ar, er = -52 + sn(ph) * 10, -34, -64 - sn(ph) * 10, -30
+        else: al, ar = ra * .9, la * .9; er = -10
+    elif mode == "swallow": e = cl(k * 2) * (1 - cl((k - .72) * 5)); ar, er = -70 * e - 6, -130 * e - 10; mo = .12 + (.9 if .28 < k < .66 else 0); lean = 4 + (10 if .7 < k < .85 else 0)
+    elif mode == "whisper": lean = 16 + sn(t * 1.4) * 3; ar, er, al, el = -78, -125, -34, -20; mo = .3 + abs(sn(t * 9)) * .5; bob = sn(t * 2) * 3
+    elif mode == "jump": bob = -abs(sn(t * 4.6)) * 80; al = ar = -150 + sn(t * 9) * 16; el = er = -18; la, ra = sn(t * 9) * 22, -sn(t * 9) * 22; lk = rk = 30; mo = .6
+    elif mode == "peek": al = ar = -40; el = er = -125; bob = sn(t * 1.8) * 3
+    else: bob = sn(t * 1.8) * 2.5
+    bl = .1 if (t % 3.1) < .12 else 1.0; SK = tint(c2, -.15)
+
+    def leg(g, a, q, sd):
+        ft = "".join(f'<ellipse cx="{24 + i * 8}" cy="{8 - (2 - i)}" rx="7.5" ry="8" fill="{SK}" stroke-width="3.5"/>' for i in range(3)) + f'<path d="M-14,-10 Q-20,14 -8,15 L26,15 Q32,6 24,0 Q14,-10 6,-12Z" fill="{SK}" stroke-width="4.5"/>'
+        return f'<g transform="translate({g * 20},-88) rotate({a:.1f})"><g transform="translate(0,42) rotate({q:.1f})"><g transform="translate(0,34)">{ft}</g>{sh(flimb(34, 18, 15, 8, sd), c, "fur", (-18, -10, 18, 36), sd, 5, sx=7)}</g>{sh(flimb(44, 23, 17, 8, sd + 1), c, "fur", (-22, -14, 22, 44), sd + 1, 5, sx=8)}</g>'
+
+    def arm(g, a, q, sd, th):
+        pb = '<ellipse cx="4" cy="38" rx="11" ry="9" fill="#b8b4a8" stroke-width="3.5"/>' if mode == "swallow" and g > 0 and k < .55 else ""
+        return f'<g transform="translate({g * 38},-174) rotate({a:.1f})"><g transform="translate(0,64) rotate({q:.1f})"><g transform="translate(0,60)">{pb}{hand(SK, th, "#2a2018", .95, 7)}</g>{sh(flimb(62, 16, 13, 8, sd), c, "fur", (-16, -8, 16, 62), sd, 5, sx=6)}</g>{sh(flimb(68, 20, 15, 8, sd + 1), c, "fur", (-20, -12, 20, 68), sd + 1, 5, sx=8)}</g>'
+    o = f'<g opacity="{alpha:.2f}" transform="translate({x},{y}) scale({f * s},{s})" {OUT}>{shadow(66, 10)}<g transform="translate(0,{bob:.1f})"><g transform="translate(0,-86) rotate({lean:.1f}) translate(0,86)">{arm(-1, al, el, 141, -1)}</g>{leg(-1, la, lk, 143)}{leg(1, ra, rk, 145)}<g transform="translate(0,-86) rotate({lean:.1f}) translate(0,86)">'
+    o += sh(fur(((-38, -76), (-56, -124), (-42, -184), (0, -208), (42, -184), (56, -124), (38, -76), (0, -62)), 11, 22, 147), c, "fur", (-50, -200, 50, -66), 147, 5.5, sx=13, extra=f'<path d="{fur(((-22, -170), (22, -170), (30, -120), (0, -78), (-30, -120)), 6, 18, 148)}" fill="{c2}"/>') + ln("M-30,-186 Q0,-160 30,-186", INK, 6) + "".join(f'<g transform="translate({a},{-174 + 12 - a * a * .012:.0f})"><path d="M-4,-5 L0,15 L5,-5Z" fill="#efe6c8" stroke-width="2.5"/></g>' for a in (-22, -11, 0, 11, 22))
+    tw = 7 if (t % 2.3) < .2 else 0; o += f'<g transform="translate(4,-222) rotate({sn(t * 1.1) * 3 + lx * 5:.1f})">'
+    for g in (-1, 1): o += f'<g transform="scale({g},1) rotate({tw})">' + sh("M34,-20 Q70,-68 124,-66 Q116,-26 88,-20 Q74,6 40,10Z", SK, w=5, sx=5, extra='<path d="M46,-12 Q74,-46 110,-54 Q98,-28 80,-26 Q66,-4 46,0Z" fill="#9a5a5a"/>') + '<path d="M100,-24 a8,8 0 1 0 6,10" fill="none" stroke="#e0b040" stroke-width="4"/></g>'
+    o += sh(fur(((-52, -8), (-48, -42), (-20, -58), (0, -74), (20, -58), (48, -42), (52, -8), (40, 34), (0, 54), (-40, 34)), 11, 20, 149), c, "fur", (-50, -60, 50, 50), 149, 5.5, sx=11)
+    o += sh("M-42,-18 Q-38,-38 -20,-32 Q0,-24 20,-32 Q38,-38 42,-18 Q46,14 32,30 Q0,48 -32,30 Q-46,14 -42,-18Z", c2, w=4.5, sx=8, extra=ln("M-38,8 Q-28,14 -28,28 M38,8 Q28,14 28,28 M-10,-22 h20", tint(c2, -.5), 3.5))
+    for ex in (-20, 20): o += eye(ex, -10, 16, eyec, look, bl, True, 10, .4, ry=.95)
+    o += sh("M-42,-22 Q-22,-38 0,-22 Q22,-38 42,-22 Q36,-12 20,-18 Q6,-22 0,-10 Q-6,-22 -20,-18 Q-36,-12 -42,-22Z", tint(c2, -.12), w=4, sx=2, sy=4) + f'<path d="M-15,10 Q-12,-4 0,-3 Q12,-4 15,10 Q8,15 0,12 Q-8,15 -15,10Z" fill="{tint(c2, -.2)}" stroke-width="4"/><path d="M-8,8 h4 M4,8 h4" stroke-width="5"/>'
+    return o + f'<path d="M-27,21 Q0,14 27,21 Q26,{26 + 22 * mo:.0f} 0,{28 + 26 * mo:.0f} Q-26,{26 + 22 * mo:.0f} -27,21Z" fill="#2a0a10" stroke-width="4"/>' + teeth(((-19, 21, 1), (-7, 19, .7), (7, 19, .7), (19, 21, 1)), 11) + teeth(((-13, 27 + 21 * mo, .7), (13, 27 + 21 * mo, .7)), -8) + f'</g>{arm(1, ar, er, 151, 1)}</g></g></g>'
+
+
+# ------------------------------------------------------------------ jackalope
+def jackalope(x, y, s=1.0, t=0.0, mode="sit", flip=False, look=(0.0, 0.0), alpha=1.0, sing=0.0, antler="#d2bc94", eyec="#c8801e", **kw):
+    """Antlered jackrabbit, feet at (x, y), faces RIGHT, ~330 tall with antlers. mode: sit | hop | sing | stare. sing=1 also opens the mouth in other modes."""
+    c, c2 = kw.get("fur", "#a08060"), kw.get("fur2", "#e6d6b8"); f = -1 if flip else 1; lx, ly = look; up = {"sit": -26, "sing": -64, "stare": -12, "hop": -14}[mode]; hop = lg = 0.0
+    if mode == "hop": q = t * 5.2; hop = -abs(sn(q)) * 110; up = -14 + sn(q) * 24; lg = max(0, sn(q))
+    up += sn(t * 1.7) * 2; mo = (.25 + abs(sn(t * 7.5)) * .75) * (1.0 if mode == "sing" else sing); bl = .1 if (t % 3.3) < .12 else 1.0; er = sn(t * 2.3) * 7 + (sn(t * 17) * 4 if (t % 2.7) < .35 else 0); ht = (-26 if mode == "sing" else 0) + ly * 6 + sn(t * .9) * 3; dk = tint(c, -.5)
+    o = f'<g opacity="{alpha:.2f}" transform="translate({x},{y}) scale({f * s},{s})" {OUT}><ellipse cx="20" cy="4" rx="{128 + hop * .4:.0f}" ry="11" fill="#000" opacity=".32" {ND}/><g transform="translate(0,{hop:.1f})">'
+    fl = -10 - lg * 60
+    pw = lambda q: f'<g transform="translate(112,14) rotate({fl + q - up * .55:.1f})">' + sh("M-13,-14 Q-10,30 -8,46 L-10,60 L24,62 Q30,50 12,44 Q10,20 15,-14Z", c, "fur", (-12, 0, 12, 50), 160, 5, sx=6, extra=ln("M8,54 v8 M16,54 v7", dk, 3)) + '</g>'
+    o += sh(fur(((-116, -62), (-104, -90), (-82, -88), (-70, -62), (-84, -42), (-106, -42)), 9, 15, 161), "#f4efe2", w=5, sx=7)
+    o += f'<g transform="translate(-24,-60) rotate({up:.1f})">{pw(14)}'
+    o += sh(fur(((-60, -30), (0, -58), (80, -56), (140, -40), (164, 0), (120, 40), (40, 48), (-50, 40)), 9, 22, 162), c, "furx", (-60, -56, 160, 44), 162, 6, sx=8, sy=14, extra=f'<path d="{fur(((60, 18), (110, 0), (170, -30), (180, 20), (120, 60), (20, 60)), 7, 20, 163)}" fill="{c2}"/>') + '</g>'
+    o += f'<g transform="rotate({-lg * 14:.1f} -30 -30)">' + sh("M-30,-30 Q30,-34 84,-28 Q112,-24 108,-8 Q104,0 88,0 H-30 Q-50,-14 -30,-30Z", c, "furx", (-20, -30, 60, 0), 164, 5.5, sx=5, sy=8, extra=ln("M88,-22 v18 M98,-20 v16", dk, 3.5)) + '</g>' + sh(fur(((-104, -50), (-88, -96), (-40, -118), (12, -96), (32, -50), (10, -14), (-60, -6), (-96, -20)), 10, 24, 165), c, "furx", (-100, -110, 30, -10), 165, 6, sx=12, extra=ln("M-6,-86 Q26,-50 -10,-18", dk, 5))
+    o += f'<g transform="translate(-24,-60) rotate({up:.1f})">{pw(0)}<g transform="translate(150,-18) rotate({-up * .55 + ht:.1f})">'
+    o += sh(fur(((-52, 10), (-20, 20), (20, 34), (0, 62), (-40, 70), (-66, 44)), 10, 18, 166), c2, "fur", (-60, 10, 20, 66), 166, 5, sx=8)
+    ear = lambda px, r: f'<g transform="translate({px},-32) rotate({r:.1f})">' + sh("M-17,6 Q-30,-80 0,-146 Q32,-90 17,6Z", c, "fur", (-18, -130, 20, 0), 167, 5.5, sx=7, extra='<path d="M-8,0 Q-16,-76 2,-124 Q20,-80 9,0Z" fill="#c88a86"/><path d="M-20,-112 L0,-152 L22,-112Z" fill="#2a2018"/>') + '</g>'
+
+    def ant(px, r, k):
+        d = "M0,6 Q-10,-40 6,-76 Q14,-100 6,-128 M-3,-32 Q-24,-46 -30,-72 M5,-72 Q28,-78 40,-104 M9,-96 Q-8,-108 -14,-130"
+        return f'<g transform="translate({px},-36) rotate({r}) scale({k})" fill="none"><path d="{d}" stroke-width="20"/><path d="{d}" stroke="{antler}" stroke-width="11"/><path d="M-3,0 Q-13,-40 3,-76" stroke="{tint(antler, .45)}" stroke-width="3"/><path d="M-7,0 q8,4 14,0 M-6,-12 q6,4 12,0" stroke="{tint(antler, -.5)}" stroke-width="3"/></g>'
+    o += ear(-26, -34 - er) + ant(-6, -14, .9)
+    o += sh(fur(((-54, -4), (-40, -40), (0, -50), (34, -36), (62, -6), (66, 18), (40, 36), (0, 42), (-40, 34)), 8, 19, 168), c, "furx", (-50, -44, 60, 36), 168, 6, sx=8, sy=9, extra=f'<path d="M10,16 Q30,2 70,6 V50 H0Z" fill="{c2}"/><ellipse cx="14" cy="-10" rx="27" ry="25" fill="{c2}"/>')
+    if mo > .05: o += f'<path d="M34,24 Q54,20 66,18 Q64,{28 + 24 * mo:.0f} 46,{32 + 24 * mo:.0f} Q32,{30 + 16 * mo:.0f} 34,24Z" fill="#3a1016" stroke-width="4"/><path d="M52,20 h12 v{8 + 6 * mo:.0f} h-12Z M58,20 v{7 + 6 * mo:.0f}" fill="#f8f4e4" stroke-width="2.5"/>'
+    else: o += ln("M64,18 Q56,30 40,26", INK, 4.5) + '<path d="M55,24 h9 v8 h-9Z" fill="#f8f4e4" stroke-width="2.5"/>'
+    o += '<path d="M54,2 Q66,-4 74,4 Q72,16 62,16 Q54,12 54,2Z" fill="#d88a90" stroke-width="4"/>' + eye(16, -11, 20, eyec, look, bl, False, -14, .1, ry=.95) + "".join(f'<path d="M50,{14 + i * 5} q40,{-8 + i * 8} 72,{-14 + i * 14 + sn(t * 5 + i) * 4:.0f}" fill="none" stroke="#fff" stroke-width="2.6"/>' for i in range(3))
+    return o + ant(12, 12, 1.0) + ear(-12, -16 + er) + '</g></g></g></g>'
+
+
+# ------------------------------------------------------------------ hoop snake
+def _body2(pts, w, c, c2, taper=True):
+    n = len(pts); L, R, M, B = [], [], [], []; bands = ""
+    for i, (px, py) in enumerate(pts):
+        a, b = pts[max(0, i - 1)], pts[min(n - 1, i + 1)]; q = _m.hypot(b[0] - a[0], b[1] - a[1]) or 1; nx, ny = -(b[1] - a[1]) / q, (b[0] - a[0]) / q; r = w / 2 * (min(1, .35 + i / n * 2.4) if taper else 1)
+        L.append((px + nx * r, py + ny * r)); R.append((px - nx * r, py - ny * r)); M.append((px + nx * r * .3, py + ny * r * .3)); B.append((px + nx * r * .6, py + ny * r * .6))
+        if i % 4 == 2 and i < n - 2: g = 1.05; bands += f"M{px + nx * r * g:.0f},{py + ny * r * g:.0f} L{px - nx * r * g:.0f},{py - ny * r * g:.0f} "
+    P = lambda z: "M" + " L".join(f"{a:.1f},{b:.1f}" for a, b in z); d = P(L + R[::-1]) + "Z"
+    return f'<path d="{d}" fill="{c}" stroke-width="12"/><path d="{d}" fill="{c}" {ND}/><path d="{bands}" fill="none" stroke="{tint(c, -.6)}" stroke-width="17" stroke-linecap="butt"/><path d="{bands}" fill="none" stroke="{c2}" stroke-width="9" stroke-linecap="butt"/>' + f'<path d="{P(L)}" fill="none" stroke="{tint(c2, .1)}" stroke-width="{w * .16:.0f}" opacity=".85"/>' + ln(P(R), tint(c, -.7), w * .16, .4) + f'<path d="{d}" fill="none" stroke-width="5"/>'
+
+
+def _head2(x, y, ang, mo, look, bl, c, c2, t):
+    """Snake head pointing along ang, side view."""
+    k = -1 if 90 < (ang % 360) < 270 else 1; tg = (t * 1.7) % 1 < .45; o = f'<g transform="translate({x:.1f},{y:.1f}) rotate({ang:.1f}) scale(1.15,{1.15 * k})">'
+    if tg or mo > .3: q = sn(t * 22) * 6; o += f'<path d="M58,6 Q84,{8 + q:.0f} 98,{2 + q:.0f} L118,{-8 + q:.0f} M98,{2 + q:.0f} L118,{12 + q:.0f}" fill="none" stroke="#d8283a" stroke-width="5"/>'
+    o += f'<g transform="rotate({mo * 34:.0f} -10 6)">' + sh("M-24,2 Q20,8 66,8 Q74,18 60,24 Q10,34 -26,22Z", c2, w=5, sx=3, sy=5) + '</g>'
+    if mo > .2: o += f'<path d="M-4,4 L62,4 L{56 - mo * 8:.0f},{10 + mo * 34:.0f} L4,18Z" fill="#4a0c14" stroke-width="3"/>'
+    o += teeth(((50, 6, 1.1), (36, 8, .8)), 15 if mo > .12 else 6)
+    o += sh("M-34,-2 Q-32,-32 2,-34 Q34,-32 62,-14 Q80,-4 72,8 Q30,16 -10,12 Q-30,24 -34,-2Z", c, "scale", (-34, -34, 70, 14), 170, 5.5, sx=4, sy=8, extra=ln("M-20,-20 Q10,-28 40,-16", tint(c, -.6), 7) + ln("M-10,10 Q30,12 70,4", c2, 6)) + '<ellipse cx="64" cy="-5" rx="3.5" ry="2.6" fill="#0a0808" stroke-width="1"/>'
+    return o + eye(18, -13, 13, "#ffc22a", (look[0], look[1] * k), bl, True, -12, .3, ry=.95) + '</g>'
+
+
+def hoopsnake(x, y, s=1.0, t=0.0, mode="coil", flip=False, look=(0.0, 0.0), k=1.0, col="#6c7a3a", col2="#d6cc84", alpha=1.0):
+    """Striped hoop snake, ground at (x, y), faces RIGHT. mode: coil | loop (k 0..1: curls into a ring) | roll (closed ring spinning) | strike (stinger stuck at (0, -150), head on the left)."""
+    f = -1 if flip else 1; bl = .1 if (t % 3.3) < .12 else 1.0; R = 150; o = f'<g opacity="{alpha:.2f}" transform="translate({x},{y}) scale({f * s},{s})" {OUT}>'
+    sting = lambda px, py, a: f'<g transform="translate({px:.1f},{py:.1f}) rotate({a:.1f})">' + sh("M-6,-11 Q30,-14 74,2 Q30,14 -6,11Z", "#c8ced8", w=4.5, sx=2, sy=5) + f'<path d="M0,-13 v26 M10,-13 v26" stroke="{tint(col, -.5)}" stroke-width="5"/></g>'
+    if mode == "coil":
+        o += '<ellipse cx="-120" cy="6" rx="230" ry="13" fill="#000" opacity=".3" ' + ND + '/>'; p = [(-300 + i / 24 * 300, -20 + 12 * sn(i / 24 * 15 + t * 2.2)) for i in range(25)]; b = [(46 * sn(v * 7 - t * 2) * (.35 + v * .65) + v * 30, -20 - v * 300 + 8 * sn(t * 1.4)) for v in (i / 40 for i in range(1, 41))]; hx, hy = b[-1]
+        o += sting(-300, p[0][1], 180) + _body2(p + b, 44, col, col2) + _head2(hx + 6, hy - 6, -24 + sn(t * 1.1) * 12 + look[0] * 6, .15 + .1 * abs(sn(t * 3)), look, bl, col, col2, t)
+    elif mode in ("loop", "roll"):
+        ro = mode == "roll"; kk = 1.0 if ro else max(.05, min(1.0, k)); E = 2 * _m.pi * kk; n = 64
+        p = [((R + (sn(i * .7 + t * 6) * 4 if ro else sn(i * .5 + t * 3) * 6)) * sn(E * i / n), -R - 10 + (R + (sn(i * .7 + t * 6) * 4 if ro else sn(i * .5 + t * 3) * 6)) * cs(E * i / n)) for i in range(n + 1)]
+        o += shadow(120, 11) + f'<g transform="translate(0,{-abs(sn(t * 9)) * 10 if ro else 0:.1f})">'
+        if ro: o += "".join(f'<ellipse cx="{-R - 60 - i * 70}" cy="{-24 - i * 18}" rx="{40 + i * 14}" ry="{16 + i * 6}" fill="#9a8a6a" opacity="{.45 - i * .1:.2f}" {ND}/>' for i in range(4)) + "".join(ln(f"M{-R - 30 - i * 26},{-90 - i * 60} q-40,4 -90,0", "#e8e0c8", 5, .5) for i in range(4))
+        an = _m.degrees(_m.atan2(-sn(E), cs(E))); ex, ey = p[-1]
+        o += f'<g transform="rotate({(t * 560) % 360 if ro else 0:.1f} 0 {-R - 10})">' + sting(p[0][0] - 4, p[0][1] + 2, 180) + _body2(p, 42, col, col2) + _head2(ex, ey, an, .08 if kk >= 1 else .5 + .3 * abs(sn(t * 5)), look, bl, col, col2, t) + '</g></g>'
+    else:
+        p = [(-u * 460, -150 + 46 * sn(u * 9 - t * 8) * u + 30 * u * u) for u in (i / 36 for i in range(37))]; hx, hy = p[-1]
+        o += sting(8, -150, 0) + _body2(p, 42, col, col2) + _head2(hx - 6, hy, 180 + sn(t * 6) * 10, .5 + .4 * abs(sn(t * 5)), look, bl, col, col2, t)
+    return o + '</g>'
+
+
+# ------------------------------------------------------------------ wild man of Orford
+def wildman(x, y, s=1.0, t=0.0, mode="stand", flip=False, look=(0.0, 0.0), k=0.0, skin="#c8a07c", hair="#5e5a46", alpha=1.0, fish=False):
+    """Hairy sea-man with matted hair and beard, ~330 tall, feet at (x, y), faces RIGHT. mode: stand | thrash | eat | run | dive (k 0..1) | laugh."""
+    f = -1 if flip else 1; ph = t * 11 if mode == "run" else 0; bob = lean = la = ra = lk = rk = rot = lift = 0.0; al, el = 16 + sn(t * 1.5) * 3, -12.0; ar, er = -14 - sn(t * 1.5) * 3, 12.0; mo = .12; hr = sn(t * 1.1) * 4 + look[0] * 6
+    if mode == "stand": bob = sn(t * 1.8) * 3; lean = 10 + sn(t * 1.2) * 2; al, ar = 18 + sn(t * 1.3) * 5, -4 - sn(t * 1.1) * 5
+    elif mode == "thrash": bob = sn(t * 13) * 7; lean = sn(t * 10) * 9; al, ar = 120 + sn(t * 11) * 40, -135 + sn(t * 9 + 1) * 45; el, er = 40 + sn(t * 12) * 30, -50 + sn(t * 8) * 30; la, ra = sn(t * 12) * 22, -sn(t * 12) * 22; lk, rk = 24, 24 + sn(t * 9) * 10; mo = .5 + abs(sn(t * 8)) * .5; hr = sn(t * 9) * 12
+    elif mode == "eat": e = .5 + .5 * sn(t * 3.4); lean = 12; bob = sn(t * 3.4) * 2; ar, er = -40 + 6 * e, -112 - 66 * e; al, el = 18, -16; mo = .1 + .6 * e; hr = -4 + sn(t * 3.4) * 4; fish = True
+    elif mode == "run": la, ra = sn(ph) * 46, -sn(ph) * 46; lk, rk = max(0, sn(ph + 1.3)) * 56, max(0, sn(ph + 1.3 + _m.pi)) * 56; bob = -abs(sn(ph)) * 16; lean = 22; al, ar = -sn(ph) * 40 + 6, sn(ph) * 40 - 6; el = er = -60; mo = .4
+    elif mode == "dive": k = cl(k); rot = 20 + k * 75; lift = -sn(k * _m.pi) * 170; al = ar = -168; el = er = -6; la, ra = 10, 6; lk = rk = 18; mo = .6
+    elif mode == "laugh": bob = sn(t * 14) * 4; lean = -10; ar, er = -150 + sn(t * 4) * 12, -25 + sn(t * 9) * 22; al, el = 24, -20; mo = .6 + abs(sn(t * 8)) * .4; hr = -14 + sn(t * 3) * 3
+    bl = .1 if (t % 3.2) < .12 else 1.0; hs = lambda b, sd, n=16: "".join(ln(f"M{(r_ := random.Random(sd * 99 + i)).uniform(b[0], b[2]):.0f},{r_.uniform(b[1], b[3]):.0f} q{r_.uniform(-6, 6):.0f},8 {r_.uniform(-4, 4):.0f},17", hair, 3.6) for i in range(n)); WD = "#5a7a3a"
+
+    def leg(g, a, q, sd):
+        ft = "".join(f'<ellipse cx="{30 + i * 6}" cy="{10 - (2 - i)}" rx="6" ry="7" fill="{skin}" stroke-width="3"/>' for i in range(3)) + sh("M-15,-14 Q-22,14 -10,17 L30,17 Q36,8 26,2 Q14,-8 10,-14Z", skin, w=5, sx=5)
+        return f'<g transform="translate({g * 19},-96) rotate({a:.1f})"><g transform="translate(0,48) rotate({q:.1f})"><g transform="translate(0,33)">{ft}</g>{sh(limbd(38, 15, 12, 1.2), skin, w=5, sx=6, extra=hs((-13, -4, 10, 26), sd, 14))}</g>{sh(limbd(50, 21, 15, 1.1), skin, w=5, sx=8, extra=hs((-18, -4, 14, 40), sd + 1, 16))}</g>'
+
+    def arm(g, a, q, fz, sd):
+        r = f'<g transform="translate({g * 42},-192) rotate({a:.1f})"><g transform="translate(0,64) rotate({q:.1f})"><g transform="translate(0,58)">'
+        if fz: r += '<g transform="translate(4,28) rotate(-60)">' + sh("M-52,0 Q-20,-30 38,-8 L70,-30 Q62,-2 72,24 L38,8 Q-20,28 -52,0Z", "#9ab4c4", "scale", (-30, -26, 60, 24), 171, 5, sx=3, sy=8) + '<path d="M-8,-18 Q8,-36 22,-14Z" fill="#7a94a8" stroke-width="4"/><circle cx="-34" cy="-4" r="6" fill="#f4f0dc" stroke-width="3"/><circle cx="-34" cy="-4" r="2.4" fill="#0a0808" ' + ND + '/>' + ln("M-20,-12 q6,10 0,20", "#4a6474", 4) + '<path d="M10,-22 q8,6 14,0 q2,10 12,6 l-4,-14Z" fill="#a83a3a" stroke-width="3"/></g>'
+        return r + hand(skin, g, "#6a5a40", 1.0, 3) + f'</g>{sh(limbd(62, 15, 11, 1.15), skin, w=5, sx=6, extra=hs((-13, 0, 10, 46), sd, 14))}</g>{sh(limbd(68, 19, 14, 1.12), skin, w=5, sx=7, extra=hs((-16, 0, 12, 50), sd + 1, 12))}</g>'
+    o = f'<g opacity="{alpha:.2f}" transform="translate({x},{y}) scale({f * s},{s})" {OUT}>' + ("" if mode in ("dive", "laugh") else shadow(66, 10)) + f'<g transform="translate(0,{lift - 90 + bob:.1f}) rotate({rot:.1f}) translate(0,90)"><g transform="translate(0,-92) rotate({lean:.1f}) translate(0,92)">{arm(-1, al, el, False, 3)}</g>{leg(-1, la, lk, 5)}{leg(1, ra, rk, 7)}<g transform="translate(0,-92) rotate({lean:.1f}) translate(0,92)">'
+    o += sh("M-36,-76 Q-40,-120 -48,-156 Q-58,-200 -34,-216 Q0,-228 34,-216 Q58,-200 48,-156 Q40,-120 36,-76 Q0,-62 -36,-76Z", skin, w=5.5, sx=13, extra=ln("M-34,-176 Q-16,-160 -3,-174 M34,-176 Q16,-160 3,-174 M-22,-128 h44 M-20,-112 h40 M0,-160 V-104", tint(skin, -.4), 4) + hs((-34, -200, 30, -100), 9, 34))
+    w = sn(t * 2.4) * 5
+    o += sh(f"M-46,-104 Q0,-88 46,-104 L52,-62 L38,-74 L{30 + w:.0f},-44 L14,-68 L{2 + w:.0f},-38 L-12,-68 L{-28 + w:.0f},-44 L-38,-72 L-52,-60Z", WD, w=5, sx=8, extra=ln("M-30,-94 q4,18 -4,34 M-6,-90 q4,20 2,40 M20,-92 q4,20 4,34", tint(WD, -.5), 4) + "".join(f'<circle cx="{a}" cy="{b}" r="4.5" fill="{tint(WD, .4)}" stroke-width="2"/>' for a, b in ((-18, -78), (8, -74), (32, -84))))
+    o += f'<g transform="translate(4,-246) rotate({hr:.1f})">'
+    o += sh(fur(((-48, -30), (-34, -62), (0, -74), (38, -60), (54, -24), (62, 40), (50, 92), (20, 70), (-24, 70), (-54, 96), (-66, 36)), 13, 22, 172), hair, "fur", (-64, -60, 60, 90), 172, 5.5, sx=11)
+    o += f'<g transform="translate(2,-2) scale(1.02,.94)">' + gface(skin, t, look, bl, "live", "#4a6a5a", "line", 0, tint(hair, -.3), hollow=False, mean=-6 if mode in ("thrash", "laugh") else 8, blush=True) + '</g>'
+    o += sh(fur(((-42, -2), (-22, 16), (2, 12), (26, 16), (46, -2), (50, 36), (30, 76), (4, 104), (-24, 78), (-46, 38)), 10, 19, 173), hair, "fur", (-40, 10, 44, 96), 173, 5, sx=9, extra=ln(f"M-20,40 q10,20 4,44 M20,36 q-2,24 -10,40", WD, 6))
+    o += f'<path d="M-16,30 Q3,24 22,30 Q22,{36 + 24 * mo:.0f} 3,{38 + 28 * mo:.0f} Q-16,{36 + 24 * mo:.0f} -16,30Z" fill="#2a0a10" stroke-width="4"/>' + (f'<path d="M-9,29 h8 v7 h-8Z M4,28 h8 v8 h-8Z" fill="#d8cc94" stroke-width="2"/>' if mo > .2 else "")
+    o += sh(fur(((-50, -14), (-46, -48), (-16, -70), (20, -68), (48, -44), (52, -12), (36, -34), (12, -36), (-8, -30), (-30, -34)), 9, 19, 174), hair, "fur", (-46, -66, 48, -20), 174, 5, sx=6) + ln("M-30,-58 q-14,20 -22,50 M36,-54 q14,24 18,60", WD, 7) + '<path d="M22,-62 l5,-12 l6,10 l12,-4 l-6,11 l10,8 l-13,2 l-2,12 l-8,-9 l-11,5 l4,-12 l-10,-7Z" fill="#e0784a" stroke-width="3.5"/>'
+    return o + f'</g>{arm(1, ar, er, fish, 11)}</g></g></g>'
+
+
+# ------------------------------------------------------------------ dokkaebi
+def dokkaebi(x, y, s=1.0, t=0.0, mode="stand", flip=False, look=(0.0, 0.0), alpha=1.0, skin="#4f7f8c", skin2="#7fb0b8", hair="#1c1a26", club=True):
+    """Korean goblin: horns, wild hair, tiger loincloth, studded club, ~470 tall, feet at (x, y), faces RIGHT. mode: stand | walk | wrestle | laugh | club."""
+    f = -1 if flip else 1; ph = t * 5 if mode == "walk" else 0; bob = lean = la = ra = lk = rk = 0.0; al, el, ar, er = 14, -14.0, -150.0, -50.0; mo = .25; hr = sn(t * 1.1) * 3 + look[0] * 5; gl = False
+    if mode == "stand": bob = sn(t * 1.7) * 3; ar, er = -116 + sn(t * 1.4) * 4, -72; al = 16 + sn(t * 1.3) * 4
+    elif mode == "walk": la, ra = sn(ph) * 28, -sn(ph) * 28; lk, rk = max(0, sn(ph + 1.3)) * 34, max(0, sn(ph + 1.3 + _m.pi)) * 34; bob = -abs(sn(ph)) * 9; lean = 5; al = sn(ph) * 24; ar, er = -116 + sn(ph) * 3, -70
+    elif mode == "wrestle": bob = 10 + sn(t * 5) * 5; lean = 12 + sn(t * 4.2) * 5; la, ra = -16, 20; lk, rk = 24, 28; al, el = -88 + sn(t * 4.2) * 10, -30; ar, er = -78 - sn(t * 4.2 + 1) * 12, -40; mo = .5 + .3 * abs(sn(t * 6)); club = False
+    elif mode == "laugh": bob = sn(t * 15) * 5; lean = -14; al, el = 18, -20; ar, er = -128 + sn(t * 3) * 6, -30; hr = -16 + sn(t * 3) * 3; mo = .7 + .3 * abs(sn(t * 8))
+    elif mode == "club": sw = sn(((t * .9) % 1) * _m.pi * 2); bob = sn(t * 2) * 3; lean = -6 + 6 * sw; al, el = 14, -18; ar, er = -136 + 18 * sw, -16 - 16 * sw; gl = True; mo = .45 + .2 * abs(sn(t * 5))
+    bl = .1 if (t % 3.5) < .12 else 1.0; dk = tint(skin, -.55); NA = "#e8dcb8"
+
+    def leg(g, a, q, sd):
+        ft = "".join(f'<path d="M{34 + i * 9},{8 + i * 3} q12,2 16,10 q-12,3 -20,0Z" fill="{NA}" stroke-width="3"/>' for i in range(2)) + sh("M-19,-14 Q-28,14 -16,20 L40,20 Q50,10 38,2 Q20,-8 14,-16Z", skin, w=5.5, sx=6, extra=ln("M26,4 q5,6 2,14 M36,4 q5,6 3,13", dk, 3.5))
+        return f'<g transform="translate({g * 26},-110) rotate({a:.1f})"><g transform="translate(0,54) rotate({q:.1f})"><g transform="translate(0,36)">{ft}</g>{sh(limbd(42, 20, 15, 1.2), skin, "spot", (-18, 0, 18, 42), sd, 5.5, sx=8)}</g>{sh(limbd(58, 29, 20, 1.1), skin, "spot", (-26, 0, 26, 56), sd + 1, 5.5, sx=11)}</g>'
+
+    def clb():
+        g = f'<g transform="translate(0,24) rotate({180 if mode in ("club", "laugh") else 0})">' + (halo(0, -150, 170 + sn(t * 9) * 10, "#ffd23a", .75) if gl else "")
+        g += sh("M-12,40 L-14,-56 Q-52,-84 -48,-180 Q-40,-226 0,-226 Q40,-226 48,-180 Q52,-84 14,-56 L12,40 Q0,48 -12,40Z", "#8a5a2c", "bark", (-46, -220, 46, 30), 175, 6, sx=14, extra=ln("M-12,14 L12,4 M-12,28 L12,18 M-12,0 L12,-10", "#c8303a", 6))
+        for a, b in ((-24, -168), (20, -184), (-4, -136), (28, -142), (-32, -122), (-4, -204), (12, -100), (-14, -92)): g += f'<path d="M{a - 11},{b + 6} Q{a - 10},{b - 8} {a},{b - 11} Q{a + 10},{b - 8} {a + 11},{b + 6} Q{a},{b + 13} {a - 11},{b + 6}Z" fill="{"#ffe07a" if gl else "#c8a04a"}" stroke-width="3.5"/><circle cx="{a - 3}" cy="{b - 3}" r="2.6" fill="#fff" {ND}/>'
+        if gl: g += "".join(f'<path transform="translate({cs(i * 1.05 + t) * 90:.0f},{-150 + sn(i * 1.05 + t) * 96:.0f}) scale({.6 + .5 * abs(sn(t * 6 + i)):.2f})" d="M0,-13 L3,-3 L13,0 L3,3 L0,13 L-3,3 L-13,0 L-3,-3Z" fill="#fff0a8" {ND}/>' for i in range(6))
+        return g + '</g>'
+
+    def arm(g, a, q, c, sd):
+        return f'<g transform="translate({g * 54},-232) rotate({a:.1f})"><g transform="translate(0,68) rotate({q:.1f})"><g transform="translate(0,62)">{clb() if c and club else ""}{hand(skin, g, NA, 1.15, 2)}</g>{sh(limbd(66, 21, 15, 1.15), skin, "spot", (-20, 0, 20, 64), sd, 5.5, sx=8)}{ln("M-16,50 Q0,58 16,50", INK, 15)}{ln("M-16,50 Q0,58 16,50", "#c8303a", 9)}</g>{sh(limbd(72, 28, 20, 1.15), skin, "spot", (-26, -10, 26, 70), sd + 1, 5.5, sx=10)}</g>'
+    o = f'<g opacity="{alpha:.2f}" transform="translate({x},{y}) scale({f * s},{s})" {OUT}>{shadow(92, 13)}<g transform="translate(0,{bob:.1f})"><g transform="translate(0,-106) rotate({lean:.1f}) translate(0,106)">{arm(-1, al, el, False, 176)}</g>{leg(-1, la, lk, 178)}{leg(1, ra, rk, 180)}<g transform="translate(0,-106) rotate({lean:.1f}) translate(0,106)">'
+    br = sn(t * 1.7) * 3
+    o += sh(f"M-50,-96 Q{-74 - br:.0f},-150 -66,-206 Q-74,-256 -40,-268 Q0,-278 40,-268 Q74,-256 66,-206 Q{74 + br:.0f},-150 50,-96 Q0,-80 -50,-96Z", skin, "spot", (-60, -250, 60, -100), 182, 6, sx=18, extra=f'<ellipse cx="0" cy="-152" rx="46" ry="42" fill="{skin2}"/>' + ln("M-48,-222 Q-24,-200 -4,-220 M48,-222 Q24,-200 4,-220 M0,-216 V-196", dk, 5) + ln("M-5,-140 q5,-8 10,0", dk, 5) + ln("M-10,-128 v10 M8,-126 v9", dk, 3))
+    o += sh("M-62,-106 Q0,-84 62,-106 L72,-46 L54,-58 L42,-32 L24,-54 L6,-26 L-12,-54 L-30,-32 L-46,-58 L-72,-46Z", "#e0a82c", w=5.5, sx=10, extra="".join(f'<path d="M{a},-104 q8,16 -2,28 q-8,10 0,22 l10,-4 q-4,-10 4,-18 q8,-14 0,-28Z" fill="#1c1410"/>' for a in (-52, -28, -4, 20, 44))) + ln("M-62,-104 Q0,-82 62,-104", INK, 14) + ln("M-62,-104 Q0,-82 62,-104", "#c8303a", 8)
+    o += f'<g transform="translate(6,-296) rotate({hr:.1f})">'
+    o += sh(fur(((-62, 6), (-78, -40), (-50, -90), (0, -108), (50, -90), (78, -40), (62, 6), (30, 30), (-30, 30)), 24, 30, 183), hair, "fur", (-70, -90, 70, 10), 183, 6, sx=8)
+    for g in (-1, 1): o += f'<g transform="scale({g},1)">' + sh("M56,-20 Q86,-44 112,-38 Q100,-6 60,6Z", skin, w=5, sx=4) + '<circle cx="84" cy="-2" r="9" fill="none" stroke="#e0b040" stroke-width="5"/></g>'
+    o += sh("M-60,-18 Q-60,-66 0,-68 Q60,-66 60,-18 Q66,20 48,42 Q24,62 0,62 Q-24,62 -48,42 Q-66,20 -60,-18Z", skin, "spot", (-56, -60, 56, 56), 184, 6, sx=14, extra=f'<path d="M-50,20 Q0,-8 50,20 V70 H-50Z" fill="{skin2}"/>')
+    for g in (-1, 1): o += f'<g transform="scale({g},1)">' + sh("M16,-60 Q14,-92 30,-116 Q44,-134 40,-152 Q66,-122 58,-86 Q54,-64 44,-52 Q28,-50 16,-60Z", NA, w=5.5, sx=6, extra=ln("M18,-74 Q36,-70 54,-76 M24,-96 Q42,-90 58,-98 M36,-116 Q48,-112 58,-116", tint(NA, -.5), 4.5)) + '</g>' + eye(g * 25, -14, 18, "#ffd23a", look, bl, False, 10, .3)
+    o += sh("M-52,-26 Q-34,-50 -4,-26 Q0,-22 4,-26 Q34,-50 52,-26 Q48,-16 30,-28 Q12,-30 6,-14 L-6,-14 Q-12,-30 -30,-28 Q-48,-16 -52,-26Z", hair, w=4, dk=0, lt=0)
+    o += sh("M-10,-8 Q-28,8 -18,18 Q0,26 18,18 Q28,8 10,-8 Q0,-14 -10,-8Z", tint(skin, -.12), w=5, sx=5, sy=5) + ln("M-9,15 q3,-4 6,0 M3,15 q3,-4 6,0", INK, 4)
+    o += f'<path d="M-42,24 Q0,34 42,24 Q40,{40 + 30 * mo:.0f} 0,{44 + 38 * mo:.0f} Q-40,{40 + 30 * mo:.0f} -42,24Z" fill="#2a0a10" stroke-width="5"/><path d="M-20,{41 + 32 * mo:.0f} Q0,{34 + 14 * mo:.0f} 20,{41 + 32 * mo:.0f}Z" fill="#c2505c" {ND}/>' + teeth(((-14, 28, .8), (0, 29, .8), (14, 28, .8)), 11) + teeth(((-29, 38 + 28 * mo, 1.5), (29, 38 + 28 * mo, 1.5)), -26)
+    return o + f'</g>{arm(1, ar, er, True, 185)}</g></g></g>'
+
+
+# ------------------------------------------------------------------ La Llorona
+def llorona(x, y, s=1.0, t=0.0, mode="float", flip=False, look=(0.0, 0.0), alpha=.92, gown="#e6edf6", hair="#0b0b12", eyec="#9fe8ff"):
+    """Weeping woman ghost, ~480 tall, hem at (x, y), hovering. mode: float | wail (hands at the face) | reach | walk."""
+    f = -1 if flip else 1; bob = sn(t * 1.5) * 10 - 24; al, el = 24 + sn(t * 1.3) * 5, -18.0; hr = sn(t * 1.1) * 4 + look[0] * 5; lean = 0.0; mo = .25; SK = "#c4d2dc"; HR = "#1a1a28"
+    if mode == "wail": al, el = 62 + sn(t * 3) * 4, 160 + sn(t * 4) * 4; hr = -9 + sn(t * 2.4) * 3; mo = .65 + .35 * abs(sn(t * 3.2)); bob += sn(t * 7) * 3
+    elif mode == "reach": u = sn(t * 1.6); al, el = 78 + 22 * u, -4 - 14 * u; hr = sn(t * 1.2) * 3; mo = .5 + .3 * abs(sn(t * 3))
+    elif mode == "walk": al, el = 14 + sn(t * 2.4) * 10, -22; lean = 4 + sn(t * 1.6) * 2; hr = sn(t * 1.8) * 9 + look[0] * 6; bob += sn(t * 2.4) * 4
+    bl = .1 if (t % 4.1) < .12 else 1.0; w = sn(t * 1.7) * 18; GD = tint(gown, -.4)
+
+    def arm(a, e, g):
+        return (f'<g transform="translate({g * 50},-328) rotate({a:.1f})"><g transform="translate(0,102) rotate({e:.1f})"><g transform="translate(0,84)">{hand(SK, -g, "#3a4452", 1.2, 6)}</g>'
+                + sh(f"M-20,-10 Q-34,50 {-46 + w * .3:.0f},92 L-30,80 L{-20 + w * .3:.0f},112 L-6,82 L{8 + w * .3:.0f},114 L20,80 L{44 + w * .3:.0f},94 Q34,50 20,-10 Q0,-22 -20,-10Z", gown, w=5.5, sx=10, extra=folds(((-6, 0, -18, 100, 7), (8, 0, 18, 100, 7)), gown) + ln("M-44,74 Q0,92 42,74", GD, 4)) + f'</g>{sh(limbd(106, 25, 20, 1.15), gown, w=5.5, sx=10)}</g>')
+    o = f'<g opacity="{alpha:.2f}" transform="translate({x},{y + bob:.1f}) scale({f * s},{s})" {OUT}>' + halo(0, -240, 330, "#bfe8ff", .32)
+    strands = "".join(f"M{a},-430 Q{a * 1.9:.0f},-290 {a * 1.7 + w:.0f},-110 " for a in (-52, -36, 36, 52))
+    o += sh(f"M-60,-440 Q-124,-300 {-116 + w:.0f},-110 L{-92 + w:.0f},-150 L{-76 + w:.0f},-74 L{-48 + w:.0f},-140 L-20,-90 L0,-150 L22,-90 L{50 + w:.0f},-140 L{78 + w:.0f},-70 L{94 + w:.0f},-148 L{118 + w:.0f},-108 Q126,-300 60,-440Z", HR, w=6, dk=0, lt=.35, extra=ln(strands, "#44445e", 5))
+    veil = sh(f"M-20,-470 Q-110,-440 -128,-300 Q{-150 + w:.0f},-180 {-168 + w * 1.4:.0f},-60 L{-140 + w:.0f},-84 L{-128 + w * 1.4:.0f},-30 L{-104 + w:.0f},-90 Q-90,-300 -40,-440Z", "#cfdcea", w=4.5, sx=8, dk=.25, extra=ln(f"M-60,-420 Q-120,-280 {-130 + w:.0f},-90", "#8a9ab0", 3.5))
+    o += f'<g opacity=".6">{veil}<g transform="scale(-1,1)">{veil}</g></g>'
+    o += sh(f"M-52,-352 Q-62,-280 -46,-226 Q-90,-110 {-150 + w * .4:.0f},8" + hem(150 + int(w * .4), 8, t, 7, 18, 46) + " Q90,-110 46,-226 Q62,-280 52,-352 Q0,-368 -52,-352Z", gown, sx=20, extra=folds(((-26, -220, -100 + w * .4, 20, 12), (-10, -216, -44 + w * .4, 20, 13), (12, -216, 24 + w * .4, 20, 13), (28, -220, 96 + w * .4, 20, 12), (-24, -330, -14, -236, 7), (24, -330, 14, -236, 7)), gown) + '<path d="M-26,-364 Q0,-316 26,-364Z" fill="' + SK + '"/>' + ln("M-28,-360 Q0,-308 28,-360", GD, 5) + ln(f"M-110,-60 Q0,-20 112,-60", "#7a9a8a", 0) + f'<path d="M-170,20 Q-60,-50 0,-20 Q60,-50 170,20 V70 H-170Z" fill="#6a8a94" opacity=".4"/>')
+    o += ln("M-47,-226 Q0,-212 47,-226", INK, 16) + ln("M-47,-226 Q0,-212 47,-226", "#a8bcd0", 9) + arm(al, el, -1) + arm(-al, -el, 1)
+    o += f'<g transform="translate(0,-350) rotate({lean:.1f})">' + sh("M-14,-10 L-16,12 Q0,22 16,12 L14,-10Z", SK, w=5, sx=8) + f'<g transform="translate(0,-48) rotate({hr:.1f})">' + sh("M-62,20 Q-76,-78 0,-84 Q76,-78 62,20 Q58,66 46,90 L40,20 L-40,20 L-46,90 Q-58,66 -62,20Z", HR, w=5.5, dk=0, lt=.35)
+    o += '<g transform="scale(1.1)">' + gface(SK, t, look, bl, "sunk", eyec, "open", mo, "#2a2a3a", "#5a6478", mean=-22) + '</g>'
+    for i, ex in enumerate((-20, 20)):
+        o += ln(f"M{ex},8 Q{ex - 4 + i * 8},26 {ex + (-5 if i == 0 else 5)},52", "#9fe8ff", 6, .55); q = (t * 1.1 + i * .5) % 1; o += f'<path transform="translate({ex + (-4 if i == 0 else 4) * q:.0f},{8 + q * 74:.0f})" d="M0,-10 Q7,0 5,5 Q0,11 -5,5 Q-7,0 0,-10Z" fill="#c8f4ff" stroke-width="2.5" opacity="{1 - q * .7:.2f}"/>'
+    o += sh("M-58,34 Q-64,-76 0,-80 Q64,-76 58,34 Q50,60 52,96 Q38,60 42,20 Q48,-30 26,-50 Q10,-56 2,-66 Q-12,-54 -26,-50 Q-48,-30 -42,20 Q-38,60 -52,96 Q-50,60 -58,34Z", HR, w=5, dk=0, lt=.35, extra=ln("M-4,-74 Q-46,-60 -50,10 M8,-74 Q46,-60 50,10", "#44445e", 5))
+    return o + '</g></g></g>'
+
+
+# ------------------------------------------------------------------ Bear Lake Monster
+def bearlake(x, y, s=1.0, t=0.0, mode="swim", flip=False, look=(0.0, 0.0), alpha=1.0, k=None, col="#5c6e4a", col2="#b4bc88", eyec="#ffe27a"):
+    """Lake serpent, (x, y) = waterline where the neck rises, head on the right, humps trailing left. mode: swim | rise | dive; k overrides the neck height 0..1."""
+    f = -1 if flip else 1; ri = {"swim": .55, "rise": 1.0, "dive": .12}.get(mode, .55) if k is None else k; mo = (.3 + .7 * abs(sn(t * 2.6))) if mode == "rise" else (.12 + .1 * sn(t * 3)); H = 120 + 380 * ri; hx, hy = 70 + sn(t * .9) * 30 + 70 * ri, -H + sn(t * 1.7) * 12; bl = .1 if (t % 3.3) < .12 else 1.0; dk = tint(col, -.5); FN = "#8a4a34"
+    fin = lambda a, b, h, r=0: f'<path transform="translate({a:.0f},{b:.0f}) rotate({r:.0f})" d="M-24,8 Q-20,{-h * .6:.0f} -34,{-h:.0f} Q0,{-h * .9:.0f} 24,8Z" fill="{FN}" stroke-width="5"/>'
+    o = f'<g opacity="{alpha:.2f}" transform="translate({x},{y}) scale({f * s},{s})" {OUT}>'; tl = sn(t * 2.1 - 4.2) * 30
+    o += sh(f"M-960,8 Q-1150,{-44 + tl:.0f} -1310,{-100 + tl * 2:.0f} L-1420,{-170 + tl * 2:.0f} Q-1376,{-110 + tl * 2:.0f} -1440,{-60 + tl * 2:.0f} L-1330,{-72 + tl * 2:.0f} Q-1200,{-4 + tl:.0f} -950,8Z", col, sx=6)
+    for i in range(3):
+        cx = -300 - i * 300; h = (150 - i * 30) * (.62 + .38 * sn(t * 2.1 - i * 1.4)) * 1.9; w = 170 - i * 20
+        for j in (-.42, 0, .42): o += fin(cx + w * j, -h * (1 - j * j * 1.1) + 4, 46 - i * 6, j * 40)
+        o += sh(f"M{cx - w},6 Q{cx - w * .72:.0f},{-h:.0f} {cx},{-h:.0f} Q{cx + w * .72:.0f},{-h:.0f} {cx + w},6Z", col, "scale", (cx - w, -300, cx + w, 0), 190 + i, 7, sx=10, sy=20, extra=f'<path d="M{cx - w},10 Q{cx},{-h * .45:.0f} {cx + w},10Z" fill="{col2}" opacity=".7"/>') + ln(f"M{cx - w - 26},8 q26,-12 52,0 M{cx + w - 26},8 q26,-12 52,0", "#dff0fa", 6, .8)
+    # neck as tapered body
+    c1 = (-90 + sn(t * 1.2) * 40, -H * .45); c2 = (hx - 120 + sn(t * 1.5 + 1) * 30, -H * .8); P = []
+    for i in range(23): u = i / 22; a, b, c, d = (1 - u) ** 3, 3 * u * (1 - u) ** 2, 3 * u * u * (1 - u), u ** 3; P.append((-30 * a + c1[0] * b + c2[0] * c + hx * d, 20 * a + c1[1] * b + c2[1] * c + (hy + 20) * d))
+    A, B, C = [], [], []; fn = ""
+    for i, (px, py) in enumerate(P):
+        a, b = P[max(0, i - 1)], P[min(22, i + 1)]; q = _m.hypot(b[0] - a[0], b[1] - a[1]) or 1; nx, ny = (b[1] - a[1]) / q, -(b[0] - a[0]) / q; r = 74 - 38 * min(1, i / 16); A.append((px + nx * r, py + ny * r)); B.append((px - nx * r, py - ny * r)); C.append((px - nx * r * .3, py - ny * r * .3))
+        if 3 <= i <= 19 and i % 4 == 3: fn += fin(px + nx * r * .9, py + ny * r * .9, 52, _m.degrees(_m.atan2(ny, nx)) + 90)
+    Q = lambda z: " L".join(f"{a:.0f},{b:.0f}" for a, b in z)
+    o += fn + sh("M" + Q(A + B[::-1]) + "Z", col, "scale", (-170, -540, 260, 20), 194, 7, sx=9, sy=4, extra=f'<path d="M{Q(C + B[::-1])}Z" fill="{col2}"/>' + ln("".join(f"M{C[i][0]:.0f},{C[i][1]:.0f} L{B[i][0]:.0f},{B[i][1]:.0f} " for i in range(1, 22, 2)), tint(col2, -.4), 4))
+    o += f'<g transform="translate({hx:.0f},{hy:.0f}) rotate({sn(t * 1.3) * 5 - 6 * ri + look[0] * 6:.1f}) scale(1.12)">'
+    for a, b, r in ((-6, -46, 8), (-40, -36, -18)): o += f'<g transform="translate({a},{b}) rotate({r + sn(t * 2 + a) * 5:.0f})">' + sh("M-18,10 Q-26,-40 -8,-78 Q20,-46 18,8Z", col, w=5, sx=5, extra='<path d="M-9,4 Q-14,-32 -6,-58 Q8,-34 8,4Z" fill="#c88a78"/>') + '</g>'
+    if mo > .2: o += f'<path d="M-4,16 L94,16 L{88 - mo * 18:.0f},{24 + mo * 48:.0f} L4,40Z" fill="#4a0c14" stroke-width="3"/>'
+    o += f'<g transform="translate(-8,18) rotate({mo * 32:.1f})">' + (f'<path d="M20,8 Q60,-6 92,10 Q60,20 20,16Z" fill="#c8505c" stroke-width="3"/>' if mo > .25 else "") + teeth(((36, 12, 1), (58, 12, .9), (80, 10, .9)), -15) + sh("M-14,-4 Q40,18 104,4 Q112,20 94,30 Q30,46 -16,30Z", col2, w=5.5, sx=3, sy=7) + '</g>'
+    o += teeth(((52, 14, 1), (72, 14, .9), (90, 14, 1.2)), 18 if mo > .2 else 8)
+    o += sh("M-56,-14 Q-52,-56 0,-56 Q42,-54 66,-30 Q106,-36 122,-10 Q126,12 106,18 Q50,16 0,24 Q-50,28 -56,-14Z", col, "scale", (-50, -50, 60, 20), 195, 6, sx=7, sy=10, extra=ln("M56,-26 Q30,-8 34,10", dk, 4)) + '<path d="M100,-16 q10,-6 14,4 q-8,8 -14,-4Z" fill="#0a0808" stroke-width="3"/>'
+    o += eye(18, -26, 19, eyec, look, bl, True, -10, .35) + sh("M-10,-48 Q20,-62 46,-38 Q30,-36 16,-42 Q2,-46 -8,-38Z", dk, w=4.5, sx=3, sy=3) + sh(f"M-44,-20 Q-84,-30 -106,{-8 + sn(t * 3) * 6:.0f} L-84,0 L-102,{20 + sn(t * 3) * 6:.0f} L-72,20 L-78,42 Q-46,30 -36,10Z", FN, w=5, sx=5, extra=ln("M-42,-8 L-90,-6 M-40,2 L-84,16 M-38,10 L-72,34", tint(FN, .35), 4)) + '</g>'
+    for r in range(3): u = (t * .6 + r / 3) % 1; o += f'<ellipse cx="-20" cy="6" rx="{90 + u * 220:.0f}" ry="{14 + u * 34:.0f}" fill="none" stroke="#dff0fa" stroke-width="6" opacity="{(1 - u) * .7:.2f}"/>'
+    return o + '</g>'
+
+
+# ------------------------------------------------------------------ Leshy
+def leshy(x, y, s=1.0, t=0.0, mode="stand", flip=False, look=(0.0, 0.0), alpha=1.0, k=1.0, bark="#4c4630", moss="#6f8a45", beard="#8fb060", eyec="#b4ff7a", peek=1.0):
+    """Forest master of bark and moss with antler branches, ~600 tall incl. antlers at k=1, feet at (x, y), shoes on the wrong feet, casts no shadow. mode: stand | walk | loom | beckon | laugh. k scales the figure."""
+    f = -1 if flip else 1; la = ra = 0.0; al, el = 14 + sn(t * 1.3) * 4, -14.0; ar, er = -14 - sn(t * 1.3) * 4, 14.0; bob = sn(t * 1.5) * 4; hr = sn(t) * 4 + look[0] * 6; mo = .15; lean = sn(t * .8) * 2; bark = "#4c4630" if bark == "#3d4a2c" else bark
+    if mode == "walk": ph = t * 3.6; la, ra = sn(ph) * 22, -sn(ph) * 22; al, ar = -sn(ph) * 24 + 8, sn(ph) * 24 - 8; bob = abs(sn(ph)) * 8; lean = 4
+    elif mode == "loom": al, el = 118 + sn(t * 1.4) * 10, -22 + sn(t * 2) * 8; ar, er = -118 - sn(t * 1.4 + 1) * 10, 22 - sn(t * 2) * 8; mo = .6 + .3 * abs(sn(t * 2.2)); hr = sn(t * .8) * 5; bob += sn(t * 5) * 3
+    elif mode == "beckon": al, el = 100 + sn(t * 1.1) * 4, 30 + 55 * sn(t * 4.2); mo = .4 + .2 * abs(sn(t * 1.6))
+    elif mode == "laugh": al, el = 40 + sn(t * 9) * 10, -30; ar, er = -40 - sn(t * 9 + 1) * 10, 30; mo = .7 + .3 * abs(sn(t * 9)); bob += sn(t * 9) * 5; hr = sn(t * 9) * 5
+    bl = .1 if (t % 3.7) < .12 else 1.0; BD = tint(bark, -.5); LF = lambda a, b, r, c, q=1: f'<path transform="translate({a},{b}) rotate({r}) scale({q})" d="M0,0 Q14,-20 36,-14 Q28,10 0,0Z M0,0 L26,-8" fill="{c}" stroke-width="3.5"/>'
+
+    def leg(g, a):
+        return (f'<g transform="translate({g * 36},{-190 + bob:.1f}) rotate({a:.1f})">' + sh("M-28,-20 L28,-20 Q20,60 24,150 L-24,150 Q-20,60 -28,-20Z", bark, "bark", (-26, -10, 26, 150), 200 + g, 6, sx=11, extra=f'<path d="M-30,60 Q0,46 30,70 L30,92 Q0,70 -30,84Z" fill="{moss}"/>')
+                + f'<g transform="scale({-g},1)">' + sh("M-24,146 Q-34,186 -16,188 L70,188 Q92,186 84,166 Q66,150 26,142Z", "#8a3a2a", w=5.5, sx=8, extra=ln("M-22,178 H80", "#4a1a12", 5) + ln("M22,150 l10,12 M34,152 l10,12 M44,156 l8,12", "#e0c070", 4)) + '</g></g>')
+
+    def arm(a, e, g):
+        fg = "".join(f'<g transform="translate({q * .5:.0f},4) rotate({-q})"><path d="M-7,-6 Q-10,24 -4,38 Q-8,52 0,76 Q6,52 5,38 Q10,20 7,-6Z" fill="{bark}" stroke-width="4"/>' + ln("M-4,36 h8", BD, 3) + '</g>' for q in (-28, -9, 10, 30))
+        return (f'<g transform="translate({g * 88},-376) rotate({a:.1f})"><g transform="translate(0,96) rotate({e:.1f})"><g transform="translate(0,90)">{fg}</g>' + sh(limbd(94, 23, 17, 1.2), bark, "bark", (-22, 0, 22, 94), 203 + g, 6, sx=9) + LF(16, 40, -20, moss) + LF(-14, 60, 170, beard, .8) + f'</g>{sh(limbd(100, 34, 24, 1.1), bark, "bark", (-32, -10, 32, 100), 206 + g, 6, sx=12)}' + sh(fur(((-38, -8), (0, -38), (38, -8), (34, 26), (0, 36), (-34, 26)), 10, 18, 209), moss, w=5, sx=8) + '</g>')
+    o = f'<g opacity="{alpha:.2f}" transform="translate({x},{y}) scale({f * s * k},{s * k})" {OUT}>{leg(-1, la)}{leg(1, ra)}<g transform="translate({lean:.1f},{bob:.1f})">'
+    w = int(sn(t * 2) * 3)
+    o += sh(fur(((-84, -400), (0, -428), (84, -400), (112, -300), (110, -200), (90 + w, -140), (0, -126), (-90 + w, -140), (-110, -200), (-112, -300)), 20, 30, 210), bark, "bark", (-110, -410, 110, -130), 210, 7, sx=22, extra=f'<path d="{fur(((-104, -250), (-40, -230), (40, -236), (104, -250), (120, -120), (-120, -120)), 14, 24, 211)}" fill="{moss}" opacity=".9"/>') + ln("M-108,-256 Q0,-226 108,-256", INK, 26) + ln("M-108,-256 Q0,-226 108,-256", "#8a2f2f", 16) + ln("M-100,-258 Q0,-230 100,-258", "#c8a050", 3)
+    o += "".join(f'<g transform="translate({a},{b})"><path d="M-4,0 L-5,16 H5 L4,0Z" fill="#efe6cc" stroke-width="3"/><path d="M-16,2 Q-14,-16 0,-17 Q14,-16 16,2 Q0,8 -16,2Z" fill="#c8402a" stroke-width="4"/><circle cx="-5" cy="-7" r="2.6" fill="#fff" {ND}/><circle cx="6" cy="-5" r="2.2" fill="#fff" {ND}/></g>' for a, b in ((-74, -336), (70, -300), (54, -190))) + arm(al, el, -1) + arm(ar, er, 1)
+    o += f'<g transform="translate(0,-470) rotate({hr:.1f})">'
+    for g in (-1, 1):
+        d = "M24,-50 Q34,-100 66,-128 Q92,-152 84,-196 M44,-102 Q36,-136 48,-166 M72,-136 Q104,-140 122,-170 M86,-172 Q74,-190 62,-198"; o += f'<g transform="scale({g},1)"><path d="{d}" fill="none" stroke-width="22"/><path d="{d}" fill="none" stroke="#6a5232" stroke-width="12"/><path d="M28,-60 Q40,-100 66,-122" fill="none" stroke="#a88a5a" stroke-width="3.5"/>{LF(48, -160, -30, beard)}{LF(112, -166, -60, moss, .9)}{LF(82, -190, -50, beard)}{LF(66, -120, 20, moss, .9)}' + sh("M50,-26 Q80,-50 114,-58 Q104,-14 58,6Z", "#8aa070", w=5, sx=4, extra='<path d="M60,-18 Q82,-38 102,-46 Q94,-18 64,-4Z" fill="#5a7048"/>') + '</g>'
+    o += sh(fur(((-62, 0), (-66, -40), (-34, -80), (0, -88), (34, -80), (66, -40), (62, 0), (30, 20), (-30, 20)), 13, 22, 212), moss, w=5.5, sx=10)
+    o += sh("M-54,-24 Q-56,-66 0,-68 Q56,-66 54,-24 Q58,20 36,46 Q18,64 0,64 Q-18,64 -36,46 Q-58,20 -54,-24Z", "#9aa878", "bark", (-50, -60, 50, 50), 213, 5.5, sx=13)
+    for g, c in ((-1, eyec), (1, "#8fd8ff")): o += eye(g * 24, -10, 17, c, look, bl, False, 10, .5) + f'<path d="M{g * 38},14 q{-g * 8},8 {-g * 24},4" fill="none" stroke="#4a5a34" stroke-width="4"/>'
+    o += sh("M-52,-24 Q-40,-46 -8,-26 Q0,-22 8,-26 Q40,-46 52,-24 Q56,-8 34,-18 Q12,-24 6,-8 L-6,-8 Q-12,-24 -34,-18 Q-56,-8 -52,-24Z", beard, w=4.5, sx=3, sy=4) + sh("M-7,-12 Q-24,14 -14,24 Q0,32 14,24 Q24,14 7,-12Z", "#7a8a58", w=5, sx=5, extra=ln("M-6,6 h12 M-8,14 h14", "#4a5a34", 3))
+    o += sh(fur(((-58, 14), (-32, 34), (0, 28), (32, 34), (58, 14), (76, 80), (54, 150), (14 + w * 2, 206), (-14 + w * 2, 206), (-54, 150), (-76, 80)), 14, 24, 214), beard, "fur", (-70, 40, 70, 190), 214, 6, sx=14, extra=ln("M-30,70 q10,40 6,80 M0,80 q6,40 0,90 M32,70 q-6,44 -12,76", tint(beard, -.45), 5)) + LF(-30, 96, 30, "#c8782a", .9) + LF(26, 124, 150, "#c89a2a", .8)
+    o += f'<path d="M-32,38 Q0,30 32,38 Q30,{46 + 26 * mo:.0f} 0,{48 + 32 * mo:.0f} Q-30,{46 + 26 * mo:.0f} -32,38Z" fill="#1a0c10" stroke-width="4.5"/>' + teeth(((-20, 37, .9), (-7, 35, .8), (7, 35, .8), (20, 37, .9)), 10 + 5 * mo, "#e8dfa8") + (teeth(((-13, 46 + 27 * mo, .8), (13, 46 + 27 * mo, .8)), -10, "#e8dfa8") if mo > .3 else "")
+    for g in (-1, 1): o += f'<path d="M0,28 Q{g * 20},20 {g * 38},34 Q{g * 50},44 {g * 62},32 Q{g * 56},56 {g * 32},48 Q{g * 12},44 0,36Z" fill="{tint(beard, .15)}" stroke-width="4"/>'
+    return o + '</g></g></g>'
+
+
+# ------------------------------------------------------------------ Piltdown skull
+def piltdown(x, y, s=1.0, t=0.0, mode="show", flip=False, look=(0.0, 0.0), alpha=1.0, bone="#c0a26c", bone2="#7a5c30", **kw):
+    """Skull and jaw, ~300 wide, centre of the skull at (x, y). mode: show | slip (jaw drifts and rattles, worried) | grin (orange ape jaw chatters)."""
+    fu = kw.get("fur", "#c8641e"); f = -1 if flip else 1; lx, ly = look; jy = 6 + 4 * sn(t * 2); jx = jr = 0.0; ape = mode == "grin"
+    if mode == "slip": u = .5 + .5 * sn(t * 1.6); jy, jx, jr = 18 + 26 * u, 40 * sn(t * .8), sn(t * 9) * 5 * u
+    elif ape: jy = 14 + 22 * abs(sn(t * 5)); jr = sn(t * 5) * 2
+    bl = .15 if (t % 3.2) < .12 else 1.0; IV = "#e8dcb0"; tn = tint(IV, -.35)
+    tooth = lambda a, y0, y1, w, c: f'<path d="M{a - w},{y0} L{a - w * .8:.0f},{y1} Q{a},{y1 + (6 if y1 > y0 else -6)} {a + w * .8:.0f},{y1} L{a + w},{y0}Z" fill="{c}" stroke-width="3.5"/>'
+    o = f'<g opacity="{alpha:.2f}" transform="translate({x},{y + sn(t * 1.3) * 10:.1f}) scale({f * s},{s}) rotate({sn(t * .9) * 4 + lx * 4:.1f})" {OUT}><path d="M-80,84 Q0,70 86,84 L80,150 Q0,170 -74,150Z" fill="#1a0f0c" {ND}/><g transform="translate({jx:.1f},{jy:.1f}) rotate({jr:.1f},0,110)">'
+    J = "M-118,24 Q-104,14 -94,28 L-84,104 Q-50,118 0,120 Q50,118 90,104 L102,28 Q112,14 126,24 Q132,110 104,160 Q70,196 4,198 Q-62,196 -96,160 Q-124,110 -118,24Z"
+    if ape: o += sh(fur(((-122, 40), (-90, 100), (0, 124), (96, 100), (130, 40), (134, 120), (100, 186), (4, 216), (-92, 186), (-126, 120)), 18, 28, 220), fu, "fur", (-120, 60, 130, 210), 220, 6.5, sx=16) + sh("M-78,112 Q0,136 86,112 Q90,150 60,166 Q0,184 -52,166 Q-82,150 -78,112Z", tint(fu, .3), w=5, sx=8) + "".join(tooth(a, 128 - abs(a) * .05, 94 - (26 if abs(a - 4) > 50 else 0), 10, IV) for a in (-62, -36, -12, 14, 40, 68))
+    else: o += sh(J, tint(bone, -.12), "spot", (-120, 30, 126, 196), 221, 6.5, sx=14, extra=ln("M-60,168 q20,-10 36,4 M40,172 q14,-14 34,-8 M-100,70 l10,16 l-6,18", bone2, 4)) + "".join(tooth(a, 124 - abs(a - 4) * .1, 96, 10, IV) for a in (-64, -42, -20, 3, 26, 48, 70))
+    o += '</g>'
+    C = "M-140,16 Q-160,-90 -92,-134 Q-20,-172 60,-146 Q150,-120 150,-10 Q148,28 128,44 L122,70 Q98,72 88,64 L78,92 Q40,104 2,104 Q-40,104 -72,92 L-82,64 Q-94,74 -116,68 L-120,46 Q-138,40 -140,16Z"
+    pc = "".join(f'<path d="{d}" fill="{c}" stroke="{bone2}" stroke-width="5"/>' for d, c in (("M-150,-40 Q-80,-70 -60,-150 L-170,-170Z", tint(bone, -.25)), ("M30,-160 Q50,-100 100,-90 Q130,-70 160,-76 V-170Z", tint(bone, .16)), ("M-60,-150 Q-30,-100 30,-104 L36,-170Z", tint(bone, .06))))
+    o += sh(C, bone, "spot", (-140, -140, 150, 90), 222, 7, sx=20, sy=14, extra=pc + ln("M-20,-104 l10,26 l-14,16 M96,-88 l-14,22 l10,16 M-104,-70 l20,20", bone2, 4.5) + f'<path d="M-104,66 Q-86,20 -60,56 L-74,96Z M112,66 Q96,20 70,56 L82,96Z" fill="{bone2}" opacity=".6"/>')
+    if ape: o += "".join(f'<path d="M{a},{b} q{c},-30 {c * 2},-34 q0,18 {-c * .4:.0f},36Z" fill="{fu}" stroke-width="4.5"/>' for a, b, c in ((-118, -96, -14), (-74, -134, -8), (40, -148, 10), (96, -124, 14)))
+    for g in (-1, 1):
+        ex = g * 50 + 5; o += f'<path d="M{ex - 36 * g:.0f},-6 Q{ex - 28 * g:.0f},-34 {ex + 8 * g:.0f},-32 Q{ex + 42 * g:.0f},-26 {ex + 36 * g:.0f},12 Q{ex + 26 * g:.0f},42 {ex - 8 * g:.0f},38 Q{ex - 38 * g:.0f},30 {ex - 36 * g:.0f},-6Z" fill="#120c0a" stroke="{bone2}" stroke-width="8"/><path d="M{ex - 36 * g:.0f},-6 Q{ex - 28 * g:.0f},-34 {ex + 8 * g:.0f},-32 Q{ex + 42 * g:.0f},-26 {ex + 36 * g:.0f},12 Q{ex + 26 * g:.0f},42 {ex - 8 * g:.0f},38 Q{ex - 38 * g:.0f},30 {ex - 36 * g:.0f},-6Z" fill="none" stroke-width="4"/>'
+        if bl > .5: o += halo(ex + lx * 8, 4 + ly * 6, 40, "#ffd86a", .8) + f'<circle cx="{ex + lx * 8:.1f}" cy="{4 + ly * 6:.1f}" r="11" fill="#ffe9a8" {ND}/><circle cx="{ex + lx * 11:.1f}" cy="{4 + ly * 8:.1f}" r="4.5" fill="#5a2a0a" {ND}/>'
+        else: o += ln(f"M{ex - 12},4 h24", "#ffe9a8", 5)
+        o += sh(f"M{5 + g * 14},{-26 if ape else -36 if mode == 'slip' else -28} Q{5 + g * 50},{-62 if ape else -56} {5 + g * 100},{-34 if ape else -20 if mode == 'slip' else -34} Q{5 + g * 96},{-16} {5 + g * 62},-34 Q{5 + g * 40},-40 {5 + g * 18},-14Z", tint(bone, -.08), w=5, sx=4, sy=5)
+    o += '<path d="M5,24 Q-18,50 -14,64 Q-4,68 3,58 L5,50 L8,58 Q16,68 24,64 Q28,50 5,24Z" fill="#120c0a" stroke-width="5"/>'
+    return o + "".join(tooth(a, 96 - abs(a - 4) * .08, 122 - abs(a - 4) * .06, 10, IV if i % 3 else tn) for i, a in enumerate((-60, -38, -16, 6, 28, 50, 70))) + '</g>'
+
+
+# ------------------------------------------------------------------ Ozark Howler
+def howler(x, y, s=1.0, t=0.0, mode="walk", flip=False, look=(0.0, 0.0), alpha=1.0, eyec="#ff3b2a", **kw):
+    """Shaggy bear-bodied beast with bull horns and red eyes, faces RIGHT, paws at (x, y), ~430 tall. mode: walk | prowl | howl | face (head only)."""
+    c, c2 = kw.get("fur", "#3a3128"), kw.get("fur2", "#6b5a46"); f = -1 if flip else 1; hw, pr = mode == "howl", mode == "prowl"; mo = (.55 + .45 * sn(t * 2.3)) if hw else (.3 + .1 * sn(t * 2) if mode == "face" else .06); dark = tint(c, -.4)
+    bl = .1 if (t % 3.9) < .12 else 1.0; lx = look[0]; HN = "#d9d0b8"
+
+    def head(rot):
+        h = f'<g transform="rotate({rot + sn(t * 1.1) * 3 + lx * 4:.1f}) scale(.92)">'
+        for g in (-1, 1): h += f'<g transform="scale({g},1)">' + sh("M46,-96 Q108,-84 134,-122 Q160,-164 140,-244 Q208,-170 180,-106 Q152,-46 70,-50Z", HN, w=6, sx=7, sy=9, extra=ln("M72,-94 Q86,-76 84,-54 M104,-100 Q122,-84 124,-60 M132,-120 Q152,-106 160,-82 M148,-152 Q168,-142 184,-122 M152,-184 Q170,-178 184,-164", tint(HN, -.5), 5)) + sh(fur(((60, -56), (104, -84), (142, -70), (120, -30), (72, -18)), 9, 20, 230), c, "fur", (60, -80, 140, -20), 230, 5.5, sx=6, extra=f'<path d="M78,-50 Q104,-68 126,-62 Q112,-38 82,-32Z" fill="#7a4a42"/>') + '</g>'
+        h += sh(fur(((-108, 6), (-116, -50), (-80, -104), (0, -126), (80, -104), (116, -50), (108, 6), (112, 70), (60, 126), (0, 150), (-60, 126), (-112, 70)), 24, 32, 231), c, "fur", (-110, -120, 110, 130), 231, 7, sx=20, extra='<path d="M-98,-50 Q-50,-84 0,-30 Q50,-84 98,-50 Q92,10 40,14 L0,6 L-40,14 Q-92,10 -98,-50Z" fill="' + tint(c, -.45) + '" opacity=".75"/>')
+        jy = 58 * mo
+        if mo > .12: h += sh(f"M-50,50 Q-58,{80 + jy:.0f} -30,{100 + jy:.0f} Q0,{112 + jy:.0f} 30,{100 + jy:.0f} Q58,{80 + jy:.0f} 50,50Z", c2, w=5.5, sx=8) + f'<path d="M-40,52 Q-46,{78 + jy:.0f} 0,{90 + jy:.0f} Q46,{78 + jy:.0f} 40,52Z" fill="#3a0a10" stroke-width="4.5"/><path d="M-22,{84 + jy:.0f} Q0,{64 + jy * .8:.0f} 22,{84 + jy:.0f}Z" fill="#c2505c" {ND}/>' + teeth(((-28, 80 + jy, 1.4), (28, 80 + jy, 1.4), (-10, 86 + jy, .8), (10, 86 + jy, .8)), -24)
+        h += sh("M-34,2 Q0,-14 34,2 Q64,22 62,50 Q50,74 22,66 Q0,60 -22,66 Q-50,74 -62,50 Q-64,22 -34,2Z", c2, "fur", (-56, 0, 56, 60), 232, 5.5, sx=9, sy=9) + '<path d="M-26,16 Q0,4 26,16 Q24,34 8,38 L0,46 L-8,38 Q-24,34 -26,16Z" fill="#17120f" stroke-width="4.5"/>' + ln("M-14,17 q12,-5 22,-1", "#8a8078", 4) + ln("M0,44 V60", INK, 5)
+        h += teeth(((-34, 66, 1.7), (34, 66, 1.7), (-16, 64, .9), (16, 64, .9)), 24)
+        for ex in (-46, 46): h += eye(ex, -24, 29, eyec, look, bl, True, 20, .8)
+        for g in (-1, 1): h += sh(f"M{g * 8},-26 Q{g * 30},-56 {g * 88},-62 Q{g * 96},-46 {g * 76},-42 Q{g * 40},-42 {g * 14},-8Z", dark, w=5, sx=3, sy=4)
+        return h + '</g>'
+    if mode == "face": return f'<g opacity="{alpha}">' + _catbody(x, y, s, t, "head", f, head(0), c, c2, dark) + '</g>'
+    k = .72; man = sh(fur(((-230, -300), (-170, -420), (-60, -430), (40, -470), (150, -480), (250, -420), (240, -300), (100, -360), (-80, -360)), 34, 36, 233), c, "furx", (-220, -460, 240, -320), 233, 6.5, sx=10, sy=14)
+    tail = lambda tl: sh(fur(((-200, -300), (-256 + int(tl * .4), -290), (-290 + int(tl * .6), -210), (-262 + int(tl * .6), -140), (-236, -210), (-190, -240)), 16, 26, 234), c, "fur", (-280, -290, -190, -150), 234, 6, sx=8)
+    rot = -44 if hw else 8 if pr else 0
+    body = _catbody(0, 0, k, t * (.68 if pr else 1), "pounce" if False else "walk", 1, head(rot), c, c2, dark, tail, man, None, (270, -430 + (80 if pr else 0) - (30 if hw else 0), 1.08))
+    return f'<g opacity="{alpha}" transform="translate({x},{y}) scale({f * s},{s})">' + (f'<g transform="translate(0,{sn(t * 1.6) * 2:.1f})">{body}</g>' if hw else body) + '</g>'
+
+
+# ------------------------------------------------------------------ Churel
+def churel(x, y, s=1.0, t=0.0, mode="stand", flip=False, look=(0.0, 0.0), true=0.0, alpha=1.0, sari="#7a2448", hair="#0b0b12", skin="#e0c4a8"):
+    """Woman in a sari whose FEET POINT BACKWARDS, ~460 tall, feet at (x, y). mode: stand | walk | beckon | reach. true 0..1: her real face (red eyes, fangs, hair flaring)."""
+    f = -1 if flip else 1; W = mode == "walk"; ph = t * 3.6; bob = -abs(sn(ph)) * 7 if W else sn(t * 1.6) * 4; bl = .1 if (t % 3.4) < .12 else 1.0; m = true > .5; SK = tuple(int(skin[i:i + 2], 16) for i in (1, 3, 5)); SK = "#" + "".join(f"{int(a + (b - a) * cl(true)):02x}" for a, b in zip(SK, (138, 150, 140))); HR = "#1a1822"; G = "#d8ac48"; w = sn(t * 1.3) * 10; sp = 1 + .55 * true
+    o = f'<g transform="translate({x},{y}) scale({f * s},{s})" opacity="{alpha}" {OUT}>{shadow(100, 12)}'
+    for off, g in ((0, 1), (_m.pi, -1)):
+        lf = max(0, sn(ph + off)) * 18 if W else 0; fx = sn(ph + off) * 34 if W else g * 24
+        o += f'<g transform="translate({fx:.1f},{-lf:.1f})">' + "".join(f'<ellipse cx="{-74 + i * 7}" cy="{-1 - i * 2.4:.0f}" rx="8" ry="6.5" fill="{SK}" stroke-width="3"/>' + (f'<path d="M{-80 + i * 7},{-3 - i * 2.4:.0f} l-13,5 l12,4Z" fill="#3a2a24" stroke-width="2"/>' if m else "") for i in (3, 2, 1, 0)) + sh("M10,-46 L-14,-44 Q-20,-24 -66,-14 Q-80,-4 -70,6 L12,6 Q26,2 22,-14Z", SK, w=5, sx=5) + ln("M-14,-32 Q0,-26 18,-32", INK, 9) + ln("M-14,-32 Q0,-26 18,-32", G, 5) + '</g>'
+    o += f'<g transform="translate(0,{bob:.1f})">'; q = [int(v * sp) for v in (118, 104)]
+    fl = lambda i: sn(t * (2 + 3 * true) + i) * (8 + 20 * true)
+    o += sh(f"M-58,-420 Q{-124 * sp:.0f},-260 {-q[0] + fl(0):.0f},-64 L{-q[0] * .74:.0f},-110 L{-q[0] * .6 + fl(1):.0f},-40 L-34,-104 L{-10 + fl(2):.0f},-46 L14,-104 L{q[0] * .5 + fl(3):.0f},-40 L{q[0] * .74:.0f},-112 L{q[0] + fl(4):.0f},-60 Q{124 * sp:.0f},-260 58,-420Z", HR, dk=0, lt=.35, extra=ln(f"M-40,-400 Q{-100 * sp:.0f},-250 {-q[1] + fl(0):.0f},-90 M40,-400 Q{100 * sp:.0f},-250 {q[1] + fl(4):.0f},-90 M-24,-300 L{-56 + fl(1):.0f},-70 M24,-300 L{50 + fl(3):.0f},-70", "#46425a", 5))
+
+    def arm(px, a, e, th):
+        bg = "".join(ln(f"M-11,{66 - i * 8} Q0,{71 - i * 8} 11,{66 - i * 8}", INK, 7) + ln(f"M-11,{66 - i * 8} Q0,{71 - i * 8} 11,{66 - i * 8}", (G, "#c8303a")[i % 2], 4) for i in range(3))
+        return f'<g transform="translate({px},-296) rotate({a:.1f})"><g transform="translate(0,88) rotate({e:.1f})"><g transform="translate(0,78)">{hand(SK, th, "#3a1a1a" if m else "#b8303a", 1.0, 7 if m else 2)}</g>{sh(limbd(82, 14, 10, 1.1), SK, w=5, sx=6)}{bg}</g>{sh(limbd(92, 18, 13, 1.1), SK, w=5, sx=7)}{sh("M-21,-6 Q-20,-24 0,-24 Q20,-24 21,-6 L19,38 Q0,46 -19,38Z", tint(sari, -.3), w=5, sx=7, extra=ln("M-20,32 Q0,40 20,32", G, 6))}</g>'
+    ar, er = {"beckon": (-125 + sn(t * 1.2) * 4, -20 + sn(t * 5) * 34), "reach": (-95, -8)}.get(mode, (-12 + sn(t * 1.4) * 3, 8))
+    o += arm(-52, 12 + sn(t * 1.3) * 3, -10, -1)
+    o += sh("M-50,-306 Q-58,-262 -40,-222 L40,-222 Q58,-262 50,-306 Q0,-322 -50,-306Z", SK, w=5.5, sx=12) + sh("M-54,-306 Q-58,-276 -50,-258 Q0,-246 50,-258 Q58,-276 54,-306 Q30,-316 22,-312 Q0,-284 -22,-312 Q-30,-316 -54,-306Z", tint(sari, -.3), w=5, sx=10, extra=ln("M-52,-264 Q0,-252 52,-264", G, 5))
+    o += sh(f"M-44,-234 Q0,-222 44,-234 Q74,-140 {92 + w:.0f},-26 Q{50 + w:.0f},-10 {w:.0f},-22 Q{-50 + w:.0f},-8 {-92 + w:.0f},-24 Q-74,-140 -44,-234Z", sari, sx=17, extra=folds(((-26, -220, -62 + w, -14, 10), (-4, -216, -24 + w, -14, 10), (12, -216, 8 + w, -14, 9), (26, -220, 40 + w, -14, 10), (38, -224, 74 + w, -14, 8)), sari) + "".join(f'<path d="M{a + w * .7:.0f},{b} l6,-8 l6,8 l-6,8Z" fill="{G}"/>' for a, b in ((-52, -90), (-20, -110), (14, -92), (46, -112), (-36, -150), (26, -156), (-4, -176))) + ln(f"M{-96 + w:.0f},-40 Q{-50 + w:.0f},-24 {w:.0f},-38 Q{50 + w:.0f},-26 {96 + w:.0f},-42", G, 13) + ln(f"M{-96 + w:.0f},-40 Q{-50 + w:.0f},-24 {w:.0f},-38 Q{50 + w:.0f},-26 {96 + w:.0f},-42", "#8a5a1a", 3))
+    o += sh(f"M-56,-310 L-24,-316 Q20,-270 52,-206 L46,-168 Q-10,-240 -58,-262Z", tint(sari, .1), w=5, sx=8, extra=ln("M-22,-312 Q22,-266 52,-200", G, 8) + folds(((-46, -300, 40, -186, 6),), sari)) + sh(f"M-60,-308 Q-76,-300 -80,-250 Q-92,-160 {-108 + w:.0f},-80 L{-78 + w:.0f},-88 L{-58 + w:.0f},-74 Q-60,-180 -44,-304Z", tint(sari, .1), w=5, sx=7, extra=ln(f"M-74,-280 Q-86,-170 {-96 + w:.0f},-92", G, 5) + ln(f"M{-112 + w:.0f},-96 L{-54 + w:.0f},-92", G, 8))
+    o += f'<g transform="translate(0,-352) rotate({sn(t * .9) * 4 + look[0] * 5:.1f})">' + sh("M-14,34 L-16,56 Q0,66 16,56 L14,34Z", SK, w=5, sx=8) + "".join(f'<circle cx="{a}" cy="{66 - a * a * .012:.0f}" r="5.5" fill="{G}" stroke-width="3"/>' for a in (-26, -13, 0, 13, 26))
+    o += sh("M-60,6 Q-72,-92 0,-98 Q72,-92 60,6 Q54,40 40,46 L-40,46 Q-54,40 -60,6Z", HR, w=5.5, dk=0, lt=.35) + '<g transform="translate(0,-10) scale(1.1)">' + (gface(SK, t, look, bl, "glow", "#ff3a2a", "fangs", .6 + .25 * sn(t * 3), "#1a1018", "#5a1018", mean=26) if m else gface(SK, t, look, bl, "live", "#4a2a18", "smile", 0, "#1a1420", "#a8303e", hollow=False, mean=2, blush=True)) + '</g>'
+    o += sh("M-54,16 Q-62,-84 0,-88 Q62,-84 54,16 Q48,-34 30,-52 Q10,-62 0,-76 Q-10,-62 -30,-52 Q-48,-34 -54,16Z", HR, w=5, dk=0, lt=.35, extra=ln("M-4,-82 Q-44,-66 -48,-20 M6,-82 Q44,-66 48,-20", "#46425a", 5)) + ln("M0,-84 V-62", G, 4) + f'<circle cx="0" cy="-58" r="7" fill="#c8303a" stroke-width="3"/><circle cx="0" cy="-36" r="4" fill="#c8303a" {ND}/>' + "".join(f'<g transform="translate({g * 50},14)"><circle r="6" fill="{G}" stroke-width="3"/><path d="M-9,8 Q0,2 9,8 L6,20 H-6Z" fill="{G}" stroke-width="3"/></g>' for g in (-1, 1))
+    return o + f'</g>{arm(52, ar, er, 1)}</g></g>'
+
+
+# ------------------------------------------------------------------ Beast of Busco
+def busco(x, y, s=1.0, t=0.0, mode="swim", flip=False, look=(0.0, 0.0), alpha=1.0, rise=1.0, shell="#4c5a3a", shell2="#6e7c50", skin="#6a7450", eyec="#ffe27a", mouth=0.0):
+    """Giant snapping turtle, side view, faces right, ~700 wide, feet / waterline at (x, y). mode: swim (rise 0..1 above the water) | walk | face (huge head, centred)."""
+    f = -1 if flip else 1; bl = .1 if (t % 4.1) < .14 else 1.0; mo = max(mouth, .1 + .08 * sn(t * 1.3)); dk = tint(skin, -.5); BK = "#c8b070"
+
+    def head(rot, k=1.0):
+        h = f'<g transform="rotate({rot + sn(t) * 2:.1f}) scale({k})">'
+        if mo > .16: h += f'<path d="M0,4 L112,-6 L{106 - mo * 20:.0f},{14 + mo * 60:.0f} L0,40Z" fill="#4a0e14" stroke-width="3"/>'
+        h += f'<g transform="translate(-40,14) rotate({mo * 34:.1f})">' + (f'<path d="M40,2 Q90,-10 126,0 Q90,14 40,10Z" fill="#c8606a" stroke-width="3"/>' if mo > .3 else "") + sh("M-30,-6 Q60,14 150,-6 Q158,2 146,14 Q80,40 -34,30Z", tint(skin, .2), "spot", (-30, 0, 90, 34), 240, 5.5, sx=3, sy=8, extra=f'<path d="M96,-20 H170 V40 H112Z" fill="{BK}"/>') + '</g>'
+        h += sh("M-86,-20 Q-88,-74 -20,-90 Q40,-104 86,-72 Q120,-52 130,-24 Q138,-4 126,20 Q118,8 104,2 Q40,14 -30,20 Q-80,26 -86,-20Z", skin, "scale", (-86, -96, 80, 20), 241, 6, sx=9, sy=14, extra=f'<path d="M92,-90 Q74,-30 92,20 H150 V-90Z" fill="{BK}"/>' + ln("M92,-66 Q80,-30 90,4", dk, 4) + ln("M-60,-54 q20,12 16,34 M-36,-70 q16,14 14,30", dk, 5)) + '<path d="M106,-44 q8,-4 12,4 q-6,6 -12,-4Z" fill="#17120c" stroke-width="3"/>'
+        h += eye(46, -48, 21, eyec, look, bl, True, -14, .4, ry=.9) + sh("M12,-74 Q44,-96 80,-66 Q64,-60 48,-66 Q28,-72 16,-60Z", dk, w=5, sx=3, sy=4)
+        return h + "".join(f'<path d="M{a},{b} l-6,22 l-10,-16Z" fill="{skin}" stroke-width="4"/>' for a, b in ((-20, 24), (-42, 24), (-2, 20))) + '</g>'
+
+    def neck(x0, y0, x1, y1):
+        return sh(f"M{x0},{y0 - 74} Q{(x0 + x1) / 2:.0f},{y0 - 84} {x1},{y1 - 44} L{x1 + 10},{y1 + 36} Q{(x0 + x1) / 2:.0f},{y0 + 54} {x0},{y0 + 62}Z", skin, "scale", (x0, y0 - 90, x1, y0 + 70), 242, 6, sx=6, sy=16, extra=ln("".join(f"M{x0 + 26 + i * 26},{y0 - 78} q-10,60 4,130 " for i in range(5)), dk, 5))
+
+    def carapace():
+        P = "M-352,-84 Q-362,-300 -150,-384 Q0,-424 150,-374 Q330,-300 344,-104 Q346,-60 290,-62 L-300,-62 Q-350,-62 -352,-84Z"
+        sc = [((-240, -196), 74, 78, -30), ((-104, -262), 84, 82, -10), ((60, -264), 86, 80, 8), ((214, -196), 74, 76, 26)]
+        ex = f'<path d="M-370,-60 L-370,-130 Q0,-96 370,-140 L370,-60Z" fill="{tint(shell, -.25)}"/>'
+        for (a, b), rx, ry, r in sc:
+            hx = lambda q: "M" + " L".join(f"{cs(i * 1.0472) * rx * q:.0f},{sn(i * 1.0472) * ry * q:.0f}" for i in range(6)) + "Z"
+            ex += f'<g transform="translate({a},{b}) rotate({r})"><path d="{hx(1)}" fill="{shell2}" stroke="{tint(shell, -.6)}" stroke-width="8"/><path d="{hx(.74)}" fill="none" stroke="{tint(shell2, -.35)}" stroke-width="5"/><path d="{hx(.46)}" fill="{tint(shell2, .22)}" stroke="{tint(shell2, -.35)}" stroke-width="5"/><path d="M-10,-{ry * .3:.0f} L10,-{ry * .3:.0f}" stroke="{tint(shell2, .5)}" stroke-width="5"/></g>'
+        ex += ln("".join(f"M{-300 + i * 86},-124 L{-316 + i * 90},-60 " for i in range(8)), tint(shell, -.6), 7)
+        for a, b, q in ((-300, -160, 1), (-10, -384, 1.4), (140, -340, 1), (-190, -340, 1.1), (290, -170, .9)): ex += f'<path transform="translate({a},{b}) scale({q})" d="M-36,0 Q-30,-22 -4,-20 Q24,-26 34,-4 Q34,14 20,10 L14,30 L4,12 L-8,34 L-16,12 L-28,22Z" fill="#6f9a4a" stroke="{tint(shell, -.6)}" stroke-width="4"/>'
+        return "".join(f'<path transform="translate({a},{b}) rotate({r})" d="M-34,16 Q-20,-28 -26,-44 Q16,-30 34,16Z" fill="{shell}" stroke-width="6"/>' for a, b, r in ((-268, -326, -40), (-140, -390, -18), (4, -404, 2), (146, -374, 18), (262, -302, 38))) + sh(P, shell, "spot", (-340, -390, 340, -70), 243, 8, sx=16, sy=22, extra=ex)
+    o = f'<g transform="translate({x},{y}) scale({f * s},{s})" opacity="{alpha}" {OUT}>'
+    if mode == "face": return o + f'<g transform="translate(-20,{sn(t * 1.4) * 5 + 60:.1f}) scale(2.3)">' + neck(-190, -20, -40, -30) + head(0) + '</g></g>'
+    if mode == "walk":
+        ph = t * 2.2
+
+        def leg(px, off, c): return f'<g transform="translate({px},-84) rotate({sn(ph + off) * 18:.1f})">' + "".join(f'<path d="M{a},70 q18,2 24,18 q-20,2 -30,-4Z" fill="{BK}" stroke-width="4"/>' for a in (-20, 12, 42)) + sh("M-50,-40 Q-64,40 -52,84 L52,86 Q66,70 46,54 Q56,0 50,-40Z", c, "scale", (-56, -30, 56, 84), 244, 6.5, sx=14, extra=ln("M-46,30 q20,12 44,6 M-46,50 q24,12 60,6", tint(c, -.5), 5)) + '</g>'
+        o += '<ellipse cx="0" cy="6" rx="380" ry="24" fill="#000" opacity=".34" ' + ND + '/>' + leg(-190, 0, tint(skin, -.35)) + leg(150, _m.pi, tint(skin, -.35)) + f'<g transform="translate(0,{-abs(sn(ph)) * 5:.1f})">'
+        o += "".join(f'<path d="M{-350 - i * 34},{-114 + i * 14} l-6,-34 l28,24Z" fill="{shell}" stroke-width="5"/>' for i in range(4)) + sh(f"M-310,-130 Q-420,-130 -500,{-36 + sn(t * 2) * 10:.0f} Q-400,-60 -300,-64Z", skin, "scale", (-500, -130, -300, -50), 245, 6, sx=5, sy=12) + leg(-120, _m.pi, skin) + leg(230, 0, skin)
+        hy = -176 + sn(ph * .5) * 6; return o + neck(270, -150, 384, hy + 6) + carapace() + f'<g transform="translate(410,{hy:.0f}) scale(.92)">{head(-4 + sn(ph) * 5)}</g></g></g>'
+    r = max(0.0, rise); i = uid(); o += f'<clipPath id="{i}"><rect x="-900" y="-900" width="1800" height="918"/></clipPath><g clip-path="url(#{i})"><g transform="translate(0,{sn(t * 1.3) * 5 + (1 - r) * 330 + 60:.1f})">'
+    if r > .3: o += neck(270, -170, 384, -236) + carapace() + f'<g transform="translate(410,-242) scale(.92)">{head(-10 + sn(t * .8) * 6)}</g>'
+    else: o += carapace()
+    o += '</g></g>'
+    for j in range(2): u = (t * .4 + j * .5) % 1; o += f'<ellipse cx="0" cy="16" rx="{350 + u * 120:.0f}" ry="{16 + u * 16:.0f}" fill="none" stroke="#dff0fa" stroke-width="6" opacity="{(1 - u) * .6:.2f}"/>'
+    return o + ln("M-430,16 q60,-16 120,0 t120,0 t120,0 t120,0 t120,0 t120,0 t120,0", "#dff0fa", 6, .5 + .3 * sn(t * 2)) + '</g>'
