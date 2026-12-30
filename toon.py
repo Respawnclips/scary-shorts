@@ -10,10 +10,39 @@ def uid():
     return f"g{next(_n)}"
 
 
+def tint(col, k):
+    """Lighter (k > 0) or darker (k < 0) version of a #rrggbb colour."""
+    if not (isinstance(col, str) and len(col) == 7 and col[0] == "#"): return col
+    c = [int(col[j:j + 2], 16) for j in (1, 3, 5)]
+    c = [v + (255 - v) * k if k > 0 else v * (1 + k) for v in c]
+    return "#" + "".join(f"{int(round(v)):02x}" for v in c)
+
+
+def texture(body, fx=0.012, fy=0.03, dark=.5, seed=3, col="#000000"):
+    """Static layers only (slow filter): paint soft brush-like blotches over the shapes in body."""
+    i = uid(); r, g, b = (int(col[j:j + 2], 16) / 255 for j in (1, 3, 5))
+    return (f'<filter id="{i}" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="{fx} {fy}" numOctaves="5" seed="{seed}"/>'
+            f'<feColorMatrix values="0 0 0 0 {r:.3f} 0 0 0 0 {g:.3f} 0 0 0 0 {b:.3f} {dark * 4:.2f} 0 0 0 {-dark * 1.75:.2f}" result="n"/>'
+            f'<feComposite in="n" in2="SourceAlpha" operator="in" result="m"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="m"/></feMerge></filter>'
+            f'<g filter="url(#{i})">{body}</g>')
+
+
 def sky(top="#141d36", bot="#5d6f8a"):
     i = uid()
     return (f'<defs><linearGradient id="{i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{top}"/>'
-            f'<stop offset="1" stop-color="{bot}"/></linearGradient></defs><rect width="1350" height="2400" fill="url(#{i})"/>')
+            f'<stop offset="1" stop-color="{bot}"/></linearGradient></defs><rect width="1350" height="2400" fill="url(#{i})"/>'
+            + _cloudwash(top, bot))
+
+
+def _cloudwash(top, bot):
+    """Painted cloud banks over a sky gradient, in the sky's own colours."""
+    out = ""
+    for k, (col, op, sd) in enumerate(((tint(bot, .22), .55, 4), (tint(top, -.45), .6, 11))):
+        i = uid(); r, g, b = (int(col[j:j + 2], 16) / 255 for j in (1, 3, 5)) if len(col) == 7 else (.1, .1, .15)
+        out += (f'<filter id="{i}" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".0011 .0042" numOctaves="5" seed="{sd}"/>'
+                f'<feColorMatrix values="0 0 0 0 {r:.3f} 0 0 0 0 {g:.3f} 0 0 0 0 {b:.3f} 4.2 0 0 0 -2"/></filter>'
+                f'<rect width="1350" height="2400" filter="url(#{i})" opacity="{op}"/>')
+    return out
 
 
 def stars(seed=1, n=45, ymax=1100):
@@ -73,7 +102,10 @@ def treeline(y, col="#27344a", seed=2, hmin=280, hmax=560, step=95, x0=-40, x1=1
 
 def ground(y, col="#4a4035", seed=5, pebbles=True):
     r = random.Random(seed)
-    s = f'<path d="M-20,{y} Q340,{y - 34} 675,{y} T1370,{y - 12} L1370,2420 L-20,2420Z" fill="{col}" {OUT}/>'
+    i = uid()
+    s = (f'<defs><linearGradient id="{i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{tint(col, .2)}"/><stop offset=".35" stop-color="{col}"/>'
+         f'<stop offset="1" stop-color="{tint(col, -.45)}"/></linearGradient></defs>')
+    s += texture(f'<path d="M-20,{y} Q340,{y - 34} 675,{y} T1370,{y - 12} L1370,2420 L-20,2420Z" fill="url(#{i})" {OUT}/>', .006, .035, .32, seed)
     if pebbles:
         for _ in range(22):
             px, py = r.randint(0, 1350), r.randint(y + 40, 2380)
@@ -82,7 +114,9 @@ def ground(y, col="#4a4035", seed=5, pebbles=True):
 
 
 def road(y, col="#6a5a47", x=675, far=50, near=440):
-    return (f'<path d="M{x - far},{y} L{x + far},{y} L{x + near},2420 L{x - near},2420Z" fill="{col}" {OUT}/>'
+    i = uid()
+    return (f'<defs><linearGradient id="{i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{tint(col, .28)}"/><stop offset="1" stop-color="{tint(col, -.35)}"/></linearGradient></defs>'
+            + texture(f'<path d="M{x - far},{y} L{x + far},{y} L{x + near},2420 L{x - near},2420Z" fill="url(#{i})" {OUT}/>', .008, .05, .3, 9) +
             f'<path d="M{x - far * .3},{y + 40} L{x - near * .35},2420 M{x + far * .3},{y + 40} L{x + near * .35},2420" stroke="#0d0f15" stroke-width="3" opacity=".3" fill="none"/>')
 
 
@@ -112,33 +146,10 @@ def grass(y=2330, col="#24382b", seed=8, n=26):
 def person(x, y, s=1.0, coat="#7c2f2b", pants="#22252d", skin="#e2c29a", hair="#17181d",
            flip=False, back=False, hat=False, scared=False, arm="down"):
     """arm: down | hold (forearm out, e.g. lantern) | reach (hand up and forward)."""
-    f = -1 if flip else 1
-    p = f'<g transform="translate({x},{y}) scale({f * s},{s})" {OUT}>'
-    p += '<ellipse cx="-24" cy="-4" rx="30" ry="14" fill="#14161b"/><ellipse cx="28" cy="-4" rx="30" ry="14" fill="#14161b"/>'
-    p += f'<path d="M-44,-150 L-42,-8 L-8,-8 L-2,-120 L6,-8 L42,-8 L44,-150Z" fill="{pants}"/>'
-    p += f'<path d="M-50,-262 Q-76,-200 -64,-140 L-40,-144 Q-46,-200 -30,-250Z" fill="{coat}"/><circle cx="-53" cy="-134" r="15" fill="{skin}"/>'
-    p += f'<path d="M-54,-268 Q0,-292 54,-268 L62,-120 Q0,-104 -62,-120Z" fill="{coat}"/>'
-    if arm == "hold":
-        p += f'<path d="M50,-262 Q82,-220 72,-192 L122,-182 L120,-156 L50,-160 Q30,-200 30,-250Z" fill="{coat}"/><circle cx="128" cy="-168" r="15" fill="{skin}"/>'
-    elif arm == "reach":
-        p += f'<path d="M50,-262 L132,-332 L150,-310 L62,-222Z" fill="{coat}"/><circle cx="148" cy="-328" r="15" fill="{skin}"/>'
-    else:
-        p += f'<path d="M50,-262 Q76,-200 64,-140 L40,-144 Q46,-200 30,-250Z" fill="{coat}"/><circle cx="53" cy="-134" r="15" fill="{skin}"/>'
-    p += f'<rect x="-12" y="-298" width="24" height="28" fill="{skin}"/><circle cx="0" cy="-332" r="46" fill="{skin}"/>'
-    if back:
-        p += f'<path d="M-46,-336 A46,46 0 0 1 46,-336 L44,-306 Q0,-284 -44,-306Z" fill="{hair}"/>'
-    else:
-        p += f'<path d="M-46,-338 A46,46 0 0 1 46,-338 Q22,-362 2,-350 Q-20,-364 -46,-338Z" fill="{hair}"/>'
-        er = 11 if scared else 7
-        for ex in (-15, 19):
-            p += f'<circle cx="{ex}" cy="-328" r="{er}" fill="#fff" stroke-width="3"/><circle cx="{ex + 1}" cy="-328" r="3.5" fill="#0d0f15" stroke="none"/>'
-        if scared:
-            p += '<ellipse cx="3" cy="-300" rx="9" ry="12" fill="#2a1014" stroke-width="3"/><path d="M-28,-348 l16,-8 M32,-348 l-16,-8" fill="none" stroke-width="4"/>'
-        else:
-            p += '<path d="M-8,-302 q10,6 22,0" fill="none" stroke-width="4"/>'
-    if hat:
-        p += '<ellipse cx="0" cy="-366" rx="68" ry="15" fill="#2a2622"/><path d="M-36,-368 Q-34,-424 0,-426 Q34,-424 36,-368Z" fill="#2a2622"/>'
-    return p + '</g>'
+    seed = (abs(int(x)) * 7 + abs(int(y))) % 97
+    mode = {"hold": "hold", "reach": "reach"}.get(arm, "stand")
+    return human(x, y - 25 * s, s * .9, seed * .37 + .5, mode, coat=coat, pants=pants, skin=skin, hair=hair, flip=flip, back=back, hat=hat,
+                 expr="scared" if scared else "calm", look=(.2, 0))
 
 
 def lantern(x, y, s=1.0):
@@ -377,6 +388,8 @@ def human(x, y, s=1.0, t=0.0, mode="stand", coat="#7c2f2b", pants="#22252d", ski
         bob = -abs(sn(ph)) * 8; lean = 6; al, el, ar, er = -30, -40, -40, -50
     elif mode == "reach":
         ar, er = -92 + sn(t * 3) * 3, -6; bob = sn(t * 1.6) * 2
+    elif mode == "hold":
+        ar, er = -28, -62; bob = sn(t * 1.6) * 2
     elif mode == "point":
         ar, er = -88, 0; lean = 2; bob = sn(t * 1.6) * 2
     elif mode == "wave":
@@ -388,12 +401,24 @@ def human(x, y, s=1.0, t=0.0, mode="stand", coat="#7c2f2b", pants="#22252d", ski
     lx, ly = look
     blink = 0.12 if (t % 3.7) < 0.12 else 1.0
     f = -1 if flip else 1
-    o = f'<g transform="translate({x},{y}) scale({f * s},{s})" {OUT}><g transform="translate(0,{bob:.1f})">'
+    o = f'<g transform="translate({x},{y}) scale({f * s},{s})" {OUT}><ellipse cx="6" cy="28" rx="100" ry="16" fill="#000" opacity=".34" stroke="none"/><g transform="translate(0,{bob:.1f})">'
+    cd, cl, pd, sd, hl = tint(coat, -.32), tint(coat, .16), tint(pants, -.35), tint(skin, -.24), tint(hair, .22)
+    ND = 'stroke="none"'; FL = f'fill="none" stroke="{tint(coat, -.6)}" stroke-width="3.5"'
 
     def arm(a, e, item):
-        g = (f'<g transform="rotate({a:.1f})"><path d="M-22,-10 Q-30,50 -20,104 L20,104 Q30,50 22,-10Z" fill="{coat}"/>'
-             f'<g transform="translate(0,100) rotate({e:.1f})"><path d="M-19,-4 Q-22,40 -15,84 L15,84 Q22,40 19,-4Z" fill="{coat}"/>'
-             f'<circle cx="0" cy="92" r="17" fill="{skin}"/>')
+        fist = bool(item)
+        th = 1 if a >= 0 else -1                                              # thumb on the inner side
+        hand = (f'<path d="M-11,78 Q-19,92 -15,106 Q-10,118 2,117 Q15,115 15,101 Q16,88 11,78Z" fill="{skin}" stroke-width="4.5"/>'
+                f'<path d="M-6,104 v11 M2,104 v12 M9,102 v10" fill="none" stroke="{tint(skin, -.55)}" stroke-width="2.5"/>' if fist else
+                f'<path d="M-10,78 Q-16,92 -13,106 L-12,120 Q-8,127 -4,120 L-3,124 Q1,131 5,123 L6,120 Q11,125 13,117 L14,100 Q14,88 10,78Z" fill="{skin}" stroke-width="4.5"/>'
+                f'<path d="M-4,106 v13 M5,106 v13" fill="none" stroke="{tint(skin, -.55)}" stroke-width="2.5"/>'
+                f'<path d="M{-10 * th},86 Q{-25 * th},92 {-22 * th},106 Q{-17 * th},110 {-12 * th},100Z" fill="{skin}" stroke-width="4"/>')
+        g = (f'<g transform="rotate({a:.1f})"><g transform="translate(0,98) rotate({e:.1f})">{hand}'
+             f'<path d="M-19,-6 Q-21,40 -15,80 Q0,86 15,80 Q21,40 19,-6 Q0,-20 -19,-6Z" fill="{coat}"/><path d="M4,-8 Q8,40 3,81 Q10,82 14,79 Q20,40 18,-4Z" fill="{cd}" {ND} opacity=".7"/>'
+             f'<path d="M-15,69 Q0,75 16,69" {FL}/></g>'
+             f'<path d="M-23,4 Q-22,-20 0,-20 Q22,-20 24,4 Q26,56 19,98 Q12,114 0,114 Q-12,114 -19,98 Q-27,56 -23,4Z" fill="{coat}"/>'
+             f'<path d="M7,-15 Q12,50 4,111 Q14,109 17,97 Q24,50 21,2 Q18,-12 7,-15Z" fill="{cd}" {ND} opacity=".7"/>'
+             f'<path d="M-17,86 q9,7 17,3 M-18,97 q7,4 12,3" {FL}/><g transform="translate(0,98) rotate({e:.1f})">')
         if spikes:
             for yy in (14, 52):
                 g += f'<path d="M-16,{yy - 10} L-46,{yy} L-16,{yy + 10}Z M16,{yy - 10} L46,{yy} L16,{yy + 10}Z" fill="#e4ebf5" stroke-width="4"/>'
@@ -454,9 +479,12 @@ def human(x, y, s=1.0, t=0.0, mode="stand", coat="#7c2f2b", pants="#22252d", ski
         return g + '</g></g>'
 
     def leg(a, k):
-        return (f'<g transform="rotate({a:.1f})"><path d="M-30,-6 L30,-6 L26,100 L-26,100Z" fill="{pants}"/>'
-                f'<g transform="translate(0,96) rotate({k:.1f})"><path d="M-25,0 L25,0 L22,88 L-22,88Z" fill="{socks or pants}"/>'
-                f'<path d="M-24,84 Q-26,106 -4,106 Q40,106 46,96 Q44,86 22,84Z" fill="#14161b"/></g></g>')
+        c2 = socks or pants
+        return (f'<g transform="rotate({a:.1f})"><g transform="translate(0,94) rotate({k:.1f})">'
+                f'<path d="M-19,66 Q-26,92 -20,100 Q10,104 48,100 Q50,84 20,74Z" fill="#2a2421"/><path d="M-22,99 H50 V107 H-22Z" fill="#0d0f15" stroke-width="3"/><path d="M-10,82 q12,6 24,0" fill="none" stroke="#5a4e46" stroke-width="3"/>'
+                f'<path d="M-24,-4 Q-25,40 -21,80 Q0,88 22,80 Q24,40 24,-4 Q0,-18 -24,-4Z" fill="{c2}"/><path d="M5,-6 Q9,40 4,83 Q14,83 20,79 Q23,40 22,-2Z" fill="{tint(c2, -.35)}" {ND} opacity=".7"/></g>'
+                f'<path d="M-29,-8 H29 Q30,50 24,92 Q14,108 0,108 Q-14,108 -24,92 Q-30,50 -29,-8Z" fill="{pants}"/><path d="M8,-6 Q12,50 5,105 Q16,104 22,91 Q27,50 26,-6Z" fill="{pd}" {ND} opacity=".7"/>'
+                f'<path d="M-20,84 q10,8 20,5" fill="none" stroke="{pd}" stroke-width="4"/></g>')
 
     o += f'<g transform="translate(-24,-170)">{leg(la, lk)}</g><g transform="translate(24,-170)">{leg(ra, rk)}</g>'
     if skirt:
@@ -468,7 +496,18 @@ def human(x, y, s=1.0, t=0.0, mode="stand", coat="#7c2f2b", pants="#22252d", ski
         o += (f'<path d="M-52,-158 Q{-150 + fl:.0f},-40 {-132 + fl:.0f},122 Q{-60 + fl * .5:.0f},96 0,128 Q{60 + fl * .5:.0f},96 '
               f'{132 + fl:.0f},122 Q{150 + fl:.0f},-40 52,-158Z" fill="{cape}"/>')
     o += f'<g transform="translate(-52,-150)">{arm(al, el, hold_l)}</g>'
-    o += f'<path d="M-58,0 Q-70,-80 -54,-160 Q0,-186 54,-160 Q70,-80 58,0Z" fill="{coat}"/><path d="M0,-170 V-6" stroke="#0d0f15" stroke-width="3" opacity=".5" fill="none"/>' + (f'<text x="0" y="-70" font-size="64" font-weight="bold" fill="#fff" stroke="none" text-anchor="middle" font-family="DejaVu Sans">{num}</text>' if num else "")
+    TR = "M-60,4 Q-56,-50 -62,-96 Q-68,-148 -44,-162 Q0,-186 44,-162 Q68,-148 62,-96 Q56,-50 60,4 Q0,20 -60,4Z"
+    o += f'<path d="{TR}" fill="{coat}"/><path d="M20,-172 Q34,-90 22,10 Q44,9 57,3 Q54,-50 60,-96 Q64,-146 43,-159Z" fill="{cd}" {ND} opacity=".65"/>'
+    o += f'<path d="M-52,-140 Q-58,-110 -52,-70" fill="none" stroke="{cl}" stroke-width="6" opacity=".8"/><path d="M-52,-42 q18,12 30,8 M50,-52 q-14,14 -26,12 M-46,-12 q12,4 20,0" {FL}/>'
+    if back:
+        o += f'<path d="M0,-168 V8 M-40,-128 Q0,-112 40,-128" {FL}/>'
+    elif num:
+        o += f'<text x="0" y="-70" font-size="64" font-weight="bold" fill="#fff" stroke="none" text-anchor="middle" font-family="DejaVu Sans">{num}</text>'
+    elif not (shirt or spikes):
+        o += (f'<path d="M0,-138 V10" {FL}/>' + "".join(f'<circle cx="9" cy="{yy}" r="4.5" fill="{tint(coat, -.6)}" {ND}/>' for yy in (-112, -78, -44, -10))
+              + f'<path d="M-46,-34 h26 v26 q-13,6 -26,0Z M24,-34 h24 v26 q-13,6 -24,0Z" {FL}/>'
+              f'<path d="M-15,-172 L0,-138 L15,-172Z" fill="{tint(skin, -.3)}" stroke-width="4"/>'
+              f'<path d="M-24,-176 L-36,-150 L-14,-124 L0,-140 L-14,-174Z M24,-176 L36,-150 L14,-124 L0,-140 L14,-174Z" fill="{cl}" stroke-width="4.5"/>')
     if spikes:
         for yy in (-135, -95, -55, -18):
             o += f'<path d="M-62,{yy - 12} L-100,{yy} L-62,{yy + 12}Z M62,{yy - 12} L100,{yy} L62,{yy + 12}Z" fill="#e4ebf5" stroke-width="4"/>'
@@ -476,29 +515,47 @@ def human(x, y, s=1.0, t=0.0, mode="stand", coat="#7c2f2b", pants="#22252d", ski
     if shirt:
         o += (f'<path d="M-24,-166 L0,-70 L24,-166 Q0,-176 -24,-166Z" fill="{shirt}" stroke-width="4"/>'
               '<path d="M-18,-166 L0,-154 L18,-166 L18,-146 L0,-154 L-18,-146Z" fill="#14161b" stroke-width="3"/>')
-    o += f'<rect x="-11" y="-190" width="22" height="26" fill="{skin}"/>'
+    o += f'<path d="M-13,-200 V-170 Q0,-160 13,-170 V-200Z" fill="{sd}"/>'
     # head
-    o += f'<g transform="translate(0,-196) rotate({hr:.1f})">' + (f'<path d="M-48,-40 Q-52,30 -36,56 L40,56 Q54,30 48,-40Z" fill="{hair}"/>' if longhair else "") + f'<circle cx="0" cy="-36" r="42" fill="{skin}"/>'
+    o += f'<g transform="translate(0,-194) rotate({hr:.1f}) scale(1.24)">' + (f'<path d="M-48,-44 Q-56,20 -46,58 Q-32,66 -26,44 L-24,0 H24 L26,44 Q32,66 46,58 Q56,20 48,-44Z" fill="{hair}"/>' if longhair else "") + (
+        f'<path d="M-40,-42 q-14,-4 -12,11 q3,14 14,10Z M40,-42 q14,-4 12,11 q-3,14 -14,10Z" fill="{skin}" stroke-width="4"/>'
+        f'<path d="M-41,-46 Q-42,-81 0,-81 Q42,-81 41,-46 Q43,-18 25,-1 Q10,11 0,11 Q-10,11 -25,-1 Q-43,-18 -41,-46Z" fill="{skin}" stroke-width="5"/>'
+        + ("" if back else f'<path d="M22,-78 Q34,-40 12,9 Q18,6 25,-2 Q41,-18 39,-46 Q40,-70 22,-78Z" fill="{sd}" {ND} opacity=".6"/>'
+           f'<ellipse cx="-24" cy="-16" rx="9" ry="6" fill="#c8504a" opacity=".22" {ND}/><ellipse cx="25" cy="-16" rx="8" ry="6" fill="#c8504a" opacity=".22" {ND}/>'))
     if back:
         o += f'<path d="M-44,-38 A44,44 0 0 1 44,-38 L42,-8 Q0,10 -42,-8Z" fill="{hair}"/>'
     else:
-        o += f'<path d="M-43,-40 A43,43 0 0 1 43,-40 Q20,-64 0,-54 Q-22,-66 -43,-40Z" fill="{hair}"/>'
-        er_ = {"calm": 7, "scared": 11, "shocked": 13, "grin": 7, "sad": 6, "sing": 8}[expr]
-        for ex in (-15, 15):
-            o += (f'<ellipse cx="{ex}" cy="-34" rx="{er_}" ry="{er_ * blink:.1f}" fill="#fff" stroke-width="3"/>'
-                  f'<circle cx="{ex + lx * 4:.1f}" cy="{-34 + ly * 3:.1f}" r="{3.4 * (1 if blink > .5 else .1):.1f}" fill="#0d0f15" stroke="none"/>')
-        if expr in ("scared", "shocked"):
-            o += ('<ellipse cx="0" cy="-10" rx="8" ry="11" fill="#2a1014" stroke-width="3"/>'
-                  '<path d="M-26,-52 l16,-8 M26,-52 l-16,-8" fill="none" stroke-width="4"/>')
+        o += (f'<path d="M-45,-34 Q-52,-92 -4,-93 Q50,-94 45,-34 Q41,-50 34,-58 Q18,-54 4,-64 Q-4,-52 -22,-56 Q-38,-52 -45,-34Z" fill="{hair}" stroke-width="5"/>'
+              f'<path d="M-32,-72 Q-20,-86 0,-85 M12,-84 Q28,-80 34,-68" fill="none" stroke="{hl}" stroke-width="4"/>')
+        wide = expr in ("scared", "shocked")
+        rx_, ry_ = {"calm": (11, 10), "scared": (12, 13), "shocked": (13, 15), "grin": (11, 8.5), "sad": (11, 9), "sing": (10, 9)}[expr]
+        for sg in (-1, 1):
+            ex = 16 * sg; px, py = ex + lx * 4.5, -32 + ly * 3.5
+            if blink < .5:
+                o += f'<path d="M{ex - rx_},-31 Q{ex},-26 {ex + rx_},-31" fill="none" stroke-width="4"/>'
+                continue
+            pr = 3.0 if wide else 4.2                                            # fear = tiny pupils
+            o += (f'<ellipse cx="{ex}" cy="-32" rx="{rx_}" ry="{ry_}" fill="#f6f1e6" stroke-width="2.5"/>'
+                  f'<circle cx="{px:.1f}" cy="{py:.1f}" r="{pr + 1.8:.1f}" fill="#5a4030" {ND}/><circle cx="{px:.1f}" cy="{py:.1f}" r="{pr:.1f}" fill="#0d0a0c" {ND}/>'
+                  f'<circle cx="{px - 2:.1f}" cy="{py - 2.6:.1f}" r="1.8" fill="#fff" {ND}/>'
+                  f'<path d="M{ex - rx_ - 1},{-32 - ry_ * .25:.1f} Q{ex},{-33 - ry_ * 1.25:.1f} {ex + rx_ + 1},{-32 - ry_ * .25:.1f}" fill="none" stroke-width="4.5"/>'
+                  f'<path d="M{ex - rx_ + 2},{-26 + ry_ * .6:.1f} q{rx_ - 2},4 {2 * rx_ - 4},0" fill="none" stroke="{sd}" stroke-width="2"/>')
+        br = {"calm": (-49, -52), "scared": (-52, -60), "shocked": (-56, -62), "grin": (-51, -48), "sad": (-46, -55), "sing": (-51, -55)}[expr]      # outer, inner
+        for sg in (-1, 1):
+            o += f'<path d="M{29 * sg},{br[0]} Q{18 * sg},{min(br) - 4} {7 * sg},{br[1]}" fill="none" stroke="{tint(hair, -.2)}" stroke-width="5.5"/>'
+        o += f'<path d="M-2,-28 Q-8,-16 -5,-14 Q0,-11 5,-15" fill="none" stroke="{tint(skin, -.55)}" stroke-width="3.5"/>'
+        if wide:
+            mo = 7 + abs(sn(t * 9)) * 2.5
+            o += (f'<ellipse cx="0" cy="-1" rx="9" ry="{mo:.1f}" fill="#2a1014" stroke-width="3"/><path d="M-6,{-1 - mo * .55:.1f} h12" stroke="#f0e8d8" stroke-width="3"/>'
+                  f'<path d="M30,-58 q7,10 0,14 q-7,-4 0,-14Z" fill="#bfe0ef" stroke-width="2"/>')
         elif expr == "sad":
-            o += '<path d="M-9,-8 q9,-7 18,0" fill="none" stroke-width="4"/><path d="M-26,-54 l16,7 M26,-54 l-16,7" fill="none" stroke-width="4"/>'
+            o += '<path d="M-10,1 q10,-7 20,0" fill="none" stroke-width="4"/>'
         elif expr == "sing":
-            o += (f'<ellipse cx="0" cy="-9" rx="9" ry="{6 + 8 * abs(sn(t * 7)):.1f}" fill="#2a1014" stroke-width="3"/>'
-                  '<path d="M-26,-54 l16,-5 M26,-54 l-16,-5" fill="none" stroke-width="4"/>')
+            o += f'<ellipse cx="0" cy="-1" rx="9" ry="{4 + 6 * abs(sn(t * 7)):.1f}" fill="#2a1014" stroke-width="3"/>'
         elif expr == "grin":
-            o += '<path d="M-14,-14 q14,14 28,0Z" fill="#fff" stroke-width="3"/>'
+            o += '<path d="M-15,-7 Q0,-3 15,-7 Q10,7 0,7 Q-10,7 -15,-7Z" fill="#f6f1e6" stroke-width="3.5"/><path d="M-19,-10 q3,4 5,3 M19,-10 q-3,4 -5,3" fill="none" stroke-width="3"/>'
         else:
-            o += '<path d="M-9,-12 q9,5 18,0" fill="none" stroke-width="4"/>'
+            o += f'<path d="M-10,-2 Q0,2 11,-3" fill="none" stroke-width="4"/><path d="M-4,4 q4,2 8,0" fill="none" stroke="{sd}" stroke-width="3"/>'
     if mask and not back:
         o += f'<path d="M-44,-48 Q0,-70 44,-48 Q46,-6 24,8 Q0,18 -24,8 Q-46,-6 -44,-48Z" fill="{mask}"/>'
         for ex in (-15, 15):
@@ -7501,18 +7558,32 @@ def kuchisake(x, y, s=1.0, t=0.0, mode="stand", flip=False, look=(0.0, 0.0), rev
     ph = t * 3.4
     bob = (-abs(sn(ph)) * 6) if walk else sn(t * 1.5) * 3
     blink = .1 if (t % 3.7) < .12 else 1.0
-    o = f'<g transform="translate({x},{y}) scale({f * s},{s})" {OUT} opacity="{alpha}">'
+    cd, cl, sd, hl = tint(coat, -.3), tint(coat, .3), tint(skin, -.22), tint(hair, .2)
+    ND = 'stroke="none"'; FL = f'fill="none" stroke="{tint(coat, -.6)}" stroke-width="3.5"'
+    o = f'<g transform="translate({x},{y}) scale({f * s},{s})" {OUT} opacity="{alpha}"><ellipse cx="4" cy="2" rx="104" ry="15" fill="#000" opacity=".34" {ND}/>'
     for off in (0, _m.pi):
         lift = max(0, sn(ph + off)) * 16 if walk else 0
-        fx = (sn(ph + off) * 30) if walk else (14 if off == 0 else -14)
-        o += (f'<g transform="translate({fx:.1f},{-lift:.1f})"><path d="M-14,-120 L-10,-14 Q-34,-6 -34,4 L26,4 Q28,-8 12,-14 L14,-120Z" fill="#1c1a22"/></g>')
+        fx = (sn(ph + off) * 30) if walk else (18 if off == 0 else -18)
+        o += (f'<g transform="translate({fx:.1f},{-lift:.1f})"><path d="M-14,-120 Q-16,-60 -11,-20 L12,-20 Q17,-60 14,-120Z" fill="{sd}"/>'
+              f'<path d="M-12,-34 Q-16,-4 -12,4 H34 Q36,-8 14,-16 L12,-34 Q0,-26 -12,-34Z" fill="#14121a"/></g>')
     o += f'<g transform="translate(0,{bob:.1f})">'
-    sw = sn(t * 1.3) * 3 + (sn(ph) * 6 if walk else 0)
-    o += f'<path d="M-66,-420 Q-100,-230 -84,-80 Q0,-60 84,-80 Q100,-230 66,-420Z" fill="{hair}"/>'
-    o += (f'<path d="M-58,-330 Q-96,-200 -84,-66 L84,-66 Q96,-200 58,-330 Q0,-352 -58,-330Z" fill="{coat}"/>'
-          f'<path d="M0,-330 V-66 M-8,-250 h16 M-8,-190 h16 M-8,-130 h16" fill="none" stroke-width="4"/>'
-          f'<path d="M-58,-330 L0,-290 L58,-330" fill="none" stroke-width="5"/>')
-    o += f'<g transform="translate(-54,-322) rotate({6 + sw:.1f})"><path d="M-14,0 Q-20,60 -12,120 L14,120 Q20,60 14,0Z" fill="{coat}"/><circle cy="126" r="15" fill="{skin}"/></g>'
+    sw = sn(t * 1.3) * 3 + (sn(ph) * 7 if walk else 0)
+    # long hair behind the body, ends in strands that swing
+    o += (f'<path d="M-52,-440 Q-104,-330 {-88 + sw:.0f},-150 L{-72 + sw:.0f},-176 L{-60 + sw:.0f},-132 L{-40 + sw:.0f},-170 H{40 + sw:.0f} L{58 + sw:.0f},-128 L{70 + sw:.0f},-172 L{88 + sw:.0f},-146 Q104,-330 52,-440Z" fill="{hair}"/>')
+    arm_ = (f'<path d="M-20,2 Q-18,-18 0,-18 Q18,-18 20,2 Q22,50 16,92 Q0,112 -16,92 Q-22,50 -20,2Z" fill="{coat}"/><path d="M5,-14 Q10,50 3,103 Q14,98 16,90 Q21,50 18,0Z" fill="{cd}" {ND} opacity=".75"/>')
+    fore = (f'<path d="M-16,-4 Q-19,40 -15,76 Q0,84 15,76 Q19,40 16,-4 Q0,-16 -16,-4Z" fill="{coat}"/><path d="M4,-8 Q8,36 3,78 Q12,78 14,74 Q18,40 15,-2Z" fill="{cd}" {ND} opacity=".75"/><path d="M-16,62 Q0,70 16,62" {FL}/>')
+    hand = (f'<path d="M-9,74 Q-14,90 -11,104 L-10,126 Q-7,132 -4,126 L-2,130 Q2,136 5,129 L6,122 Q11,126 12,117 L13,98 Q13,84 9,74Z" fill="{skin}" stroke-width="4"/><path d="M-4,102 v20 M4,102 v20" fill="none" stroke="{tint(skin, -.5)}" stroke-width="2.5"/>')
+    o += f'<g transform="translate(-50,-312) rotate({7 + sw * .6:.1f})"><g transform="translate(0,92) rotate(-6)">{hand}{fore}</g>{arm_}</g>'
+    # trench coat: shoulders, belt, flared hem, folds
+    hem = sw * 1.6
+    o += (f'<path d="M-46,-338 Q-66,-330 -62,-280 Q-60,-240 -46,-208 Q{-74 + hem:.0f},-130 {-86 + hem:.0f},-62 Q{hem:.0f},-40 {86 + hem:.0f},-62 Q{74 + hem:.0f},-130 46,-208 Q60,-240 62,-280 Q66,-330 46,-338 Q0,-356 -46,-338Z" fill="{coat}"/>'
+          f'<path d="M20,-342 Q34,-270 18,-208 Q{44 + hem:.0f},-120 {40 + hem:.0f},-50 Q{70 + hem:.0f},-54 {83 + hem:.0f},-63 Q{72 + hem:.0f},-130 44,-208 Q58,-240 60,-280 Q62,-326 44,-335Z" fill="{cd}" {ND} opacity=".7"/>'
+          f'<path d="M-50,-300 Q-54,-266 -44,-232 M{-44 + hem * .5:.0f},-170 Q{-58 + hem:.0f},-120 {-62 + hem:.0f},-84" fill="none" stroke="{cl}" stroke-width="6" opacity=".8"/>'
+          f'<path d="M6,-296 L4,-216 M4,-196 Q{6 + hem:.0f},-120 {8 + hem:.0f},-50 M-26,-190 Q{-38 + hem:.0f},-130 {-36 + hem:.0f},-66 M30,-190 Q{44 + hem:.0f},-130 {48 + hem:.0f},-70" {FL}/>'
+          + "".join(f'<circle cx="{xx}" cy="{yy}" r="5" fill="{tint(coat, -.6)}" {ND}/>' for xx in (-14, 24) for yy in (-272, -240))
+          + f'<path d="M-50,-222 Q0,-208 50,-222 L49,-198 Q0,-184 -49,-198Z" fill="{cd}"/><rect x="-14" y="-218" width="28" height="26" rx="4" fill="#3a3230" stroke-width="4"/><rect x="-6" y="-211" width="12" height="12" fill="{cd}" {ND}/>'
+          f'<path d="M-13,-372 V-326 Q0,-312 13,-326 V-372Z" fill="{sd}"/>'
+          f'<path d="M-20,-350 L-46,-330 L-30,-286 L4,-304 L-12,-344Z M20,-350 L46,-330 L34,-286 L4,-304 L12,-344Z" fill="{cl}" stroke-width="5"/>')
     if mode == "beckon":
         ar, er = -120 + sn(t * 1.2) * 4, -20 + sn(t * 5) * 34
     elif mode == "reach":
@@ -7521,26 +7592,39 @@ def kuchisake(x, y, s=1.0, t=0.0, mode="stand", flip=False, look=(0.0, 0.0), rev
         ar, er = -8 + sn(t * 1.4) * 3, -14
     sc = ''
     if scissors:
-        sc = ('<g transform="translate(0,96) rotate(-10)"><path d="M-6,0 L-10,-96 L0,-150 L10,-96 L6,0Z" fill="#c9ced8" stroke-width="4"/>'
-              '<path d="M0,-150 L0,-20" stroke="#8c93a4" stroke-width="3" fill="none"/>'
-              '<ellipse cx="-16" cy="20" rx="14" ry="20" fill="none" stroke="#e8e2d0" stroke-width="7"/><ellipse cx="16" cy="20" rx="14" ry="20" fill="none" stroke="#e8e2d0" stroke-width="7"/></g>')
-    o += (f'<g transform="translate(54,-322) rotate({ar:.1f})"><path d="M-14,0 Q-20,60 -12,100 L14,100 Q20,60 14,0Z" fill="{coat}"/>'
-          f'<g transform="translate(0,100) rotate({er:.1f})"><path d="M-12,0 Q-15,40 -10,80 L12,80 Q16,40 12,0Z" fill="{coat}"/><circle cy="86" r="15" fill="{skin}"/>{sc}</g></g>')
-    o += f'<g transform="translate(0,-372) rotate({sn(t * .9) * 3 + lx * 5 + tilt:.1f})">'
-    o += (f'<path d="M-50,-22 Q-62,-92 0,-96 Q62,-92 50,-22 Q40,48 0,62 Q-40,48 -50,-22Z" fill="{skin}"/>'
-          f'<path d="M-54,-26 Q-62,-100 0,-102 Q62,-100 54,-26 Q30,-74 0,-70 Q-30,-74 -54,-26Z" fill="{hair}"/>')
-    ey = 13 * blink
-    for ex in (-22, 22):
-        o += f'<ellipse cx="{ex}" cy="-10" rx="11" ry="{ey:.1f}" fill="#f4eee0" stroke-width="3"/><circle cx="{ex + lx * 4:.1f}" cy="{-10 + ly * 3:.1f}" r="6" fill="#1a1010" stroke="none"/>'
-    o += '<path d="M-34,-26 Q-22,-34 -10,-28 M34,-26 Q22,-34 10,-28" fill="none" stroke-width="4"/>'
+        sc = ('<g transform="translate(0,126) rotate(188)"><path d="M-3,4 L-14,-90 L-4,-150 L4,-90 L5,4Z" fill="#c9ced8" stroke-width="4"/><path d="M3,4 L14,-90 L6,-150 L-2,-90 L-5,4Z" fill="#eef2f8" stroke-width="4"/>'
+              '<circle cy="-14" r="5" fill="#6a7080" stroke-width="3"/><ellipse cx="-15" cy="22" rx="13" ry="19" fill="none" stroke="#7a2026" stroke-width="8"/><ellipse cx="15" cy="22" rx="13" ry="19" fill="none" stroke="#7a2026" stroke-width="8"/></g>')
+    o += f'<g transform="translate(50,-312) rotate({ar:.1f})"><g transform="translate(0,92) rotate({er:.1f})">{sc}{hand}{fore}</g>{arm_}</g>'
+    # head
+    o += f'<g transform="translate(0,-366) rotate({sn(t * .9) * 3 + lx * 5 + tilt:.1f}) scale(1.08)">'
+    o += (f'<path d="M-46,-40 Q-48,-92 0,-94 Q48,-92 46,-40 Q48,-2 26,22 Q10,38 0,38 Q-10,38 -26,22 Q-48,-2 -46,-40Z" fill="{skin}" stroke-width="5"/>'
+          f'<path d="M22,-86 Q38,-30 12,34 Q22,28 28,18 Q46,-4 43,-40 Q44,-70 22,-86Z" fill="{sd}" {ND} opacity=".65"/>')
+    for ex in (-20, 20):
+        px, py = ex + lx * 5, -24 + ly * 3
+        o += f'<ellipse cx="{ex}" cy="-20" rx="17" ry="15" fill="#5a3040" opacity=".38" {ND}/>'                         # sunken eyes
+        if blink < .5:
+            o += f'<path d="M{ex - 13},-23 Q{ex},-17 {ex + 13},-23" fill="none" stroke-width="4"/>'
+        else:
+            o += (f'<path d="M{ex - 14},-23 Q{ex},-38 {ex + 14},-25 Q{ex},-12 {ex - 14},-23Z" fill="#f4eee0" stroke-width="3"/>'
+                  f'<circle cx="{px:.1f}" cy="{py:.1f}" r="6.6" fill="#7a1a1e" {ND}/><circle cx="{px:.1f}" cy="{py:.1f}" r="3.2" fill="#0a0608" {ND}/><circle cx="{px - 2.4:.1f}" cy="{py - 2.6:.1f}" r="1.8" fill="#fff" {ND}/>'
+                  f'<path d="M{ex - 16},-22 Q{ex},-40 {ex + 16},-26" fill="none" stroke-width="5"/>')
+    o += f'<path d="M-36,-42 Q-22,-50 -8,-42 M36,-42 Q22,-50 8,-42" fill="none" stroke="{hair}" stroke-width="4"/><path d="M-1,-18 Q-6,-6 -3,-3 Q1,-1 5,-4" fill="none" stroke="{tint(skin, -.5)}" stroke-width="3"/>'
     if reveal > .02:
-        w = 38 + 26 * reveal
-        o += (f'<path d="M{-w},18 Q0,{22 + 54 * reveal:.0f} {w},18 Q0,{20 + 22 * reveal:.0f} {-w},18Z" fill="#3a0a10" stroke-width="5"/>'
-              f'<path d="M{-w + 6},20 l5,{10 * reveal + 4:.0f} l7,-8 M{w - 6},20 l-5,{10 * reveal + 4:.0f} l-7,-8" fill="none" stroke="#f4f0e0" stroke-width="3"/>')
+        r_ = min(1.0, reveal); w = 14 + 24 * r_; up = 8 - 14 * r_; lo = 18 + 12 * r_
+        o += f'<path d="M{-w},{up:.0f} Q0,{14 + 2 * r_:.0f} {w},{up:.0f} Q{w * .5:.0f},{lo:.0f} 0,{lo:.0f} Q{-w * .5:.0f},{lo:.0f} {-w},{up:.0f}Z" fill="#3a0a10" stroke="#7a1a22" stroke-width="4"/>'
+        for k in range(-3, 4):                                                    # row of teeth along the upper lip
+            tx = k * w * .24; ty = 12 - (k / 3) ** 2 * (4 + 8 * r_)
+            o += f'<path d="M{tx - w * .11:.1f},{ty:.1f} L{tx:.1f},{ty + 3 + 6 * r_:.1f} L{tx + w * .11:.1f},{ty:.1f}Z" fill="#efe8d6" stroke-width="1.5"/>'
+        o += f'<path d="M{-w},{up:.0f} l-5,-6 M{w},{up:.0f} l5,-6" fill="none" stroke="#7a1a22" stroke-width="3.5"/>'
     mk = 1 - reveal
     if mk > .02:
-        o += (f'<g transform="translate(0,{(1 - mk) * 70:.1f}) rotate({(1 - mk) * -20:.1f})"><path d="M-50,6 Q0,-4 50,6 Q44,50 0,62 Q-44,50 -50,6Z" fill="#f2f4f6"/>'
-              f'<path d="M-50,10 L-72,-4 M50,10 L72,-4" fill="none" stroke-width="3"/><path d="M-36,22 Q0,28 36,22 M-32,36 Q0,42 32,36" fill="none" stroke="#c4c8d0" stroke-width="3"/></g>')
+        o += (f'<g transform="translate(0,{(1 - mk) * 46:.1f}) rotate({(1 - mk) * -8:.1f})"><path d="M-40,-8 Q-20,-14 0,-14 Q20,-14 40,-8 Q40,20 24,32 Q10,42 0,42 Q-10,42 -24,32 Q-40,20 -40,-8Z" fill="#eef1f4" stroke-width="4"/>'
+              '<path d="M20,-12 Q26,14 10,39 Q18,37 24,31 Q38,20 38,-7Z" fill="#b4bccb" stroke="none" opacity=".8"/>'
+              '<path d="M-40,-4 L-47,-22 M40,-4 L47,-22" fill="none" stroke-width="3"/><path d="M-32,4 Q0,10 32,4 M-29,15 Q0,21 29,15 M-22,26 Q0,31 22,26" fill="none" stroke="#a3abba" stroke-width="2.5"/></g>')
+    # fringe + side locks in front of the face
+    o += (f'<path d="M-50,-8 Q-64,-104 0,-106 Q64,-104 50,-8 Q46,-46 38,-56 L30,-50 L22,-58 L10,-50 L0,-58 L-10,-50 L-20,-58 L-30,-50 L-38,-56 Q-46,-46 -50,-8Z" fill="{hair}" stroke-width="4"/>'
+          f'<path d="M-46,-40 Q-60,20 {-48 + sw * .5:.0f},84 Q-38,40 -38,-40Z M46,-40 Q60,20 {48 + sw * .5:.0f},84 Q38,40 38,-40Z" fill="{hair}" stroke-width="4"/>'
+          f'<path d="M-38,-80 Q-22,-98 0,-97 M14,-96 Q32,-92 42,-74 M-48,-10 Q-53,20 -48,44" fill="none" stroke="{hl}" stroke-width="4"/>')
     o += '</g></g></g>'
     return o
 

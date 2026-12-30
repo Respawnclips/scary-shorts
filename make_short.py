@@ -10,12 +10,15 @@ scenes[{name, from (first line index), move [dx, dy, zoom0, zoom1], rain}],
 flash_lines[] (lines that get lightning + thunder).
 """
 import importlib.util, json, os, subprocess, sys, zlib, random
+import multiprocessing as mp
 import numpy as np
 import soundfile as sf
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import look
+look.cv2.setNumThreads(0)               # OpenCV threads do not survive the fork into render workers
 W, H, FPS = 1080, 1920, 30
 CW, CH = 1350, 2400                # scene canvas (bigger than the frame: room to pan and zoom)
 SR = 24000
@@ -27,7 +30,7 @@ FONTS = ["/usr/share/fonts/truetype/dejavu/DejaVuSans-BoldOblique.ttf",
          "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"]
 FONT = next(f for f in FONTS if os.path.exists(f))
 SPORT = False                       # story "mood": "sport" -> upbeat beat + crowd instead of horror sound, yellow accents
-DEPTH = {"bg": 0.25, "mid": 0.6, "glow": 0.6, "fg": 1.0}
+DEPTH = {"bg": 0.25, "mid": 0.6, "glow": 0.6, "fg": 1.0}   # used by make_docu.py; Shorts use look.py
 
 
 # ---------------- audio ----------------
@@ -336,24 +339,17 @@ def main():
     work = f"{HERE}/work/{sid}"; os.makedirs(work, exist_ok=True); os.makedirs(f"{HERE}/videos", exist_ok=True)
     spec = importlib.util.spec_from_file_location("scenes", src[:-5] + ".py")
     mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
-    layers = render_layers(mod.SCENES, work)
+    layers = look.render_static(mod.SCENES)
     plan = story["scenes"]
+    fog = make_fog(seed)
 
-    actors = ActorRenderer() if any("actor" in v for v in mod.SCENES.values()) else None
-    if preview:                                             # contact sheet of every scene
-        tiles = []
-        for sc in plan:
-            L = layers[sc["name"]]; im = L["bg"].copy()
-            for k in ("mid", "glow", "fg"):
-                lay = L[k]
-                if k == "mid" and "actor" in mod.SCENES[sc["name"]]:
-                    a = mod.SCENES[sc["name"]]["actor"]; lay = lay.copy()
-                    lay.alpha_composite(actors.draw(a, 2.0, 2.0), a["box"][:2])
-                im.alpha_composite(lay)
-            im = im.crop((54, 96, CW - 54, CH - 96)).resize((W, H))
-            w = word_img(lines[sc["from"]].split()[0].upper().strip(".,!?"))
-            im.alpha_composite(w, ((W - w.width) // 2, int(H * 0.5) - w.height // 2))
-            tiles.append(im.convert("RGB").resize((360, 640)))
+    if preview:                                             # contact sheet: the wide and the close-up shot of every scene, as in the video
+        n_sc = len(plan); starts = [i * 5.2 for i in range(n_sc)]; ends = [s + 5.2 for s in starts]
+        words = [(s + k * 2.6, s + k * 2.6 + 2.6, " ".join(look.nl_number(w.strip(".,")) for w in lines[sc["from"]].split()[:3]).upper().strip(".,!?"), False, True)
+                 for s, sc in zip(starts, plan) for k in (0, 1)]
+        r = look.Renderer(mod.SCENES, plan, layers, starts, ends, n_sc * 5.2 + 9, words, [], seed, make_rain(seed), fog, story.get("mood") == "sport")
+        tiles = [Image.fromarray(r.frame(s + dt)[..., ::-1]).resize((360, 640), Image.LANCZOS) for s in starts for dt in (1.6, 4.2)]
+        if r.actor: r.actor.close()
         sheet = Image.new("RGB", (360 * 4, 640 * ((len(tiles) + 3) // 4)))
         for i, tl in enumerate(tiles): sheet.paste(tl, (360 * (i % 4), 640 * (i // 4)))
         sheet.save(f"{work}/sheet.jpg", quality=85); print("sheet:", f"{work}/sheet.jpg"); return
@@ -381,102 +377,35 @@ def main():
         ws = line.split(); wt = np.array([len(w) + 2 for w in ws], float)
         cum = np.concatenate([[0], np.cumsum(wt)]) / wt.sum()
         for w, c0, c1 in zip(ws, cum[:-1], cum[1:]):
-            clean = w.strip(".,!?…").upper()
+            clean = w.strip(".,!?…:;\"“”")
             if clean:
-                words.append((a + (b - a) * c0, a + (b - a) * c1 + 0.04, clean, clean.lower() in ACCENT))
+                show = look.nl_number(clean) if story.get("lang") == "nl" else clean
+                last = w[-1] in ".,!?…:;" or c1 > 0.999
+                words.append((a + (b - a) * c0, a + (b - a) * c1 + (0.12 if last else 0), show.upper(), clean.lower() in ACCENT, last))
 
-    rain_l, vig = make_rain(seed), make_vignette(90 if story.get("mood") == "sport" else 215)
-    white = Image.new("RGBA", (W, H), (235, 232, 255, 255)); black = Image.new("RGBA", (W, H), (0, 0, 0, 255))
-
-    def flash_a(t):
-        a = 0.0
-        for ft in flashes:
-            dt = t - ft
-            if 0 <= dt < 0.6: a = max(a, np.exp(-dt / 0.12) * (1 if dt < 0.07 or dt > 0.14 else 0.35))
-        return a
-
-    fog_img, fogP = make_fog(seed)
-    prng = np.random.default_rng(seed + 5)
-    motes = [(prng.random() * W, prng.random() * H, prng.uniform(-14, 14), prng.uniform(-30, -8), prng.uniform(2, 5.5), prng.random() * 6.28) for _ in range(34)]
-    grain = [(prng.standard_normal((H, W)) * 2.6).astype(np.int16) for _ in range(6)]
-
-    def shot_of(t, si):
-        a, b = starts[si], ends[si]; dur = max(0.01, b - a)
-        ns = max(1, int(round(dur / 2.6))); ln = dur / ns
-        k = min(ns - 1, int((t - a) / ln))
-        return k, a + k * ln, a + (k + 1) * ln
-
-    def frame(t):
-        si = max(i for i, s in enumerate(starts) if s <= t)
-        sc = plan[si]; L = layers[sc["name"]]
-        k, t0, t1 = shot_of(t, si)
-        p = (t - t0) / max(0.01, t1 - t0); p = p * p * (3 - 2 * p)
-        dx, dy, z0, z1 = sc.get("move", [0, 0, 1.08, 1.16])
-        fx, fy = sc.get("focus", (0.5, 0.6))
-        if k == 0:   zz0, zz1, cxn, cyn, ddx, ddy = z0, z1, CW / 2, CH / 2, dx, dy
-        elif k % 2:  zz0, zz1, cxn, cyn, ddx, ddy = 1.42, 1.56, fx * CW, fy * CH, 38, 0          # close-up
-        else:        zz0, zz1, cxn, cyn, ddx, ddy = 1.30, 1.14, (CW / 2 + fx * CW) / 2, (CH / 2 + fy * CH) / 2, -(dx or 30), 0  # pull back
-        fa = flash_a(t)
-        z = zz0 + (zz1 - zz0) * p                                                      # smooth zoom, no jolts
-        cw, ch = CW / z, CH / z                                                        # float crop size: no pixel rounding = no jitter
-        cx0 = min(max(cxn - cw / 2, 0), CW - cw); cy0 = min(max(cyn - ch / 2, 0), CH - ch)
-        pan = (p - 0.5) * 2
-        img = None
-        act = mod.SCENES[sc["name"]].get("actor")
-        for name in ("bg", "mid", "glow", "fg"):
-            dp = DEPTH[name]
-            src = L[name]
-            if name == "mid" and act:                                                  # animated character, drawn live
-                src = src.copy(); src.alpha_composite(actors.draw(act, t - starts[si], t), act["box"][:2])
-            ox = min(max(cx0 + ddx * pan * dp, 0), CW - cw)
-            oy = min(max(cy0 + ddy * pan * dp, 0), CH - ch)
-            c = src.resize((W, H), Image.BICUBIC, box=(ox, oy, ox + cw, oy + ch))
-            if name == "glow":
-                fl = 0.72 + 0.2 * np.sin(t * 9) + 0.08 * np.sin(t * 23 + 1)
-                c.putalpha(c.getchannel("A").point(lambda v: int(v * fl)))
-            img = c if img is None else (img.alpha_composite(c) or img)
-        if sc.get("fog", True):                                                         # drifting fog bands
-            for fy_, spd, fl_ in ((0.50, 34, 1), (0.70, -22, 0)):
-                o = int(t * spd) % fogP
-                band = fog_img.crop((o, 0, o + W, 520))
-                img.alpha_composite(band, (0, int(H * fy_) - 260))
-        dr = ImageDraw.Draw(img, "RGBA")                                                # floating dust / embers
-        for mx, my, vx, vy, mr, ph in motes:
-            x, y = (mx + vx * t) % W, (my + vy * t) % H
-            al = int(70 + 70 * np.sin(t * 1.3 + ph))
-            dr.ellipse((x - mr, y - mr, x + mr, y + mr), fill=(235, 238, 255, al))
-        if sc.get("rain"):
-            ry = H - int(t * 1700) % H
-            img.alpha_composite(rain_l.crop((0, ry, W, ry + H)))
-        img.alpha_composite(vig)
-        if fa > 0.02: img = Image.blend(img, white, min(0.55, fa))
-        for a, b, wd, acc in words:
-            if a <= t < b:
-                wi = word_img(wd, acc); age = t - a
-                if age < 0.09:
-                    k = 1.22 - 0.22 * age / 0.09
-                    wi = wi.resize((int(wi.width * k), int(wi.height * k)), Image.BILINEAR)
-                img.alpha_composite(wi, (max(0, (W - wi.width) // 2), int(H * 0.5) - wi.height // 2))
-                break
-        f = min(1, t / 0.5, (D - t) / 0.6)
-        if f < 1: img = Image.blend(black, img, max(0, f))
-        arr = np.asarray(img.convert("RGB"), dtype=np.int16) + grain[int(t * FPS) % 6][..., None]   # film grain
-        return Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8))
-
+    global _R
+    _R = look.Renderer(mod.SCENES, plan, layers, starts, ends, D, words, flashes, seed, make_rain(seed), fog, SPORT)
     tmp = f"{HERE}/videos/{sid}.tmp.mp4"
-    ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
+    ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgr24",
                            "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", f"{work}/audio.wav",
-                           "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-maxrate", "6M", "-bufsize", "12M",
+                           "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-maxrate", "5M", "-bufsize", "10M",
                            "-pix_fmt", "yuv420p", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "48000",
                            "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", tmp],
                           stdin=subprocess.PIPE)
-    for k in range(int(D * FPS)):
-        ff.stdin.write(frame(k / FPS).tobytes())
+    jobs = int(os.environ.get("JOBS", os.cpu_count() or 1))                                  # one browser per worker
+    with mp.get_context("fork").Pool(jobs) as pool:
+        for k, raw in enumerate(pool.imap(_frame, range(int(D * FPS)), chunksize=8)):
+            ff.stdin.write(raw)
+            if k % 300 == 0: print(f"frame {k}/{int(D * FPS)}", flush=True)
     ff.stdin.close()
     if ff.wait() != 0: sys.exit("ffmpeg failed")
     os.replace(tmp, f"{HERE}/videos/{sid}.mp4")
-    if actors: actors.close()
     print(f"done: videos/{sid}.mp4  ({D:.1f}s)")
+
+
+_R = None
+def _frame(k):
+    return _R.frame(k / FPS).tobytes()
 
 
 if __name__ == "__main__":
