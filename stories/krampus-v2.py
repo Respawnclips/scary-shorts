@@ -384,9 +384,9 @@ def _masks(ts, t):
     o = ''
     for x, y, s, sk, fu in ((290, 1120, 1.15, "#8a6a42", "#6a5a4a"), (1060, 1120, 1.15, "#6a3a2e", "#2c2422"), (270, 2010, 1.1, "#5a5046", "#4a3a30"), (1080, 2010, 1.1, "#94754a", "#5a4632")):
         o += f'<g transform="translate({x},{y}) scale({s})" {OUT}>{khead(0.5, (0, 0), .3, .5, 0, sk, fu, "#4a4030", wood=True)}</g>'
-    alive = ts > 1.75
-    lk = (0, 0) if ts < 2.2 else (sn((ts - 2.2) * 2.6) * .9, .2)
-    return o + f'<g transform="translate(675,1560) rotate({sn(t * 1.5) * 3 if alive else 0:.1f}) scale(2.15)" {OUT}>{khead(t if alive else .5, lk, .3 + (.35 * ease((ts - 1.75) / .5)), .6 + .4 * ease((ts - 1.75) / .5), 0, "#7e3a2a", "#3a2a22", "#ffb52a" if alive else "#5a4a34", wood=True, open_eyes=alive)}</g>'
+    alive = ts > 2.35
+    lk = (0, 0) if ts < 2.6 else (sn((ts - 2.6) * 2.6) * .9, .2)
+    return o + f'<g transform="translate(675,1560) rotate({sn(t * 1.5) * 3 if alive else 0:.1f}) scale(2.15)" {OUT}>{khead(t if alive else .5, lk, .3 + (.35 * ease((ts - 2.35) / .4)), .6 + .4 * ease((ts - 2.35) / .4), 0, "#7e3a2a", "#3a2a22", "#ffb52a" if alive else "#5a4a34", wood=True, open_eyes=alive)}</g>'
 
 
 SCENES["masks"] = dict(bg=room("#5a4030", "#4a3222", 2290), mid="".join(f'<path d="M-20,{y} H1370 v34 H-20Z" fill="#7a5432" {OUT}/>' for y in (1330, 2210)),
