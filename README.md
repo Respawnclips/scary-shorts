@@ -36,3 +36,12 @@ close-up shots look, 0-1) and `"fog": false` (for interiors / extreme close-ups)
   Wrap big flat shapes in `texture(...)`. Do not reuse one background for more than two scenes of a story.
 - `JOBS=1 python3 make_short.py ...` limits the render to one worker (default: one per CPU core). A 40 s Short needs roughly 10 CPU minutes and 3-6 GB of memory,
   so render one video at a time.
+
+## Top style (every new video from 159 on)
+Aimane chose this after seeing `stories/158-el-silbon-nl.py` + `silbon_rig.py`. That video is the quality bar: open it, copy its way of working. One video per night, made with care, instead of three quick ones.
+- **Character**: write a new rig per story in its own file `<name>_rig.py`, shaded with `sh()` / `seg()`, a face with real bone structure, separate fingers (`claw()`), torn cloth (`folds()`, zigzag hem), props with texture.
+- **Movement**: place hands and feet with `ik()`, never swing whole limbs from the hip. Walking feet stay planted: move `x` at exactly the speed of the stance foot (see `STEP`). Every action eases in and out (`ease()`); cloth, hair and props follow a moment later (same sine, later phase); the figure breathes, blinks and looks somewhere. No camera shake.
+- **Landscape**: no flat colour fields and no outlines on the background. Use `sky`, `streaks`, `bigmoon`, blurred far silhouettes, `mist`, `meadow` (or an equal for sea, forest, town), a sharp middle object and a moving front row (`wind_grass` or an equal). Trees, buildings and plants must belong to the country.
+- **Staging**: each scene its own colour mood and light source; something small and wrong in the distance in scene 1; one scene where the monster looms behind the victim; an ending that looks at the viewer.
+- **Check**: `--preview`, then look at full-size frames, at 8 frames in a row of every walk, and at the last second of every scene (nobody half out of the picture). Captions never on a face: set `"cap"` per scene (0.81 low, 0.15 above a window).
+- **Render** with `HQ=1` (sharper file, about 35 MB).

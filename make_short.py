@@ -417,7 +417,7 @@ def main():
     tmp = f"{HERE}/videos/{sid}.tmp.mp4"
     ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgr24",
                            "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", f"{work}/audio.wav",
-                           "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-maxrate", "5M", "-bufsize", "10M",
+                           "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "medium", *(["-crf", "17", "-maxrate", "12M", "-bufsize", "24M"] if os.environ.get("HQ") else ["-crf", "21", "-maxrate", "5M", "-bufsize", "10M"]),
                            "-pix_fmt", "yuv420p", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "48000",
                            "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", tmp],
                           stdin=subprocess.PIPE)
