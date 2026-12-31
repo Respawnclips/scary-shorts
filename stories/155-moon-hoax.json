@@ -1,0 +1,132 @@
+{
+ "id": "155-moon-hoax",
+ "legend": "The Great Moon Hoax (New York, USA, August 1835, newspaper hoax about winged bat-men on the moon)",
+ "lines": [
+  "New York, August 1835. A newspaper claims it has found life on the moon.",
+  "The Sun says astronomer Sir John Herschel built a giant telescope in South Africa.",
+  "Through it, they say, he saw blue lakes, red crystal cliffs, and herds of strange animals.",
+  "Then came the big reveal: little winged men, like bats, gliding over the lunar valleys.",
+  "Crowds lined the streets to buy the paper, and other papers copied the story.",
+  "Legend says even clever professors believed every word.",
+  "But Herschel never saw a thing. It was all invented by a clever writer.",
+  "The Sun only sold more copies.",
+  "Would you have believed it?"
+ ],
+ "scenes": [
+  {
+   "name": "city",
+   "from": 0,
+   "move": [
+    -20,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.7
+   ]
+  },
+  {
+   "name": "telescope",
+   "from": 1,
+   "move": [
+    20,
+    -10,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.7
+   ]
+  },
+  {
+   "name": "moonland",
+   "from": 2,
+   "move": [
+    0,
+    -10,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.6
+   ],
+   "fog": false
+  },
+  {
+   "name": "bats",
+   "from": 3,
+   "move": [
+    -15,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.55
+   ],
+   "fog": false
+  },
+  {
+   "name": "crowd",
+   "from": 4,
+   "move": [
+    20,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "name": "parlor",
+   "from": 5,
+   "move": [
+    0,
+    -10,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.7
+   ],
+   "fog": false
+  },
+  {
+   "name": "end",
+   "from": 8,
+   "move": [
+    0,
+    0,
+    1.0,
+    1.12
+   ],
+   "focus": [
+    0.5,
+    0.55
+   ],
+   "fog": false
+  }
+ ],
+ "flash_lines": [],
+ "title": "The Newspaper That Said Bat-Men Live on the Moon 🦇🌙 #shorts",
+ "description": "In August 1835 a New York paper claimed an astronomer had seen winged bat-men on the moon. Thousands believed it, but it was all made up. This is the Great Moon Hoax.\n\n#scarystories #moonhoax #history #legends #mystery #shorts",
+ "tags": [
+  "moonhoax",
+  "greatmoonhoax",
+  "1835",
+  "newyork",
+  "hoax",
+  "history",
+  "legends",
+  "shorts"
+ ]
+}

@@ -1,0 +1,115 @@
+{
+ "id": "156-mami-wata-nl",
+ "legend": "Mami Wata (West and Central Africa, water spirit folklore, mirror and snake, lagoon legend)",
+ "lines": [
+  "Langs de rivieren en lagunes van West-Afrika fluisteren vissers over een geest in het water.",
+  "Ze noemen haar Mami Wata.",
+  "Volgens de legende komt ze bij zonsondergang boven, met een spiegel in haar hand en een slang om haar schouders.",
+  "Op een nacht vaart een visser alleen de lagune op, en het water wordt vreemd stil.",
+  "Hij hoort gezang, zacht en zoet, over het water zweven.",
+  "Hij stopt met peddelen. Een glanzende gestalte rijst op uit de lagune.",
+  "Ze zeggen dat Mami Wata rijkdom geeft aan wie haar eert.",
+  "Maar wie haar geen respect toont, kan alles kwijtraken.",
+  "De visser buigt zijn hoofd, en het water wordt weer kalm.",
+  "Zou jij op haar lied antwoorden?"
+ ],
+ "scenes": [
+  {
+   "name": "lagoon",
+   "from": 0,
+   "move": [
+    -20,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ]
+  },
+  {
+   "name": "spirit",
+   "from": 1,
+   "move": [
+    0,
+    -10,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "fog": false
+  },
+  {
+   "name": "canoe",
+   "from": 3,
+   "move": [
+    15,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ]
+  },
+  {
+   "name": "rise",
+   "from": 5,
+   "move": [
+    0,
+    -10,
+    1.0,
+    1.15
+   ],
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "fog": false
+  },
+  {
+   "name": "gifts",
+   "from": 6,
+   "move": [
+    -15,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ]
+  },
+  {
+   "name": "end",
+   "from": 8,
+   "move": [
+    0,
+    0,
+    1.05,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.7
+   ]
+  }
+ ],
+ "flash_lines": [],
+ "title": "De watergeest die vissers nooit durven te negeren 🌊🐍",
+ "description": "Op de lagunes van West-Afrika vertelt men over Mami Wata, een watergeest met een spiegel en een slang. Ze geeft rijkdom aan wie haar eert. Dit is haar verhaal.\n\n#engeverhalen #mamiwata #afrikaansefolklore #legendes #watergeest #foryou #foryoupage",
+ "tags": [
+  "engeverhalen",
+  "mamiwata",
+  "folklore",
+  "legendes",
+  "watergeest"
+ ],
+ "lang": "nl"
+}

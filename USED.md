@@ -158,6 +158,9 @@ Each legend gets an English version (YouTube) and a Dutch version (TikTok, id en
 | 152 | 152-kuchisake-onna (+ -nl) | Kuchisake-onna, the Slit-Mouthed Woman (Japan, urban legend and 1979 rumour panic, white mask, "Am I pretty?") | 2026-12-30 |
 | 153 | 153-princess-caraboo (+ -nl) | Princess Caraboo (Almondsbury near Bristol, England, April 1817, famous impostor hoax) | 2026-12-30 |
 | 154 | 154-beast-of-busco (+ -nl) | The Beast of Busco (Churubusco, Indiana, USA, 1948-49, giant snapping turtle legend) | 2026-12-30 |
+| 155 | 155-moon-hoax (+ -nl) | The Great Moon Hoax (New York, USA, August 1835, New York Sun newspaper hoax about winged bat-men on the moon) | 2026-12-31 |
+| 156 | 156-mami-wata (+ -nl) | Mami Wata (West and Central Africa, water spirit folklore, mirror and snake, lagoon legend) | 2026-12-31 |
+| 157 | 157-captain-kidd (+ -nl) | Captain Kidd's buried treasure (Gardiners Island, New York, USA, June 1699, pirate legend) | 2026-12-31 |
 
 ## Docu series (NL, dark-documentary style, make_docu.py)
 | id | story | made |

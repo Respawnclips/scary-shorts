@@ -1,0 +1,130 @@
+{
+ "id": "155-moon-hoax-nl",
+ "legend": "The Great Moon Hoax (New York, USA, August 1835, newspaper hoax about winged bat-men on the moon)",
+ "lines": [
+  "New York, augustus achttienhonderdvijfendertig. Een krant beweert dat er leven op de maan is gevonden.",
+  "The Sun schrijft dat sterrenkundige Sir John Herschel in Zuid-Afrika een gigantische telescoop bouwde.",
+  "Daarmee zag hij, zo wordt verteld, blauwe meren, rode kristalrotsen en kuddes vreemde dieren.",
+  "Toen kwam de grote onthulling: kleine gevleugelde mannetjes, als vleermuizen, zwevend boven de maandalen.",
+  "Mensen stonden in de rij om de krant te kopen, en andere kranten namen het verhaal over.",
+  "Volgens de legende geloofden zelfs slimme professoren elk woord.",
+  "Maar Herschel had niets gezien. Het was allemaal verzonnen door een slimme schrijver.",
+  "De krant verkocht er alleen maar meer door.",
+  "Zou jij het geloofd hebben?"
+ ],
+ "scenes": [
+  {
+   "name": "city",
+   "from": 0,
+   "move": [
+    -20,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.7
+   ]
+  },
+  {
+   "name": "telescope",
+   "from": 1,
+   "move": [
+    20,
+    -10,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.7
+   ]
+  },
+  {
+   "name": "moonland",
+   "from": 2,
+   "move": [
+    0,
+    -10,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.6
+   ],
+   "fog": false
+  },
+  {
+   "name": "bats",
+   "from": 3,
+   "move": [
+    -15,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.55
+   ],
+   "fog": false
+  },
+  {
+   "name": "crowd",
+   "from": 4,
+   "move": [
+    20,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "name": "parlor",
+   "from": 5,
+   "move": [
+    0,
+    -10,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.7
+   ],
+   "fog": false
+  },
+  {
+   "name": "end",
+   "from": 8,
+   "move": [
+    0,
+    0,
+    1.0,
+    1.12
+   ],
+   "focus": [
+    0.5,
+    0.55
+   ],
+   "fog": false
+  }
+ ],
+ "flash_lines": [],
+ "title": "De krant die zei dat er vleermuismensen op de maan wonen 🦇🌙",
+ "description": "In augustus 1835 beweerde een krant uit New York dat een sterrenkundige gevleugelde vleermuismensen op de maan had gezien. Duizenden geloofden het, maar het was verzonnen. Dit is de Great Moon Hoax.\n\n#engeverhalen #maanhoax #geschiedenis #legendes #mysterie #foryou #foryoupage",
+ "tags": [
+  "engeverhalen",
+  "maanhoax",
+  "geschiedenis",
+  "legendes",
+  "mysterie"
+ ],
+ "lang": "nl"
+}

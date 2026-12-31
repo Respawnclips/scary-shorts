@@ -1,0 +1,114 @@
+{
+ "id": "157-captain-kidd-nl",
+ "legend": "Captain Kidd's buried treasure (Gardiners Island, New York, USA, June 1699, pirate legend)",
+ "lines": [
+  "Zomer, zestienhonderdnegenennegentig. De piraat Captain William Kidd vaart richting Long Island.",
+  "De wet zoekt hem, en zijn schip zit vol schatten.",
+  "Hij roeit naar het kleine Gardiners Island.",
+  "Volgens de legende begraaft hij daar een kist met goud en juwelen diep in het zand.",
+  "Hij vraagt de eigenaar van het eiland om de kist te bewaren.",
+  "Een paar dagen later wordt Kidd in Boston gearresteerd.",
+  "De mannen van de gouverneur graven de verborgen kist op.",
+  "Maar oude verhalen zeggen dat Kidd meer begroef, op geheime plekken langs de kust.",
+  "Schatzoekers graven er al driehonderd jaar naar.",
+  "Wacht er nog steeds een kist in het zand?"
+ ],
+ "scenes": [
+  {
+   "name": "ship",
+   "from": 0,
+   "move": [
+    -20,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.7
+   ]
+  },
+  {
+   "name": "beach",
+   "from": 2,
+   "move": [
+    20,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "name": "dig",
+   "from": 3,
+   "move": [
+    -15,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "name": "boston",
+   "from": 5,
+   "move": [
+    15,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "name": "hunters",
+   "from": 6,
+   "move": [
+    -20,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "name": "end",
+   "from": 9,
+   "move": [
+    0,
+    0,
+    1.0,
+    1.12
+   ],
+   "focus": [
+    0.5,
+    0.6
+   ],
+   "fog": false
+  }
+ ],
+ "flash_lines": [],
+ "title": "Captain Kidd begroef een schat op dit eiland, en de rest is nooit gevonden ☠️",
+ "description": "In 1699 begroef de piraat Captain Kidd een schat op Gardiners Island voor zijn arrestatie. Een deel werd opgegraven, maar volgens de legende ligt er nog veel meer verborgen. Dit is de verloren schat van Captain Kidd.\n\n#engeverhalen #captainkidd #piraten #schat #legendes #foryou #foryoupage",
+ "tags": [
+  "engeverhalen",
+  "captainkidd",
+  "piraten",
+  "schat",
+  "legendes"
+ ],
+ "lang": "nl"
+}

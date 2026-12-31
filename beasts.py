@@ -4,7 +4,7 @@ import math as _m, random
 from functools import lru_cache
 from toon import tint, uid, OUT, glow
 
-__all__ = ["nun", "tailypo", "okiku", "tarasque", "cadejo", "tentacle", "kraken_head", "squid", "mari", "longneck", "lizardman", "ghoula", "yulecat", "thunderbird", "vetala", "sealskin", "seal", "hidebehind", "domovoi", "blackbeard", "yeti", "fireball", "soucouyant", "horseman", "fairy", "kasha", "scratcher", "piasa", "sombreron", "tokoloshe", "jackalope", "hoopsnake", "wildman", "dokkaebi", "llorona", "bearlake", "leshy", "piltdown", "howler", "churel", "busco"]
+__all__ = ["nun", "tailypo", "okiku", "tarasque", "cadejo", "tentacle", "kraken_head", "squid", "mari", "longneck", "lizardman", "ghoula", "yulecat", "thunderbird", "vetala", "sealskin", "seal", "hidebehind", "domovoi", "blackbeard", "yeti", "fireball", "soucouyant", "horseman", "fairy", "kasha", "scratcher", "piasa", "sombreron", "tokoloshe", "jackalope", "hoopsnake", "wildman", "dokkaebi", "llorona", "bearlake", "leshy", "piltdown", "howler", "churel", "busco", "moonbat", "mamiwata"]
 
 ND = 'stroke="none"'
 sn, cs = _m.sin, _m.cos
@@ -1592,3 +1592,72 @@ def busco(x, y, s=1.0, t=0.0, mode="swim", flip=False, look=(0.0, 0.0), alpha=1.
     o += '</g></g>'
     for j in range(2): u = (t * .4 + j * .5) % 1; o += f'<ellipse cx="0" cy="16" rx="{350 + u * 120:.0f}" ry="{16 + u * 16:.0f}" fill="none" stroke="#dff0fa" stroke-width="6" opacity="{(1 - u) * .6:.2f}"/>'
     return o + ln("M-430,16 q60,-16 120,0 t120,0 t120,0 t120,0 t120,0 t120,0 t120,0", "#dff0fa", 6, .5 + .3 * sn(t * 2)) + '</g>'
+
+
+# ------------------------------------------------------------------ Moon bat-man (Great Moon Hoax 1835)
+def moonbat(x, y, s=1.0, t=0.0, mode="stand", flip=False, look=(0.0, 0.0), alpha=1.0, ph=0.0, fur_="#b0683a", wing="#6a4458", eyec="#ffd84a"):
+    """Small winged moon creature of the 1835 hoax, ~340 tall, feet at (x, y). mode: stand (wings folded, breathing) | wave | fly (hovers, wings beat) | walk | glide (wings spread, still)."""
+    f = -1 if flip else 1; F = mode == "fly"; ph_ = t * (6.5 if F else 1.5) + ph; flap = sn(ph_); bl = .1 if (t % 3.7) < .12 else 1.0
+    bob = (-120 + sn(t * 2) * 12) if F else (-abs(sn(t * 4)) * 6 if mode == "walk" else sn(t * 1.6) * 3)
+    dk = tint(fur_, -.5); WD = tint(wing, -.45)
+    ws, wr = (1.0, -34 + flap * 34) if F else (1.0, -18 + sn(t * .8) * 3) if mode == "glide" else (.26, 8 + sn(t * 1.2) * 3)
+
+    def wg(g):
+        w = f"M0,0 Q110,-180 330,-270 Q300,-160 286,-70 Q250,-130 226,-22 Q190,-84 150,40 Q108,-18 66,70 Q30,40 0,30Z"
+        ribs = ln("M0,0 L286,-70 M0,0 L226,-22 M0,0 L150,40 M0,0 L66,70", WD, 5)
+        return f'<g transform="translate({g * 40},-176) scale({g * ws},1) rotate({wr:.1f})">' + sh(w, wing, w=6, sx=10, sy=8, dk=.4, extra=ribs) + ln("M0,0 Q110,-180 330,-270", tint(fur_, -.2), 12) + '</g>'
+
+    def leg(g, off):
+        a = sn(t * 8 + off) * 22 if mode == "walk" else (8 * g + sn(t * 3 + off) * 6 if F else 4 * g)
+        return f'<g transform="translate({g * 26},-60) rotate({a:.1f})">' + limb(58, 20, 15, fur_, "fur", 0, 3) + f'<g transform="translate(0,64)">{sh("M-20,-8 Q-24,12 -6,14 L26,14 Q30,0 14,-8Z", dk, w=5, sx=4, sy=3)}</g></g>'
+
+    def arm(g, a, e):
+        return (f'<g transform="translate({g * 54},-164) rotate({a:.1f})">' + f'<g transform="translate(0,78) rotate({e:.1f})"><g transform="translate(0,66)">{hand(fur_, -g, "#2a1a14", .9, 4)}</g>{limb(68, 15, 12, fur_, "fur", 0, 5)}</g>' + limb(82, 19, 15, fur_, "fur", 0, 4) + '</g>')
+    sw_ = sn(t * 8) * 22
+    aL, eL, aR, eR = {"wave": (12, -8, -150 + sn(t * 6) * 16, -24 - sn(t * 6) * 20), "fly": (24, -20, -24, 20), "walk": (sw_, -8, -sw_, -8), "glide": (50, -10, -50, 10)}.get(mode, (14 + sn(t * 1.3) * 3, -10, -14 - sn(t * 1.3) * 3, 10))
+    o = f'<g transform="translate({x},{y + bob * .0:.1f}) scale({f * s},{s})" opacity="{alpha}" {OUT}>'
+    if not F: o += shadow(86, 12)
+    o += f'<g transform="translate(0,{bob:.1f})">' + wg(-1) + wg(1) + leg(-1, 0) + leg(1, 3.1)
+    o += sh("M-52,-182 Q-70,-110 -50,-52 Q0,-36 50,-52 Q70,-110 52,-182 Q0,-198 -52,-182Z", fur_, "fur", (-70, -190, 70, -40), 7, w=6, sx=11, extra=f'<ellipse cx="0" cy="-104" rx="32" ry="56" fill="{tint(fur_, .35)}" opacity=".7" {ND}/>' + ln("M-30,-128 q8,6 16,0 M2,-128 q8,6 16,0 M-18,-90 q8,6 16,0", dk, 3.5))
+    o += arm(-1, aL, eL) + arm(1, aR, eR)
+    o += f'<g transform="translate(0,-216) rotate({sn(t * .9) * 3 + look[0] * 4:.1f})">'
+    for g in (-1, 1): o += f'<g transform="scale({g},1)">' + sh("M30,-44 L74,-150 Q86,-120 60,-40Z", fur_, w=5.5, sx=6, sy=5, extra=f'<path d="M42,-52 L68,-122 L56,-50Z" fill="#d89090" {ND}/>') + '</g>'
+    o += sh("M-60,-14 Q-68,-74 0,-80 Q68,-74 60,-14 Q60,36 0,46 Q-60,36 -60,-14Z", fur_, "fur", (-64, -80, 64, 46), 8, w=6, sx=11, sy=7)
+    o += sh("M-38,2 Q-36,-26 0,-28 Q36,-26 38,2 Q34,36 0,40 Q-34,36 -38,2Z", "#e4b080", w=4, sx=6, sy=4, dk=.3, extra=ln("M-12,12 Q0,20 12,12", INK, 4) + '<ellipse cx="0" cy="2" rx="7" ry="5" fill="#5a2a2a" stroke="none"/>' + ln("M-20,24 Q0,34 20,24", INK, 4))
+    for g in (-1, 1):
+        o += eye(g * 24, -30, 17, eyec, look, bl, False, 8, .35, white=True, ry=.9) + ln(f"M{g * 44},-52 Q{g * 24},-62 {g * 6},-52", dk, 7)
+    return o + '</g></g></g>'
+
+
+# ------------------------------------------------------------------ Mami Wata (West African water spirit)
+def mamiwata(x, y, s=1.0, t=0.0, mode="rise", flip=False, look=(0.0, 0.0), alpha=1.0, rise=1.0, skin="#7a4a30", cloth="#1f8a8a", mirror=True, snake=True):
+    """Water spirit, upper body ~470 tall rising from the waterline at (x, y) (everything below y is hidden). mode: rise (sways, mirror in hand) | beckon | comb (comb through hair) | emerge (look straight ahead, arms down). rise 0..1."""
+    f = -1 if flip else 1; bl = .1 if (t % 3.9) < .12 else 1.0; r = cl(rise); G = "#e0b040"; HR = "#14101a"; w = sn(t * 1.2) * 12; sw = sn(t * 1.0) * 6; SD = tint(skin, -.4)
+    o = f'<g transform="translate({x},{y}) scale({f * s},{s})" opacity="{alpha}" {OUT}>'
+    i = uid(); o += f'<clipPath id="{i}"><rect x="-900" y="-1200" width="1800" height="1200"/></clipPath><g clip-path="url(#{i})"><g transform="translate({sw:.1f},{(1 - r) * 520 + 170 + sn(t * 1.3) * 5:.1f})">'
+    o += sh(f"M-70,-420 Q-150,-250 {-140 + w:.0f},-30 L{-60 + w * .6:.0f},-30 Q-60,-200 -40,-360Z", HR, w=6, dk=0, lt=.3, extra=ln(f"M-70,-400 Q-120,-250 {-110 + w:.0f},-40 M-90,-380 Q-140,-230 {-130 + w:.0f},-60", "#4a3a5a", 4))
+    o += sh(f"M70,-420 Q150,-250 {140 + w:.0f},-30 L{60 + w * .6:.0f},-30 Q60,-200 40,-360Z", HR, w=6, dk=0, lt=.3, extra=ln(f"M70,-400 Q120,-250 {110 + w:.0f},-40", "#4a3a5a", 4))
+
+    def arm(g, a, e, hold=None):
+        h = hand(skin, -g, "#2a1a14", 1.0, 3)
+        if hold == "mirror": h += f'<g transform="translate(0,50) rotate({-g * 8})"><path d="M-5,-4 L-5,50 L5,50 L5,-4Z" fill="{G}" stroke-width="4"/><ellipse cx="0" cy="-48" rx="50" ry="62" fill="{G}" stroke-width="6"/><ellipse cx="0" cy="-48" rx="38" ry="50" fill="#cfeefa" stroke-width="3"/><path d="M-22,-70 q10,-18 28,-20" fill="none" stroke="#fff" stroke-width="5" opacity=".8"/></g>'
+        if hold == "comb": h += f'<g transform="translate(0,14) rotate(-90)"><path d="M-30,-12 H30 V6 H-30Z" fill="{G}" stroke-width="4"/>' + "".join(f'<path d="M{k},6 v28" stroke="{INK}" stroke-width="4"/>' for k in range(-26, 30, 9)) + '</g>'
+        return (f'<g transform="translate({g * 66},-336) rotate({a:.1f})"><g transform="translate(0,104) rotate({e:.1f})"><g transform="translate(0,88)">{h}</g>' + sh(limbd(92, 17, 12, 1.1), skin, w=5.5, sx=7) + ln("M-18,68 Q0,76 18,68", G, 9) + '</g>' + sh(limbd(108, 22, 17, 1.1), skin, w=5.5, sx=8) + '</g>')
+    sit = {"rise": ((14 + sn(t * 1.3) * 3, -10), (-122 + sn(t * 1.1) * 4, -50 + sn(t * 1.7) * 6), "mirror"), "beckon": ((12, -8), (-150 + sn(t * 1.2) * 5, -10 + sn(t * 5) * 30), None),
+           "comb": ((14, -8), (-150, 80 + sn(t * 2.2) * 24), "comb"), "emerge": ((12, -6), (-12, -6), None)}[mode]
+    (la, le), (ra, re), hold = sit
+    o += arm(-1, la, le, None)
+    o += sh("M-56,-352 Q-66,-250 -50,-130 Q-48,-60 -40,-20 L40,-20 Q48,-60 50,-130 Q66,-250 56,-352 Q0,-372 -56,-352Z", skin, w=6, sx=12, dk=.4, extra=ln("M-42,-140 Q0,-126 42,-140 M-40,-100 Q0,-88 40,-100", SD, 3) + f'<ellipse cx="-14" cy="-250" rx="16" ry="38" fill="{tint(skin, .3)}" opacity=".35" {ND}/>')
+    o += sh("M-58,-342 Q-64,-290 -56,-246 Q0,-230 56,-246 Q64,-290 58,-342 Q0,-356 -58,-342Z", cloth, w=5.5, sx=10, extra=ln("M-56,-292 Q0,-276 56,-292", G, 6) + "".join(f'<path d="M{a},-330 l8,12 l-8,12 l-8,-12Z" fill="{G}" {ND}/>' for a in (-34, -12, 12, 34)))
+    o += "".join(f'<circle cx="{a}" cy="{-366 + 36 * (1 - (a / 50) ** 2) * 1.0:.0f}" r="6.5" fill="{G}" stroke-width="3"/>' for a in (-46, -32, -16, 0, 16, 32, 46)) + sh("M-16,-376 L-18,-398 Q0,-410 18,-398 L16,-376Z", skin, w=5, sx=7)
+    if snake:
+        sp = [(-84 + k * 26, -330 + 24 * sn(t * 2.2 + k * .9) + (k * 9 if k > 3 else 0)) for k in range(8)]
+        d = "M" + " L".join(f"{a:.0f},{b:.0f}" for a, b in sp)
+        o += f'<path d="{d}" fill="none" stroke="{INK}" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/><path d="{d}" fill="none" stroke="#4a8a3a" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><path d="{d}" fill="none" stroke="#d8c04a" stroke-width="5" stroke-dasharray="6 16" stroke-linecap="round"/>'
+        hx, hy = sp[-1]; o += f'<g transform="translate({hx:.0f},{hy:.0f}) rotate({-30 + sn(t * 2.2) * 14:.0f})"><path d="M-6,-16 Q26,-22 38,0 Q26,18 -6,16Z" fill="#4a8a3a" stroke-width="5"/><circle cx="18" cy="-5" r="5" fill="#ffd84a" stroke-width="2"/><path d="M38,0 l22,-4 l-6,8 l8,6 l-24,-6" fill="#d8303a" stroke-width="2.5" opacity="{.5 + .5 * (sn(t * 7) > 0)}"/></g>'
+    o += arm(1, ra, re, hold)
+    o += f'<g transform="translate(0,-440) rotate({sn(t * .9) * 4 + look[0] * 5:.1f})">' + sh("M-64,10 Q-76,-96 0,-102 Q76,-96 64,10 Q60,40 40,46 L-40,46 Q-60,40 -64,10Z", HR, w=6, dk=0, lt=.3)
+    o += '<g transform="translate(0,-12) scale(1.12)">' + gface(skin, t, look, bl, "live", "#2a1810", "smile", 0, "#0a0a10", "#a8404a", hollow=False, mean=-4) + '</g>'
+    o += sh("M-62,-30 Q-70,-100 0,-108 Q70,-100 62,-30 Q40,-70 0,-62 Q-40,-70 -62,-30Z", HR, w=5, dk=0, lt=.3)
+    o += sh("M-66,-62 Q0,-128 66,-62 L62,-34 Q0,-92 -62,-34Z", cloth, w=5.5, sx=8, extra=ln("M-56,-52 Q0,-102 56,-52", G, 5)) + f'<circle cx="0" cy="-92" r="9" fill="{G}" stroke-width="4"/>'
+    return o + '</g></g></g></g>'

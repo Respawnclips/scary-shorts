@@ -1,0 +1,115 @@
+{
+ "id": "157-captain-kidd",
+ "legend": "Captain Kidd's buried treasure (Gardiners Island, New York, USA, June 1699, pirate legend)",
+ "lines": [
+  "Summer, 1699. The pirate Captain William Kidd sails toward Long Island.",
+  "He is wanted by the law, and his ship holds a fortune.",
+  "He rows ashore at tiny Gardiners Island.",
+  "Legend says he buries a chest of gold and jewels deep in the sand.",
+  "He asks the island's owner to keep it safe.",
+  "Days later, Kidd is arrested in Boston.",
+  "The governor's men dig up the hidden chest.",
+  "But old stories say Kidd buried more, in secret places along the coast.",
+  "Treasure hunters have been digging for three hundred years.",
+  "Is a chest still waiting in the sand?"
+ ],
+ "scenes": [
+  {
+   "name": "ship",
+   "from": 0,
+   "move": [
+    -20,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.7
+   ]
+  },
+  {
+   "name": "beach",
+   "from": 2,
+   "move": [
+    20,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "name": "dig",
+   "from": 3,
+   "move": [
+    -15,
+    0,
+    1.08,
+    1.22
+   ],
+   "focus": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "name": "boston",
+   "from": 5,
+   "move": [
+    15,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "name": "hunters",
+   "from": 6,
+   "move": [
+    -20,
+    0,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "name": "end",
+   "from": 9,
+   "move": [
+    0,
+    0,
+    1.0,
+    1.12
+   ],
+   "focus": [
+    0.5,
+    0.6
+   ],
+   "fog": false
+  }
+ ],
+ "flash_lines": [],
+ "title": "Captain Kidd Buried a Chest on This Island and Nobody Found the Rest ☠️ #shorts",
+ "description": "In 1699 the pirate Captain Kidd buried treasure on Gardiners Island before his arrest. Part was dug up, but legend says much more is still hidden. This is Captain Kidd's lost treasure.\n\n#scarystories #captainkidd #pirates #treasure #legends #shorts",
+ "tags": [
+  "captainkidd",
+  "pirates",
+  "treasure",
+  "gardinersisland",
+  "legends",
+  "history",
+  "shorts"
+ ]
+}
