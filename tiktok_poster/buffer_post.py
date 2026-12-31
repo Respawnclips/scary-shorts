@@ -23,6 +23,7 @@ REPO = HERE.parent
 CFG = HERE / ".buffer.json"
 STATE = HERE / "buffer_posted.json"
 LOCK = HERE / ".buffer.lock"
+NOW = HERE / "now.txt"            # ids (one per line) that go online right away, before the queue
 TZ = ZoneInfo("Europe/Amsterdam")
 SLOTS = [(10, 0), (15, 0), (20, 30)]
 API = "https://api.buffer.com"
@@ -199,6 +200,7 @@ def cmd_run(a):
     posted = state["posted"]
     now = datetime.now(TZ)
     ahead = min(cfg.get("ahead", AHEAD), 10)
+    run_now(cfg, state, now, a.dry_run)
     if not a.dry_run and time.time() < state.get("pause_until", 0):
         return
     # Decided from local state, so most cron runs use no API requests.
@@ -214,6 +216,35 @@ def cmd_run(a):
             state["pause_until"] = time.time() + PAUSE
             save(STATE, state)
         sys.exit(1)
+
+
+def run_now(cfg, state, now, dry):
+    """Puts the videos listed in now.txt online within minutes. Each one goes out once: after that it is in the state file."""
+    posted = state["posted"]
+    ids = [x.strip() for x in NOW.read_text().splitlines()] if NOW.exists() else []
+    todo = [v for v in ids if v and v not in posted and (REPO / "videos" / f"{v}.mp4").exists() and (REPO / "stories" / f"{v}.json").exists()]
+    if not todo or (not dry and time.time() < state.get("now_pause_until", 0)):
+        return
+    try:
+        titles = {title_of(p["text"]): p for p in fetch_posts(cfg) if p["status"].lower() != "error" and p.get("dueAt")}
+        for i, vid in enumerate(todo):
+            text, r = caption(vid), titles.get(title_of(caption(vid)))
+            if dry:
+                log(f"would post {vid} right away: {text!r}")
+                continue
+            if r:                                        # accepted earlier, the answer got lost
+                posted[vid] = {"post_id": r["id"], "due": r["dueAt"]}
+            else:
+                asset = upload(cfg, REPO / "videos" / f"{vid}.mp4")
+                due = datetime.now(TZ) + timedelta(minutes=3 + 30 * i)
+                posted[vid] = {"post_id": create_post(cfg, text, asset, due), "due": due.isoformat()}
+                log(f"posting now: {vid} at {due:%H:%M}")
+            save(STATE, state)
+    except (BufferError, requests.RequestException) as e:
+        log("ERROR (now.txt)", e)
+        if not dry:
+            state["now_pause_until"] = time.time() + 1800
+            save(STATE, state)
 
 
 def fill(cfg, state, now, ahead, dry):
