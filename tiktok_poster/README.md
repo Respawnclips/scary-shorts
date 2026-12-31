@@ -25,7 +25,7 @@ Metricool op 7 december weigerde.
 ## Handig om te weten
 - `status` laat zien wat er klaarstaat en hoeveel er wacht. Aanpassen of weghalen doe je in Buffer.
 - Alleen video's in de nieuwe tekenstijl gaan online: video's die na 30 december 2026 14:13 op `main` zijn gezet. De rest wacht tot die opnieuw gemaakt is.
-- Voorrang: zet het id van een video in `now.txt` (één per regel). De Pi plaatst hem dan binnen ongeveer een kwartier, vóór de wachtrij, en maar één keer.
+- Voorrang: zet het id van een video in `now.txt` (één per regel). De Pi plaatst hem dan binnen ongeveer een kwartier, vóór de wachtrij, en maar één keer. Met een tijd erachter (`<id> 2026-12-31T12:27`) komt hij op dat moment online.
 - Weggehaald in Buffer en toch nog plaatsen? `requeue` zet ze terug in de rij. Wat al online staat, blijft geplaatst.
 - Mislukt een video op TikTok, dan staat dat in het log en in `status`. `retry <id>` probeert hem opnieuw.
 - Na een fout wacht het script drie uur, omdat gratis Buffer 1000 verzoeken per 30 dagen toestaat.

@@ -78,21 +78,23 @@ def _load_pre(tts_dir, n):
         yield np.interp(np.linspace(0, len(a) - 1, m), np.arange(len(a)), a).astype(np.float32)
 
 
-def narrate(lines, lang="en", tts_dir=None):
-    chunks, times, t = [np.zeros(int(0.4 * SR), np.float32)], [], 0.4
+def narrate(lines, lang="en", tts_dir=None, lead=0.4, pauses=None, tail=0.9):
+    """pauses: {line index: extra seconds of silence after it}, room for a sound effect."""
+    pauses = {int(k): v for k, v in (pauses or {}).items()}; chunks, times, t = [np.zeros(int(lead * SR), np.float32)], [], lead
     pre = tts_dir and all(os.path.exists(f"{tts_dir}/{i:02d}.wav") for i in range(len(lines)))
-    for s in (_load_pre(tts_dir, len(lines)) if pre else _say_nl(lines) if lang == "nl" else _say_en(lines)):
+    for i, s in enumerate(_load_pre(tts_dir, len(lines)) if pre else _say_nl(lines) if lang == "nl" else _say_en(lines)):
+        gap = GAP + pauses.get(i, 0)
         s = _fx(s, echo=False)
         d = len(s) / SR
         times.append((t, t + d))
-        chunks += [s, np.zeros(int(GAP * SR), np.float32)]
-        t += d + GAP
-    return np.concatenate(chunks + [np.zeros(int(0.9 * SR), np.float32)]), times
+        chunks += [s, np.zeros(int(gap * SR), np.float32)]
+        t += d + gap
+    return np.concatenate(chunks + [np.zeros(int(tail * SR), np.float32)]), times
 
 
-def refit(tts_dir, times):
+def refit(tts_dir, times, tail=0.9):
     """New voice lines squeezed or stretched (pitch stays) into the time slots of the old ones."""
-    out = np.zeros(int(round((times[-1][1] + GAP + 0.9) * SR)), np.float32); far = []
+    out = np.zeros(int(round((times[-1][1] + GAP + tail) * SR)), np.float32); far = []
     for i, (s, (a, b)) in enumerate(zip(_load_pre(tts_dir, len(times)), times)):
         loud = np.where(np.abs(s) > 0.01 * np.max(np.abs(s)))[0]
         s = s[max(0, loud[0] - int(.03 * SR)):loud[-1] + int(.08 * SR)]; q = len(s) / SR / (b - a)
@@ -373,9 +375,9 @@ def main():
         sheet.save(f"{work}/sheet.jpg", quality=85); print("sheet:", f"{work}/sheet.jpg"); return
 
     if sound_only:
-        times = [tuple(x) for x in json.load(open(times_file))]; voice = refit(f"{HERE}/tts/{sid}", times)
+        times = [tuple(x) for x in json.load(open(times_file))]; voice = refit(f"{HERE}/tts/{sid}", times, story.get("tail", .9))
     else:
-        voice, times = narrate(lines, story.get("lang", "en"), f"{HERE}/tts/{sid}")
+        voice, times = narrate(lines, story.get("lang", "en"), f"{HERE}/tts/{sid}", story.get("lead", .4), story.get("pauses"), story.get("tail", .9))
         if os.path.isdir(f"{HERE}/tts/{sid}"): json.dump([[round(a, 4), round(b, 4)] for a, b in times], open(times_file, "w"))
     D = len(voice) / SR
     if D > 59: sys.exit(f"Too long for a Short: {D:.1f}s - trim lines.")
@@ -392,7 +394,11 @@ def main():
         mix = voice * 0.95 + sport_audio(voice, seed, starts[1:], crowd, cheers)
     else:
         mix = voice * 0.95 + ambience(len(voice), seed, flashes, starts[1:], rain_spans) + dread(voice, starts[1:], seed) + music(voice, seed)
-    mix /= max(1.0, np.max(np.abs(mix)) / 0.97)
+    if story.get("sfx"):
+        import sfx
+        fx, duck = sfx.mix(story["sfx"], len(voice), starts, ends, [sc["name"] for sc in plan], times, seed)
+        mix = (voice * 0.95 + (mix - voice * 0.95) * duck)[:, None] + fx
+    mix = np.asarray(mix); mix = mix / max(1.0, np.max(np.abs(mix)) / 0.97)
     sf.write(f"{work}/audio.wav", mix, SR)
 
     if sound_only:
@@ -410,7 +416,7 @@ def main():
             if clean:
                 show = look.nl_number(clean) if story.get("lang") == "nl" else clean
                 last = w[-1] in ".,!?…:;" or c1 > 0.999
-                words.append((a + (b - a) * c0, a + (b - a) * c1 + (0.12 if last else 0), show.upper(), clean.lower() in ACCENT, last))
+                words.append((a + (b - a) * c0, a + (b - a) * c1 + (0.12 if last else 0), show.upper(), clean.lower() in ACCENT and not (story.get("lang") == "nl" and clean.lower() in ("die", "red")), last))
 
     global _R
     _R = look.Renderer(mod.SCENES, plan, layers, starts, ends, D, words, flashes, seed, make_rain(seed), fog, SPORT)

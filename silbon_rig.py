@@ -158,7 +158,7 @@ def silbon3(x, y, s=1.0, t=0.0, mode="stand", flip=False, look=(0.0, 0.0), alpha
     hd = sn(t * 1.25 - .6) * 5 + wd * 6
     for g2 in (-1, 1):
         o += "".join(f'<path d="M{g2 * (30 + i * 5)},-70 Q{g2 * (48 + i * 6) - hd * .4:.0f},{0 + i * 6} {g2 * (38 + i * 9) - hd * (1 + i * .3):.0f},{70 + (i * 37) % 50} Q{g2 * (36 + i * 4)},{10} {g2 * (24 + i * 5)},-60Z" fill="#17161c" stroke-width="2.5"/>' for i in range(4))
-    o += face(skin, t, look, bl, 1.0 if mode in ("whistle", "loom") else 0.0, grin)
+    o += face(skin, t, look, bl, 1.0 if mode in ("whistle", "loom", "count") else 0.0, grin)
     o += "".join(f'<path d="M{b},-72 Q{b + 8 * g3},-30 {b + 6 * g3 - hd * .5:.0f},{c} Q{b + 1 * g3},-30 {b - 6 * g3},-70Z" fill="#17161c" stroke-width="2"/>' for b, c, g3 in ((-36, 22, -1), (-28, -2, -1), (36, 18, 1), (29, -6, 1)))
     o += f'<g transform="translate(1,-86) rotate({-2 + sn(t * 1.25 - .3) * 1.2:.1f})">{hat(t)}</g></g></g>'
     front = arm(shr, HR, rr, cur, 1, -1 if mode in ("count", "reach", "loom") else 1)

@@ -44,4 +44,8 @@ Aimane chose this after seeing `stories/158-el-silbon-nl.py` + `silbon_rig.py`. 
 - **Landscape**: no flat colour fields and no outlines on the background. Use `sky`, `streaks`, `bigmoon`, blurred far silhouettes, `mist`, `meadow` (or an equal for sea, forest, town), a sharp middle object and a moving front row (`wind_grass` or an equal). Trees, buildings and plants must belong to the country.
 - **Staging**: each scene its own colour mood and light source; something small and wrong in the distance in scene 1; one scene where the monster looms behind the victim; an ending that looks at the viewer.
 - **Check**: `--preview`, then look at full-size frames, at 8 frames in a row of every walk, and at the last second of every scene (nobody half out of the picture). Captions never on a face: set `"cap"` per scene (0.81 low, 0.15 above a window).
+- **Sound effects (required)**: what the viewer sees or hears about must be heard. Fill `"sfx"` in the story JSON with 10-25 events from `sfx.py` (its header explains the keys; write a new function there when a story needs another sound) and leave room for the most important sound with `"lead"`, `"pauses"` and `"tail"`. Best example: `stories/159-el-silbon-fluit-nl.json`.
+  - The sound that belongs to the monster comes in the first two seconds, alone in one pause halfway, and once more after the last question.
+  - Steps follow the walk cycle: `"grid"` = 0.75 / speed of the walk. Use `far` and `pan` for distance and direction. One quiet background per scene (wind, crickets, fire).
+  - Never cover the voice: loud effects go in the pauses. No sudden screams at full volume. The EN and NL version get the same events.
 - **Render** with `HQ=1` (sharper file, about 35 MB).
