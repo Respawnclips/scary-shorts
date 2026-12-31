@@ -1,0 +1,344 @@
+{
+ "id": "159-el-silbon-fluit-nl",
+ "legend": "El Silbon, the Whistler (Venezuelan llanos plains, bone-sack ghost folklore)",
+ "lines": [
+  "Op de vlakten van Venezuela betekent een eenzaam gefluit in de nacht: verstop je.",
+  "Ze noemen hem El Silbón, de Fluiter: een lange, magere geest met een zak op zijn rug.",
+  "De legende zegt dat hij werd vervloekt voor een vreselijk onrecht tegenover zijn eigen vader.",
+  "Nu zwerft hij voor altijd rond met de botten van zijn vader in die zak.",
+  "Hij fluit een trage, droevige melodie terwijl hij ze telt.",
+  "Klinkt het gefluit ver weg, dan is hij dichtbij.",
+  "Klinkt het dichtbij, dan is hij ver weg.",
+  "Gezinnen sloten hun deuren en baden dat hij voorbij zou gaan.",
+  "Luister vanavond goed. Hoor jij dat gefluit?"
+ ],
+ "scenes": [
+  {
+   "name": "plains",
+   "from": 0,
+   "move": [
+    20,
+    0,
+    1.05,
+    1.16
+   ],
+   "focus": [
+    0.52,
+    0.74
+   ],
+   "cap": 0.81
+  },
+  {
+   "name": "silbon",
+   "from": 1,
+   "move": [
+    0,
+    10,
+    1.08,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.57
+   ]
+  },
+  {
+   "name": "curse",
+   "from": 2,
+   "move": [
+    30,
+    0,
+    1.06,
+    1.14
+   ],
+   "focus": [
+    0.46,
+    0.68
+   ]
+  },
+  {
+   "name": "count",
+   "from": 4,
+   "move": [
+    18,
+    0,
+    1.06,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.64
+   ]
+  },
+  {
+   "name": "far",
+   "from": 5,
+   "move": [
+    0,
+    0,
+    1.04,
+    1.16
+   ],
+   "focus": [
+    0.5,
+    0.62
+   ],
+   "cap": 0.81
+  },
+  {
+   "name": "near",
+   "from": 6,
+   "move": [
+    24,
+    0,
+    1.04,
+    1.14
+   ],
+   "focus": [
+    0.5,
+    0.66
+   ],
+   "cap": 0.81
+  },
+  {
+   "name": "house",
+   "from": 7,
+   "move": [
+    0,
+    0,
+    1.0,
+    1.1
+   ],
+   "focus": [
+    0.56,
+    0.5
+   ],
+   "fog": false,
+   "cap": 0.15
+  }
+ ],
+ "flash_lines": [],
+ "title": "Hoor jij dit gefluit in de nacht? Verstop je dan voor El Silbón 💀",
+ "description": "In de llanos van Venezuela betekent een fluitje in het donker dat El Silbón dichtbij is, de geest met de botten van zijn vader. Hoor jij het?\n\n#elsilbon #venezuela #latijnsamerika #engeverhalen #legendes #foryou #foryoupage",
+ "tags": [
+  "el silbon",
+  "venezuela",
+  "latijns-amerikaanse folklore",
+  "enge verhalen",
+  "legendes",
+  "spookverhalen"
+ ],
+ "lang": "nl",
+ "lead": 1.7,
+ "pauses": {
+  "1": 2.2,
+  "4": 1.5,
+  "5": 0.7,
+  "6": 1.6
+ },
+ "tail": 3.2,
+ "sfx": [
+  {
+   "s": "crickets",
+   "scene": "plains",
+   "vol": 1
+  },
+  {
+   "s": "wind",
+   "scene": "plains",
+   "vol": 0.7
+  },
+  {
+   "s": "whistle",
+   "scene": "plains",
+   "at": 0.12,
+   "vol": 0.95,
+   "far": 0.35,
+   "pan": 0.5
+  },
+  {
+   "s": "step_grass",
+   "scene": "plains",
+   "every": 0.628,
+   "at": 2.0,
+   "vol": 0.4
+  },
+  {
+   "s": "boom",
+   "scene": "silbon",
+   "vol": 0.8
+  },
+  {
+   "s": "wind",
+   "scene": "silbon",
+   "vol": 0.8
+  },
+  {
+   "s": "whistle_call",
+   "after": 1,
+   "at": 0.12,
+   "vol": 1.25,
+   "pan": [
+    0,
+    0.4
+   ]
+  },
+  {
+   "s": "step_grass",
+   "scene": "curse",
+   "grid": 1.2931,
+   "vol": 1.1
+  },
+  {
+   "s": "bones",
+   "scene": "curse",
+   "grid": 1.2931,
+   "phase": 0.07,
+   "vol": 0.9
+  },
+  {
+   "s": "wind",
+   "scene": "curse",
+   "vol": 0.7
+  },
+  {
+   "s": "fire",
+   "scene": "count",
+   "vol": 2.4
+  },
+  {
+   "s": "bone_drop",
+   "scene": "count",
+   "grid": 3.4,
+   "phase": 2.9,
+   "vol": 0.9
+  },
+  {
+   "s": "whistle_slow",
+   "line": 4,
+   "at": 1.0,
+   "vol": 0.4,
+   "pan": -0.3
+  },
+  {
+   "s": "whistle_call",
+   "after": 4,
+   "at": 0.05,
+   "vol": 0.8,
+   "pan": -0.3
+  },
+  {
+   "s": "crickets",
+   "scene": "far",
+   "vol": 0.8
+  },
+  {
+   "s": "whistle",
+   "line": 5,
+   "at": 0.1,
+   "vol": 0.9,
+   "far": 0.8,
+   "pan": 0.7
+  },
+  {
+   "s": "riser",
+   "scene": "far",
+   "at": 0.6,
+   "dur": 1.7,
+   "vol": 0.55
+  },
+  {
+   "s": "gasp",
+   "scene": "far",
+   "at": 2.0,
+   "vol": 1.2,
+   "pan": -0.4
+  },
+  {
+   "s": "bones",
+   "scene": "far",
+   "at": 1.5,
+   "vol": 0.7,
+   "pan": 0.2
+  },
+  {
+   "s": "heart",
+   "scene": "far",
+   "at": 2.3,
+   "every": 0.8,
+   "vol": 0.8
+  },
+  {
+   "s": "whistle",
+   "line": 6,
+   "at": -0.1,
+   "vol": 0.75,
+   "pan": [
+    -0.9,
+    0.9
+   ]
+  },
+  {
+   "s": "whistle_call",
+   "after": 6,
+   "at": 0.05,
+   "vol": 1.3,
+   "pan": [
+    0.9,
+    -0.9
+   ]
+  },
+  {
+   "s": "wind",
+   "scene": "near",
+   "vol": 0.7
+  },
+  {
+   "s": "door_bar",
+   "scene": "house",
+   "at": 0.25,
+   "vol": 0.8,
+   "pan": -0.5
+  },
+  {
+   "s": "step_grass",
+   "scene": "house",
+   "grid": 1.0714,
+   "stop": 3.9,
+   "vol": 1.0,
+   "far": 0.25,
+   "pan": 0.4
+  },
+  {
+   "s": "bones",
+   "scene": "house",
+   "grid": 1.0714,
+   "phase": 0.07,
+   "stop": 3.9,
+   "vol": 0.7,
+   "far": 0.25,
+   "pan": 0.4
+  },
+  {
+   "s": "creak",
+   "scene": "house",
+   "at": 4.3,
+   "vol": 0.8,
+   "pan": 0.2
+  },
+  {
+   "s": "heart",
+   "scene": "house",
+   "at": 4.6,
+   "every": 0.95,
+   "vol": 0.6
+  },
+  {
+   "s": "whistle",
+   "after": 8,
+   "at": 0.25,
+   "vol": 1.2,
+   "pan": 0
+  }
+ ]
+}

@@ -23,7 +23,7 @@ REPO = HERE.parent
 CFG = HERE / ".buffer.json"
 STATE = HERE / "buffer_posted.json"
 LOCK = HERE / ".buffer.lock"
-NOW = HERE / "now.txt"            # ids (one per line) that go online right away, before the queue
+NOW = HERE / "now.txt"            # ids (one per line) that go online before the queue: "<id>" right away, or "<id> 2026-12-31T12:27" at that time
 TZ = ZoneInfo("Europe/Amsterdam")
 SLOTS = [(10, 0), (15, 0), (20, 30)]
 API = "https://api.buffer.com"
@@ -221,8 +221,8 @@ def cmd_run(a):
 def run_now(cfg, state, now, dry):
     """Puts the videos listed in now.txt online within minutes. Each one goes out once: after that it is in the state file."""
     posted = state["posted"]
-    ids = [x.strip() for x in NOW.read_text().splitlines()] if NOW.exists() else []
-    todo = [v for v in ids if v and v not in posted and (REPO / "videos" / f"{v}.mp4").exists() and (REPO / "stories" / f"{v}.json").exists()]
+    want = dict((x.split() + [None])[:2] for x in NOW.read_text().splitlines() if x.strip()) if NOW.exists() else {}
+    todo = [v for v in want if v not in posted and (REPO / "videos" / f"{v}.mp4").exists() and (REPO / "stories" / f"{v}.json").exists()]
     if not todo or (not dry and time.time() < state.get("now_pause_until", 0)):
         return
     try:
@@ -230,15 +230,17 @@ def run_now(cfg, state, now, dry):
         for i, vid in enumerate(todo):
             text, r = caption(vid), titles.get(title_of(caption(vid)))
             if dry:
-                log(f"would post {vid} right away: {text!r}")
+                log(f"would post {vid} {want[vid] or 'right away'}: {text!r}")
                 continue
             if r:                                        # accepted earlier, the answer got lost
                 posted[vid] = {"post_id": r["id"], "due": r["dueAt"]}
             else:
                 asset = upload(cfg, REPO / "videos" / f"{vid}.mp4")
                 due = datetime.now(TZ) + timedelta(minutes=3 + 30 * i)
+                if want[vid]:
+                    due = max(due, datetime.fromisoformat(want[vid]).replace(tzinfo=TZ))
                 posted[vid] = {"post_id": create_post(cfg, text, asset, due), "due": due.isoformat()}
-                log(f"posting now: {vid} at {due:%H:%M}")
+                log(f"before the queue: {vid} at {due:%a %d %b %H:%M}")
             save(STATE, state)
     except (BufferError, requests.RequestException) as e:
         log("ERROR (now.txt)", e)

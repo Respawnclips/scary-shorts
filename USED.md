@@ -162,6 +162,7 @@ Each legend gets an English version (YouTube) and a Dutch version (TikTok, id en
 | 156 | 156-mami-wata (+ -nl) | Mami Wata (West and Central Africa, water spirit folklore, mirror and snake, lagoon legend) | 2026-12-31 |
 | 157 | 157-captain-kidd (+ -nl) | Captain Kidd's buried treasure (Gardiners Island, New York, USA, June 1699, pirate legend) | 2026-12-31 |
 | 158 | 158-el-silbon-nl (only -nl, replaces 124-nl on TikTok) | El Silbon again, first video in the top style | 2026-12-31 |
+| 159 | 159-el-silbon-fluit-nl (only -nl, 158 with sound effects) | El Silbon with whistle, steps, bones and fire | 2026-12-31 |
 
 ## Docu series (NL, dark-documentary style, make_docu.py)
 | id | story | made |
