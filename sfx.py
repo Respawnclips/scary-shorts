@@ -159,9 +159,38 @@ def hooves(rng, d=None):
     return _norm(o)
 
 
+def chitter(rng, d=None):
+    """Pukwudgie laugh: tiny fast clicking giggle, pitched up and down."""
+    o = np.zeros(int(1.3 * SR))
+    for i in range(9):
+        p = i * .085 + rng.uniform(0, .01); L = .06; x = _t(L); f = 1500 + 500 * np.sin(i * 1.3) + 90 * i
+        s_ = np.sin(2 * np.pi * (f * x + 2500 * x * x)) * np.sin(np.pi * x / L) ** 1.5; j = int(p * SR); o[j:j + len(x)] += s_ * (1 - i * .06)
+    return _norm(_band(o, 700, 5000))
+
+
+def twang(rng, d=None):
+    """Bowstring release and arrow whoosh."""
+    t = _t(1.4); w = np.sin(2 * np.pi * (190 * t + 3 * np.sin(2 * np.pi * 9 * t))) * np.exp(-t / .22) + .5 * np.sin(2 * np.pi * 380 * t) * np.exp(-t / .12)
+    n = _band(rng.standard_normal(len(t)), 1500, 6500) * np.clip((t - .08) / .1, 0, 1) * np.exp(-(t - .08) / .22) * .6
+    return _norm(w + n)
+
+
+def poof(rng, d=None):
+    """Vanishing: soft whoosh and a sparkle of tiny bells."""
+    t = _t(1.6); n = _band(rng.standard_normal(len(t)), 300, 3000) * np.exp(-t / .16) * (1 - np.exp(-t / .01))
+    sp = sum(np.sin(2 * np.pi * f * t) * np.exp(-np.maximum(t - p, 0) / .2) * (t >= p) * .3 for f, p in ((2637, .02), (3136, .09), (3951, .16), (3520, .24), (4699, .33)))
+    return _norm(n + sp)
+
+
+def whisper(rng, d=None):
+    """Breathy whisper of a name, far in the reeds."""
+    t = _t(1.8); n = rng.standard_normal(len(t)); e = np.sin(np.pi * np.clip(t / 1.8, 0, 1)) ** 1.5 * (.6 + .4 * np.sin(2 * np.pi * 3.1 * t))
+    return _norm((_band(n, 1400, 2600) * 1.0 + _band(n, 2900, 4800) * .5) * e)
+
+
 LOOPS = {"fire", "crickets", "wind"}
-WET = {"whistle": .5, "whistle_slow": .5, "whistle_call": .5, "owl": .5, "howl": .55, "bell": .3, "drip": .5, "bones": .12, "bone_drop": .15, "door_bar": .2, "creak": .2, "boom": .25}
-GAIN = {"whistle": .27, "whistle_slow": .27, "whistle_call": .27, "step_grass": .62, "step_wood": .4, "bones": .42, "bone_drop": .5, "fire": .8, "crickets": .1, "wind": .3, "owl": .3, "creak": .28, "door_bar": .5, "gasp": .24, "riser": .3, "boom": .6, "heart": .5, "howl": .3, "drip": .3, "bell": .3, "splash": .35, "hooves": .4}
+WET = {"chitter": .35, "twang": .25, "poof": .3, "whisper": .55, "whistle": .5, "whistle_slow": .5, "whistle_call": .5, "owl": .5, "howl": .55, "bell": .3, "drip": .5, "bones": .12, "bone_drop": .15, "door_bar": .2, "creak": .2, "boom": .25}
+GAIN = {"whistle": .27, "whistle_slow": .27, "whistle_call": .27, "step_grass": .62, "step_wood": .4, "bones": .42, "bone_drop": .5, "fire": .8, "crickets": .1, "wind": .3, "owl": .3, "creak": .28, "door_bar": .5, "gasp": .24, "riser": .3, "boom": .6, "heart": .5, "howl": .3, "drip": .3, "bell": .3, "splash": .35, "hooves": .4, "chitter": .3, "twang": .55, "poof": .4, "whisper": .28}
 
 
 def mix(events, n, starts, ends, names, times, seed):

@@ -1,0 +1,303 @@
+{
+ "id": "160-pukwudgie",
+ "legend": "The Pukwudgies (Hockomock Swamp / Bridgewater Triangle, Massachusetts, USA, Wampanoag folklore, small grey bow-carrying spirits)",
+ "lines": [
+  "In the swamps of Massachusetts, the old stories say: never follow a light you cannot explain.",
+  "The Wampanoag tell of the Pukwudgies: small grey beings with huge ears and glowing eyes.",
+  "Legend says they were once friendly, but they grew cruel.",
+  "They carry tiny bows, with arrows dipped in poison.",
+  "And they can vanish in a flash of sparks.",
+  "Hikers in the Hockomock Swamp tell of small lights that lead them in circles.",
+  "Some hear their own name, whispered from the reeds.",
+  "They say the Pukwudgies are still out there, watching.",
+  "Would you follow the light?"
+ ],
+ "scenes": [
+  {
+   "name": "swamp",
+   "from": 0,
+   "move": [
+    20,
+    0,
+    1.05,
+    1.16
+   ],
+   "focus": [
+    0.5,
+    0.72
+   ],
+   "cap": 0.84
+  },
+  {
+   "name": "reveal",
+   "from": 1,
+   "move": [
+    0,
+    10,
+    1.06,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.52
+   ],
+   "cap": 0.84
+  },
+  {
+   "name": "turn",
+   "from": 2,
+   "move": [
+    25,
+    0,
+    1.05,
+    1.14
+   ],
+   "focus": [
+    0.55,
+    0.66
+   ],
+   "cap": 0.86
+  },
+  {
+   "name": "bow",
+   "from": 3,
+   "move": [
+    -20,
+    0,
+    1.05,
+    1.16
+   ],
+   "focus": [
+    0.5,
+    0.66
+   ],
+   "cap": 0.86
+  },
+  {
+   "name": "vanish",
+   "from": 4,
+   "move": [
+    0,
+    0,
+    1.05,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.6
+   ],
+   "cap": 0.86
+  },
+  {
+   "name": "lights",
+   "from": 5,
+   "move": [
+    -20,
+    0,
+    1.04,
+    1.14
+   ],
+   "focus": [
+    0.55,
+    0.68
+   ],
+   "cap": 0.13
+  },
+  {
+   "name": "watch",
+   "from": 7,
+   "move": [
+    0,
+    0,
+    1.04,
+    1.18
+   ],
+   "focus": [
+    0.5,
+    0.6
+   ],
+   "cap": 0.86
+  }
+ ],
+ "flash_lines": [],
+ "title": "Never follow the lights in this swamp: the Pukwudgies are watching #shorts",
+ "description": "In the Hockomock Swamp of Massachusetts, the Wampanoag legend of the Pukwudgies warns of small grey beings with poison arrows and lights that lead you astray. Would you follow the light?\n\n#pukwudgie #folklore #legends #scarystories #massachusetts #bridgewatertriangle",
+ "tags": [
+  "pukwudgie",
+  "wampanoag legend",
+  "bridgewater triangle",
+  "massachusetts folklore",
+  "scary stories",
+  "legends"
+ ],
+ "sfx": [
+  {
+   "s": "crickets",
+   "scene": "swamp",
+   "vol": 0.9
+  },
+  {
+   "s": "wind",
+   "scene": "swamp",
+   "vol": 0.5
+  },
+  {
+   "s": "owl",
+   "scene": "swamp",
+   "at": 0.4,
+   "vol": 0.6,
+   "far": 0.4,
+   "pan": 0.6
+  },
+  {
+   "s": "bell",
+   "scene": "swamp",
+   "at": 0.15,
+   "vol": 0.6,
+   "far": 0.5,
+   "pan": 0.4
+  },
+  {
+   "s": "wind",
+   "scene": "reveal",
+   "vol": 0.7
+  },
+  {
+   "s": "chitter",
+   "scene": "reveal",
+   "at": 0.3,
+   "vol": 0.7,
+   "far": 0.3,
+   "pan": -0.3
+  },
+  {
+   "s": "fire",
+   "scene": "turn",
+   "vol": 0.9,
+   "far": 0.6,
+   "pan": -0.6
+  },
+  {
+   "s": "step_grass",
+   "scene": "turn",
+   "grid": 0.44,
+   "phase": 0.0,
+   "vol": 0.9,
+   "far": 0.2
+  },
+  {
+   "s": "wind",
+   "scene": "turn",
+   "vol": 0.6
+  },
+  {
+   "s": "wind",
+   "scene": "bow",
+   "vol": 0.5
+  },
+  {
+   "s": "creak",
+   "scene": "bow",
+   "at": 0.5,
+   "vol": 0.6,
+   "pan": -0.3
+  },
+  {
+   "s": "twang",
+   "scene": "bow",
+   "at": 2.3,
+   "vol": 1.1,
+   "pan": 0.3
+  },
+  {
+   "s": "chitter",
+   "scene": "vanish",
+   "at": 0.4,
+   "vol": 0.6,
+   "far": 0.2
+  },
+  {
+   "s": "poof",
+   "scene": "vanish",
+   "at": 1.1,
+   "vol": 1.0
+  },
+  {
+   "s": "fire",
+   "scene": "vanish",
+   "at": 1.5,
+   "vol": 1.2
+  },
+  {
+   "s": "crickets",
+   "scene": "lights",
+   "vol": 0.7
+  },
+  {
+   "s": "bell",
+   "scene": "lights",
+   "at": 0.2,
+   "vol": 0.7,
+   "pan": [
+    -0.6,
+    0.6
+   ]
+  },
+  {
+   "s": "whisper",
+   "after": 5,
+   "at": 0.05,
+   "vol": 1.0,
+   "pan": 0.7,
+   "far": 0.3
+  },
+  {
+   "s": "splash",
+   "scene": "lights",
+   "at": 2.4,
+   "vol": 0.35,
+   "far": 0.5,
+   "pan": -0.4
+  },
+  {
+   "s": "heart",
+   "scene": "lights",
+   "at": 3.4,
+   "every": 0.9,
+   "vol": 0.5
+  },
+  {
+   "s": "wind",
+   "scene": "watch",
+   "vol": 0.6
+  },
+  {
+   "s": "chitter",
+   "scene": "watch",
+   "at": 0.4,
+   "vol": 0.6,
+   "far": 0.5,
+   "pan": 0.5
+  },
+  {
+   "s": "heart",
+   "scene": "watch",
+   "at": 0.2,
+   "every": 1.0,
+   "vol": 0.5
+  },
+  {
+   "s": "bell",
+   "after": 8,
+   "at": 0.2,
+   "vol": 0.9
+  }
+ ],
+ "lead": 1.4,
+ "pauses": {
+  "0": 0.9,
+  "4": 0.5,
+  "6": 1.0
+ },
+ "tail": 2.6
+}
