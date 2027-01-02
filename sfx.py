@@ -188,9 +188,46 @@ def whisper(rng, d=None):
     return _norm((_band(n, 1400, 2600) * 1.0 + _band(n, 2900, 4800) * .5) * e)
 
 
-LOOPS = {"fire", "crickets", "wind"}
-WET = {"chitter": .35, "twang": .25, "poof": .3, "whisper": .55, "whistle": .5, "whistle_slow": .5, "whistle_call": .5, "owl": .5, "howl": .55, "bell": .3, "drip": .5, "bones": .12, "bone_drop": .15, "door_bar": .2, "creak": .2, "boom": .25}
-GAIN = {"whistle": .27, "whistle_slow": .27, "whistle_call": .27, "step_grass": .62, "step_wood": .4, "bones": .42, "bone_drop": .5, "fire": .8, "crickets": .1, "wind": .3, "owl": .3, "creak": .28, "door_bar": .5, "gasp": .24, "riser": .3, "boom": .6, "heart": .5, "howl": .3, "drip": .3, "bell": .3, "splash": .35, "hooves": .4, "chitter": .3, "twang": .55, "poof": .4, "whisper": .28}
+def lap(rng, d=6.0):
+    """Water lapping against a hull / the shore: slow swells of soft filtered noise with little slaps."""
+    t = _t(d); g = .5 + .5 * np.sin(2 * np.pi * .23 * t + rng.uniform(0, 6)); n = rng.standard_normal(len(t)); o = _band(n, 120, 700) * (.3 + .7 * g)
+    for _ in range(int(d * 1.4)):
+        i = int(rng.uniform(0, d - .3) * SR); x = _t(.22); o[i:i + len(x)] += _band(rng.standard_normal(len(x)), 300, 1800) * np.exp(-x / .05) * rng.uniform(.3, 1) * 1.5
+    return _norm(o)
+
+
+def oar(rng, d=None):
+    """Oar dipping in, a knock of the oarlock, drips."""
+    o = np.zeros(int(1.3 * SR)); x = _t(.7); o[:len(x)] += _band(rng.standard_normal(len(x)), 300, 3500) * np.exp(-x / .14) * (1 - np.exp(-x / .02)) * .8
+    k = _t(.09); i = int(.05 * SR); o[i:i + len(k)] += np.sin(2 * np.pi * 210 * k) * np.exp(-k / .02) * .9
+    for p in (.62, .78, .9): y = drip(rng); j = int(p * SR); o[j:j + len(y)] += y[:len(o) - j] * .35
+    return _norm(o)
+
+
+def champ_call(rng, d=None):
+    """A very low, slow, wobbling moan, like something huge breathing out under water."""
+    t = _t(3.4); f = 78 - 22 * (t / 3.4) ** 1.2 + 2.5 * np.sin(2 * np.pi * 4.6 * t); ph = 2 * np.pi * np.cumsum(f) / SR
+    e = np.sin(np.pi * np.clip(t / 3.4, 0, 1)) ** 1.4; v = sum(np.sin(ph * m) * g for m, g in ((1, 1), (2, .6), (3, .4), (4, .22), (6, .1)))
+    return _norm((v + .25 * _band(rng.standard_normal(len(t)), 150, 600)) * e)
+
+
+def horn(rng, d=None):
+    """Steamboat horn from far away: two stacked low notes."""
+    t = _t(2.2); e = np.clip(t / .08, 0, 1) * np.exp(-np.maximum(t - 1.3, 0) / .3)
+    return _norm((np.sin(2 * np.pi * 116 * t) + .6 * np.sin(2 * np.pi * 174 * t) + .4 * np.sin(2 * np.pi * 232 * t) + .25 * np.sin(2 * np.pi * 348 * t)) * e)
+
+
+def deep(rng, d=6.0):
+    """Under the surface: a dull pressure hum with slow bubbling."""
+    t = _t(d); o = _band(rng.standard_normal(len(t)), 40, 260) * (.6 + .4 * np.sin(2 * np.pi * .13 * t)) + .35 * np.sin(2 * np.pi * 54 * t)
+    for _ in range(int(d * 1.2)):
+        i = int(rng.uniform(0, d - .3) * SR); x = _t(.16); f0 = rng.uniform(260, 620); o[i:i + len(x)] += np.sin(2 * np.pi * (f0 * x + 2200 * x * x)) * np.exp(-x / .04) * .5
+    return _norm(o)
+
+
+LOOPS = {"fire", "crickets", "wind", "lap", "deep"}
+WET = {"champ_call": .6, "horn": .5, "oar": .2, "lap": 0, "chitter": .35, "twang": .25, "poof": .3, "whisper": .55, "whistle": .5, "whistle_slow": .5, "whistle_call": .5, "owl": .5, "howl": .55, "bell": .3, "drip": .5, "bones": .12, "bone_drop": .15, "door_bar": .2, "creak": .2, "boom": .25}
+GAIN = {"lap": .4, "oar": .4, "champ_call": .42, "horn": .3, "deep": .5, "whistle": .27, "whistle_slow": .27, "whistle_call": .27, "step_grass": .62, "step_wood": .4, "bones": .42, "bone_drop": .5, "fire": .8, "crickets": .1, "wind": .3, "owl": .3, "creak": .28, "door_bar": .5, "gasp": .24, "riser": .3, "boom": .6, "heart": .5, "howl": .3, "drip": .3, "bell": .3, "splash": .35, "hooves": .4, "chitter": .3, "twang": .55, "poof": .4, "whisper": .28}
 
 
 def mix(events, n, starts, ends, names, times, seed):
@@ -213,6 +250,6 @@ def mix(events, n, starts, ends, names, times, seed):
             i = max(0, int(x * SR)); m = min(len(w), n - i)
             if m <= 0: continue
             out[i:i + m, 0] += w[:m] * np.cos(q[:m]) * v * 1.2; out[i:i + m, 1] += w[:m] * np.sin(q[:m]) * v * 1.2
-            if s.startswith("whistle") or s in ("howl", "bell", "owl"): duck[i:min(n, i + int(2.9 * SR))] = np.minimum(duck[i:min(n, i + int(2.9 * SR))], 1 - .62 * min(1, e.get("vol", 1)) * (1 - .5 * far))
+            if s.startswith("whistle") or s in ("howl", "bell", "owl", "champ_call", "horn"): duck[i:min(n, i + int(2.9 * SR))] = np.minimum(duck[i:min(n, i + int(2.9 * SR))], 1 - .62 * min(1, e.get("vol", 1)) * (1 - .5 * far))
     k = int(.25 * SR); duck = np.convolve(np.pad(duck, k, "edge"), np.ones(k) / k, "same")[k:-k]
     f = np.clip((n - np.arange(n)) / (.25 * SR), 0, 1); return (out * f[:, None]).astype(np.float32), duck.astype(np.float32)

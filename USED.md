@@ -164,6 +164,7 @@ Each legend gets an English version (YouTube) and a Dutch version (TikTok, id en
 | 158 | 158-el-silbon-nl (only -nl, replaces 124-nl on TikTok) | El Silbon again, first video in the top style | 2026-12-31 |
 | 160 | 160-pukwudgie (+ -nl) | The Pukwudgies (Hockomock Swamp / Bridgewater Triangle, Massachusetts, USA, Wampanoag folklore, small grey bow-carrying spirits, swamp lights) | 2027-01-01 |
 | 159 | 159-el-silbon-fluit-nl (only -nl, 158 with sound effects) | El Silbon with whistle, steps, bones and fire | 2026-12-31 |
+| 161 | 161-champ (+ -nl) | Champ, the Lake Champlain monster (New York / Vermont, USA, Abenaki lake-serpent legend, 1873 Barnum reward story, long-necked lake monster) | 2027-01-02 |
 
 ## Docu series (NL, dark-documentary style, make_docu.py)
 | id | story | made |

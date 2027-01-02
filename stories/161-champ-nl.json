@@ -1,0 +1,360 @@
+{
+ "id": "161-champ-nl",
+ "legend": "Champ (Lake Champlain, New York / Vermont, USA, lake monster folklore; Abenaki lake-serpent legend; 1873 Barnum reward story)",
+ "lines": [
+  "Al honderden jaren kijkt er iets mee naar de boten op het Champlainmeer.",
+  "Op de grens van New York en Vermont noemen mensen het Champ.",
+  "Volgens de legende vertelden de Abenaki over een meerslang, lang voordat de kolonisten kwamen.",
+  "Vissers beschrijven een lange, donkere nek die uit de mist opdoemt.",
+  "Dan een rij bulten, rollend door het water.",
+  "Ze zeggen dat het zo lang is als een bus.",
+  "In achttienhonderddrieënzeventig bood de showman P. T. Barnum naar verluidt vijftigduizend dollar voor zijn huid.",
+  "Het meer is meer dan honderd meter diep. Ruimte genoeg om je te verstoppen.",
+  "Dus, durf jij vanavond dat zwarte water op te roeien?"
+ ],
+ "scenes": [
+  {
+   "name": "shore",
+   "from": 0,
+   "move": [
+    20,
+    0,
+    1.05,
+    1.16
+   ],
+   "focus": [
+    0.6,
+    0.7
+   ],
+   "cap": 0.84
+  },
+  {
+   "name": "champ",
+   "from": 1,
+   "move": [
+    -15,
+    0,
+    1.05,
+    1.15
+   ],
+   "focus": [
+    0.62,
+    0.55
+   ],
+   "cap": 0.85
+  },
+  {
+   "name": "loom",
+   "from": 3,
+   "move": [
+    -20,
+    0,
+    1.04,
+    1.14
+   ],
+   "focus": [
+    0.5,
+    0.62
+   ],
+   "cap": 0.86
+  },
+  {
+   "name": "swim",
+   "from": 4,
+   "move": [
+    20,
+    0,
+    1.05,
+    1.15
+   ],
+   "focus": [
+    0.55,
+    0.72
+   ],
+   "cap": 0.85
+  },
+  {
+   "name": "steamer",
+   "from": 6,
+   "move": [
+    -15,
+    0,
+    1.04,
+    1.14
+   ],
+   "focus": [
+    0.5,
+    0.66
+   ],
+   "cap": 0.86
+  },
+  {
+   "name": "deep",
+   "from": 7,
+   "move": [
+    0,
+    10,
+    1.04,
+    1.14
+   ],
+   "focus": [
+    0.5,
+    0.52
+   ],
+   "cap": 0.84
+  },
+  {
+   "name": "end",
+   "from": 8,
+   "move": [
+    0,
+    -10,
+    1.02,
+    1.12
+   ],
+   "focus": [
+    0.5,
+    0.6
+   ],
+   "cap": 0.86
+  }
+ ],
+ "flash_lines": [],
+ "title": "Het monster van het Champlainmeer: kijkt Champ al eeuwen mee?",
+ "description": "Op de grens van New York en Vermont vertelt de legende van Champ over een wezen met een lange nek in het diepe, koude water van het Champlainmeer. Durf jij er 's nachts op te roeien?\n\n#champ #champlainmeer #meermonster #legende #engeverhalen #foryou #foryoupage",
+ "tags": [
+  "champ",
+  "champlainmeer",
+  "meermonster",
+  "amerikaanse legendes",
+  "enge verhalen",
+  "legendes"
+ ],
+ "lead": 1.0,
+ "pauses": {
+  "0": 0.8,
+  "5": 0.5,
+  "7": 0.7
+ },
+ "tail": 2.6,
+ "sfx": [
+  {
+   "s": "lap",
+   "scene": "shore",
+   "vol": 0.7
+  },
+  {
+   "s": "crickets",
+   "scene": "shore",
+   "vol": 0.6
+  },
+  {
+   "s": "wind",
+   "scene": "shore",
+   "vol": 0.3
+  },
+  {
+   "s": "champ_call",
+   "scene": "shore",
+   "at": 0.6,
+   "vol": 0.55,
+   "far": 0.85,
+   "pan": 0.6
+  },
+  {
+   "s": "oar",
+   "scene": "shore",
+   "every": 3.0,
+   "at": 0.4,
+   "vol": 0.6,
+   "pan": -0.4
+  },
+  {
+   "s": "owl",
+   "scene": "shore",
+   "at": 3.4,
+   "vol": 0.5,
+   "far": 0.5,
+   "pan": 0.5
+  },
+  {
+   "s": "wind",
+   "scene": "champ",
+   "vol": 0.55
+  },
+  {
+   "s": "lap",
+   "scene": "champ",
+   "vol": 0.7
+  },
+  {
+   "s": "splash",
+   "scene": "champ",
+   "at": 0.3,
+   "vol": 0.7,
+   "pan": 0.3
+  },
+  {
+   "s": "champ_call",
+   "scene": "champ",
+   "at": 1.6,
+   "vol": 0.85,
+   "far": 0.2,
+   "pan": 0.2
+  },
+  {
+   "s": "drip",
+   "scene": "champ",
+   "at": 3.6,
+   "every": 2.2,
+   "vol": 0.4,
+   "pan": 0.3
+  },
+  {
+   "s": "lap",
+   "scene": "loom",
+   "vol": 0.8
+  },
+  {
+   "s": "oar",
+   "scene": "loom",
+   "every": 3.0,
+   "at": 0.2,
+   "vol": 0.6,
+   "pan": -0.4
+  },
+  {
+   "s": "creak",
+   "scene": "loom",
+   "at": 1.0,
+   "vol": 0.6,
+   "pan": -0.3
+  },
+  {
+   "s": "champ_call",
+   "scene": "loom",
+   "at": 1.1,
+   "vol": 0.9,
+   "far": 0.1,
+   "pan": 0.5
+  },
+  {
+   "s": "heart",
+   "scene": "loom",
+   "at": 1.6,
+   "every": 0.9,
+   "vol": 0.6
+  },
+  {
+   "s": "wind",
+   "scene": "loom",
+   "vol": 0.4
+  },
+  {
+   "s": "wind",
+   "scene": "swim",
+   "vol": 0.5
+  },
+  {
+   "s": "lap",
+   "scene": "swim",
+   "vol": 0.7
+  },
+  {
+   "s": "bell",
+   "scene": "swim",
+   "at": 0.3,
+   "vol": 0.55,
+   "far": 0.6,
+   "pan": -0.6
+  },
+  {
+   "s": "splash",
+   "scene": "swim",
+   "at": 0.5,
+   "every": 1.9,
+   "vol": 0.5,
+   "pan": [
+    -0.3,
+    0.4
+   ]
+  },
+  {
+   "s": "horn",
+   "scene": "steamer",
+   "at": 0.4,
+   "vol": 0.7,
+   "far": 0.5,
+   "pan": -0.4
+  },
+  {
+   "s": "lap",
+   "scene": "steamer",
+   "vol": 0.7
+  },
+  {
+   "s": "wind",
+   "scene": "steamer",
+   "vol": 0.35
+  },
+  {
+   "s": "splash",
+   "scene": "steamer",
+   "at": 1.6,
+   "vol": 0.4,
+   "far": 0.3,
+   "pan": 0.5
+  },
+  {
+   "s": "champ_call",
+   "scene": "steamer",
+   "at": 2.4,
+   "vol": 0.5,
+   "far": 0.6,
+   "pan": 0.5
+  },
+  {
+   "s": "deep",
+   "scene": "deep",
+   "vol": 0.9
+  },
+  {
+   "s": "champ_call",
+   "scene": "deep",
+   "at": 1.0,
+   "vol": 0.7,
+   "far": 0.15
+  },
+  {
+   "s": "wind",
+   "scene": "end",
+   "vol": 0.45
+  },
+  {
+   "s": "lap",
+   "scene": "end",
+   "vol": 0.6
+  },
+  {
+   "s": "splash",
+   "scene": "end",
+   "at": 0.3,
+   "vol": 0.8
+  },
+  {
+   "s": "heart",
+   "scene": "end",
+   "at": 0.5,
+   "every": 0.9,
+   "vol": 0.5
+  },
+  {
+   "s": "champ_call",
+   "after": 8,
+   "at": 0.25,
+   "vol": 1.0,
+   "far": 0.1
+  }
+ ],
+ "lang": "nl"
+}
